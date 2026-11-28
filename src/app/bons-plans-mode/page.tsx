@@ -90,6 +90,8 @@ const SLUG_TOKENS = [
 // - parfum → coin beauté
 // - collier-gps → animaux
 const EXCLUDED_TOKENS = [
+  // Une jupe de sapin est un accessoire de décoration, pas un vêtement.
+  "-sapin", "sapin-",
   "bebe-", "-bebe-", "puericulture", "biberon", "poussette", "siege-auto",
   "couches-", "babymoov", "babyphone", "tetine", "chaise-haute",
   "montre-connectee", "smartwatch", "bracelet-activite", "bracelet-connecte",

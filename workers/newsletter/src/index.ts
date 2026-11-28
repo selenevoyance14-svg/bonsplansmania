@@ -1,3 +1,4 @@
+import { NEWSLETTER_CRON, isNewsletterDay, selectNewsletterArticles, newsletterSubject, buildNewsletterHTML, type ArticleInfo } from "./editorial";
 export interface Env {
   SUBSCRIBERS: KVNamespace;
   RESEND_API_KEY: string;
@@ -14,26 +15,6 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
-};
-
-// Partenaire affiche dans la newsletter (entre Tests gratuits et Bons plans).
-// Pour changer / desactiver : modifier cette constante puis redeployer le Worker.
-const PARTNER_BANNER: {
-  enabled: boolean;
-  title: string;
-  imageUrl: string;
-  link: string;
-  alt: string;
-  width: number;
-  height: number;
-} = {
-  enabled: true,
-  title: "Notre sélection partenaire",
-  imageUrl: "https://bonsplansmania.fr/images/partners/sarenza-728x90.gif",
-  link: "https://action.metaffiliation.com/trk.php?mclic=P512D1157CD2D1B19",
-  alt: "Sarenza - Les Jours Sarenza",
-  width: 728,
-  height: 90,
 };
 
 function jsonResponse(data: unknown, status = 200): Response {
@@ -108,12 +89,12 @@ const newsletterWorker = {
   },
 
   async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
-    // Newsletter principale (mardi/samedi 7h UTC) : envoi des derniers articles
+    // Vérification quotidienne ; une édition tous les deux jours à 7 h UTC.
     // Drip guide PDF (chaque jour) : envoi de l'email du jour J+N pour chaque inscrit "guide-pdf"
     const cron = event.cron;
-    if (cron === "0 7 * * TUE,SAT") {
-      ctx.waitUntil(sendNewsletter(env));
-    } else {
+    if (cron === NEWSLETTER_CRON) {
+      if (isNewsletterDay(event.scheduledTime)) ctx.waitUntil(sendNewsletter(env));
+    } else if (cron === "0 8 * * *") {
       ctx.waitUntil(sendDripSequence(env));
     }
   },
@@ -971,29 +952,15 @@ async function listActiveSubscriberEmails(env: Env): Promise<string[]> {
 
 // --- CORE: SEND NEWSLETTER ---
 async function sendNewsletter(env: Env, dryRun = false): Promise<object> {
-  // 1. Recuperer les derniers articles par categorie
-  const categorized = await fetchLatestArticles(env.SITE_URL);
-  const allArticles = [...categorized.concours, ...categorized.testGratuit, ...categorized.bonsPlans];
-
-  if (allArticles.length === 0) {
-    return { status: "skip", reason: "Aucun article recent" };
+  const previous = await env.SUBSCRIBERS.get<string[]>("newsletter:recent-articles", "json") || [];
+  const lastSent = await env.SUBSCRIBERS.get("newsletter:last-sent");
+  if (!dryRun && lastSent && Date.now() - Date.parse(lastSent) < 47 * 60 * 60 * 1000) {
+    return { status: "skip", reason: "Dernière édition envoyée il y a moins de 48 heures" };
   }
-
-  // 2. Construire le HTML de la newsletter
-  const html = buildNewsletterHTML(categorized, env.SITE_URL);
-
-  // 3. Sujet : mettre en avant concours/tests
-  let subject = "";
-  if (categorized.concours.length > 0) {
-    subject = `${categorized.concours.length} concours à ne pas rater`;
-    if (categorized.testGratuit.length > 0) {
-      subject += ` + ${categorized.testGratuit.length} tests gratuits`;
-    }
-  } else if (categorized.testGratuit.length > 0) {
-    subject = `${categorized.testGratuit.length} tests produits gratuits cette semaine`;
-  } else {
-    subject = `${allArticles[0].title} + ${allArticles.length - 1} autres bons plans`;
-  }
+  const allArticles = selectNewsletterArticles(await fetchLatestArticles(env.SITE_URL), previous);
+  if (!allArticles.length) return { status: "skip", reason: "Aucune nouvelle offre" };
+  const html = buildNewsletterHTML(allArticles, env.SITE_URL);
+  const subject = newsletterSubject(allArticles);
 
   // 4. Recuperer tous les abonnes
   const emails = await listActiveSubscriberEmails(env);
@@ -1002,9 +969,7 @@ async function sendNewsletter(env: Env, dryRun = false): Promise<object> {
     return {
       status: "dry_run",
       subscribers: emails.length,
-      concours: categorized.concours.length,
-      testGratuit: categorized.testGratuit.length,
-      bonsPlans: categorized.bonsPlans.length,
+      articles: allArticles.length,
       subject,
       preview: html.substring(0, 500) + "...",
     };
@@ -1030,7 +995,8 @@ async function sendNewsletter(env: Env, dryRun = false): Promise<object> {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            from: `${env.FROM_NAME} <${env.FROM_EMAIL}>`,
+            from: `Nathalie — Bons Plans Mania <${env.FROM_EMAIL}>`,
+            reply_to: "bonsplansmania@gmail.com",
             to: [email],
             subject,
             html: html.replace("{{UNSUB_URL}}", unsubUrl),
@@ -1048,199 +1014,16 @@ async function sendNewsletter(env: Env, dryRun = false): Promise<object> {
     }
   }
 
+  if (sent > 0) {
+    await env.SUBSCRIBERS.put("newsletter:last-sent", new Date().toISOString());
+    await env.SUBSCRIBERS.put("newsletter:recent-articles", JSON.stringify([...allArticles.map(a => a.url), ...previous].slice(0, 100)));
+  }
   return { status: "sent", sent, errors, total: emails.length, articles: allArticles.length };
 }
 
-// --- FETCH LATEST ARTICLES ---
-interface ArticleInfo {
-  title: string;
-  url: string;
-  ctaUrl?: string;
-  ctaLabel?: string;
-  description: string;
-  category: string;
-  image: string;
-}
-
-interface CategorizedArticles {
-  concours: ArticleInfo[];
-  testGratuit: ArticleInfo[];
-  bonsPlans: ArticleInfo[];
-}
-
-async function fetchLatestArticles(siteUrl: string): Promise<CategorizedArticles> {
-  try {
-    const res = await fetch(`${siteUrl}/articles.json`, { cf: { cacheTtl: 300 } });
-    if (res.ok) {
-      const data = await res.json<ArticleInfo[]>();
-      return {
-        concours: data.filter((a) => a.category === "concours").slice(0, 3),
-        testGratuit: data.filter((a) => a.category === "test-gratuit" || a.category === "test").slice(0, 3),
-        bonsPlans: data
-          .filter((a) => ["bon-plan", "code-promo", "box-beaute"].includes(a.category))
-          .slice(0, 4),
-      };
-    }
-  } catch {
-    // Fallback : pas de feed disponible
-  }
-
-  return { concours: [], testGratuit: [], bonsPlans: [] };
-}
-
-// --- BUILD NEWSLETTER HTML ---
-function absoluteUrl(value: string, siteUrl: string): string {
-  if (/^https?:\/\//i.test(value)) return value;
-  return `${siteUrl}${value.startsWith("/") ? value : `/${value}`}`;
-}
-
-function buildArticleCards(articles: ArticleInfo[], siteUrl: string): string {
-  return articles
-    .map((article) => {
-      const title = escapeHtml(article.title);
-      const articleUrl = absoluteUrl(article.url, siteUrl);
-      const ctaUrl = absoluteUrl(article.ctaUrl || article.url, siteUrl);
-      const imageUrl = absoluteUrl(article.image, siteUrl);
-      const ctaLabel = escapeHtml(article.ctaLabel || "Découvrir l'offre");
-
-      return `
-    <tr>
-      <td style="padding:14px 0;border-bottom:1px solid #eef0f4;">
-        <table cellpadding="0" cellspacing="0" border="0" width="100%">
-          <tr>
-            <td width="112" valign="top" style="padding-right:16px;">
-              <a href="${articleUrl}" target="_blank" style="text-decoration:none;">
-                <img src="${imageUrl}" alt="${title}" width="112" height="82" style="width:112px;height:82px;border-radius:9px;object-fit:cover;display:block;border:0;" />
-              </a>
-            </td>
-            <td valign="top">
-              <a href="${articleUrl}" target="_blank" style="color:#1757a6;text-decoration:underline;font-size:15px;font-weight:700;line-height:1.38;">
-                ${title}&nbsp;➔
-              </a>
-              <table cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;">
-                <tr>
-                  <td style="border-radius:6px;background:#e94b35;">
-                    <a href="${ctaUrl}" target="_blank" style="display:inline-block;padding:8px 13px;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;line-height:1;">
-                      ${ctaLabel}
-                    </a>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>`;
-    })
-    .join("");
-}
-
-function buildSection(title: string, emoji: string, bgColor: string, textColor: string, articles: ArticleInfo[], siteUrl: string): string {
-  if (articles.length === 0) return "";
-  return `
-        <tr>
-          <td style="padding:24px 24px 0;">
-            <table cellpadding="0" cellspacing="0" border="0" width="100%">
-              <tr>
-                <td style="padding:10px 16px;background:${bgColor};border-radius:10px;">
-                  <h2 style="margin:0;font-size:17px;color:${textColor};">${emoji} ${title}</h2>
-                </td>
-              </tr>
-            </table>
-            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:8px;">
-              ${buildArticleCards(articles, siteUrl)}
-            </table>
-          </td>
-        </tr>`;
-}
-
-function buildPartnerSection(): string {
-  if (!PARTNER_BANNER.enabled) return "";
-  return `
-        <tr>
-          <td style="padding:24px 24px 0;">
-            <table cellpadding="0" cellspacing="0" border="0" width="100%">
-              <tr>
-                <td style="padding:10px 16px;background:#FEF3C7;border-radius:10px;">
-                  <h2 style="margin:0;font-size:17px;color:#92400E;">${PARTNER_BANNER.title}</h2>
-                </td>
-              </tr>
-            </table>
-            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:12px;">
-              <tr>
-                <td align="center" style="padding:4px 0;">
-                  <a href="${PARTNER_BANNER.link}" target="_blank" rel="noopener" style="text-decoration:none;">
-                    <img src="${PARTNER_BANNER.imageUrl}" alt="${PARTNER_BANNER.alt}" width="${PARTNER_BANNER.width}" height="${PARTNER_BANNER.height}" style="max-width:100%;width:100%;height:auto;border:0;display:block;border-radius:8px;" />
-                  </a>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>`;
-}
-
-function buildNewsletterHTML(categorized: CategorizedArticles, siteUrl: string): string {
-  const concoursSection = buildSection("Concours en cours", "🎁", "#DCFCE7", "#166534", categorized.concours, siteUrl);
-  const testSection = buildSection("Tests produits gratuits", "🧴", "#F3E8FF", "#7C3AED", categorized.testGratuit, siteUrl);
-  const partnerSection = buildPartnerSection();
-  const bonsPlansSection = buildSection("Bons plans Amazon & box", "🔥", "#FEE2E2", "#DC2626", categorized.bonsPlans, siteUrl);
-  const totalSelections = categorized.concours.length + categorized.testGratuit.length + categorized.bonsPlans.length;
-
-  return `<!DOCTYPE html>
-<html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La sélection Bons Plans Mania</title></head>
-<body style="margin:0;padding:0;background:#f9fafb;font-family:Arial,Helvetica,sans-serif;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
-    ${totalSelections} bons plans, concours et tests sélectionnés pour vous cette semaine.
-  </div>
-  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f9fafb;">
-    <tr><td align="center" style="padding:20px;">
-      <table cellpadding="0" cellspacing="0" border="0" width="600" style="max-width:600px;background:white;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.1);">
-
-        <!-- Header -->
-        <tr>
-          <td style="background:linear-gradient(135deg,#DC2626,#F97316);padding:32px 24px;text-align:center;">
-            <h1 style="margin:0;color:white;font-size:24px;">Bons Plans Mania</h1>
-            <p style="margin:9px auto 0;max-width:480px;color:#fff4ed;font-size:14px;line-height:1.5;">Cette semaine, je vous ai déniché de nouveaux concours, des tests beauté et de belles offres Amazon et box&nbsp;!</p>
-          </td>
-        </tr>
-
-        <tr>
-          <td style="padding:20px 24px 2px;color:#374151;font-size:14px;line-height:1.65;">
-            Bonjour 👋<br />Voici ma sélection des offres qui valent vraiment le clic, vérifiées et classées pour vous faire gagner du temps.
-          </td>
-        </tr>
-
-        ${concoursSection}
-        ${testSection}
-        ${partnerSection}
-        ${bonsPlansSection}
-
-        <!-- CTA -->
-        <tr>
-          <td style="padding:24px;text-align:center;">
-            <a href="${siteUrl}/bons-plans-en-cours" style="display:inline-block;padding:14px 32px;background:#DC2626;color:white;text-decoration:none;border-radius:999px;font-weight:700;font-size:15px;">
-              Voir tous les bons plans
-            </a>
-          </td>
-        </tr>
-
-        <!-- Footer -->
-        <tr>
-          <td style="padding:24px;background:#f3f4f6;text-align:center;font-size:12px;color:#6b7280;">
-            <p style="margin:0;">Vous recevez cet email car vous êtes inscrit à la newsletter Bons Plans Mania.</p>
-            <p style="margin:7px 0 0;">Certains liens sont affiliés : ils peuvent soutenir Bons Plans Mania sans changer votre prix.</p>
-            <p style="margin:8px 0 0;">
-              <a href="{{UNSUB_URL}}" style="color:#6b7280;text-decoration:underline;">Se désabonner</a>
-              &nbsp;|&nbsp;
-              <a href="${siteUrl}" style="color:#6b7280;text-decoration:underline;">Visiter le site</a>
-            </p>
-          </td>
-        </tr>
-
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`;
+// Le flux ne contient que les articles publiés et non expirés.
+async function fetchLatestArticles(siteUrl: string): Promise<ArticleInfo[]> {
+  const res = await fetch(`${siteUrl}/articles.json`, { cf: { cacheTtl: 300 } });
+  if (!res.ok) throw new Error("Flux newsletter indisponible");
+  return await res.json<ArticleInfo[]>();
 }
