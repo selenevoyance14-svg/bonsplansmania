@@ -14,3 +14,16 @@
 - Impression : styles dédiés à la liste compilés ; aucun envoi vers une imprimante physique.
 
 Prévisualisation locale uniquement : http://127.0.0.1:3107/idees-cadeaux et http://127.0.0.1:3107/idees-cadeaux-noel-2026. Aucun push ni déploiement de production pour cet assistant.
+
+## Enrichissement de la découverte — 29 novembre 2026 (prévisualisation uniquement)
+
+- Ajout d’une vitrine partagée entre les deux routes : photographies existantes, collections par budget strictement inférieur à 5/10/15/20/30/50 €, univers, toutes les marques identifiées, destinataires, âges et occasions.
+- Les actions de découverte appliquent une modification partielle du profil ; elles conservent les autres critères et la liste familiale. Le bouton de rotation change les produits des vitrines sans modifier le questionnaire.
+- « Tendance » désigne explicitement la fréquence des marques dans les articles du catalogue publiés au cours des 30 derniers jours. Ce n’est ni une mesure des ventes, ni une statistique de clics.
+- Promotions classées par pourcentage d’économie documentée ; nouveautés classées par date de publication.
+- Rotation saisonnière selon le mois ; exclusion existante des observations de plus de 14 jours conservée.
+- Reconnaissance des marques élargie grâce au répertoire existant, ajout des calendriers de l’Avent disposant déjà d’un relevé récent. Aucun prix, remise, date de vérification ou lien marchand inventé ; aucun article remonté.
+- Audit source : 309 idées, 236 prix connus, 103 marques identifiées plus « Autres marques », 309 images et alias présents. Dernier relevé daté du 29 novembre 2026.
+- 13 tests automatisés réussis : moteur existant, budgets stricts, dates périmées et futures, classement et saisons. TypeScript et ESLint réussis.
+- Prévisualisation navigateur : collections budgétaires, rotation, images, absence de débordement horizontal sur bureau ; contrôle visuel mobile de la vitrine saisonnière et des résultats.
+- Les dates récentes proviennent des observations déjà présentes dans les articles. Ce contrôle ne constitue pas une nouvelle vérification individuelle de chacun des 309 stocks marchands. La tentative de contrôle du coffret Adopt Flower Mood via l’outil web n’a pas abouti ; sa date de relevé n’a pas été modifiée.
