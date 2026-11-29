@@ -1,0 +1,7 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Header from '@/app/components/Header';
+import GiftAssistant from '@/app/components/gifts/GiftAssistant';
+import { getGiftCatalog } from '@/lib/gift-catalog';
+export const metadata: Metadata = { title: 'La Fabrique à Cadeaux : idées personnalisées et liste de famille', description: 'Trouvez un cadeau selon ses goûts, votre budget et vos marques préférées. Préparez la liste de toute la famille sans inscription avec Bons Plans Mania.', alternates: { canonical: 'https://bonsplansmania.fr/idees-cadeaux' } };
+export default function GiftPage() { const { gifts, latest } = getGiftCatalog(); return <><Header activePage="/idees-cadeaux"/><main><div style={{ background: '#fffaf3', padding: '24px 5% 0' }}><p style={{ margin: 0, color: '#762d50', fontWeight: 800, fontSize: '.85rem' }}>Bons Plans Mania · toute l’année</p><h1 style={{ fontFamily: 'Georgia,serif', fontSize: 'clamp(1.8rem,4vw,3rem)', margin: '12px 0' }}>La Fabrique à Cadeaux</h1><p>Un anniversaire, une naissance, une petite attention : trouvez votre prochaine idée cadeau.</p></div><GiftAssistant gifts={gifts} latest={latest}/><section className="container" style={{ padding: '25px 20px 55px' }}><h2>Des idées au fil des saisons</h2><p>Pour les fêtes, retrouvez aussi notre <Link href="/idees-cadeaux-noel-2026">guide cadeaux de Noël 2026</Link>, les <Link href="/bons-plans-jouets">bons plans jouets</Link> et les <Link href="/meilleures-box-beaute">box beauté</Link>.</p></section></main></>; }

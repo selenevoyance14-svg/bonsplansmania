@@ -1,0 +1,126 @@
+/** Shared, browser-safe recommendation rules. Prices are observations, never stock guarantees. */
+export type GiftInterest = 'Beauté' | 'Jouets' | 'Bébé' | 'Gaming' | 'High-tech' | 'Mode' | 'Maison' | 'Cuisine' | 'Gourmandises' | 'Sport' | 'Bien-être' | 'Loisirs créatifs' | 'Jardin' | 'Animaux' | 'Lecture' | 'Expériences';
+export const INTERESTS: GiftInterest[] = ['Beauté', 'Jouets', 'Bébé', 'Gaming', 'High-tech', 'Mode', 'Maison', 'Cuisine', 'Gourmandises', 'Sport', 'Bien-être', 'Loisirs créatifs', 'Jardin', 'Animaux', 'Lecture', 'Expériences'];
+export const RECIPIENTS = ['Femme', 'Homme', 'Bébé', 'Enfant', 'Adolescent', 'Maman', 'Papa', 'Grands-parents', 'Partenaire', 'Ami', 'Collègue', 'Toute ma liste de cadeaux'];
+export const OCCASIONS = ['Pour faire plaisir', 'Noël', 'Anniversaire', 'Saint-Valentin', 'Fête des Mères', 'Fête des Pères', 'Naissance', 'Fête des grands-mères', 'Mariage', 'Crémaillère', 'Remerciement'];
+export type Gift = {
+    id: string;
+    title: string;
+    description: string;
+    image: string;
+    alt: string;
+    brand: string;
+    merchant: string;
+    href: string;
+    go: string;
+    price: number | null;
+    reference: number | null;
+    referenceKind: string | null;
+    checked: string | null;
+    published: string;
+    ends?: string;
+    interests: GiftInterest[];
+    minAge: number | null;
+    adultOnly: boolean;
+    audiences: string[];
+    occasions: string[];
+};
+export type GiftProfile = {
+    recipient: string;
+    age: string;
+    budget: string;
+    interests: string[];
+    brands: string[];
+    occasion: string;
+    sort: string;
+};
+export const emptyProfile: GiftProfile = { recipient: '', age: '', budget: '', interests: [], brands: [], occasion: 'Pour faire plaisir', sort: 'pertinence' };
+export const euro = (n: number) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(n);
+export function amount(value: unknown): number | null { if (typeof value !== 'string' || /dès|a partir|à partir|mois|abonn|cagnott|rembours|après|lot de.*€/i.test(value))
+    return null; const m = value.replace(/[\u00a0\u202f]/g, ' ').match(/(?:^|\s)(\d[\d ]*(?:[.,]\d{1,2})?)\s*€/); if (!m)
+    return null; const n = Number(m[1].replace(/ /g, '').replace(',', '.')); return Number.isFinite(n) && n > 0 ? n : null; }
+export function fresh(g: Gift, now = Date.now()) { const t = g.checked ? Date.parse(g.checked + 'T12:00:00Z') : NaN; return Number.isFinite(t) && g.checked! <= new Date(now).toISOString().slice(0, 10) && now - t <= 14 * 86400000 && (!g.ends || Date.parse(g.ends + 'T23:59:59+01:00') >= now); }
+export function savings(g: Gift, now = Date.now()) { return fresh(g, now) && g.price !== null && g.reference !== null && g.referenceKind && g.reference > g.price ? Math.round((g.reference - g.price) * 100) / 100 : 0; }
+export function eligible(g: Gift, p: GiftProfile, now = Date.now()) {
+    if (!fresh(g, now))
+        return false;
+    const age = p.age.trim() === '' ? null : Number(p.age);
+    if (age !== null && (!Number.isFinite(age) || age < 0 || age > 120))
+        return false;
+    const child = ['Bébé', 'Enfant', 'Adolescent'].includes(p.recipient) || (age !== null && age < 18);
+    if (child && (g.adultOnly || g.minAge === null || g.minAge > (age ?? (p.recipient === 'Bébé' ? 1 : p.recipient === 'Enfant' ? 7 : 15))))
+        return false;
+    if (p.budget === '100+' && (g.price === null || g.price <= 100))
+        return false;
+    if (p.budget && p.budget !== '100+') {
+        const b = Number(p.budget);
+        if (!Number.isFinite(b) || b <= 0 || g.price === null || g.price > b)
+            return false;
+    }
+    if (p.brands.length && !p.brands.includes(g.brand))
+        return false;
+    if (p.interests.length && !p.interests.some(i => g.interests.includes(i as GiftInterest)))
+        return false;
+    if (p.recipient === 'Bébé' && !g.interests.includes('Bébé') && !g.interests.includes('Jouets'))
+        return false;
+    return true;
+}
+export function reasons(g: Gift, p: GiftProfile): string[] { const r: string[] = []; const interests = g.interests.filter(i => p.interests.includes(i)); if (interests.length)
+    r.push(`Pour son intérêt pour ${interests.join(' et ').toLocaleLowerCase('fr-FR')}`); if (p.brands.includes(g.brand))
+    r.push(`Une marque choisie : ${g.brand}`); if (p.budget === '100+')
+    r.push('Pour un budget supérieur à 100 €, hors livraison'); if (p.budget && p.budget !== '100+' && g.price !== null)
+    r.push(`Dans votre budget de ${euro(Number(p.budget))}, hors livraison`); if (g.minAge !== null && ['Bébé', 'Enfant', 'Adolescent'].includes(p.recipient))
+    r.push(`Âge minimum indiqué : ${g.minAge} an${g.minAge > 1 ? 's' : ''}`); if (p.occasion !== 'Pour faire plaisir' && g.occasions.includes(p.occasion))
+    r.push(`Son thème correspond à ${p.occasion}`); if (p.recipient && g.audiences.includes(p.recipient))
+    r.push(`Classé pour ${p.recipient.toLowerCase()} d’après la fiche`); return r.length ? r : [`Une idée ${g.interests[0]?.toLowerCase() || 'cadeau'} issue de nos articles récents`]; }
+export function recommend(gifts: Gift[], p: GiftProfile, now = Date.now()) { const score = (g: Gift) => g.interests.filter(i => p.interests.includes(i)).length * 5 + (g.audiences.includes(p.recipient) ? 3 : 0) + (g.occasions.includes(p.occasion) ? 2 : 0); return gifts.filter(g => eligible(g, p, now)).sort((a, b) => p.sort === 'prix' ? (a.price ?? Infinity) - (b.price ?? Infinity) : p.sort === 'remise' ? savings(b, now) - savings(a, now) : p.sort === 'nouveautes' ? b.published.localeCompare(a.published) : score(b) - score(a) || (b.checked || '').localeCompare(a.checked || '')); }
+export type SavedGift = {
+    giftId: string;
+    title: string;
+    image: string;
+    href: string;
+    estimate: number | null;
+    reference: number | null;
+    checked: string | null;
+    selected: boolean;
+    bought: boolean;
+    spent: number | null;
+};
+export type GiftPerson = {
+    id: string;
+    name: string;
+    budget: number;
+    items: SavedGift[];
+};
+export type GiftList = {
+    version: 1;
+    people: GiftPerson[];
+};
+export const initialList: GiftList = { version: 1, people: [] };
+export function readList(text: string | null): GiftList { try {
+    const x = JSON.parse(text || 'null');
+    if (x?.version !== 1 || !Array.isArray(x.people))
+        return initialList;
+    const seen = new Set<string>();
+    const people: GiftPerson[] = [];
+    for (const p of x.people.slice(0, 50)) {
+        if (typeof p.id !== 'string' || seen.has(p.id) || typeof p.name !== 'string' || !Number.isFinite(p.budget) || p.budget < 0 || !Array.isArray(p.items))
+            continue;
+        seen.add(p.id);
+        const ids = new Set();
+        const items: SavedGift[] = [];
+        for (const i of p.items.slice(0, 50)) {
+            if (typeof i.giftId !== 'string' || ids.has(i.giftId) || typeof i.title !== 'string' || typeof i.href !== 'string' || !i.href.startsWith('/article/') || typeof i.image !== 'string' || !i.image.startsWith('/images/'))
+                continue;
+            ids.add(i.giftId);
+            const valid = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+            items.push({ giftId: i.giftId, title: i.title.slice(0, 300), image: i.image, href: i.href, estimate: valid(i.estimate) ? i.estimate : null, reference: valid(i.reference) ? i.reference : null, checked: typeof i.checked === 'string' ? i.checked : null, selected: i.selected === true || i.bought === true, bought: i.bought === true, spent: valid(i.spent) ? i.spent : null });
+        }
+        people.push({ id: p.id, name: p.name.slice(0, 80), budget: Math.min(p.budget, 1000000), items });
+    }
+    return { version: 1, people };
+}
+catch {
+    return initialList;
+} }
+export function totals(list: GiftList) { const chosen = list.people.flatMap(p => p.items.filter(i => i.selected)); return { budget: list.people.reduce((n, p) => n + p.budget, 0), planned: chosen.reduce((n, i) => n + (i.estimate ?? 0), 0), spent: chosen.filter(i => i.bought).reduce((n, i) => n + (i.spent ?? 0), 0), remaining: chosen.filter(i => !i.bought).length, unknown: chosen.filter(i => i.estimate === null).length, missingSpent: chosen.filter(i => i.bought && i.spent === null).length }; }

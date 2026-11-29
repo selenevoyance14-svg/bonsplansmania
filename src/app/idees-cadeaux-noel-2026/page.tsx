@@ -1,12 +1,13 @@
+import GiftAssistant from "@/app/components/gifts/GiftAssistant";
+import { getGiftCatalog } from "@/lib/gift-catalog";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "@/app/components/Header";
-import AmazonCardPrice from "@/app/components/AmazonCardPrice";
-import { getAllArticles, type ArticleMeta } from "@/lib/articles";
+import { getAllArticles } from "@/lib/articles";
 import { AFFILIATE_PARTNERS } from "@/lib/affiliate-partners";
 import { DEFAULT_OFFER_CTA } from "@/lib/article-commerce";
-import { parsePrice } from "@/lib/price";
+import { euro, savings, type Gift } from "@/lib/gift-engine";
 import styles from "./page.module.css";
 import giftStyles from "./monsieur-tshirt.module.css";
 
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 
 const universes = [
   { icon: "✨", title: "Pour elle", text: "Parfums, soins, bijoux, box beauté et accessoires.", href: "/bons-plans-beaute" },
-  { icon: "⌚", title: "Pour lui", text: "T-shirts, sweats et cadeaux personnalisés fabriqués en France.", href: "https://monsieurtshirt.com/idee-cadeau-homme?ae=619" },
+  { icon: "⌚", title: "Pour lui", text: "T-shirts, sweats et cadeaux personnalisés fabriqués en France.", href: "/go/cadeaux-monsieur-tshirt-1" },
   { icon: "👶", title: "Pour bébé", text: "Coffrets naissance, éveil et cadeaux pour jeunes parents.", href: "/bons-plans-bebe" },
   { icon: "🎧", title: "High-tech", text: "Audio, objets connectés, gaming et accessoires utiles.", href: "/bons-plans-tech" },
   { icon: "🏠", title: "Maison & cuisine", text: "Cuisine, décoration et appareils pour le quotidien.", href: "/bons-plans-maison" },
@@ -38,25 +39,17 @@ const budgets = [
 ];
 
 const monsieurTshirtIdeas = [
-  { title: "T-shirt homme personnalisé", text: "Ajoutez votre texte ou votre visuel pour créer un cadeau vraiment personnel.", price: "33,06 €", href: "https://monsieurtshirt.com/personnalisation/t-shirt-homme/6826-imprime-personnalise?ae=619" },
-  { title: "Sacoche de pétanque personnalisée", text: "Une idée originale pour un papa, un grand-père ou un amateur de pétanque.", price: "28,40 €", href: "https://monsieurtshirt.com/sacoche-boules-de-petanque/41416-la-triplette-de-papy-personnalise?ae=619" },
-  { title: "Sweatshirt Cool Papa brodé", text: "Un sweatshirt personnalisable à offrir à un papa pour Noël.", price: "62,91 €", href: "https://monsieurtshirt.com/sweatshirt-homme/42009-cool-papa-club-brode?ae=619" },
-  { title: "Affiche de couple personnalisée", text: "Une affiche créée avec les prénoms ou les détails du couple.", price: "33,67 €", href: "https://monsieurtshirt.com/affiche/15648-couple-en-scooter-personnalise?ae=619" },
+  { title: "T-shirt homme personnalisé", text: "Ajoutez votre texte ou votre visuel pour créer un cadeau vraiment personnel.", href: "/go/cadeaux-monsieur-tshirt-2" },
+  { title: "Sacoche de pétanque personnalisée", text: "Une idée originale pour un papa, un grand-père ou un amateur de pétanque.", href: "/go/cadeaux-monsieur-tshirt-3" },
+  { title: "Sweatshirt Cool Papa brodé", text: "Un sweatshirt personnalisable à offrir à un papa pour Noël.", href: "/go/cadeaux-monsieur-tshirt-4" },
+  { title: "Affiche de couple personnalisée", text: "Une affiche créée avec les prénoms ou les détails du couple.", href: "/go/cadeaux-monsieur-tshirt-5" },
 ];
 
-function GiftOfferPrice({ meta }: { meta: ArticleMeta }) {
-  const { now, was } = parsePrice(meta.price);
-  const originalPrice = meta.prix_origine || was;
-
+function GiftOfferPrice({ gift }: { gift: Gift }) {
   return <div className={styles.priceBlock}>
-    {now ? (
-      <strong>{now}</strong>
-    ) : meta.amazonAsin ? (
-      <strong><AmazonCardPrice asin={meta.amazonAsin} fallback="Voir le prix" /></strong>
-    ) : (
-      <span>Tarif sur la fiche</span>
-    )}
-    {originalPrice && <del>{originalPrice}</del>}
+    <strong>{gift.price !== null ? euro(gift.price) : "Voir le prix"}</strong>
+    {gift.reference !== null && savings(gift) > 0 && <del>{euro(gift.reference)}</del>}
+    <span>Relevé du {gift.checked?.split("-").reverse().join("/")} · stock à confirmer</span>
   </div>;
 }
 
@@ -67,17 +60,9 @@ const faqs = [
 ];
 
 export default function ChristmasGiftHub() {
-  const giftCategories = new Set(["bon-plan", "box-beaute", "calendrier-avent"]);
-  const giftKeywords = /cadeau|coffret|parfum|jouet|lego|barbie|poupée|peluche|doudou|livre|ninja|air.?fryer|airpods|casque|écouteurs|montre|bijou|bougie|diffuseur|jeu de société|console/i;
-  const excludedKeywords = /concours|jeu concours|code promo|test gratuit|échantillon|candidature|à gagner/i;
-  const offers = getAllArticles()
-    .filter(({ meta }) => {
-      const searchableText = `${meta.title} ${meta.tags.join(" ")}`;
-      return giftCategories.has(meta.category)
-        && giftKeywords.test(searchableText)
-        && !excludedKeywords.test(searchableText);
-    })
-    .slice(0, 12);
+  const giftCatalog = getGiftCatalog();
+  const selectedIds = new Set(giftCatalog.gifts.slice(0,12).map(g => g.id));
+  const offers = getAllArticles().filter(({meta}) => selectedIds.has(meta.slug));
   const giftPartners = AFFILIATE_PARTNERS.filter((partner) => ["Cadeaux & alimentation", "Beauté & bien-être", "Bébé, famille & loisirs", "Maison, courses & high-tech"].includes(partner.category));
   const itemList = {
     "@context": "https://schema.org",
@@ -98,23 +83,25 @@ export default function ChristmasGiftHub() {
         <h1>Idées cadeaux de Noël 2026</h1>
         <p className={styles.intro}>Des idées pour chaque personne et chaque budget, avec des prix à vérifier chez le marchand et uniquement des offres que nous pouvons réellement suivre.</p>
         <div className={styles.heroLinks}><a href="#destinataires">Choisir un destinataire</a><a href="#offres">Voir les premières idées</a></div>
-        <p className={styles.updated}>Dernière mise à jour : 30 août 2026 · nouvelles idées ajoutées au fil des offres</p>
+        <p className={styles.updated}>Catalogue relié aux articles du site · prix et disponibilités à confirmer</p>
       </div></section>
 
+      <GiftAssistant gifts={giftCatalog.gifts} latest={giftCatalog.latest} defaultOccasion="Noël" />
+      <div className="container"><p>Un cadeau pour une autre occasion ? Découvrez <Link href="/idees-cadeaux">La Fabrique à Cadeaux toute l’année</Link>.</p></div>
       <section id="destinataires" className={`container ${styles.section}`}>
         <p className={styles.kicker}>Trouver rapidement</p><h2>Une idée selon la personne</h2>
-        <div className={styles.universeGrid}>{universes.map((item) => <Link href={item.href} className={styles.universe} key={item.title}><span>{item.icon}</span><h3>{item.title}</h3><p>{item.text}</p><b>Découvrir →</b></Link>)}</div>
+        <div className={styles.universeGrid}>{universes.map((item) => <Link href={item.href} prefetch={false} rel={item.href.startsWith("/go/")?"nofollow sponsored noopener":undefined} className={styles.universe} key={item.title}><span>{item.icon}</span><h3>{item.title}</h3><p>{item.text}</p><b>Découvrir →</b></Link>)}</div>
       </section>
 
       <section className={`container ${styles.section}`}>
         <div className={giftStyles.partnerIntro}>
           <div><p className={styles.kicker}>Cadeaux personnalisés</p><h2>Quelques idées chez Monsieur TSHIRT</h2><p>Des cadeaux personnalisés pour lui, pour un couple ou pour toute la famille, fabriqués à la demande dans l'atelier bordelais de la marque.</p></div>
-          <a href="https://monsieurtshirt.com/?ae=619" target="_blank" rel="sponsored noopener">Voir tous les cadeaux →</a>
+          <a href="/go/cadeaux-monsieur-tshirt-6" target="_blank" rel="nofollow sponsored noopener">Voir tous les cadeaux →</a>
         </div>
         <div className={giftStyles.partnerIdeas}>
-          {monsieurTshirtIdeas.map((idea) => <a key={idea.title} href={idea.href} target="_blank" rel="sponsored noopener"><span>Idée cadeau</span><h3>{idea.title}</h3><p>{idea.text}</p><div className={giftStyles.partnerPrice}><strong>{idea.price}</strong><small>prix constaté</small></div><b>Personnaliser →</b></a>)}
+          {monsieurTshirtIdeas.map((idea) => <a key={idea.title} href={idea.href} target="_blank" rel="nofollow sponsored noopener"><span>Idée cadeau</span><h3>{idea.title}</h3><p>{idea.text}</p><div className={giftStyles.partnerPrice}><strong>Voir le tarif</strong><small>Personnalisation selon le produit</small></div><b>Personnaliser →</b></a>)}
         </div>
-        <p className={giftStyles.priceNote}>Prix relevés le 30 août 2026, susceptibles d'évoluer. Vérifiez le tarif final avant de commander.</p>
+        <p className={giftStyles.priceNote}>Sélection éditoriale : les anciens relevés du 30 août ne sont pas présentés comme des tarifs actuels. Vérifiez le prix et le délai de personnalisation chez le marchand.</p>
       </section>
 
       <section className={styles.childrenSpotlight}><div className="container">
@@ -127,7 +114,7 @@ export default function ChristmasGiftHub() {
       <section id="offres" className={`container ${styles.section}`}>
         <p className={styles.kicker}>Bons plans cadeaux</p><h2>Nos idées cadeaux du moment</h2>
         <p className={styles.sectionIntro}>Cette sélection contient uniquement des produits et coffrets pouvant être offerts. Les concours, tests gratuits et simples codes promo en sont exclus.</p>
-        <div className={styles.offerGrid}>{offers.map(({ meta }) => <article className={styles.card} key={meta.slug}><Link href={`/article/${meta.slug}`} className={styles.image}><Image src={meta.image} alt={meta.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 25vw" /></Link><div><p>Idée cadeau</p><h3><Link href={`/article/${meta.slug}`}>{meta.title}</Link></h3><GiftOfferPrice meta={meta} /><Link className={styles.offerLink} href={`/article/${meta.slug}`}>{DEFAULT_OFFER_CTA}</Link></div></article>)}</div>
+        <div className={styles.offerGrid}>{offers.map(({ meta }) => <article className={styles.card} key={meta.slug}><Link href={`/article/${meta.slug}`} className={styles.image}><Image src={meta.image} alt={meta.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 25vw" /></Link><div><p>Idée cadeau</p><h3><Link href={`/article/${meta.slug}`}>{meta.title}</Link></h3><GiftOfferPrice gift={giftCatalog.gifts.find(g => g.id === meta.slug)!} /><Link className={styles.offerLink} href={`/article/${meta.slug}`}>{DEFAULT_OFFER_CTA}</Link></div></article>)}</div>
       </section>
 
       <section className={styles.crossLinks}><div className="container"><div><p className={styles.kicker}>À préparer aussi</p><h2>Calendriers de l’Avent 2026</h2><p>Beauté, parfums et soins : comparez les prix, le contenu et les dates de sortie des calendriers déjà annoncés.</p><Link href="/calendriers-de-l-avent-2026">Voir le comparatif des calendriers →</Link></div><div><p className={styles.kicker}>Le grand rendez-vous</p><h2>Black Friday 2026</h2><p>Le vendredi 27 novembre 2026. Les meilleures offres seront reliées à ce guide dès leur annonce.</p><Link href="/bons-plans-en-cours">Voir les offres en cours →</Link></div></div></section>
