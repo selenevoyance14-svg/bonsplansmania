@@ -68,6 +68,7 @@ export default function Header({ activePage = "" }: { activePage?: string }) {
               {openMenu === menu.label && <div className={`${styles.dropdownPanel} ${menu.label === "Catégories" ? styles.dropdownPanelWide : ""}`}>{menu.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>}
             </div>
           ))}
+          <Link href="/idees-cadeaux" className={activePage === "/idees-cadeaux" ? styles.active : ""}>La Fabrique à Cadeaux</Link>
           <Link href="/code-promo" className={activePage === "/code-promo" ? styles.active : ""}>Codes promo</Link>
           <Link href="/categorie/concours" className={activePage.includes("concours") ? styles.active : ""}>Concours</Link>
           {menus.slice(2).map((menu) => (
@@ -80,11 +81,12 @@ export default function Header({ activePage = "" }: { activePage?: string }) {
             <Search size={17} aria-hidden="true" />
           </Link>
         </nav>
+        <Link href="/idees-cadeaux" className={styles.giftShortcut}>La Fabrique à Cadeaux ↗</Link>
         <button type="button" className={styles.burger} aria-expanded={mobileOpen} aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setMobileOpen(!mobileOpen)}><span /><span /><span /></button>
       </div>
       {mobileOpen && (
         <nav className={styles.mobilePanel} aria-label="Navigation mobile">
-          <Link href="/">Accueil</Link>
+          <Link href="/">Accueil</Link><Link href="/idees-cadeaux">La Fabrique à Cadeaux</Link>
           {menus.map((menu) => <div key={menu.label}><strong>{menu.label}</strong>{menu.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>)}
           <Link href="/code-promo">Codes promo</Link><Link href="/categorie/concours">Concours</Link><Link href="/recherche">Rechercher</Link><a href="mailto:bonsplansmania@gmail.com?subject=Proposition%20de%20partenariat">Partenariats</a>
         </nav>

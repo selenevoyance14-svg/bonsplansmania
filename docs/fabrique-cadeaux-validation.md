@@ -37,3 +37,13 @@ Prévisualisation locale uniquement : http://127.0.0.1:3107/idees-cadeaux et htt
 - Les outils existants de questionnaire, liste, budget, export/import et impression restent en place.
 - 18 tests automatisés passent, dont les recherches combinées (marque + âge + budget strict), mots produit, absence de références inventées, collections non vides et suppression des observations périmées. TypeScript et ESLint passent.
 - Le navigateur de contrôle a cessé de répondre lors de cette itération. Le contrôle interactif et visuel de cette nouvelle version reste à reprendre ; ne pas le présenter comme effectué.
+
+## Pertinence, licences et visibilité — 30 novembre 2026 (prévisualisation)
+
+- 30 tests automatisés : destinataire fille/garçon, âge, budget strict, cadeau versus gros équipement remisé, absence de préscolaire dans une recherche ado, licences et K-beauty, collections similaires dédupliquées et absence de collections vides ; les contrôles de liste et budget précédents restent verts.
+- Catalogue : audit des images, redirections et références source exécuté. Les contrôles de disponibilité ne sont pas présentés comme de nouveaux prix.
+- Collections supplémentaires : licences, passions, tranches d’âge, marque avec plafond budgétaire ; rapport de couverture partagé avec ces mêmes règles, exécuté au prébuild.
+- Visibilité : accès dans la navigation principale, lien direct en barre mobile, lien dans le menu mobile et encart sur l’accueil.
+- Contrôles navigateur effectués sur ordinateur et viewport 390 × 844 : recherche, photos, absence de débordement, bouton de surprise, menu mobile et lien d’accueil. Recherche ado resserrée après observation d’un jouet préscolaire trop haut dans les résultats.
+- Une idée temporaire ajoutée pendant le contrôle a été supprimée. Le destinataire préexistant et son budget ont été conservés. La saisie automatisée d’un nouveau destinataire n’a pas abouti ; les tests unitaires de la liste restent passants.
+- Aucune publication autorisée dans cette itération ; les deux routes cadeaux conservent un moteur partagé, leurs URL et leurs fonctionnalités existantes.

@@ -1,9 +1,11 @@
+import { giftPotential, giftText } from './gift-relevance';
 /** Shared, browser-safe recommendation rules. Prices are observations, never stock guarantees. */
 export type GiftInterest = 'Beauté' | 'Jouets' | 'Bébé' | 'Gaming' | 'High-tech' | 'Mode' | 'Maison' | 'Cuisine' | 'Gourmandises' | 'Sport' | 'Bien-être' | 'Loisirs créatifs' | 'Jardin' | 'Animaux' | 'Lecture' | 'Expériences';
 export const INTERESTS: GiftInterest[] = ['Beauté', 'Jouets', 'Bébé', 'Gaming', 'High-tech', 'Mode', 'Maison', 'Cuisine', 'Gourmandises', 'Sport', 'Bien-être', 'Loisirs créatifs', 'Jardin', 'Animaux', 'Lecture', 'Expériences'];
 export const RECIPIENTS = ['Femme', 'Homme', 'Bébé', 'Enfant', 'Adolescent', 'Maman', 'Papa', 'Grands-parents', 'Partenaire', 'Ami', 'Collègue', 'Toute ma liste de cadeaux'];
 export const OCCASIONS = ['Pour faire plaisir', 'Noël', 'Anniversaire', 'Saint-Valentin', 'Fête des Mères', 'Fête des Pères', 'Naissance', 'Fête des grands-mères', 'Mariage', 'Crémaillère', 'Remerciement'];
 export type Gift = {
+    tags?: string[];
     id: string;
     title: string;
     description: string;
@@ -26,6 +28,8 @@ export type Gift = {
     occasions: string[];
 };
 export type GiftProfile = {
+    allowPractical?: boolean;
+    audience?: string;
     recipient: string;
     age: string;
     budget: string;
@@ -44,11 +48,19 @@ export function savings(g: Gift, now = Date.now()) { return fresh(g, now) && g.p
 export function eligible(g: Gift, p: GiftProfile, now = Date.now()) {
     if (!fresh(g, now))
         return false;
+    if (!p.allowPractical && giftPotential(g) < 30) return false;
+    const audience=p.audience || (['Femme','Homme'].includes(p.recipient)?p.recipient:'');
+    const opposite=audience==='Femme'?'Homme':audience==='Homme'?'Femme':'';
+    if (opposite && g.audiences.includes(opposite) && !g.audiences.includes(audience)) return false;
     const age = p.age.trim() === '' ? null : Number(p.age);
     if (age !== null && (!Number.isFinite(age) || age < 0 || age > 120))
         return false;
     const child = ['Bébé', 'Enfant', 'Adolescent'].includes(p.recipient) || (age !== null && age < 18);
-    if (child && (g.adultOnly || g.minAge === null || g.minAge > (age ?? (p.recipient === 'Bébé' ? 1 : p.recipient === 'Enfant' ? 7 : 15))))
+    const teen = (age !== null && age >= 13 && age < 18) || (age === null && p.recipient === 'Adolescent');
+    const preschool = /prescolair|eveil|hochets?|duplo|empil formes|premiere? (?:console|jouet)|des (?:deux|trois|2|3) ans/.test(giftText(g));
+    if (teen && preschool) return false;
+    const teenGeneral = teen && g.minAge === null && g.interests.some(i => ['Mode','Lecture','Gaming','High-tech'].includes(i) || (i === 'Loisirs créatifs' && !g.interests.includes('Jouets')));
+    if (child && (g.adultOnly || (g.minAge === null && !teenGeneral) || (g.minAge !== null && g.minAge > (age ?? (p.recipient === 'Bébé' ? 1 : p.recipient === 'Enfant' ? 7 : 15)))))
         return false;
     if (p.budget === '100+' && (g.price === null || g.price <= 100))
         return false;
@@ -73,7 +85,7 @@ export function reasons(g: Gift, p: GiftProfile): string[] { const r: string[] =
     r.push(`Âge minimum indiqué : ${g.minAge} an${g.minAge > 1 ? 's' : ''}`); if (p.occasion !== 'Pour faire plaisir' && g.occasions.includes(p.occasion))
     r.push(`Son thème correspond à ${p.occasion}`); if (p.recipient && g.audiences.includes(p.recipient))
     r.push(`Classé pour ${p.recipient.toLowerCase()} d’après la fiche`); return r.length ? r : [`Une idée ${g.interests[0]?.toLowerCase() || 'cadeau'} issue de nos articles récents`]; }
-export function recommend(gifts: Gift[], p: GiftProfile, now = Date.now()) { const score = (g: Gift) => g.interests.filter(i => p.interests.includes(i)).length * 5 + (g.audiences.includes(p.recipient) ? 3 : 0) + (g.occasions.includes(p.occasion) ? 2 : 0); return gifts.filter(g => eligible(g, p, now)).sort((a, b) => p.sort === 'prix' ? (a.price ?? Infinity) - (b.price ?? Infinity) : p.sort === 'remise' ? savings(b, now) - savings(a, now) : p.sort === 'nouveautes' ? b.published.localeCompare(a.published) : score(b) - score(a) || (b.checked || '').localeCompare(a.checked || '')); }
+export function recommend(gifts: Gift[], p: GiftProfile, now = Date.now()) { const score = (g: Gift) => giftPotential(g) / 5 + g.interests.filter(i => p.interests.includes(i)).length * 12 + (g.audiences.includes(p.recipient) ? 20 : 0) + (g.occasions.includes(p.occasion) ? 15 : 0) + (Number(p.age) >= 13 && g.minAge !== null && g.minAge < 8 && g.interests.includes('Jouets') ? -35 : 0); return gifts.filter(g => eligible(g, p, now)).sort((a, b) => p.sort === 'prix' ? (a.price ?? Infinity) - (b.price ?? Infinity) : p.sort === 'remise' ? savings(b, now) - savings(a, now) : p.sort === 'nouveautes' ? b.published.localeCompare(a.published) : score(b) - score(a) || (b.checked || '').localeCompare(a.checked || '')); }
 export type SavedGift = {
     giftId: string;
     title: string;

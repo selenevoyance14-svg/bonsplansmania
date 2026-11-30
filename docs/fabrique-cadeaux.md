@@ -33,3 +33,13 @@ La prévisualisation de cette livraison est locale, liée à `127.0.0.1`, sans p
 ## Limites
 
 La mise à jour du catalogue suit les publications du site ; elle ne constitue pas une surveillance de stock en temps réel. Les références sans prix récent sont proposées uniquement sans contrainte de budget. Les fonctions d’impression et d’export dépendent des autorisations du navigateur. La classification automatique reste prudente et les offres exclues peuvent revenir après une nouvelle vérification éditoriale.
+
+## Pertinence et couverture du catalogue
+
+Le moteur `gift-relevance.ts` distingue l’intérêt éditorial d’un cadeau de sa réduction. Les consommables du quotidien et certains équipements pratiques sont masqués dans les vitrines et collections générales. Une recherche explicite (lessive, aspirateur, imprimante, etc.) peut les retrouver ; elle conserve les contrôles de fraîcheur et de budget. Les prix et remises ne contribuent pas au score de pertinence par défaut.
+
+Les métadonnées publiques des articles alimentent la détection des licences et passions. Les règles `GIFT_THEMES` sont partagées entre recherche, collections et rapport de couverture. Les mots relatifs au destinataire n’imposent pas une passion ; un public explicitement incompatible est écarté. Les suggestions similaires respectent l’âge et le budget, et ne répètent pas une même liste de produits.
+
+Les contrôles datés de disponibilité sont reconnus séparément des observations de prix. Un contrôle de disponibilité plus récent ne remet pas en circulation un ancien montant : le prix demeure inconnu dans ce cas. Les articles collectifs et pages commerciales de collection ne sont pas assimilés à une référence produit individuelle.
+
+`npm run audit:gifts` génère `reports/gift-coverage/coverage.md` et `coverage.json`. Le prébuild les actualise automatiquement. Le rapport suit les univers cibles même quand ils ne contiennent aucun produit : « Manquant » pour zéro, « À enrichir » pour un ou deux, « Couvert » à partir de trois. Ces seuils décrivent notre catalogue récent ; ils ne sont ni une mesure de demande ni une vérification des stocks marchands. Les collections publiques restent toujours non vides.

@@ -1,0 +1,300 @@
+{
+  "generatedAt": "2026-11-30T07:15:20.956Z",
+  "collections": 116,
+  "rows": [
+    {
+      "kind": "Marques",
+      "name": "Caudalie",
+      "count": 0,
+      "status": "Manquant"
+    },
+    {
+      "kind": "Passions",
+      "name": "Des fleurs qui restent",
+      "count": 0,
+      "status": "Manquant"
+    },
+    {
+      "kind": "Marques",
+      "name": "Disney",
+      "count": 0,
+      "status": "Manquant"
+    },
+    {
+      "kind": "Licences",
+      "name": "Harry Potter : son univers en cadeau",
+      "count": 0,
+      "status": "Manquant"
+    },
+    {
+      "kind": "Passions",
+      "name": "Jouets Montessori : découverte et manipulation",
+      "count": 0,
+      "status": "Manquant"
+    },
+    {
+      "kind": "Licences",
+      "name": "Marvel : son univers en cadeau",
+      "count": 0,
+      "status": "Manquant"
+    },
+    {
+      "kind": "Licences",
+      "name": "Minecraft : son univers en cadeau",
+      "count": 0,
+      "status": "Manquant"
+    },
+    {
+      "kind": "Marques",
+      "name": "Mustela",
+      "count": 0,
+      "status": "Manquant"
+    },
+    {
+      "kind": "Licences",
+      "name": "Spiderman : son univers en cadeau",
+      "count": 0,
+      "status": "Manquant"
+    },
+    {
+      "kind": "Marques",
+      "name": "Clarins",
+      "count": 1,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Passions",
+      "name": "Coffrets gourmands à partager",
+      "count": 1,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Licences",
+      "name": "La Reine des Neiges : son univers en cadeau",
+      "count": 1,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Licences",
+      "name": "Pokémon : son univers en cadeau",
+      "count": 1,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Marques",
+      "name": "Rituals",
+      "count": 1,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Licences",
+      "name": "Sonic : son univers en cadeau",
+      "count": 1,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Licences",
+      "name": "Star Wars : son univers en cadeau",
+      "count": 1,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Univers",
+      "name": "Animaux",
+      "count": 2,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Licences",
+      "name": "Bluey : son univers en cadeau",
+      "count": 2,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Licences",
+      "name": "Pat Patrouille : son univers en cadeau",
+      "count": 2,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Licences",
+      "name": "Stitch : son univers en cadeau",
+      "count": 2,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Licences",
+      "name": "Barbie : son univers en cadeau",
+      "count": 3,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Marques",
+      "name": "COSRX",
+      "count": 3,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Lecture",
+      "count": 3,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Marques",
+      "name": "Medicube",
+      "count": 3,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Marques",
+      "name": "Nuxe",
+      "count": 3,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Marques",
+      "name": "VTech",
+      "count": 3,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Passions",
+      "name": "Petits cadeaux qui sortent de l’ordinaire",
+      "count": 4,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Expériences",
+      "count": 5,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Jardin",
+      "count": 5,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Marques",
+      "name": "LEGO",
+      "count": 5,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Bien-être",
+      "count": 7,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Gaming",
+      "count": 9,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Marques",
+      "name": "Ninja",
+      "count": 9,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Passions",
+      "name": "Pour les amoureux du café",
+      "count": 9,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Passions",
+      "name": "Box beauté et éditions limitées",
+      "count": 10,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Licences",
+      "name": "Disney : son univers en cadeau",
+      "count": 12,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Passions",
+      "name": "Beauté coréenne : les rituels à découvrir",
+      "count": 13,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Gourmandises",
+      "count": 14,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Sport",
+      "count": 16,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Passions",
+      "name": "Parfums : une attention qui lui ressemble",
+      "count": 20,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Passions",
+      "name": "Créer, dessiner et imaginer",
+      "count": 23,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Loisirs créatifs",
+      "count": 24,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Mode",
+      "count": 39,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "High-tech",
+      "count": 41,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Cuisine",
+      "count": 45,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Bébé",
+      "count": 57,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Maison",
+      "count": 58,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Jouets",
+      "count": 65,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Beauté",
+      "count": 90,
+      "status": "Couvert"
+    }
+  ]
+}
