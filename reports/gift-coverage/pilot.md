@@ -1,6 +1,6 @@
 # Pilotage des collections cadeaux
 
-Rapport éditorial au 2026-11-30T16:14:42.309Z. Les objectifs sont des pistes de recherche, jamais des offres confirmées. Les budgets excluent les prix inconnus.
+Rapport éditorial au 2026-11-30T16:27:51.829Z. Les objectifs sont des pistes de recherche, jamais des offres confirmées. Les budgets excluent les prix inconnus.
 
 86 produits récents retenus ; 1915 fiches à revérifier.
 
