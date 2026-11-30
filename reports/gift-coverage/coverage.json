@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-30T16:27:51.829Z",
-  "collections": 102,
+  "generatedAt": "2026-11-30T17:39:54.230Z",
+  "collections": 106,
   "rows": [
     {
       "kind": "Passions",
@@ -47,12 +47,6 @@
     {
       "kind": "Passions",
       "name": "Jouets Montessori : découverte et manipulation",
-      "count": 0,
-      "status": "Manquant"
-    },
-    {
-      "kind": "Marques",
-      "name": "LEGO",
       "count": 0,
       "status": "Manquant"
     },
@@ -129,12 +123,6 @@
       "status": "À enrichir"
     },
     {
-      "kind": "Licences",
-      "name": "Pokémon : son univers en cadeau",
-      "count": 1,
-      "status": "À enrichir"
-    },
-    {
       "kind": "Passions",
       "name": "Pour les amoureux du café",
       "count": 1,
@@ -183,6 +171,18 @@
       "status": "À enrichir"
     },
     {
+      "kind": "Marques",
+      "name": "LEGO",
+      "count": 2,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Licences",
+      "name": "Pokémon : son univers en cadeau",
+      "count": 2,
+      "status": "À enrichir"
+    },
+    {
       "kind": "Licences",
       "name": "Bluey : son univers en cadeau",
       "count": 3,
@@ -196,19 +196,13 @@
     },
     {
       "kind": "Passions",
-      "name": "Parfums : une attention qui lui ressemble",
-      "count": 3,
-      "status": "Couvert"
-    },
-    {
-      "kind": "Passions",
       "name": "Petits cadeaux qui sortent de l’ordinaire",
       "count": 3,
       "status": "Couvert"
     },
     {
-      "kind": "Univers",
-      "name": "Gourmandises",
+      "kind": "Passions",
+      "name": "Parfums : une attention qui lui ressemble",
       "count": 4,
       "status": "Couvert"
     },
@@ -232,14 +226,14 @@
     },
     {
       "kind": "Univers",
-      "name": "Lecture",
+      "name": "Gourmandises",
       "count": 5,
       "status": "Couvert"
     },
     {
       "kind": "Univers",
-      "name": "Jardin",
-      "count": 6,
+      "name": "Lecture",
+      "count": 5,
       "status": "Couvert"
     },
     {
@@ -251,6 +245,12 @@
     {
       "kind": "Univers",
       "name": "Cuisine",
+      "count": 7,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Jardin",
       "count": 7,
       "status": "Couvert"
     },
@@ -269,31 +269,31 @@
     {
       "kind": "Univers",
       "name": "Maison",
-      "count": 13,
-      "status": "Couvert"
-    },
-    {
-      "kind": "Univers",
-      "name": "Jouets",
-      "count": 15,
-      "status": "Couvert"
-    },
-    {
-      "kind": "Univers",
-      "name": "Mode",
       "count": 16,
       "status": "Couvert"
     },
     {
       "kind": "Univers",
+      "name": "Mode",
+      "count": 17,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
       "name": "Bébé",
-      "count": 18,
+      "count": 19,
       "status": "Couvert"
     },
     {
       "kind": "Univers",
       "name": "Beauté",
-      "count": 22,
+      "count": 23,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Jouets",
+      "count": 25,
       "status": "Couvert"
     }
   ]

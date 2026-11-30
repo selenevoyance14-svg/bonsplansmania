@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-30T16:27:51.829Z",
-  "live": 86,
-  "reviewTotal": 2001,
-  "reviewDueTotal": 1915,
+  "generatedAt": "2026-11-30T17:39:54.230Z",
+  "live": 98,
+  "reviewTotal": 2007,
+  "reviewDueTotal": 1909,
   "rows": [
     {
       "id": "age-1",
@@ -995,17 +995,6 @@
       "examples": []
     },
     {
-      "id": "brand-LEGO",
-      "kind": "Marques",
-      "name": "LEGO",
-      "count": 0,
-      "target": 5,
-      "missing": 5,
-      "suggestion": "5 cadeaux LEGO à rechercher",
-      "query": "LEGO",
-      "examples": []
-    },
-    {
       "id": "brand-Lenovo",
       "kind": "Marques",
       "name": "Lenovo",
@@ -1399,17 +1388,6 @@
       "missing": 5,
       "suggestion": "5 cadeaux ProCase à rechercher",
       "query": "ProCase",
-      "examples": []
-    },
-    {
-      "id": "brand-Prozis",
-      "kind": "Marques",
-      "name": "Prozis",
-      "count": 0,
-      "target": 5,
-      "missing": 5,
-      "suggestion": "5 cadeaux Prozis à rechercher",
-      "query": "Prozis",
       "examples": []
     },
     {
@@ -3008,28 +2986,6 @@
       "examples": []
     },
     {
-      "id": "brand-budget-Funko-20",
-      "kind": "Marques & budgets",
-      "name": "Funko · moins de 20 €",
-      "count": 0,
-      "target": 5,
-      "missing": 5,
-      "suggestion": "5 cadeaux Funko à moins de 20 €",
-      "query": "Funko moins de 20 €",
-      "examples": []
-    },
-    {
-      "id": "brand-budget-Funko-50",
-      "kind": "Marques & budgets",
-      "name": "Funko · moins de 50 €",
-      "count": 0,
-      "target": 5,
-      "missing": 5,
-      "suggestion": "5 cadeaux Funko à moins de 50 €",
-      "query": "Funko moins de 50 €",
-      "examples": []
-    },
-    {
       "id": "brand-budget-Garmin-20",
       "kind": "Marques & budgets",
       "name": "Garmin · moins de 20 €",
@@ -3797,28 +3753,6 @@
       "missing": 5,
       "suggestion": "5 cadeaux Lee Cooper à moins de 50 €",
       "query": "Lee Cooper moins de 50 €",
-      "examples": []
-    },
-    {
-      "id": "brand-budget-LEGO-20",
-      "kind": "Marques & budgets",
-      "name": "LEGO · moins de 20 €",
-      "count": 0,
-      "target": 5,
-      "missing": 5,
-      "suggestion": "5 cadeaux LEGO à moins de 20 €",
-      "query": "LEGO moins de 20 €",
-      "examples": []
-    },
-    {
-      "id": "brand-budget-LEGO-50",
-      "kind": "Marques & budgets",
-      "name": "LEGO · moins de 50 €",
-      "count": 0,
-      "target": 5,
-      "missing": 5,
-      "suggestion": "5 cadeaux LEGO à moins de 50 €",
-      "query": "LEGO moins de 50 €",
       "examples": []
     },
     {
@@ -4798,28 +4732,6 @@
       "missing": 5,
       "suggestion": "5 cadeaux ProCase à moins de 50 €",
       "query": "ProCase moins de 50 €",
-      "examples": []
-    },
-    {
-      "id": "brand-budget-Prozis-20",
-      "kind": "Marques & budgets",
-      "name": "Prozis · moins de 20 €",
-      "count": 0,
-      "target": 5,
-      "missing": 5,
-      "suggestion": "5 cadeaux Prozis à moins de 20 €",
-      "query": "Prozis moins de 20 €",
-      "examples": []
-    },
-    {
-      "id": "brand-budget-Prozis-50",
-      "kind": "Marques & budgets",
-      "name": "Prozis · moins de 50 €",
-      "count": 0,
-      "target": 5,
-      "missing": 5,
-      "suggestion": "5 cadeaux Prozis à moins de 50 €",
-      "query": "Prozis moins de 50 €",
       "examples": []
     },
     {
@@ -5857,38 +5769,6 @@
       "examples": []
     },
     {
-      "id": "budget-5",
-      "kind": "Budgets",
-      "name": "Moins de 5 €",
-      "count": 1,
-      "target": 10,
-      "missing": 9,
-      "suggestion": "10 idées cadeaux à moins de 5 €",
-      "query": "moins de 5 €",
-      "examples": [
-        {
-          "title": "Françoise Saget : les 2 serviettes L’Arbre enchanteur à 3 € au lieu de 10 €",
-          "href": "/article/bon-plan-francoise-saget-serviettes-arbre-enchanteur-2026"
-        }
-      ]
-    },
-    {
-      "id": "licence-Pokémon",
-      "kind": "Licences",
-      "name": "Pokémon : son univers en cadeau",
-      "count": 1,
-      "target": 10,
-      "missing": 9,
-      "suggestion": "10 idées cadeaux : Pokémon : son univers en cadeau",
-      "query": "Pokémon",
-      "examples": [
-        {
-          "title": "Cartes Pokémon Micromania à 6,99 € : un pack acheté, le deuxième offert jusqu’au 21 décembre",
-          "href": "/article/micromania-pack-rare-57-cartes-pokemon-occasion-699-euros"
-        }
-      ]
-    },
-    {
       "id": "licence-Spiderman",
       "kind": "Licences",
       "name": "Spiderman : son univers en cadeau",
@@ -5901,6 +5781,26 @@
         {
           "title": "Rehausseur Bébé Confort Gaia i-Fix Spider-Man à 31,43 € chez E.Leclerc",
           "href": "/article/leclerc-bebe-confort-gaia-ifix-spiderman-rehausseur-2026"
+        }
+      ]
+    },
+    {
+      "id": "budget-5",
+      "kind": "Budgets",
+      "name": "Moins de 5 €",
+      "count": 2,
+      "target": 10,
+      "missing": 8,
+      "suggestion": "10 idées cadeaux à moins de 5 €",
+      "query": "moins de 5 €",
+      "examples": [
+        {
+          "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
+          "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
+        },
+        {
+          "title": "Françoise Saget : les 2 serviettes L’Arbre enchanteur à 3 € au lieu de 10 €",
+          "href": "/article/bon-plan-francoise-saget-serviettes-arbre-enchanteur-2026"
         }
       ]
     },
@@ -5981,6 +5881,26 @@
         {
           "title": "La Reine des Neiges : le karaoké Lexibook avec micro sans fil à 29 €",
           "href": "/article/leclerc-karaoke-reine-neiges-lexibook-2026"
+        }
+      ]
+    },
+    {
+      "id": "licence-Pokémon",
+      "kind": "Licences",
+      "name": "Pokémon : son univers en cadeau",
+      "count": 2,
+      "target": 10,
+      "missing": 8,
+      "suggestion": "10 idées cadeaux : Pokémon : son univers en cadeau",
+      "query": "Pokémon",
+      "examples": [
+        {
+          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
+          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
+        },
+        {
+          "title": "Cartes Pokémon Micromania à 6,99 € : un pack acheté, le deuxième offert jusqu’au 21 décembre",
+          "href": "/article/micromania-pack-rare-57-cartes-pokemon-occasion-699-euros"
         }
       ]
     },
@@ -6173,22 +6093,6 @@
         {
           "title": "Françoise Saget : les 2 serviettes L’Arbre enchanteur à 3 € au lieu de 10 €",
           "href": "/article/bon-plan-francoise-saget-serviettes-arbre-enchanteur-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-Funko",
-      "kind": "Marques",
-      "name": "Funko",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Funko à rechercher",
-      "query": "Funko",
-      "examples": [
-        {
-          "title": "Funko POP! John Rambo First Blood à 9 € chez E.Leclerc",
-          "href": "/article/leclerc-funko-pop-john-rambo-first-blood-2026"
         }
       ]
     },
@@ -6785,6 +6689,38 @@
       ]
     },
     {
+      "id": "brand-budget-Funko-20",
+      "kind": "Marques & budgets",
+      "name": "Funko · moins de 20 €",
+      "count": 1,
+      "target": 5,
+      "missing": 4,
+      "suggestion": "5 cadeaux Funko à moins de 20 €",
+      "query": "Funko moins de 20 €",
+      "examples": [
+        {
+          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
+          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
+        }
+      ]
+    },
+    {
+      "id": "brand-budget-Funko-50",
+      "kind": "Marques & budgets",
+      "name": "Funko · moins de 50 €",
+      "count": 1,
+      "target": 5,
+      "missing": 4,
+      "suggestion": "5 cadeaux Funko à moins de 50 €",
+      "query": "Funko moins de 50 €",
+      "examples": [
+        {
+          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
+          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
+        }
+      ]
+    },
+    {
       "id": "brand-budget-Graines de Pèlerins-50",
       "kind": "Marques & budgets",
       "name": "Graines de Pèlerins · moins de 50 €",
@@ -7281,54 +7217,6 @@
       ]
     },
     {
-      "id": "budget-10",
-      "kind": "Budgets",
-      "name": "Moins de 10 €",
-      "count": 4,
-      "target": 10,
-      "missing": 6,
-      "suggestion": "10 idées cadeaux à moins de 10 €",
-      "query": "moins de 10 €",
-      "examples": [
-        {
-          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
-          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
-        },
-        {
-          "title": "Cartes Pokémon Micromania à 6,99 € : un pack acheté, le deuxième offert jusqu’au 21 décembre",
-          "href": "/article/micromania-pack-rare-57-cartes-pokemon-occasion-699-euros"
-        },
-        {
-          "title": "Converse Chuck Taylor Lift Hi à 9,99 € : les pointures 46, 46,5 et 48 chez Sport-Outlet",
-          "href": "/article/converse-chuck-taylor-lift-hi-560845c-sport-outlet-2026"
-        }
-      ]
-    },
-    {
-      "id": "world-Gourmandises",
-      "kind": "Catégories",
-      "name": "Gourmandises",
-      "count": 4,
-      "target": 10,
-      "missing": 6,
-      "suggestion": "10 idées cadeaux gourmandises à comparer",
-      "query": "Gourmandises",
-      "examples": [
-        {
-          "title": "Aromiel Rose de Russie Graines de Pèlerins : le pot de 250 g à 26,90 €",
-          "href": "/article/graines-de-pelerins-aromiel-rose-russie-250g-2026"
-        },
-        {
-          "title": "L’Occitane : l’huile de douche Amande 250 ml à 17,60 €",
-          "href": "/article/bon-plan-loccitane-huile-douche-amande-250ml-2026"
-        },
-        {
-          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
-          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
-        }
-      ]
-    },
-    {
       "id": "licence-Stitch",
       "kind": "Licences",
       "name": "Stitch : son univers en cadeau",
@@ -7373,6 +7261,46 @@
       ]
     },
     {
+      "id": "brand-Funko",
+      "kind": "Marques",
+      "name": "Funko",
+      "count": 2,
+      "target": 5,
+      "missing": 3,
+      "suggestion": "5 cadeaux Funko à rechercher",
+      "query": "Funko",
+      "examples": [
+        {
+          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
+          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
+        },
+        {
+          "title": "Funko POP! John Rambo First Blood à 9 € chez E.Leclerc",
+          "href": "/article/leclerc-funko-pop-john-rambo-first-blood-2026"
+        }
+      ]
+    },
+    {
+      "id": "brand-LEGO",
+      "kind": "Marques",
+      "name": "LEGO",
+      "count": 2,
+      "target": 5,
+      "missing": 3,
+      "suggestion": "5 cadeaux LEGO à rechercher",
+      "query": "LEGO",
+      "examples": [
+        {
+          "title": "LEGO City 60479 : le fourgon pénitentiaire à 12,90 € sur Amazon",
+          "href": "/article/lego-city-fourgon-penitentiaire-60479-amazon"
+        },
+        {
+          "title": "LEGO Fortnite Monsieur Tomate 77079 à 8,99 € sur Amazon",
+          "href": "/article/lego-fortnite-monsieur-tomate-77079-amazon"
+        }
+      ]
+    },
+    {
       "id": "brand-Nomad Tales",
       "kind": "Marques",
       "name": "Nomad Tales",
@@ -7409,6 +7337,26 @@
         {
           "title": "Philips Sonicare 5300 HX7108/03 à 82 € chez E.Leclerc",
           "href": "/article/bon-plan-leclerc-philips-sonicare5300-hx7108-03-2026"
+        }
+      ]
+    },
+    {
+      "id": "brand-Prozis",
+      "kind": "Marques",
+      "name": "Prozis",
+      "count": 2,
+      "target": 5,
+      "missing": 3,
+      "suggestion": "5 cadeaux Prozis à rechercher",
+      "query": "Prozis",
+      "examples": [
+        {
+          "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
+          "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
+        },
+        {
+          "title": "Prozis Nutzer Bar x10 à 11,99 €",
+          "href": "/article/bon-plan-prozis-nutzer-bar-noisette-chocolat-lait-x10-11-24-euros-2026"
         }
       ]
     },
@@ -7473,6 +7421,86 @@
       ]
     },
     {
+      "id": "brand-budget-LEGO-20",
+      "kind": "Marques & budgets",
+      "name": "LEGO · moins de 20 €",
+      "count": 2,
+      "target": 5,
+      "missing": 3,
+      "suggestion": "5 cadeaux LEGO à moins de 20 €",
+      "query": "LEGO moins de 20 €",
+      "examples": [
+        {
+          "title": "LEGO City 60479 : le fourgon pénitentiaire à 12,90 € sur Amazon",
+          "href": "/article/lego-city-fourgon-penitentiaire-60479-amazon"
+        },
+        {
+          "title": "LEGO Fortnite Monsieur Tomate 77079 à 8,99 € sur Amazon",
+          "href": "/article/lego-fortnite-monsieur-tomate-77079-amazon"
+        }
+      ]
+    },
+    {
+      "id": "brand-budget-LEGO-50",
+      "kind": "Marques & budgets",
+      "name": "LEGO · moins de 50 €",
+      "count": 2,
+      "target": 5,
+      "missing": 3,
+      "suggestion": "5 cadeaux LEGO à moins de 50 €",
+      "query": "LEGO moins de 50 €",
+      "examples": [
+        {
+          "title": "LEGO City 60479 : le fourgon pénitentiaire à 12,90 € sur Amazon",
+          "href": "/article/lego-city-fourgon-penitentiaire-60479-amazon"
+        },
+        {
+          "title": "LEGO Fortnite Monsieur Tomate 77079 à 8,99 € sur Amazon",
+          "href": "/article/lego-fortnite-monsieur-tomate-77079-amazon"
+        }
+      ]
+    },
+    {
+      "id": "brand-budget-Prozis-20",
+      "kind": "Marques & budgets",
+      "name": "Prozis · moins de 20 €",
+      "count": 2,
+      "target": 5,
+      "missing": 3,
+      "suggestion": "5 cadeaux Prozis à moins de 20 €",
+      "query": "Prozis moins de 20 €",
+      "examples": [
+        {
+          "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
+          "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
+        },
+        {
+          "title": "Prozis Nutzer Bar x10 à 11,99 €",
+          "href": "/article/bon-plan-prozis-nutzer-bar-noisette-chocolat-lait-x10-11-24-euros-2026"
+        }
+      ]
+    },
+    {
+      "id": "brand-budget-Prozis-50",
+      "kind": "Marques & budgets",
+      "name": "Prozis · moins de 50 €",
+      "count": 2,
+      "target": 5,
+      "missing": 3,
+      "suggestion": "5 cadeaux Prozis à moins de 50 €",
+      "query": "Prozis moins de 50 €",
+      "examples": [
+        {
+          "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
+          "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
+        },
+        {
+          "title": "Prozis Nutzer Bar x10 à 11,99 €",
+          "href": "/article/bon-plan-prozis-nutzer-bar-noisette-chocolat-lait-x10-11-24-euros-2026"
+        }
+      ]
+    },
+    {
       "id": "creative",
       "kind": "Passions",
       "name": "Créer, dessiner et imaginer",
@@ -7489,30 +7517,6 @@
         {
           "title": "Winsor & Newton : les 24 crayons aquarellables Studio à 17,05 € chez Rougier & Plé",
           "href": "/article/bon-plan-rougier-ple-winsor-newton-crayons-aquarellables24-2026"
-        }
-      ]
-    },
-    {
-      "id": "age-3",
-      "kind": "Âges",
-      "name": "3 ans",
-      "count": 3,
-      "target": 7,
-      "missing": 4,
-      "suggestion": "7 cadeaux pour un enfant de 3 ans",
-      "query": "cadeau enfant 3 ans",
-      "examples": [
-        {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
-        },
-        {
-          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
-          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
-        },
-        {
-          "title": "Scribble Snacks : la peluche pain d’épices glacé à 12,95 €",
-          "href": "/article/scribble-snacks-peluche-pain-epices-glace-2026"
         }
       ]
     },
@@ -7565,6 +7569,30 @@
       ]
     },
     {
+      "id": "world-Gourmandises",
+      "kind": "Catégories",
+      "name": "Gourmandises",
+      "count": 5,
+      "target": 10,
+      "missing": 5,
+      "suggestion": "10 idées cadeaux gourmandises à comparer",
+      "query": "Gourmandises",
+      "examples": [
+        {
+          "title": "Aromiel Rose de Russie Graines de Pèlerins : le pot de 250 g à 26,90 €",
+          "href": "/article/graines-de-pelerins-aromiel-rose-russie-250g-2026"
+        },
+        {
+          "title": "L’Occitane : l’huile de douche Amande 250 ml à 17,60 €",
+          "href": "/article/bon-plan-loccitane-huile-douche-amande-250ml-2026"
+        },
+        {
+          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
+          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
+        }
+      ]
+    },
+    {
       "id": "world-Lecture",
       "kind": "Catégories",
       "name": "Lecture",
@@ -7589,26 +7617,50 @@
       ]
     },
     {
-      "id": "world-Jardin",
-      "kind": "Catégories",
-      "name": "Jardin",
+      "id": "age-3",
+      "kind": "Âges",
+      "name": "3 ans",
+      "count": 4,
+      "target": 7,
+      "missing": 3,
+      "suggestion": "7 cadeaux pour un enfant de 3 ans",
+      "query": "cadeau enfant 3 ans",
+      "examples": [
+        {
+          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
+          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
+        },
+        {
+          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
+          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
+        },
+        {
+          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
+          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
+        }
+      ]
+    },
+    {
+      "id": "budget-10",
+      "kind": "Budgets",
+      "name": "Moins de 10 €",
       "count": 6,
       "target": 10,
       "missing": 4,
-      "suggestion": "10 idées cadeaux jardin à comparer",
-      "query": "Jardin",
+      "suggestion": "10 idées cadeaux à moins de 10 €",
+      "query": "moins de 10 €",
       "examples": [
         {
-          "title": "TIAKI Puzzle Advanced à 6,59 € chez Zooplus avec la remise de 40 %",
-          "href": "/article/zooplus-tiaki-puzzle-advanced-chien-chat-2026"
+          "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
+          "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
         },
         {
-          "title": "Baïja : le coffret Be My Crush Jardin Pallanca à 34,90 €",
-          "href": "/article/baija-coffret-be-my-crush-jardin-pallanca-2026"
+          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
+          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
         },
         {
-          "title": "Baïja : My Body Moment Jardin Pallanca à 32,70 €",
-          "href": "/article/baija-my-body-moment-jardin-pallanca-2026"
+          "title": "LEGO Fortnite Monsieur Tomate 77079 à 8,99 € sur Amazon",
+          "href": "/article/lego-fortnite-monsieur-tomate-77079-amazon"
         }
       ]
     },
@@ -7661,30 +7713,6 @@
       ]
     },
     {
-      "id": "perfume",
-      "kind": "Passions",
-      "name": "Parfums : une attention qui lui ressemble",
-      "count": 3,
-      "target": 5,
-      "missing": 2,
-      "suggestion": "5 idées cadeaux : Parfums : une attention qui lui ressemble",
-      "query": "parfum",
-      "examples": [
-        {
-          "title": "Baïja : le coffret Be My Crush Jardin Pallanca à 34,90 €",
-          "href": "/article/baija-coffret-be-my-crush-jardin-pallanca-2026"
-        },
-        {
-          "title": "Baïja : My Body Moment Jardin Pallanca à 32,70 €",
-          "href": "/article/baija-my-body-moment-jardin-pallanca-2026"
-        },
-        {
-          "title": "Coffret Baïja Vertige Solaire à 12,60 €",
-          "href": "/article/bon-plan-baija-coffret-corps-vertige-solaire-bergamote-tubereuse-juin-2026"
-        }
-      ]
-    },
-    {
       "id": "original",
       "kind": "Passions",
       "name": "Petits cadeaux qui sortent de l’ordinaire",
@@ -7729,6 +7757,30 @@
         {
           "title": "La plancha Siméo PLA470 de 2 200 W à 34,90 € chez E.Leclerc",
           "href": "/article/leclerc-simeo-plancha-pla470-2026"
+        }
+      ]
+    },
+    {
+      "id": "world-Jardin",
+      "kind": "Catégories",
+      "name": "Jardin",
+      "count": 7,
+      "target": 10,
+      "missing": 3,
+      "suggestion": "10 idées cadeaux jardin à comparer",
+      "query": "Jardin",
+      "examples": [
+        {
+          "title": "Falk Mighty Builder : le tracteur à pédales avec remorque à 43,82 €",
+          "href": "/article/tracteur-pedales-falk-mighty-builder-remorque-cdiscount"
+        },
+        {
+          "title": "TIAKI Puzzle Advanced à 6,59 € chez Zooplus avec la remise de 40 %",
+          "href": "/article/zooplus-tiaki-puzzle-advanced-chien-chat-2026"
+        },
+        {
+          "title": "Baïja : le coffret Be My Crush Jardin Pallanca à 34,90 €",
+          "href": "/article/baija-coffret-be-my-crush-jardin-pallanca-2026"
         }
       ]
     },
@@ -7805,15 +7857,43 @@
       ]
     },
     {
+      "id": "perfume",
+      "kind": "Passions",
+      "name": "Parfums : une attention qui lui ressemble",
+      "count": 4,
+      "target": 5,
+      "missing": 1,
+      "suggestion": "5 idées cadeaux : Parfums : une attention qui lui ressemble",
+      "query": "parfum",
+      "examples": [
+        {
+          "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
+          "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
+        },
+        {
+          "title": "Baïja : le coffret Be My Crush Jardin Pallanca à 34,90 €",
+          "href": "/article/baija-coffret-be-my-crush-jardin-pallanca-2026"
+        },
+        {
+          "title": "Baïja : My Body Moment Jardin Pallanca à 32,70 €",
+          "href": "/article/baija-my-body-moment-jardin-pallanca-2026"
+        }
+      ]
+    },
+    {
       "id": "age-10",
       "kind": "Âges",
       "name": "10 ans",
-      "count": 9,
+      "count": 18,
       "target": 7,
       "missing": 0,
       "suggestion": "7 cadeaux pour un enfant de 10 ans",
       "query": "cadeau enfant 10 ans",
       "examples": [
+        {
+          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
+          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
+        },
         {
           "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
           "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
@@ -7821,10 +7901,6 @@
         {
           "title": "Stitch : le karaoké Lexibook avec micro sans fil à 29 €",
           "href": "/article/leclerc-karaoke-stitch-lexibook-2026"
-        },
-        {
-          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
-          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
         }
       ]
     },
@@ -7832,7 +7908,7 @@
       "id": "age-16",
       "kind": "Âges",
       "name": "16 ans",
-      "count": 36,
+      "count": 45,
       "target": 7,
       "missing": 0,
       "suggestion": "7 cadeaux pour un enfant de 16 ans",
@@ -7843,12 +7919,12 @@
           "href": "/article/bon-plan-amazon-bose-soundlink-flex-2-coloris-2026"
         },
         {
-          "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
-          "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
+          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
+          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
         },
         {
-          "title": "Bébé Confort Hera I-fix Stitch à 67,07 € livré chez E.Leclerc",
-          "href": "/article/leclerc-bebe-confort-hera-ifix-stitch-2026"
+          "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
+          "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
         }
       ]
     },
@@ -7856,12 +7932,16 @@
       "id": "age-6",
       "kind": "Âges",
       "name": "6 ans",
-      "count": 9,
+      "count": 17,
       "target": 7,
       "missing": 0,
       "suggestion": "7 cadeaux pour un enfant de 6 ans",
       "query": "cadeau enfant 6 ans",
       "examples": [
+        {
+          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
+          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
+        },
         {
           "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
           "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
@@ -7869,10 +7949,6 @@
         {
           "title": "Stitch : le karaoké Lexibook avec micro sans fil à 29 €",
           "href": "/article/leclerc-karaoke-stitch-lexibook-2026"
-        },
-        {
-          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
-          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
         }
       ]
     },
@@ -7880,23 +7956,23 @@
       "id": "budget-15",
       "kind": "Budgets",
       "name": "Moins de 15 €",
-      "count": 11,
+      "count": 17,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux à moins de 15 €",
       "query": "moins de 15 €",
       "examples": [
         {
+          "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
+          "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
+        },
+        {
           "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
           "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
         },
         {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
-        },
-        {
-          "title": "Scribble Snacks : la peluche pain d’épices glacé à 12,95 €",
-          "href": "/article/scribble-snacks-peluche-pain-epices-glace-2026"
+          "title": "LEGO City 60479 : le fourgon pénitentiaire à 12,90 € sur Amazon",
+          "href": "/article/lego-city-fourgon-penitentiaire-60479-amazon"
         }
       ]
     },
@@ -7904,23 +7980,23 @@
       "id": "budget-20",
       "kind": "Budgets",
       "name": "Moins de 20 €",
-      "count": 16,
+      "count": 26,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux à moins de 20 €",
       "query": "moins de 20 €",
       "examples": [
         {
+          "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
+          "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
+        },
+        {
+          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
+          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
+        },
+        {
           "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
           "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
-        },
-        {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
-        },
-        {
-          "title": "L’Occitane : l’huile de douche Amande 250 ml à 17,60 €",
-          "href": "/article/bon-plan-loccitane-huile-douche-amande-250ml-2026"
         }
       ]
     },
@@ -7928,23 +8004,23 @@
       "id": "budget-30",
       "kind": "Budgets",
       "name": "Moins de 30 €",
-      "count": 21,
+      "count": 31,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux à moins de 30 €",
       "query": "moins de 30 €",
       "examples": [
         {
+          "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
+          "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
+        },
+        {
+          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
+          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
+        },
+        {
           "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
           "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
-        },
-        {
-          "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
-        },
-        {
-          "title": "Aromiel Rose de Russie Graines de Pèlerins : le pot de 250 g à 26,90 €",
-          "href": "/article/graines-de-pelerins-aromiel-rose-russie-250g-2026"
         }
       ]
     },
@@ -7952,23 +8028,23 @@
       "id": "budget-50",
       "kind": "Budgets",
       "name": "Moins de 50 €",
-      "count": 26,
+      "count": 38,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux à moins de 50 €",
       "query": "moins de 50 €",
       "examples": [
         {
+          "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
+          "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
+        },
+        {
+          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
+          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
+        },
+        {
           "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
           "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
-        },
-        {
-          "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
-        },
-        {
-          "title": "Aromiel Rose de Russie Graines de Pèlerins : le pot de 250 g à 26,90 €",
-          "href": "/article/graines-de-pelerins-aromiel-rose-russie-250g-2026"
         }
       ]
     },
@@ -7976,12 +8052,16 @@
       "id": "world-Beauté",
       "kind": "Catégories",
       "name": "Beauté",
-      "count": 22,
+      "count": 23,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux beauté à comparer",
       "query": "Beauté",
       "examples": [
+        {
+          "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
+          "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
+        },
         {
           "title": "L’Occitane : l’huile de douche Amande 250 ml à 17,60 €",
           "href": "/article/bon-plan-loccitane-huile-douche-amande-250ml-2026"
@@ -7989,10 +8069,6 @@
         {
           "title": "Calendrier de l’Avent Dr Pierre Ricaud 2026 : réédition 2025 à 62,30 €",
           "href": "/article/calendrier-avent-dr-pierre-ricaud-2026-reedition-2025"
-        },
-        {
-          "title": "Calendrier de l’Avent Manucurist 2026 : 24 surprises manucure full size à 139 €",
-          "href": "/article/calendrier-avent-manucurist-2026-24-surprises-manucure-139-euros"
         }
       ]
     },
@@ -8000,7 +8076,7 @@
       "id": "world-Bébé",
       "kind": "Catégories",
       "name": "Bébé",
-      "count": 18,
+      "count": 19,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux bébé à comparer",
@@ -8015,8 +8091,8 @@
           "href": "/article/leclerc-hera-ifix-disney-mickey-minnie-stitch-comparatif-2026"
         },
         {
-          "title": "Bebeboutik : ventes privées bébé, jouets et cadeaux de novembre",
-          "href": "/article/bebeboutik-ventes-privees-bebe-famille-mars-2026"
+          "title": "LEGO City 60479 : le fourgon pénitentiaire à 12,90 € sur Amazon",
+          "href": "/article/lego-city-fourgon-penitentiaire-60479-amazon"
         }
       ]
     },
@@ -8048,12 +8124,16 @@
       "id": "world-Jouets",
       "kind": "Catégories",
       "name": "Jouets",
-      "count": 15,
+      "count": 25,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux jouets à comparer",
       "query": "Jouets",
       "examples": [
+        {
+          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
+          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
+        },
         {
           "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
           "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
@@ -8061,10 +8141,6 @@
         {
           "title": "Stitch : le karaoké Lexibook avec micro sans fil à 29 €",
           "href": "/article/leclerc-karaoke-stitch-lexibook-2026"
-        },
-        {
-          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
-          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
         }
       ]
     },
@@ -8072,23 +8148,23 @@
       "id": "world-Maison",
       "kind": "Catégories",
       "name": "Maison",
-      "count": 13,
+      "count": 16,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux maison à comparer",
       "query": "Maison",
       "examples": [
         {
-          "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
+          "title": "Rainbow High Be Dazzling : Adeline Rose à 19,99 € sur Amazon",
+          "href": "/article/rainbow-high-adeline-rose-be-dazzling-amazon"
         },
         {
-          "title": "Calendrier de l’Avent Rituals 2026 : 24 surprises à 89,90 €",
-          "href": "/article/calendrier-avent-rituals-2026-24-surprises-beauty-success"
+          "title": "Rainbow High Be Dazzling : Genevieve Bleue à 19,99 € sur Amazon",
+          "href": "/article/rainbow-high-genevieve-bleue-be-dazzling-amazon"
         },
         {
-          "title": "Baïja : le coffret Be My Crush Jardin Pallanca à 34,90 €",
-          "href": "/article/baija-coffret-be-my-crush-jardin-pallanca-2026"
+          "title": "Rainbow High Be Dazzling : Noemie Violette à 19,99 € sur Amazon",
+          "href": "/article/rainbow-high-noemie-violette-be-dazzling-amazon"
         }
       ]
     },
@@ -8096,12 +8172,16 @@
       "id": "world-Mode",
       "kind": "Catégories",
       "name": "Mode",
-      "count": 16,
+      "count": 17,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux mode à comparer",
       "query": "Mode",
       "examples": [
+        {
+          "title": "Rainbow High Skyler My Fashion Style : la poupée à 14,99 € sur Amazon",
+          "href": "/article/rainbow-high-skyler-my-fashion-style-amazon"
+        },
         {
           "title": "Scribble Snacks : les chaussons Croissant Buddy dès 21,95 €",
           "href": "/article/scribble-snacks-chaussons-croissant-buddy-2026"
@@ -8109,10 +8189,6 @@
         {
           "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
           "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
-        },
-        {
-          "title": "Adidas Firebird enfant rose à 20 € : le pantalon à −50 %",
-          "href": "/article/adidas-firebird-enfant-rose-ke0914-2026"
         }
       ]
     },
