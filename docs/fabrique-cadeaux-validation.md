@@ -27,3 +27,13 @@ Prévisualisation locale uniquement : http://127.0.0.1:3107/idees-cadeaux et htt
 - 13 tests automatisés réussis : moteur existant, budgets stricts, dates périmées et futures, classement et saisons. TypeScript et ESLint réussis.
 - Prévisualisation navigateur : collections budgétaires, rotation, images, absence de débordement horizontal sur bureau ; contrôle visuel mobile de la vitrine saisonnière et des résultats.
 - Les dates récentes proviennent des observations déjà présentes dans les articles. Ce contrôle ne constitue pas une nouvelle vérification individuelle de chacun des 309 stocks marchands. La tentative de contrôle du coffret Adopt Flower Mood via l’outil web n’a pas abouti ; sa date de relevé n’a pas été modifiée.
+
+## Expérience shopping — 29 novembre 2026 (sans publication)
+
+- Bannière composée de photos réelles du catalogue ; anciens emojis des collections remplacés par des photographies.
+- Recherche locale par mots et règles explicites : marques présentes, catégories, produit, destinataire, âge et plafond budgétaire. Exemples cliquables ; critères reconnus affichés ; aucun service payant ni envoi de recherche à une API.
+- Bibliothèque dynamique : 95 collections non vides dans le catalogue de prévisualisation, plafonnée à 100. Marques, univers, budgets, âges, licences, destinataires et passions. Filtres, recherche de collections, chargement progressif et accès aux produits de la collection choisie.
+- Marques recherchables ; bouton de découverte aléatoire ; section dernière minute avec avertissement explicite sur l’absence de garantie de délai et nécessité de vérifier le retrait ou la livraison.
+- Les outils existants de questionnaire, liste, budget, export/import et impression restent en place.
+- 18 tests automatisés passent, dont les recherches combinées (marque + âge + budget strict), mots produit, absence de références inventées, collections non vides et suppression des observations périmées. TypeScript et ESLint passent.
+- Le navigateur de contrôle a cessé de répondre lors de cette itération. Le contrôle interactif et visuel de cette nouvelle version reste à reprendre ; ne pas le présenter comme effectué.

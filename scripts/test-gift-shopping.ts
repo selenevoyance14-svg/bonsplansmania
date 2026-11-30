@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { searchGifts, shoppingCollections } from '../src/lib/gift-shopping';
+import type { Gift } from '../src/lib/gift-engine';
+const now=Date.parse('2026-11-29T12:00:00Z');
+const base: Gift={id:'lego',title:'LEGO Disney construction',description:'Cadeau enfant',brand:'LEGO',price:29.99,checked:'2026-11-29',published:'2026-11-29',interests:['Jouets'],minAge:6,adultOnly:false,audiences:['Enfant'],occasions:[],image:'/images/test.jpg',alt:'Produit',merchant:'Marchand',href:'/article/test',go:'/go/test',reference:null,referenceKind:null};
+const gifts: Gift[]=[base,{...base,id:'expensive',price:30},{...base,id:'older',minAge:12},{...base,id:'headphones',brand:'Sony',title:'Casque Sony',interests:['High-tech'],minAge:null},{...base,id:'speaker',brand:'JBL',title:'Enceinte JBL',interests:['High-tech'],minAge:null}];
+test('natural search combines brand, strict budget and age',()=>assert.deepEqual(searchGifts(gifts,'LEGO pour un enfant de 6 ans à moins de 30 €',now).results.map(g=>g.id),['lego']));
+test('specific product words narrow category matches',()=>assert.deepEqual(searchGifts(gifts,'casque moins de 50 €',now).results.map(g=>g.id),['headphones']));
+test('unknown references have no fabricated result',()=>assert.equal(searchGifts(gifts,'Caudalie élixir introuvable',now).results.length,0));
+test('collections only include real products, nonempty, unique and bounded',()=>{const collections=shoppingCollections(gifts,now);assert(collections.length>0&&collections.length<=100);assert.equal(new Set(collections.map(c=>c.id)).size,collections.length);for(const c of collections)assert(c.gifts.length>0&&c.gifts.every(g=>gifts.includes(g)));assert(collections.some(c=>c.id==='licence-Disney'));assert(!collections.some(c=>c.id==='brand-Caudalie'));});
+test('stale items disappear from search and collections',()=>{const old=[{...base,checked:'2026-10-01'}];assert.equal(searchGifts(old,'LEGO',now).results.length,0);assert.equal(shoppingCollections(old,now).length,0);});

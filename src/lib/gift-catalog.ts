@@ -39,6 +39,10 @@ export function getGiftCatalog(now = Date.now()): {
         const text = normalize([meta.title, meta.description, ...meta.tags].join(' '));
         if (/concours|a gagner|test gratuit|candidature|\bcode promo\b|abonnement|satisfait.rembourse|100.?%.?rembourse|selection de|comparatif|bons plans.*:|complement alimentaire|huile essentielle.*gelul|glucosamine|creatine|whey|proteine|amino.pump|amino.acide|pre.workout|granions|magnesium|chardon.marie/.test(text))
             continue;
+        // Household replenishment is useful as a deal, but is not a gift recommendation.
+        const productText = normalize(meta.title + ' ' + meta.description);
+        if (/\blessive\b|\bdetergent\b|\badoucissant\b|\bdetachant\b|capsules? (?:de |pour )?lave.vaisselle|tablettes? (?:de |pour )?lave.vaisselle|liquide vaisselle|nettoyant (?:menager|multi.usage|sol|vitre|salle de bain)|lingettes? desinfectantes?|papier toilette|essuie.tout|sacs?.poubelle|\bjavel\b|\bcouches\b|protections? (?:urinaires?|hygieniques?)|serviettes? hygieniques?|croquettes?|patee pour chat|conserves? (?:pour )?chat/.test(productText))
+            continue;
         const interests = rules.filter(([, re]) => re.test(text)).map(([i]) => i);
         if (!interests.length)
             continue;
