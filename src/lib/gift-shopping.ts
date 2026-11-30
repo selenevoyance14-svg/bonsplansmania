@@ -14,7 +14,7 @@ export function searchGifts(gifts: Gift[], query: string, now: number) {
  const recipient=RECIPIENTS.find(r=>has(text,r)) || (/\b(fille|garcon|ado|adolescente)\b/.test(text) ? (ageMatch&&Number(ageMatch[1])<13?'Enfant':'Adolescent') : ageMatch&&Number(ageMatch[1])<18?(Number(ageMatch[1])>=13?'Adolescent':'Enfant'):'');
  const audience=/\bfille\b/.test(text)?'Femme':/\bgarcon\b/.test(text)?'Homme':'';
  const occasion=OCCASIONS.find(o=>has(text,o))||emptyProfile.occasion;
- const allowPractical=/\b(lessive|detergent|aspirateur|imprimante|litiere|tondeuse|debroussailleuse|croquettes)\b|robot piscine|repeteur wifi|cartouche.*encre/.test(text);
+ const allowPractical=/\b(lessive|detergent|aspirateur|imprimante|litiere|tondeuse|debroussailleuse|croquettes)\b|robot (?:de )?piscine|repeteur wifi|cartouche.*encre/.test(text);
  const profile={...emptyProfile,brands,interests,recipient,audience,occasion,allowPractical,age:ageMatch?.[1]||'',budget:budget!==null?String(strict?Math.max(0,budget-0.01):budget):''};
  const requestedThemes=GIFT_THEMES.filter(t=>t.terms.some(term=>has(text,term)));
  const ignored=new Set(normalizeGiftText(`fille garcon ado adolescente coffrets offrir recherche cherche souhaiter souhaite je voudrais anniversaire noel fete petit petite original originaux cadeau cadeaux idee idees pour un une des de du la le les mon ma mes son sa ses a au aux et avec qui aime moins maximum max budget sous jusqu euros euro ans an ${requestedThemes.flatMap(t=>t.terms).join(' ')} ${recipient} ${occasion} ${brands.join(' ')} ${Object.values(aliases).flat().join(' ')}`).split(' '));
@@ -22,7 +22,7 @@ export function searchGifts(gifts: Gift[], query: string, now: number) {
  for(const theme of requestedThemes)for(const term of theme.terms)for(const word of normalizedTerm(term).split(' '))productWords.delete(word);
  const tokens=text.split(' ').filter(t=>t.length>1&&(!ignored.has(t)||productWords.has(t))&&!/^\d|€/.test(t));
  const results=recommend(gifts,profile,now).filter(g=>(!requestedThemes.length||requestedThemes.some(t=>matchesTheme(g,t)))&&tokens.every(t=>normalizeGiftText([g.title,g.description,g.brand,...g.interests].join(' ')).includes(t)));
- const criteria=[...brands,...interests,recipient,audience==='Femme'?'Fille':audience==='Homme'?'Garçon':'',occasion!==emptyProfile.occasion?occasion:'',allowPractical?'Recherche explicite d’un équipement ou consommable':'',ageMatch?ageMatch[1]+' ans':'',budget!==null?(strict?'Moins de ':'Maximum ')+budget+' €':'',...tokens.map(t=>'Mot : '+t)].filter(Boolean);
+ const criteria=[...brands,...interests,recipient,audience==='Femme'?'Fille':audience==='Homme'?'Garçon':'',occasion!==emptyProfile.occasion?occasion:'',allowPractical?'Recherche explicite d’un équipement ou consommable':'',ageMatch?ageMatch[1]+(Number(ageMatch[1])===1?' an':' ans'):'',budget!==null?(strict?'Moins de ':'Maximum ')+budget+' €':'',...tokens.map(t=>'Mot : '+t)].filter(Boolean);
  return {results,criteria,profile};
 }
 export type ShoppingCollection={id:string;title:string;kind:string;gifts:Gift[]};
@@ -35,7 +35,7 @@ export function shoppingCollections(gifts: Gift[], now: number): ShoppingCollect
  for(const brand of brands.slice(0,52))add('brand-'+brand,brand+' : les idées à offrir','Marques',live.filter(g=>g.brand===brand));
  for(const interest of INTERESTS)add('world-'+interest,'Des cadeaux '+interest.toLowerCase(),'Univers',live.filter(g=>g.interests.includes(interest)));
  for(const cap of [5,10,15,20,30,50])add('budget-'+cap,'Petites attentions à moins de '+cap+' €','Budgets',live.filter(g=>g.price!==null&&g.price<cap));
- for(const age of [1,3,6,8,10,14])add('age-'+age,'Des idées pour ses '+age+' ans','Âges',recommend(live,{...emptyProfile,recipient:'Enfant',age:String(age),interests:['Jouets','Loisirs créatifs','Gaming']},now));
+ for(const age of [1,3,6,8,10,14])add('age-'+age,'Des idées pour '+(age===1?'son premier anniversaire':'ses '+age+' ans'),'Âges',recommend(live,{...emptyProfile,recipient:'Enfant',age:String(age),interests:['Jouets','Loisirs créatifs','Gaming']},now));
  for(const theme of GIFT_THEMES)add(theme.id,theme.title,theme.kind,live.filter(g=>matchesTheme(g,theme)));
  for(const who of ['Femme','Homme','Bébé','Enfant','Adolescent','Maman','Papa'])add('who-'+who,'Une attention pour '+who.toLowerCase(),'Destinataires',recommend(live,{...emptyProfile,recipient:who},now).filter(g=>g.audiences.includes(who)));
  for(const [word,title] of [['cafe','Pour les amoureux du café'],['parfum','Pour les passionnés de parfum'],['puzzle','Une pause puzzle'],['fleurs','Des fleurs à garder'],['chat','Pour les amoureux des chats']])add('passion-'+word,title,'Passions',live.filter(g=>normalizeGiftText(g.title+' '+g.description).includes(word)));

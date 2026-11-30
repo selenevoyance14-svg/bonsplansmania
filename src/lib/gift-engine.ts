@@ -1,3 +1,4 @@
+import { reviewDue } from './gift-freshness';
 import { giftPotential, giftText } from './gift-relevance';
 /** Shared, browser-safe recommendation rules. Prices are observations, never stock guarantees. */
 export type GiftInterest = 'Beauté' | 'Jouets' | 'Bébé' | 'Gaming' | 'High-tech' | 'Mode' | 'Maison' | 'Cuisine' | 'Gourmandises' | 'Sport' | 'Bien-être' | 'Loisirs créatifs' | 'Jardin' | 'Animaux' | 'Lecture' | 'Expériences';
@@ -43,7 +44,7 @@ export const euro = (n: number) => new Intl.NumberFormat('fr-FR', { style: 'curr
 export function amount(value: unknown): number | null { if (typeof value !== 'string' || /dès|a partir|à partir|mois|abonn|cagnott|rembours|après|lot de.*€/i.test(value))
     return null; const m = value.replace(/[\u00a0\u202f]/g, ' ').match(/(?:^|\s)(\d[\d ]*(?:[.,]\d{1,2})?)\s*€/); if (!m)
     return null; const n = Number(m[1].replace(/ /g, '').replace(',', '.')); return Number.isFinite(n) && n > 0 ? n : null; }
-export function fresh(g: Gift, now = Date.now()) { const t = g.checked ? Date.parse(g.checked + 'T12:00:00Z') : NaN; return Number.isFinite(t) && g.checked! <= new Date(now).toISOString().slice(0, 10) && now - t <= 14 * 86400000 && (!g.ends || Date.parse(g.ends + 'T23:59:59+01:00') >= now); }
+export function fresh(g: Gift, now = Date.now()) { return Boolean(g.checked && g.checked <= new Date(now).toISOString().slice(0, 10) && reviewDue(g.checked, g.merchant, g.ends) >= now); }
 export function savings(g: Gift, now = Date.now()) { return fresh(g, now) && g.price !== null && g.reference !== null && g.referenceKind && g.reference > g.price ? Math.round((g.reference - g.price) * 100) / 100 : 0; }
 export function eligible(g: Gift, p: GiftProfile, now = Date.now()) {
     if (!fresh(g, now))
@@ -135,4 +136,4 @@ export function readList(text: string | null): GiftList { try {
 catch {
     return initialList;
 } }
-export function totals(list: GiftList) { const chosen = list.people.flatMap(p => p.items.filter(i => i.selected)); return { budget: list.people.reduce((n, p) => n + p.budget, 0), planned: chosen.reduce((n, i) => n + (i.estimate ?? 0), 0), spent: chosen.filter(i => i.bought).reduce((n, i) => n + (i.spent ?? 0), 0), remaining: chosen.filter(i => !i.bought).length, unknown: chosen.filter(i => i.estimate === null).length, missingSpent: chosen.filter(i => i.bought && i.spent === null).length }; }
+export function totals(list: GiftList) { const chosen = list.people.flatMap(p => p.items.filter(i => i.selected)); const money = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100; return { budget: money(list.people.reduce((n, p) => n + p.budget, 0)), planned: money(chosen.reduce((n, i) => n + (i.estimate ?? 0), 0)), spent: money(chosen.filter(i => i.bought).reduce((n, i) => n + (i.spent ?? 0), 0)), remaining: chosen.filter(i => !i.bought).length, unknown: chosen.filter(i => i.estimate === null).length, missingSpent: chosen.filter(i => i.bought && i.spent === null).length }; }

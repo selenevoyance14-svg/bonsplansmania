@@ -1,3 +1,4 @@
+import { giftContext } from '@/lib/gift-context';
 import { replaceExactAffiliateUrl } from "@/lib/affiliate-content-links";
 import AmazonOfferText from "@/app/components/AmazonOfferText";
 import { canUseLiveAmazonTitle } from "@/lib/amazon-title";
@@ -259,6 +260,7 @@ export default async function ArticlePage({ params }: PageProps) {
     && staleMessage
     && (Date.now() - referenceMs) > STALE_DAYS * 24 * 60 * 60 * 1000;
 
+  const giftLink = giftContext(article.meta, isEffectivelyExpired(article.meta));
   const relatedArticles = getRelatedArticles(slug, article.meta.category, 3, article.meta.tags);
   const relatedArticleSlugs = new Set(relatedArticles.map((related) => related.meta.slug));
   const affiliateRecommendations = getAffiliateRecommendations(
@@ -532,6 +534,7 @@ export default async function ArticlePage({ params }: PageProps) {
               </div>
             )}
 
+            {giftLink && <aside className="gift-context-link" style={{margin:'24px 0',padding:'22px',background:'#fff7ef',borderRadius:'18px',border:'1px solid #eadce2'}}><p style={{fontWeight:700,margin:'0 0 8px'}}>À qui voulez-vous faire plaisir ?</p><p>Retrouvez des idées selon ses goûts et votre budget, puis préparez votre liste personnelle.</p><a href={giftLink.href}>{giftLink.label} dans La Fabrique à Cadeaux →</a></aside>}
             <NewsletterInline />
 
             <AdBlock collapseWhenEmpty />

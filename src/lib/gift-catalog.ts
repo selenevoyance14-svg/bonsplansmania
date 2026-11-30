@@ -17,7 +17,7 @@ const months = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet',
 function observed(content: string, includeAvailability = false): string | null { const dates: string[] = []; const plain = normalize(content).replace(/\*/g, ''); const text = includeAvailability ? plain.replace(/control\w*/g, 'verifie') : plain; for (const m of text.matchAll(/(?:verifi\w*|relev\w*|consult\w*|constat\w*)[^.\n]{0,110}?(\d{1,2})\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\s+(20\d{2})/g)) {
     dates.push(`${m[3]}-${String(months.indexOf(m[2]) + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`);
 } return dates.sort().at(-1) || null; }
-export function getGiftCatalog(now = Date.now()): {
+export function getGiftCatalog(now = Date.now(), includeStale = false): {
     gifts: Gift[];
     latest: string | null;
     excluded: number;
@@ -62,7 +62,7 @@ export function getGiftCatalog(now = Date.now()): {
         const rawBrand = typeof d.brand === 'string' && !/^(amazon|cdiscount|darty)$/i.test(d.brand) ? d.brand : knownBrands.find(b => normalize(meta.title).includes(normalize(b))) || directoryBrands.find(b => meta.tags.some(t => normalizeBrandTag(t) === normalizeBrandTag(b.name) || normalizeBrandTag(t) === b.slug))?.name || meta.tags.find(t => /^(adidas|apple|barbie|beats|canon|casio|clarins|cosrx|fisher.price|hasbro|huawei|jbl|lego|logitech|mattel|moulinex|ninja|nuxe|play.?doh|playmobil|prozis|rituals|samsung|swarovski|tefal|vtech|xiaomi|yves rocher|l'occitane|baija|adopt|blissim)$/i.test(t)) || 'Autres marques';
         const brand = canonicalBrand(rawBrand);
         const g: Gift = { tags: meta.tags, id: meta.slug, title: meta.title, description: meta.description, image: meta.image, alt: meta.imageAlt, brand, merchant: meta.merchant || 'Marchand dans l’article', href: '/article/' + meta.slug, go: '/go/' + (meta.affiliateAlias || meta.slug), price, reference: referenceKind && price !== null && rawRef !== null && rawRef > price ? rawRef : null, referenceKind, checked, published: meta.date, ends: meta.endDate, interests, minAge: ageConflict ? null : minAge, adultOnly: /alcool|whisky|vin rouge|champagne|erot|preservatif/.test(text), audiences, occasions };
-        if (!fresh(g, now) || /\.svg(?:$|\?)/.test(g.image) || !g.image.startsWith('/images/')) {
+        if ((!includeStale && !fresh(g, now)) || /\.svg(?:$|\?)/.test(g.image) || !g.image.startsWith('/images/')) {
             excluded++;
             continue;
         }

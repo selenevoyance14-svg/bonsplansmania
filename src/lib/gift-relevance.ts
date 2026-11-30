@@ -3,7 +3,7 @@ export const giftText = (g: Gift) => [g.title,g.description,g.brand,...(g.tags||
 export function giftPotential(g: Gift): number {
  const text=giftText(g);
  if (/\blessive\b|\bdetergent\b|\badoucissant\b|\bdetachant\b|liquide vaisselle|capsules? lave vaisselle|tablettes? lave vaisselle|lingettes? desinfectantes?|papier toilette|essuie tout|sacs? poubelle|\bjavel\b|\bcouches\b|protections? urinaires?|serviettes? hygieniques?|croquettes?|patee pour chat/.test(text)) return 0;
- if (/tondeuse autoportee|tracteur de jardin|robot tondeuse|robot piscine|debroussailleuse|nettoyeur haute pression|cartouches? d encre|imprimante|routeur|repeteur wifi|distributeur croquettes|litiere|meuble sous lavabo|hotte|refrigerateur|lave linge|scie beton|aspirateur/.test(text)) return 10;
+ if (/tondeuse autoportee|tracteur de jardin|robot tondeuse|robot (?:de )?piscine|debroussailleuse|nettoyeur haute pression|cartouches? d encre|imprimante|routeur|repeteur wifi|distributeur croquettes|litiere|meuble sous lavabo|hotte|refrigerateur|lave linge|scie beton|aspirateur/.test(text)) return 10;
  if (/coffret|cadeau|peluche|bijou|collier|bracelet|parfum|bougie|puzzle|lego|playmobil|barbie|stitch/.test(text)) return 75;
  if (g.interests.some(i=>['Jouets','Loisirs créatifs','Lecture','Gaming','Expériences'].includes(i))) return 65;
  if (g.interests.some(i=>['Beauté','Mode','High-tech','Gourmandises','Cuisine','Bien-être','Sport'].includes(i))) return 50;

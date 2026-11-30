@@ -1,3 +1,4 @@
+import { reviewPolicy } from "../src/lib/gift-freshness";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -22,10 +23,14 @@ const rows = files(contentDir).flatMap((file) => {
   const { data } = matter(fs.readFileSync(file, "utf8"));
   if (!data.published || data.expired || !categories.has(String(data.category)) || !data.affiliateUrl) return [];
   const url = String(data.affiliateUrl);
+  let destination = url;
+  try { for (let i=0;i<3;i++) { const parsed = new URL(destination); const nested = ['ued','redir','url','lp'].map(k=>parsed.searchParams.get(k)).find(Boolean); if(!nested)break; destination=nested; } } catch { /* Use the original merchant if malformed. */ }
+  const merchant = String(data.merchant || (data.tags || [])[0] || 'Autre');
   return [{
     slug: String(data.slug || path.basename(file, ".mdx")),
     url,
-    merchant: String((data.tags || [])[0] || "Autre"),
+    merchant,
+    reviewHours: reviewPolicy(destination + " " + merchant).hours,
     amazonAsin: amazonAsin(url),
     price: typeof data.price === "string" ? data.price : undefined,
   }];

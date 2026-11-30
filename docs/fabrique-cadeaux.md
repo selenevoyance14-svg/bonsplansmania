@@ -6,7 +6,7 @@ Deux pages complémentaires : `/idees-cadeaux` (permanente) et `/idees-cadeaux-n
 
 Le catalogue est construit à partir des MDX publiés lors de la compilation du site. Les nouvelles publications alimentent donc les deux pages sans double saisie. Les images et les destinations commerciales existantes sont conservées. Les articles archivés, non indexables, concours, candidatures et offres à abonnement ne sont pas recommandés.
 
-La date d’un prix doit être identifiable dans une mention de relevé/vérification du corps de l’article. `updated` seul ne suffit pas. Les observations futures, sans date ou vieilles de plus de 14 jours sont exclues. Le navigateur applique aussi la date de fin et la fraîcheur à l’ouverture puis toutes les minutes : un ancien export statique ne réactive pas une offre vieillie.
+La date d’un prix doit être identifiable dans une mention de relevé/vérification du corps de l’article. `updated` seul ne suffit pas. Les observations futures, sans date ou trop anciennes selon le marchand (24 h à 7 jours, voir `gift-freshness.ts`) sont exclues. Le navigateur applique aussi la date de fin et la fraîcheur à l’ouverture puis toutes les minutes : un ancien export statique ne réactive pas une offre vieillie.
 
 Un prix est une observation datée, jamais une garantie de stock ou de livraison. Les prix conditionnels (« dès », remboursement, abonnement) ne sont pas utilisés pour faire passer un article sous un plafond. Une référence de comparaison n’est retenue que lorsqu’un montant et une nature de référence figurent dans les données et le texte source ; aucun historique externe n’est inventé.
 
@@ -43,3 +43,6 @@ Les métadonnées publiques des articles alimentent la détection des licences e
 Les contrôles datés de disponibilité sont reconnus séparément des observations de prix. Un contrôle de disponibilité plus récent ne remet pas en circulation un ancien montant : le prix demeure inconnu dans ce cas. Les articles collectifs et pages commerciales de collection ne sont pas assimilés à une référence produit individuelle.
 
 `npm run audit:gifts` génère `reports/gift-coverage/coverage.md` et `coverage.json`. Le prébuild les actualise automatiquement. Le rapport suit les univers cibles même quand ils ne contiennent aucun produit : « Manquant » pour zéro, « À enrichir » pour un ou deux, « Couvert » à partir de trois. Ces seuils décrivent notre catalogue récent ; ils ne sont ni une mesure de demande ni une vérification des stocks marchands. Les collections publiques restent toujours non vides.
+
+
+Le pilotage éditorial est accessible dans `/administration/cadeaux`. Voir [le fonctionnement et les limites](fabrique-cadeaux-pilotage.md) et [le rapport de tests](fabrique-cadeaux-pilotage-tests.md).

@@ -1,3 +1,4 @@
+import { dueMonitoringBatch } from "../../../src/lib/gift-monitoring";
 interface Env {
   ALERTS: KVNamespace;
   RESEND_API_KEY: string;
@@ -34,7 +35,7 @@ interface Article {
   date: string;
 }
 
-interface MonitoredLink { slug: string; url: string; merchant: string; amazonAsin?: string; price?: string }
+interface MonitoredLink { reviewHours?: number; slug: string; url: string; merchant: string; amazonAsin?: string; price?: string }
 interface LinkCheck { slug: string; ok: boolean; status: number; checkedAt: string; merchant: string; finalUrl?: string; error?: string }
 interface AmazonSnapshot { slug: string; asin: string; title?: string; price: number; displayPrice: string; previousPrice?: number; change?: number; changePercent?: number; inStock: boolean; availability?: string; checkedAt: string }
 
@@ -87,8 +88,8 @@ async function monitoringCatalog(env: Env): Promise<MonitoredLink[]> {
 
 async function scanMerchantLinks(env: Env): Promise<void> {
   const links = await monitoringCatalog(env);
-  const start = Number(await env.ALERTS.get("monitor:cursor") || "0") % Math.max(links.length, 1);
-  const batch = Array.from({ length: Math.min(30, links.length) }, (_, index) => links[(start + index) % links.length]);
+  const observations = await env.ALERTS.get<Record<string,number>>("monitor:review-schedule", "json") || {};
+  const batch = dueMonitoringBatch(links, observations, Date.now());
   const results: LinkCheck[] = [];
   for (const link of batch) {
     try {
@@ -100,7 +101,10 @@ async function scanMerchantLinks(env: Env): Promise<void> {
     }
   }
   await Promise.all(results.map((result) => env.ALERTS.put(`monitor:result:${result.slug}`, JSON.stringify(result), { expirationTtl: 60 * 60 * 24 * 30 })));
-  await env.ALERTS.put("monitor:cursor", String(start + batch.length));
+  const retained = new Set(links.map(link=>link.slug));
+  for (const slug of Object.keys(observations)) if(!retained.has(slug))delete observations[slug];
+  for (const result of results) observations[result.slug] = Date.parse(result.checkedAt);
+  await env.ALERTS.put("monitor:review-schedule", JSON.stringify(observations));
   await env.ALERTS.put("monitor:last-run", JSON.stringify({ checkedAt: new Date().toISOString(), checked: results.length, errors: results.filter((item) => !item.ok).length }));
 }
 
