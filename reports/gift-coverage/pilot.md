@@ -1,8 +1,8 @@
 # Pilotage des collections cadeaux
 
-Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de recherche, jamais des offres confirmées. Les budgets excluent les prix inconnus.
+Rapport éditorial au 2026-11-30T14:10:53.062Z. Les objectifs sont des pistes de recherche, jamais des offres confirmées. Les budgets excluent les prix inconnus.
 
-60 produits récents retenus ; 1916 fiches à revérifier.
+76 produits récents retenus ; 1915 fiches à revérifier.
 
 | Type | Collection | Produits | Objectif | À trouver | Suggestion à rechercher |
 |---|---|---:|---:|---:|---|
@@ -10,23 +10,18 @@ Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de
 | Articles groupés | Coffrets beauté coréenne | 0 | 5 | 5 | 5 coffrets beauté coréenne |
 | Articles groupés | Coffrets Rituals | 0 | 10 | 10 | 10 coffrets Rituals à offrir |
 | Articles groupés | Jouets VTech pour bébé | 0 | 7 | 7 | 7 jouets VTech pour bébé |
-| Catégories | Lecture | 0 | 10 | 10 | 10 idées cadeaux lecture à comparer |
 | Licences | Harry Potter : son univers en cadeau | 0 | 10 | 10 | 10 idées cadeaux : Harry Potter : son univers en cadeau |
-| Licences | La Reine des Neiges : son univers en cadeau | 0 | 10 | 10 | 10 idées cadeaux : La Reine des Neiges : son univers en cadeau |
 | Licences | Marvel : son univers en cadeau | 0 | 10 | 10 | 10 idées cadeaux : Marvel : son univers en cadeau |
 | Licences | Minecraft : son univers en cadeau | 0 | 10 | 10 | 10 idées cadeaux : Minecraft : son univers en cadeau |
 | Licences | Pat Patrouille : son univers en cadeau | 0 | 10 | 10 | 10 idées cadeaux : Pat Patrouille : son univers en cadeau |
-| Licences | Pokémon : son univers en cadeau | 0 | 10 | 10 | 10 idées cadeaux : Pokémon : son univers en cadeau |
 | Licences | Sonic : son univers en cadeau | 0 | 10 | 10 | 10 idées cadeaux : Sonic : son univers en cadeau |
 | Licences | Star Wars : son univers en cadeau | 0 | 10 | 10 | 10 idées cadeaux : Star Wars : son univers en cadeau |
-| Licences | Stitch : son univers en cadeau | 0 | 10 | 10 | 10 idées cadeaux : Stitch : son univers en cadeau |
 | Marques | Acer | 0 | 5 | 5 | 5 cadeaux Acer à rechercher |
 | Marques | Activa Store | 0 | 5 | 5 | 5 cadeaux Activa Store à rechercher |
 | Marques | Adopt | 0 | 5 | 5 | 5 cadeaux Adopt à rechercher |
 | Marques | AIOUHMYM | 0 | 5 | 5 | 5 cadeaux AIOUHMYM à rechercher |
 | Marques | Apple | 0 | 5 | 5 | 5 cadeaux Apple à rechercher |
 | Marques | Astoria | 0 | 5 | 5 | 5 cadeaux Astoria à rechercher |
-| Marques | Asus | 0 | 5 | 5 | 5 cadeaux Asus à rechercher |
 | Marques | Atari | 0 | 5 | 5 | 5 cadeaux Atari à rechercher |
 | Marques | Atida | 0 | 5 | 5 | 5 cadeaux Atida à rechercher |
 | Marques | Babybio | 0 | 5 | 5 | 5 cadeaux Babybio à rechercher |
@@ -38,7 +33,6 @@ Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de
 | Marques | Bitzee | 0 | 5 | 5 | 5 cadeaux Bitzee à rechercher |
 | Marques | Blachère Illumination | 0 | 5 | 5 | 5 cadeaux Blachère Illumination à rechercher |
 | Marques | Blissim | 0 | 5 | 5 | 5 cadeaux Blissim à rechercher |
-| Marques | Bosch | 0 | 5 | 5 | 5 cadeaux Bosch à rechercher |
 | Marques | Bose | 0 | 5 | 5 | 5 cadeaux Bose à rechercher |
 | Marques | BOSS | 0 | 5 | 5 | 5 cadeaux BOSS à rechercher |
 | Marques | Calor | 0 | 5 | 5 | 5 cadeaux Calor à rechercher |
@@ -115,7 +109,6 @@ Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de
 | Marques | Medicube | 0 | 5 | 5 | 5 cadeaux Medicube à rechercher |
 | Marques | Meisani | 0 | 5 | 5 | 5 cadeaux Meisani à rechercher |
 | Marques | METAL BOXE | 0 | 5 | 5 | 5 cadeaux METAL BOXE à rechercher |
-| Marques | Micromania | 0 | 5 | 5 | 5 cadeaux Micromania à rechercher |
 | Marques | MiiN Cosmetics | 0 | 5 | 5 | 5 cadeaux MiiN Cosmetics à rechercher |
 | Marques | Mizon | 0 | 5 | 5 | 5 cadeaux Mizon à rechercher |
 | Marques | Moroccanoil | 0 | 5 | 5 | 5 cadeaux Moroccanoil à rechercher |
@@ -265,6 +258,8 @@ Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de
 | Marques & budgets | Dr Pierre Ricaud · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Dr Pierre Ricaud à moins de 50 € |
 | Marques & budgets | Dr. Althea · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Dr. Althea à moins de 20 € |
 | Marques & budgets | Dr. Althea · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Dr. Althea à moins de 50 € |
+| Marques & budgets | Dreamland · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Dreamland à moins de 20 € |
+| Marques & budgets | Dreamland · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Dreamland à moins de 50 € |
 | Marques & budgets | DRESHOW · moins de 20 € | 0 | 5 | 5 | 5 cadeaux DRESHOW à moins de 20 € |
 | Marques & budgets | DRESHOW · moins de 50 € | 0 | 5 | 5 | 5 cadeaux DRESHOW à moins de 50 € |
 | Marques & budgets | Eastpak · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Eastpak à moins de 20 € |
@@ -285,6 +280,8 @@ Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de
 | Marques & budgets | Felly · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Felly à moins de 50 € |
 | Marques & budgets | Fisher-Price · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Fisher-Price à moins de 20 € |
 | Marques & budgets | Fisher-Price · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Fisher-Price à moins de 50 € |
+| Marques & budgets | Funko · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Funko à moins de 20 € |
+| Marques & budgets | Funko · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Funko à moins de 50 € |
 | Marques & budgets | Garmin · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Garmin à moins de 20 € |
 | Marques & budgets | Garmin · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Garmin à moins de 50 € |
 | Marques & budgets | Garnier · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Garnier à moins de 20 € |
@@ -380,8 +377,6 @@ Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de
 | Marques & budgets | Meisani · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Meisani à moins de 50 € |
 | Marques & budgets | METAL BOXE · moins de 20 € | 0 | 5 | 5 | 5 cadeaux METAL BOXE à moins de 20 € |
 | Marques & budgets | METAL BOXE · moins de 50 € | 0 | 5 | 5 | 5 cadeaux METAL BOXE à moins de 50 € |
-| Marques & budgets | Micromania · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Micromania à moins de 20 € |
-| Marques & budgets | Micromania · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Micromania à moins de 50 € |
 | Marques & budgets | MiiN Cosmetics · moins de 20 € | 0 | 5 | 5 | 5 cadeaux MiiN Cosmetics à moins de 20 € |
 | Marques & budgets | MiiN Cosmetics · moins de 50 € | 0 | 5 | 5 | 5 cadeaux MiiN Cosmetics à moins de 50 € |
 | Marques & budgets | Mizon · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Mizon à moins de 20 € |
@@ -448,6 +443,8 @@ Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de
 | Marques & budgets | ProCase · moins de 50 € | 0 | 5 | 5 | 5 cadeaux ProCase à moins de 50 € |
 | Marques & budgets | Prozis · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Prozis à moins de 20 € |
 | Marques & budgets | Prozis · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Prozis à moins de 50 € |
+| Marques & budgets | RIG · moins de 20 € | 0 | 5 | 5 | 5 cadeaux RIG à moins de 20 € |
+| Marques & budgets | RIG · moins de 50 € | 0 | 5 | 5 | 5 cadeaux RIG à moins de 50 € |
 | Marques & budgets | Rituals · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Rituals à moins de 20 € |
 | Marques & budgets | Rituals · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Rituals à moins de 50 € |
 | Marques & budgets | Rougier & Plé · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Rougier & Plé à moins de 20 € |
@@ -465,6 +462,8 @@ Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de
 | Marques & budgets | Sensilab · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Sensilab à moins de 50 € |
 | Marques & budgets | Shark · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Shark à moins de 20 € |
 | Marques & budgets | Shark · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Shark à moins de 50 € |
+| Marques & budgets | Siméo · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Siméo à moins de 20 € |
+| Marques & budgets | Siméo · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Siméo à moins de 50 € |
 | Marques & budgets | Skechers · moins de 20 € | 0 | 5 | 5 | 5 cadeaux Skechers à moins de 20 € |
 | Marques & budgets | Skechers · moins de 50 € | 0 | 5 | 5 | 5 cadeaux Skechers à moins de 50 € |
 | Marques & budgets | SO’BiO étic · moins de 20 € | 0 | 5 | 5 | 5 cadeaux SO’BiO étic à moins de 20 € |
@@ -538,29 +537,34 @@ Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de
 | Passions | Coffrets gourmands à partager | 0 | 5 | 5 | 5 idées cadeaux : Coffrets gourmands à partager |
 | Passions | Des fleurs qui restent | 0 | 5 | 5 | 5 idées cadeaux : Des fleurs qui restent |
 | Passions | Jouets Montessori : découverte et manipulation | 0 | 5 | 5 | 5 idées cadeaux : Jouets Montessori : découverte et manipulation |
-| Passions | Pour les amoureux du café | 0 | 5 | 5 | 5 idées cadeaux : Pour les amoureux du café |
 | Budgets | Moins de 5 € | 1 | 10 | 9 | 10 idées cadeaux à moins de 5 € |
-| Catégories | Gaming | 1 | 10 | 9 | 10 idées cadeaux gaming à comparer |
-| Licences | Bluey : son univers en cadeau | 1 | 10 | 9 | 10 idées cadeaux : Bluey : son univers en cadeau |
-| Licences | Disney : son univers en cadeau | 1 | 10 | 9 | 10 idées cadeaux : Disney : son univers en cadeau |
+| Catégories | Lecture | 1 | 10 | 9 | 10 idées cadeaux lecture à comparer |
+| Licences | Pokémon : son univers en cadeau | 1 | 10 | 9 | 10 idées cadeaux : Pokémon : son univers en cadeau |
 | Licences | Spiderman : son univers en cadeau | 1 | 10 | 9 | 10 idées cadeaux : Spiderman : son univers en cadeau |
 | Catégories | Expériences | 2 | 10 | 8 | 10 idées cadeaux expériences à comparer |
+| Catégories | Gaming | 2 | 10 | 8 | 10 idées cadeaux gaming à comparer |
 | Licences | Barbie : son univers en cadeau | 2 | 10 | 8 | 10 idées cadeaux : Barbie : son univers en cadeau |
+| Licences | La Reine des Neiges : son univers en cadeau | 2 | 10 | 8 | 10 idées cadeaux : La Reine des Neiges : son univers en cadeau |
+| Licences | Stitch : son univers en cadeau | 2 | 10 | 8 | 10 idées cadeaux : Stitch : son univers en cadeau |
+| Marques | Asus | 1 | 5 | 4 | 5 cadeaux Asus à rechercher |
 | Marques | Baïja × Nailmatic | 1 | 5 | 4 | 5 cadeaux Baïja × Nailmatic à rechercher |
 | Marques | Barbie | 1 | 5 | 4 | 5 cadeaux Barbie à rechercher |
 | Marques | Béaba | 1 | 5 | 4 | 5 cadeaux Béaba à rechercher |
+| Marques | Bosch | 1 | 5 | 4 | 5 cadeaux Bosch à rechercher |
 | Marques | Braun | 1 | 5 | 4 | 5 cadeaux Braun à rechercher |
 | Marques | Clarins | 1 | 5 | 4 | 5 cadeaux Clarins à rechercher |
 | Marques | Converse | 1 | 5 | 4 | 5 cadeaux Converse à rechercher |
 | Marques | Dr Pierre Ricaud | 1 | 5 | 4 | 5 cadeaux Dr Pierre Ricaud à rechercher |
+| Marques | Dreamland | 1 | 5 | 4 | 5 cadeaux Dreamland à rechercher |
 | Marques | Françoise Saget | 1 | 5 | 4 | 5 cadeaux Françoise Saget à rechercher |
+| Marques | Funko | 1 | 5 | 4 | 5 cadeaux Funko à rechercher |
 | Marques | Graines de Pèlerins | 1 | 5 | 4 | 5 cadeaux Graines de Pèlerins à rechercher |
 | Marques | Greenweez | 1 | 5 | 4 | 5 cadeaux Greenweez à rechercher |
 | Marques | Hasbro | 1 | 5 | 4 | 5 cadeaux Hasbro à rechercher |
 | Marques | Jazwares | 1 | 5 | 4 | 5 cadeaux Jazwares à rechercher |
 | Marques | L’Occitane | 1 | 5 | 4 | 5 cadeaux L’Occitane à rechercher |
-| Marques | Lexibook | 1 | 5 | 4 | 5 cadeaux Lexibook à rechercher |
 | Marques | Made in Sport | 1 | 5 | 4 | 5 cadeaux Made in Sport à rechercher |
+| Marques | Micromania | 1 | 5 | 4 | 5 cadeaux Micromania à rechercher |
 | Marques | Motorola | 1 | 5 | 4 | 5 cadeaux Motorola à rechercher |
 | Marques | Moulinex | 1 | 5 | 4 | 5 cadeaux Moulinex à rechercher |
 | Marques | My Beauty Factory | 1 | 5 | 4 | 5 cadeaux My Beauty Factory à rechercher |
@@ -569,9 +573,11 @@ Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de
 | Marques | PM Studios | 1 | 5 | 4 | 5 cadeaux PM Studios à rechercher |
 | Marques | Pranarom | 1 | 5 | 4 | 5 cadeaux Pranarom à rechercher |
 | Marques | Reebok | 1 | 5 | 4 | 5 cadeaux Reebok à rechercher |
+| Marques | RIG | 1 | 5 | 4 | 5 cadeaux RIG à rechercher |
 | Marques | Rituals | 1 | 5 | 4 | 5 cadeaux Rituals à rechercher |
 | Marques | Saint Algue | 1 | 5 | 4 | 5 cadeaux Saint Algue à rechercher |
 | Marques | Schleich | 1 | 5 | 4 | 5 cadeaux Schleich à rechercher |
+| Marques | Siméo | 1 | 5 | 4 | 5 cadeaux Siméo à rechercher |
 | Marques | TIAKI | 1 | 5 | 4 | 5 cadeaux TIAKI à rechercher |
 | Marques | Triangle | 1 | 5 | 4 | 5 cadeaux Triangle à rechercher |
 | Marques | Voyages Auchan | 1 | 5 | 4 | 5 cadeaux Voyages Auchan à rechercher |
@@ -597,6 +603,8 @@ Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de
 | Marques & budgets | L’Occitane · moins de 20 € | 1 | 5 | 4 | 5 cadeaux L’Occitane à moins de 20 € |
 | Marques & budgets | L’Occitane · moins de 50 € | 1 | 5 | 4 | 5 cadeaux L’Occitane à moins de 50 € |
 | Marques & budgets | Lexibook · moins de 50 € | 1 | 5 | 4 | 5 cadeaux Lexibook à moins de 50 € |
+| Marques & budgets | Micromania · moins de 20 € | 1 | 5 | 4 | 5 cadeaux Micromania à moins de 20 € |
+| Marques & budgets | Micromania · moins de 50 € | 1 | 5 | 4 | 5 cadeaux Micromania à moins de 50 € |
 | Marques & budgets | My Beauty Factory · moins de 50 € | 1 | 5 | 4 | 5 cadeaux My Beauty Factory à moins de 50 € |
 | Marques & budgets | Philips · moins de 50 € | 1 | 5 | 4 | 5 cadeaux Philips à moins de 50 € |
 | Marques & budgets | PM Studios · moins de 20 € | 1 | 5 | 4 | 5 cadeaux PM Studios à moins de 20 € |
@@ -613,12 +621,12 @@ Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de
 | Marques & budgets | Winsor & Newton · moins de 20 € | 1 | 5 | 4 | 5 cadeaux Winsor & Newton à moins de 20 € |
 | Marques & budgets | Winsor & Newton · moins de 50 € | 1 | 5 | 4 | 5 cadeaux Winsor & Newton à moins de 50 € |
 | Passions | Box beauté et éditions limitées | 1 | 5 | 4 | 5 idées cadeaux : Box beauté et éditions limitées |
-| Budgets | Moins de 10 € | 3 | 10 | 7 | 10 idées cadeaux à moins de 10 € |
-| Catégories | Gourmandises | 3 | 10 | 7 | 10 idées cadeaux gourmandises à comparer |
+| Passions | Pour les amoureux du café | 1 | 5 | 4 | 5 idées cadeaux : Pour les amoureux du café |
 | Catégories | Loisirs créatifs | 3 | 10 | 7 | 10 idées cadeaux loisirs créatifs à comparer |
-| Catégories | Bien-être | 4 | 10 | 6 | 10 idées cadeaux bien-être à comparer |
-| Catégories | Cuisine | 4 | 10 | 6 | 10 idées cadeaux cuisine à comparer |
-| Catégories | Sport | 4 | 10 | 6 | 10 idées cadeaux sport à comparer |
+| Licences | Bluey : son univers en cadeau | 3 | 10 | 7 | 10 idées cadeaux : Bluey : son univers en cadeau |
+| Budgets | Moins de 10 € | 4 | 10 | 6 | 10 idées cadeaux à moins de 10 € |
+| Catégories | Gourmandises | 4 | 10 | 6 | 10 idées cadeaux gourmandises à comparer |
+| Licences | Disney : son univers en cadeau | 4 | 10 | 6 | 10 idées cadeaux : Disney : son univers en cadeau |
 | Marques | Beauty Success | 2 | 5 | 3 | 5 cadeaux Beauty Success à rechercher |
 | Marques | Bébé Confort | 2 | 5 | 3 | 5 cadeaux Bébé Confort à rechercher |
 | Marques | Nomad Tales | 2 | 5 | 3 | 5 cadeaux Nomad Tales à rechercher |
@@ -629,16 +637,12 @@ Rapport éditorial au 2026-11-30T10:08:56.209Z. Les objectifs sont des pistes de
 | Passions | Créer, dessiner et imaginer | 2 | 5 | 3 | 5 idées cadeaux : Créer, dessiner et imaginer |
 | Âges | 3 ans | 3 | 7 | 4 | 7 cadeaux pour un enfant de 3 ans |
 | Catégories | Animaux | 5 | 10 | 5 | 10 idées cadeaux animaux à comparer |
-| Catégories | High-tech | 5 | 10 | 5 | 10 idées cadeaux high-tech à comparer |
-| Âges | 10 ans | 4 | 7 | 3 | 7 cadeaux pour un enfant de 10 ans |
-| Âges | 6 ans | 4 | 7 | 3 | 7 cadeaux pour un enfant de 6 ans |
+| Catégories | Bien-être | 5 | 10 | 5 | 10 idées cadeaux bien-être à comparer |
+| Catégories | Cuisine | 6 | 10 | 4 | 10 idées cadeaux cuisine à comparer |
 | Catégories | Jardin | 6 | 10 | 4 | 10 idées cadeaux jardin à comparer |
+| Catégories | Sport | 6 | 10 | 4 | 10 idées cadeaux sport à comparer |
 | Marques | Scribble Snacks | 3 | 5 | 2 | 5 cadeaux Scribble Snacks à rechercher |
 | Passions | Parfums : une attention qui lui ressemble | 3 | 5 | 2 | 5 idées cadeaux : Parfums : une attention qui lui ressemble |
 | Passions | Petits cadeaux qui sortent de l’ordinaire | 3 | 5 | 2 | 5 idées cadeaux : Petits cadeaux qui sortent de l’ordinaire |
-| Catégories | Jouets | 8 | 10 | 2 | 10 idées cadeaux jouets à comparer |
-| Catégories | Mode | 8 | 10 | 2 | 10 idées cadeaux mode à comparer |
-| Marques | Adidas | 4 | 5 | 1 | 5 cadeaux Adidas à rechercher |
 | Marques | Baïja | 4 | 5 | 1 | 5 cadeaux Baïja à rechercher |
 | Marques & budgets | Baïja · moins de 50 € | 4 | 5 | 1 | 5 cadeaux Baïja à moins de 50 € |
-| Catégories | Maison | 9 | 10 | 1 | 10 idées cadeaux maison à comparer |
