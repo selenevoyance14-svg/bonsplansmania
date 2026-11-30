@@ -4,7 +4,6 @@ Actualisé le 30/11/2026. Comptage des produits récents, actifs et adaptés aux
 
 | Priorité | Univers ou marque | Type | Produits retenus |
 |---|---|---|---|
-| Manquant | Animaux | Univers | 0 |
 | Manquant | Beauté coréenne : les rituels à découvrir | Passions | 0 |
 | Manquant | Caudalie | Marques | 0 |
 | Manquant | Coffrets gourmands à partager | Passions | 0 |
@@ -25,7 +24,6 @@ Actualisé le 30/11/2026. Comptage des produits récents, actifs et adaptés aux
 | Manquant | Pokémon : son univers en cadeau | Licences | 0 |
 | Manquant | Pour les amoureux du café | Passions | 0 |
 | Manquant | Sonic : son univers en cadeau | Licences | 0 |
-| Manquant | Spiderman : son univers en cadeau | Licences | 0 |
 | Manquant | Star Wars : son univers en cadeau | Licences | 0 |
 | Manquant | Stitch : son univers en cadeau | Licences | 0 |
 | Manquant | VTech | Marques | 0 |
@@ -36,20 +34,22 @@ Actualisé le 30/11/2026. Comptage des produits récents, actifs et adaptés aux
 | À enrichir | Gaming | Univers | 1 |
 | À enrichir | Nuxe | Marques | 1 |
 | À enrichir | Rituals | Marques | 1 |
+| À enrichir | Spiderman : son univers en cadeau | Licences | 1 |
 | À enrichir | Barbie : son univers en cadeau | Licences | 2 |
 | À enrichir | Créer, dessiner et imaginer | Passions | 2 |
 | À enrichir | Expériences | Univers | 2 |
-| À enrichir | Jardin | Univers | 2 |
-| À enrichir | Loisirs créatifs | Univers | 2 |
 | Couvert | Gourmandises | Univers | 3 |
+| Couvert | Loisirs créatifs | Univers | 3 |
 | Couvert | Parfums : une attention qui lui ressemble | Passions | 3 |
 | Couvert | Petits cadeaux qui sortent de l’ordinaire | Passions | 3 |
 | Couvert | Bien-être | Univers | 4 |
 | Couvert | Cuisine | Univers | 4 |
 | Couvert | Sport | Univers | 4 |
+| Couvert | Animaux | Univers | 5 |
 | Couvert | High-tech | Univers | 5 |
-| Couvert | Jouets | Univers | 6 |
-| Couvert | Mode | Univers | 7 |
+| Couvert | Jardin | Univers | 6 |
+| Couvert | Jouets | Univers | 8 |
+| Couvert | Mode | Univers | 8 |
 | Couvert | Maison | Univers | 9 |
-| Couvert | Bébé | Univers | 12 |
+| Couvert | Bébé | Univers | 14 |
 | Couvert | Beauté | Univers | 22 |

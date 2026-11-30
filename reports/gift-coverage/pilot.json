@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-30T08:27:04.258Z",
-  "live": 51,
-  "reviewTotal": 1967,
+  "generatedAt": "2026-11-30T08:56:47.778Z",
+  "live": 60,
+  "reviewTotal": 1976,
   "reviewDueTotal": 1916,
   "rows": [
     {
@@ -46,17 +46,6 @@
       "missing": 7,
       "suggestion": "7 jouets VTech pour bébé",
       "query": "VTech bébé",
-      "examples": []
-    },
-    {
-      "id": "world-Animaux",
-      "kind": "Catégories",
-      "name": "Animaux",
-      "count": 0,
-      "target": 10,
-      "missing": 10,
-      "suggestion": "10 idées cadeaux animaux à comparer",
-      "query": "Animaux",
       "examples": []
     },
     {
@@ -145,17 +134,6 @@
       "missing": 10,
       "suggestion": "10 idées cadeaux : Sonic : son univers en cadeau",
       "query": "Sonic",
-      "examples": []
-    },
-    {
-      "id": "licence-Spiderman",
-      "kind": "Licences",
-      "name": "Spiderman : son univers en cadeau",
-      "count": 0,
-      "target": 10,
-      "missing": 10,
-      "suggestion": "10 idées cadeaux : Spiderman : son univers en cadeau",
-      "query": "Spiderman",
       "examples": []
     },
     {
@@ -2169,6 +2147,28 @@
       "missing": 5,
       "suggestion": "5 cadeaux Beauty Success à moins de 50 €",
       "query": "Beauty Success moins de 50 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Bébé Confort-20",
+      "kind": "Marques & budgets",
+      "name": "Bébé Confort · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Bébé Confort à moins de 20 €",
+      "query": "Bébé Confort moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Bébé Confort-50",
+      "kind": "Marques & budgets",
+      "name": "Bébé Confort · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Bébé Confort à moins de 50 €",
+      "query": "Bébé Confort moins de 50 €",
       "examples": []
     },
     {
@@ -4438,6 +4438,28 @@
       "examples": []
     },
     {
+      "id": "brand-budget-Nomad Tales-20",
+      "kind": "Marques & budgets",
+      "name": "Nomad Tales · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Nomad Tales à moins de 20 €",
+      "query": "Nomad Tales moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Nomad Tales-50",
+      "kind": "Marques & budgets",
+      "name": "Nomad Tales · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Nomad Tales à moins de 50 €",
+      "query": "Nomad Tales moins de 50 €",
+      "examples": []
+    },
+    {
       "id": "brand-budget-numbuzin-20",
       "kind": "Marques & budgets",
       "name": "numbuzin · moins de 20 €",
@@ -5208,6 +5230,28 @@
       "examples": []
     },
     {
+      "id": "brand-budget-TIAKI-20",
+      "kind": "Marques & budgets",
+      "name": "TIAKI · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux TIAKI à moins de 20 €",
+      "query": "TIAKI moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-TIAKI-50",
+      "kind": "Marques & budgets",
+      "name": "TIAKI · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux TIAKI à moins de 50 €",
+      "query": "TIAKI moins de 50 €",
+      "examples": []
+    },
+    {
       "id": "brand-budget-Tommy Hilfiger-20",
       "kind": "Marques & budgets",
       "name": "Tommy Hilfiger · moins de 20 €",
@@ -5626,6 +5670,28 @@
       "examples": []
     },
     {
+      "id": "brand-budget-Zooplus-20",
+      "kind": "Marques & budgets",
+      "name": "Zooplus · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Zooplus à moins de 20 €",
+      "query": "Zooplus moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Zooplus-50",
+      "kind": "Marques & budgets",
+      "name": "Zooplus · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Zooplus à moins de 50 €",
+      "query": "Zooplus moins de 50 €",
+      "examples": []
+    },
+    {
       "id": "brand-budget-Zpeiran-20",
       "kind": "Marques & budgets",
       "name": "Zpeiran · moins de 20 €",
@@ -5866,22 +5932,18 @@
       ]
     },
     {
-      "id": "budget-10",
-      "kind": "Budgets",
-      "name": "Moins de 10 €",
-      "count": 2,
+      "id": "licence-Spiderman",
+      "kind": "Licences",
+      "name": "Spiderman : son univers en cadeau",
+      "count": 1,
       "target": 10,
-      "missing": 8,
-      "suggestion": "10 idées cadeaux à moins de 10 €",
-      "query": "moins de 10 €",
+      "missing": 9,
+      "suggestion": "10 idées cadeaux : Spiderman : son univers en cadeau",
+      "query": "Spiderman",
       "examples": [
         {
-          "title": "Converse Chuck Taylor Lift Hi à 9,99 € : les pointures 46, 46,5 et 48 chez Sport-Outlet",
-          "href": "/article/converse-chuck-taylor-lift-hi-560845c-sport-outlet-2026"
-        },
-        {
-          "title": "Françoise Saget : les 2 serviettes L’Arbre enchanteur à 3 € au lieu de 10 €",
-          "href": "/article/bon-plan-francoise-saget-serviettes-arbre-enchanteur-2026"
+          "title": "Rehausseur Bébé Confort Gaia i-Fix Spider-Man à 31,43 € chez E.Leclerc",
+          "href": "/article/leclerc-bebe-confort-gaia-ifix-spiderman-rehausseur-2026"
         }
       ]
     },
@@ -5902,46 +5964,6 @@
         {
           "title": "Auchan Voyages : Costa Brava dès 38 € et séjours tout compris dès 375 €",
           "href": "/article/auchan-voyages-bons-plans-semaine-crete-tunisie-costa-brava-177-euros-2026"
-        }
-      ]
-    },
-    {
-      "id": "world-Jardin",
-      "kind": "Catégories",
-      "name": "Jardin",
-      "count": 2,
-      "target": 10,
-      "missing": 8,
-      "suggestion": "10 idées cadeaux jardin à comparer",
-      "query": "Jardin",
-      "examples": [
-        {
-          "title": "Baïja : le coffret Be My Crush Jardin Pallanca à 34,90 €",
-          "href": "/article/baija-coffret-be-my-crush-jardin-pallanca-2026"
-        },
-        {
-          "title": "Baïja : My Body Moment Jardin Pallanca à 32,70 €",
-          "href": "/article/baija-my-body-moment-jardin-pallanca-2026"
-        }
-      ]
-    },
-    {
-      "id": "world-Loisirs créatifs",
-      "kind": "Catégories",
-      "name": "Loisirs créatifs",
-      "count": 2,
-      "target": 10,
-      "missing": 8,
-      "suggestion": "10 idées cadeaux loisirs créatifs à comparer",
-      "query": "Loisirs créatifs",
-      "examples": [
-        {
-          "title": "Play-Doh Disney Junior : le mégapack Mickey, Minnie et Donald à 12,56 €",
-          "href": "/article/bon-plan-cdiscount-playdoh-disney-megapack-mickey-minnie-donald-2026"
-        },
-        {
-          "title": "Winsor & Newton : les 24 crayons aquarellables Studio à 17,05 € chez Rougier & Plé",
-          "href": "/article/bon-plan-rougier-ple-winsor-newton-crayons-aquarellables24-2026"
         }
       ]
     },
@@ -6362,6 +6384,38 @@
         {
           "title": "Saint Algue Demeliss XCURLER : le lisseur boucleur à 22,65 € chez Cdiscount",
           "href": "/article/bon-plan-cdiscount-saint-algue-demeliss-xcurler-2026"
+        }
+      ]
+    },
+    {
+      "id": "brand-Schleich",
+      "kind": "Marques",
+      "name": "Schleich",
+      "count": 1,
+      "target": 5,
+      "missing": 4,
+      "suggestion": "5 cadeaux Schleich à rechercher",
+      "query": "Schleich",
+      "examples": [
+        {
+          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
+          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+        }
+      ]
+    },
+    {
+      "id": "brand-TIAKI",
+      "kind": "Marques",
+      "name": "TIAKI",
+      "count": 1,
+      "target": 5,
+      "missing": 4,
+      "suggestion": "5 cadeaux TIAKI à rechercher",
+      "query": "TIAKI",
+      "examples": [
+        {
+          "title": "TIAKI Puzzle Advanced à 6,59 € chez Zooplus avec la remise de 40 %",
+          "href": "/article/zooplus-tiaki-puzzle-advanced-chien-chat-2026"
         }
       ]
     },
@@ -6862,6 +6916,38 @@
       ]
     },
     {
+      "id": "brand-budget-Schleich-20",
+      "kind": "Marques & budgets",
+      "name": "Schleich · moins de 20 €",
+      "count": 1,
+      "target": 5,
+      "missing": 4,
+      "suggestion": "5 cadeaux Schleich à moins de 20 €",
+      "query": "Schleich moins de 20 €",
+      "examples": [
+        {
+          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
+          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+        }
+      ]
+    },
+    {
+      "id": "brand-budget-Schleich-50",
+      "kind": "Marques & budgets",
+      "name": "Schleich · moins de 50 €",
+      "count": 1,
+      "target": 5,
+      "missing": 4,
+      "suggestion": "5 cadeaux Schleich à moins de 50 €",
+      "query": "Schleich moins de 50 €",
+      "examples": [
+        {
+          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
+          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+        }
+      ]
+    },
+    {
       "id": "brand-budget-Scribble Snacks-20",
       "kind": "Marques & budgets",
       "name": "Scribble Snacks · moins de 20 €",
@@ -6974,6 +7060,30 @@
       ]
     },
     {
+      "id": "budget-10",
+      "kind": "Budgets",
+      "name": "Moins de 10 €",
+      "count": 3,
+      "target": 10,
+      "missing": 7,
+      "suggestion": "10 idées cadeaux à moins de 10 €",
+      "query": "moins de 10 €",
+      "examples": [
+        {
+          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
+          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+        },
+        {
+          "title": "Converse Chuck Taylor Lift Hi à 9,99 € : les pointures 46, 46,5 et 48 chez Sport-Outlet",
+          "href": "/article/converse-chuck-taylor-lift-hi-560845c-sport-outlet-2026"
+        },
+        {
+          "title": "Françoise Saget : les 2 serviettes L’Arbre enchanteur à 3 € au lieu de 10 €",
+          "href": "/article/bon-plan-francoise-saget-serviettes-arbre-enchanteur-2026"
+        }
+      ]
+    },
+    {
       "id": "world-Gourmandises",
       "kind": "Catégories",
       "name": "Gourmandises",
@@ -6994,6 +7104,30 @@
         {
           "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
           "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
+        }
+      ]
+    },
+    {
+      "id": "world-Loisirs créatifs",
+      "kind": "Catégories",
+      "name": "Loisirs créatifs",
+      "count": 3,
+      "target": 10,
+      "missing": 7,
+      "suggestion": "10 idées cadeaux loisirs créatifs à comparer",
+      "query": "Loisirs créatifs",
+      "examples": [
+        {
+          "title": "TIAKI Puzzle Advanced à 6,59 € chez Zooplus avec la remise de 40 %",
+          "href": "/article/zooplus-tiaki-puzzle-advanced-chien-chat-2026"
+        },
+        {
+          "title": "Play-Doh Disney Junior : le mégapack Mickey, Minnie et Donald à 12,56 €",
+          "href": "/article/bon-plan-cdiscount-playdoh-disney-megapack-mickey-minnie-donald-2026"
+        },
+        {
+          "title": "Winsor & Newton : les 24 crayons aquarellables Studio à 17,05 € chez Rougier & Plé",
+          "href": "/article/bon-plan-rougier-ple-winsor-newton-crayons-aquarellables24-2026"
         }
       ]
     },
@@ -7090,6 +7224,46 @@
       ]
     },
     {
+      "id": "brand-Bébé Confort",
+      "kind": "Marques",
+      "name": "Bébé Confort",
+      "count": 2,
+      "target": 5,
+      "missing": 3,
+      "suggestion": "5 cadeaux Bébé Confort à rechercher",
+      "query": "Bébé Confort",
+      "examples": [
+        {
+          "title": "Rehausseur Bébé Confort Gaia i-Fix Spider-Man à 31,43 € chez E.Leclerc",
+          "href": "/article/leclerc-bebe-confort-gaia-ifix-spiderman-rehausseur-2026"
+        },
+        {
+          "title": "Chaise haute Bébé Confort Mallow à 55,23 € chez E.Leclerc : −30 % sur le prix conseillé",
+          "href": "/article/leclerc-bebe-confort-mallow-chaise-haute-mineral-green-2026"
+        }
+      ]
+    },
+    {
+      "id": "brand-Nomad Tales",
+      "kind": "Marques",
+      "name": "Nomad Tales",
+      "count": 2,
+      "target": 5,
+      "missing": 3,
+      "suggestion": "5 cadeaux Nomad Tales à rechercher",
+      "query": "Nomad Tales",
+      "examples": [
+        {
+          "title": "Panier Nomad Tales Forest Night à 56,99 € : le couchage d’extérieur en taille L chez Zooplus",
+          "href": "/article/zooplus-nomad-tales-forest-night-panier-chien-l-2026"
+        },
+        {
+          "title": "Niche Nomad Tales Outdoor Retreat à 21,29 € chez Zooplus avec la remise de 40 %",
+          "href": "/article/zooplus-nomad-tales-outdoor-retreat-niche-chien-2026"
+        }
+      ]
+    },
+    {
       "id": "brand-Philips",
       "kind": "Marques",
       "name": "Philips",
@@ -7150,6 +7324,26 @@
       ]
     },
     {
+      "id": "brand-Zooplus",
+      "kind": "Marques",
+      "name": "Zooplus",
+      "count": 2,
+      "target": 5,
+      "missing": 3,
+      "suggestion": "5 cadeaux Zooplus à rechercher",
+      "query": "Zooplus",
+      "examples": [
+        {
+          "title": "Maisonnette Madeira pour chat à 61,79 € chez Zooplus avec la remise de 40 %",
+          "href": "/article/zooplus-maisonnette-madeira-chat-remise-2026"
+        },
+        {
+          "title": "Arbre à chat Natural Home II à 55,29 € chez Zooplus avec la remise de 30 %",
+          "href": "/article/zooplus-natural-home-ii-arbre-chat-beige-2026"
+        }
+      ]
+    },
+    {
       "id": "creative",
       "kind": "Passions",
       "name": "Créer, dessiner et imaginer",
@@ -7166,30 +7360,6 @@
         {
           "title": "Winsor & Newton : les 24 crayons aquarellables Studio à 17,05 € chez Rougier & Plé",
           "href": "/article/bon-plan-rougier-ple-winsor-newton-crayons-aquarellables24-2026"
-        }
-      ]
-    },
-    {
-      "id": "age-10",
-      "kind": "Âges",
-      "name": "10 ans",
-      "count": 3,
-      "target": 7,
-      "missing": 4,
-      "suggestion": "7 cadeaux pour un enfant de 10 ans",
-      "query": "cadeau enfant 10 ans",
-      "examples": [
-        {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
-        },
-        {
-          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
-          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
-        },
-        {
-          "title": "Scribble Snacks : la peluche pain d’épices glacé à 12,95 €",
-          "href": "/article/scribble-snacks-peluche-pain-epices-glace-2026"
         }
       ]
     },
@@ -7218,26 +7388,26 @@
       ]
     },
     {
-      "id": "age-6",
-      "kind": "Âges",
-      "name": "6 ans",
-      "count": 3,
-      "target": 7,
-      "missing": 4,
-      "suggestion": "7 cadeaux pour un enfant de 6 ans",
-      "query": "cadeau enfant 6 ans",
+      "id": "world-Animaux",
+      "kind": "Catégories",
+      "name": "Animaux",
+      "count": 5,
+      "target": 10,
+      "missing": 5,
+      "suggestion": "10 idées cadeaux animaux à comparer",
+      "query": "Animaux",
       "examples": [
         {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
+          "title": "TIAKI Puzzle Advanced à 6,59 € chez Zooplus avec la remise de 40 %",
+          "href": "/article/zooplus-tiaki-puzzle-advanced-chien-chat-2026"
         },
         {
-          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
-          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
+          "title": "Maisonnette Madeira pour chat à 61,79 € chez Zooplus avec la remise de 40 %",
+          "href": "/article/zooplus-maisonnette-madeira-chat-remise-2026"
         },
         {
-          "title": "Scribble Snacks : la peluche pain d’épices glacé à 12,95 €",
-          "href": "/article/scribble-snacks-peluche-pain-epices-glace-2026"
+          "title": "Arbre à chat Natural Home II à 55,29 € chez Zooplus avec la remise de 30 %",
+          "href": "/article/zooplus-natural-home-ii-arbre-chat-beige-2026"
         }
       ]
     },
@@ -7266,50 +7436,74 @@
       ]
     },
     {
-      "id": "world-Jouets",
-      "kind": "Catégories",
-      "name": "Jouets",
-      "count": 6,
-      "target": 10,
-      "missing": 4,
-      "suggestion": "10 idées cadeaux jouets à comparer",
-      "query": "Jouets",
+      "id": "age-10",
+      "kind": "Âges",
+      "name": "10 ans",
+      "count": 4,
+      "target": 7,
+      "missing": 3,
+      "suggestion": "7 cadeaux pour un enfant de 10 ans",
+      "query": "cadeau enfant 10 ans",
       "examples": [
         {
-          "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
+          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
+          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
         },
         {
           "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
           "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
         },
         {
-          "title": "Bebeboutik : ventes privées bébé, jouets et cadeaux de novembre",
-          "href": "/article/bebeboutik-ventes-privees-bebe-famille-mars-2026"
+          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
+          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
         }
       ]
     },
     {
-      "id": "brand-Adidas",
-      "kind": "Marques",
-      "name": "Adidas",
-      "count": 3,
-      "target": 5,
-      "missing": 2,
-      "suggestion": "5 cadeaux Adidas à rechercher",
-      "query": "Adidas",
+      "id": "age-6",
+      "kind": "Âges",
+      "name": "6 ans",
+      "count": 4,
+      "target": 7,
+      "missing": 3,
+      "suggestion": "7 cadeaux pour un enfant de 6 ans",
+      "query": "cadeau enfant 6 ans",
       "examples": [
         {
-          "title": "Adidas : la doudoune bébé Badge of Sport noire à 50 € chez JD Sports",
-          "href": "/article/bon-plan-jd-sports-adidas-doudoune-bebe-kh0193-2026"
+          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
+          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
         },
         {
-          "title": "Bonnet Adidas Crestable bordeaux à 12,60 € : une idée pour les journées fraîches",
-          "href": "/article/adidas-bonnet-crestable-bordeaux-12-60-euros-2026"
+          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
+          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
         },
         {
-          "title": "Adidas Originals : le jogging Fluffy 3-Stripes bleu à 40 € chez JD Sports",
-          "href": "/article/adidas-originals-jogging-fluffy-3-stripes-40-euros-jd-sports-2026"
+          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
+          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
+        }
+      ]
+    },
+    {
+      "id": "world-Jardin",
+      "kind": "Catégories",
+      "name": "Jardin",
+      "count": 6,
+      "target": 10,
+      "missing": 4,
+      "suggestion": "10 idées cadeaux jardin à comparer",
+      "query": "Jardin",
+      "examples": [
+        {
+          "title": "TIAKI Puzzle Advanced à 6,59 € chez Zooplus avec la remise de 40 %",
+          "href": "/article/zooplus-tiaki-puzzle-advanced-chien-chat-2026"
+        },
+        {
+          "title": "Baïja : le coffret Be My Crush Jardin Pallanca à 34,90 €",
+          "href": "/article/baija-coffret-be-my-crush-jardin-pallanca-2026"
+        },
+        {
+          "title": "Baïja : My Body Moment Jardin Pallanca à 32,70 €",
+          "href": "/article/baija-my-body-moment-jardin-pallanca-2026"
         }
       ]
     },
@@ -7386,12 +7580,36 @@
       ]
     },
     {
+      "id": "world-Jouets",
+      "kind": "Catégories",
+      "name": "Jouets",
+      "count": 8,
+      "target": 10,
+      "missing": 2,
+      "suggestion": "10 idées cadeaux jouets à comparer",
+      "query": "Jouets",
+      "examples": [
+        {
+          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
+          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+        },
+        {
+          "title": "TIAKI Puzzle Advanced à 6,59 € chez Zooplus avec la remise de 40 %",
+          "href": "/article/zooplus-tiaki-puzzle-advanced-chien-chat-2026"
+        },
+        {
+          "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
+          "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
+        }
+      ]
+    },
+    {
       "id": "world-Mode",
       "kind": "Catégories",
       "name": "Mode",
-      "count": 7,
+      "count": 8,
       "target": 10,
-      "missing": 3,
+      "missing": 2,
       "suggestion": "10 idées cadeaux mode à comparer",
       "query": "Mode",
       "examples": [
@@ -7404,8 +7622,32 @@
           "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
         },
         {
+          "title": "Adidas Taekwondo Mei à 66 € : une silhouette ballerine à −40 %",
+          "href": "/article/adidas-taekwondo-mei-marron-kj0229-66-euros-2026"
+        }
+      ]
+    },
+    {
+      "id": "brand-Adidas",
+      "kind": "Marques",
+      "name": "Adidas",
+      "count": 4,
+      "target": 5,
+      "missing": 1,
+      "suggestion": "5 cadeaux Adidas à rechercher",
+      "query": "Adidas",
+      "examples": [
+        {
+          "title": "Adidas Taekwondo Mei à 66 € : une silhouette ballerine à −40 %",
+          "href": "/article/adidas-taekwondo-mei-marron-kj0229-66-euros-2026"
+        },
+        {
           "title": "Adidas : la doudoune bébé Badge of Sport noire à 50 € chez JD Sports",
           "href": "/article/bon-plan-jd-sports-adidas-doudoune-bebe-kh0193-2026"
+        },
+        {
+          "title": "Bonnet Adidas Crestable bordeaux à 12,60 € : une idée pour les journées fraîches",
+          "href": "/article/adidas-bonnet-crestable-bordeaux-12-60-euros-2026"
         }
       ]
     },
@@ -7458,30 +7700,6 @@
       ]
     },
     {
-      "id": "budget-15",
-      "kind": "Budgets",
-      "name": "Moins de 15 €",
-      "count": 9,
-      "target": 10,
-      "missing": 1,
-      "suggestion": "10 idées cadeaux à moins de 15 €",
-      "query": "moins de 15 €",
-      "examples": [
-        {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
-        },
-        {
-          "title": "Scribble Snacks : la peluche pain d’épices glacé à 12,95 €",
-          "href": "/article/scribble-snacks-peluche-pain-epices-glace-2026"
-        },
-        {
-          "title": "Coffret Baïja Vertige Solaire à 12,60 €",
-          "href": "/article/bon-plan-baija-coffret-corps-vertige-solaire-bergamote-tubereuse-juin-2026"
-        }
-      ]
-    },
-    {
       "id": "world-Maison",
       "kind": "Catégories",
       "name": "Maison",
@@ -7509,12 +7727,16 @@
       "id": "age-16",
       "kind": "Âges",
       "name": "16 ans",
-      "count": 14,
+      "count": 16,
       "target": 7,
       "missing": 0,
       "suggestion": "7 cadeaux pour un enfant de 16 ans",
       "query": "cadeau enfant 16 ans",
       "examples": [
+        {
+          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
+          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+        },
         {
           "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
           "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
@@ -7522,10 +7744,30 @@
         {
           "title": "Scribble Snacks : les chaussons Croissant Buddy dès 21,95 €",
           "href": "/article/scribble-snacks-chaussons-croissant-buddy-2026"
+        }
+      ]
+    },
+    {
+      "id": "budget-15",
+      "kind": "Budgets",
+      "name": "Moins de 15 €",
+      "count": 10,
+      "target": 10,
+      "missing": 0,
+      "suggestion": "10 idées cadeaux à moins de 15 €",
+      "query": "moins de 15 €",
+      "examples": [
+        {
+          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
+          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
         },
         {
-          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
-          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
+          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
+          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
+        },
+        {
+          "title": "Scribble Snacks : la peluche pain d’épices glacé à 12,95 €",
+          "href": "/article/scribble-snacks-peluche-pain-epices-glace-2026"
         }
       ]
     },
@@ -7533,12 +7775,16 @@
       "id": "budget-20",
       "kind": "Budgets",
       "name": "Moins de 20 €",
-      "count": 14,
+      "count": 15,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux à moins de 20 €",
       "query": "moins de 20 €",
       "examples": [
+        {
+          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
+          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+        },
         {
           "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
           "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
@@ -7546,10 +7792,6 @@
         {
           "title": "L’Occitane : l’huile de douche Amande 250 ml à 17,60 €",
           "href": "/article/bon-plan-loccitane-huile-douche-amande-250ml-2026"
-        },
-        {
-          "title": "Baïja × Nailmatic : le coffret Nails & Glitter Party bleu à 18,80 €",
-          "href": "/article/baija-nailmatic-nails-glitter-party-lost-paradise-bleu-2026"
         }
       ]
     },
@@ -7557,12 +7799,16 @@
       "id": "budget-30",
       "kind": "Budgets",
       "name": "Moins de 30 €",
-      "count": 19,
+      "count": 20,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux à moins de 30 €",
       "query": "moins de 30 €",
       "examples": [
+        {
+          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
+          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+        },
         {
           "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
           "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
@@ -7570,10 +7816,6 @@
         {
           "title": "Aromiel Rose de Russie Graines de Pèlerins : le pot de 250 g à 26,90 €",
           "href": "/article/graines-de-pelerins-aromiel-rose-russie-250g-2026"
-        },
-        {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
         }
       ]
     },
@@ -7581,12 +7823,16 @@
       "id": "budget-50",
       "kind": "Budgets",
       "name": "Moins de 50 €",
-      "count": 24,
+      "count": 25,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux à moins de 50 €",
       "query": "moins de 50 €",
       "examples": [
+        {
+          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
+          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+        },
         {
           "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
           "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
@@ -7594,10 +7840,6 @@
         {
           "title": "Aromiel Rose de Russie Graines de Pèlerins : le pot de 250 g à 26,90 €",
           "href": "/article/graines-de-pelerins-aromiel-rose-russie-250g-2026"
-        },
-        {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
         }
       ]
     },
@@ -7629,7 +7871,7 @@
       "id": "world-Bébé",
       "kind": "Catégories",
       "name": "Bébé",
-      "count": 12,
+      "count": 14,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux bébé à comparer",
