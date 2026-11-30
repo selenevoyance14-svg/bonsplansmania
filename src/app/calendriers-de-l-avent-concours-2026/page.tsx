@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import Header from "@/app/components/Header";
 import AdBlock from "@/app/components/AdBlock";
+import AdventContestFilters from "@/app/components/AdventContestFilters";
 import ArticleCard from "@/app/components/ArticleCard";
 import NewsletterInline from "@/app/components/NewsletterInline";
 import StickyAdMobile from "@/app/components/StickyAdMobile";
@@ -205,19 +206,6 @@ export default function CalendriersAventConcours2026Page() {
           <AdBlock />
         </section>
 
-        <nav className="section" aria-label="Accès rapide" style={{ paddingTop: "18px", paddingBottom: "6px" }}>
-          <div className="container" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "10px" }}>
-            {[
-              ["#concours", "Concours ouverts"],
-              ["#calendrier", "Dates à retenir"],
-              ["#conseils", "Bien participer"],
-              ["#questions", "Questions fréquentes"],
-            ].map(([href, label]) => (
-              <a key={href} href={href} style={quickLinkStyle}>{label}</a>
-            ))}
-          </div>
-        </nav>
-
         <section id="concours" className="section">
           <div className="container">
             <div className="section-title">
@@ -229,11 +217,14 @@ export default function CalendriersAventConcours2026Page() {
             </div>
 
             {contests.length > 0 ? (
-              <div className="articles-grid">
-                {contests.map((article, index) => (
-                  <ArticleCard key={article.meta.slug} article={article} priority={index < 3} />
-                ))}
-              </div>
+              <AdventContestFilters
+                items={contests.map(article => ({
+                  slug: article.meta.slug,
+                  organizer: article.meta.tags.find(tag => tag.startsWith("organisateur:"))?.slice(13).trim() || "Autre organisateur",
+                  mechanisms: article.meta.tags.filter(tag => tag.startsWith("mecanisme:")).map(tag => tag.slice(10).trim()),
+                }))}
+                cards={contests.map((article, index) => <ArticleCard key={article.meta.slug} article={article} priority={index < 3} />)}
+              />
             ) : (
               <div
                 style={{
@@ -350,18 +341,6 @@ const heroBadgeStyle = {
   color: "white",
   fontSize: ".82rem",
   fontWeight: 700,
-} as const;
-
-const quickLinkStyle = {
-  display: "inline-flex",
-  padding: "8px 14px",
-  border: "1px solid #c9bca8",
-  borderRadius: "999px",
-  background: "white",
-  color: "#7f1d1d",
-  fontSize: ".88rem",
-  fontWeight: 700,
-  textDecoration: "none",
 } as const;
 
 const timelineCardStyle = {
