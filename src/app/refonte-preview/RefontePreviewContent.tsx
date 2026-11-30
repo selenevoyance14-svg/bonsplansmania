@@ -152,7 +152,6 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
     <main className={styles.shell}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
       <Header activePage="/" />
-      <aside className={styles.giftPromo} aria-label="La Fabrique à Cadeaux"><div><strong>Une idée cadeau à trouver ?</strong><p>Ses passions, votre budget, nos vraies trouvailles. Explorez La Fabrique à Cadeaux et préparez la liste de toute la famille.</p></div><Link href="/idees-cadeaux">Trouver son cadeau →</Link></aside>
       {currentPage !== 1 && <h1 className={styles.visuallyHidden}>Dernières offres — page {currentPage}</h1>}
       {currentPage === 1 && <>
         <HomeConversionSections highlights={highlights} offers={conversionOffers} />
@@ -274,7 +273,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
       <footer className={styles.footer}>
         <div className={styles.footerBrand}>
           <Link href="/" className={styles.logo}>Bons Plans <em>Mania</em></Link>
-          <p>Les bons plans qui valent vraiment le coup, sélectionnés et vérifiés avec soin.</p>
+          <p>Les bons plans qui valent vraiment le coup, sélectionnés et vérifiés avec soin. Pour faire plaisir à vos proches, découvrez <Link href="/idees-cadeaux" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: "3px" }}>La Fabrique à Cadeaux</Link>.</p>
         </div>
         <div className={styles.footerLinks}>
           <h2>À propos</h2>

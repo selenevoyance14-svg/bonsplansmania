@@ -30,6 +30,7 @@ export type Gift = {
 };
 export type GiftProfile = {
     allowPractical?: boolean;
+    allowChildToys?: boolean;
     audience?: string;
     recipient: string;
     age: string;
@@ -58,6 +59,10 @@ export function eligible(g: Gift, p: GiftProfile, now = Date.now()) {
         return false;
     const child = ['Bébé', 'Enfant', 'Adolescent'].includes(p.recipient) || (age !== null && age < 18);
     const teen = (age !== null && age >= 13 && age < 18) || (age === null && p.recipient === 'Adolescent');
+    const adult = !child && (age !== null && age >= 18 || ['Femme', 'Homme', 'Maman', 'Papa', 'Grands-parents', 'Partenaire', 'Ami', 'Collègue'].includes(p.recipient));
+    const childToy = g.interests.some(i => ['Jouets', 'Bébé'].includes(i)) || /\b(barbie|poupee|draisienne|hochets?|puericulture)\b/.test(giftText(g));
+    const explicitToy = p.allowChildToys || p.brands.length > 0 || p.interests.some(i => ['Jouets', 'Bébé'].includes(i));
+    if (adult && childToy && !explicitToy && !(g.minAge !== null && g.minAge >= 18)) return false;
     const preschool = /prescolair|eveil|hochets?|duplo|empil formes|premiere? (?:console|jouet)|des (?:deux|trois|2|3) ans/.test(giftText(g));
     if (teen && preschool) return false;
     const teenGeneral = teen && g.minAge === null && g.interests.some(i => ['Mode','Lecture','Gaming','High-tech'].includes(i) || (i === 'Loisirs créatifs' && !g.interests.includes('Jouets')));

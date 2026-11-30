@@ -15,8 +15,9 @@ export function searchGifts(gifts: Gift[], query: string, now: number) {
  const audience=/\bfille\b/.test(text)?'Femme':/\bgarcon\b/.test(text)?'Homme':'';
  const occasion=OCCASIONS.find(o=>has(text,o))||emptyProfile.occasion;
  const allowPractical=/\b(lessive|detergent|aspirateur|imprimante|litiere|tondeuse|debroussailleuse|croquettes)\b|robot (?:de )?piscine|repeteur wifi|cartouche.*encre/.test(text);
- const profile={...emptyProfile,brands,interests,recipient,audience,occasion,allowPractical,age:ageMatch?.[1]||'',budget:budget!==null?String(strict?Math.max(0,budget-0.01):budget):''};
+ const profile={...emptyProfile,brands,interests,recipient,audience,occasion,allowPractical,allowChildToys:false,age:ageMatch?.[1]||'',budget:budget!==null?String(strict?Math.max(0,budget-0.01):budget):''};
  const requestedThemes=GIFT_THEMES.filter(t=>t.terms.some(term=>has(text,term)));
+ profile.allowChildToys = requestedThemes.some(t=>t.kind==='Licences');
  const ignored=new Set(normalizeGiftText(`fille garcon ado adolescente coffrets offrir recherche cherche souhaiter souhaite je voudrais anniversaire noel fete petit petite original originaux cadeau cadeaux idee idees pour un une des de du la le les mon ma mes son sa ses a au aux et avec qui aime moins maximum max budget sous jusqu euros euro ans an ${requestedThemes.flatMap(t=>t.terms).join(' ')} ${recipient} ${occasion} ${brands.join(' ')} ${Object.values(aliases).flat().join(' ')}`).split(' '));
  const productWords=new Set(['parfum','peluche','poupee','casque','enceinte','ecouteurs','telephone','montre','chocolat','miel','livre','liseuse','massage','ps5','switch']);
  for(const theme of requestedThemes)for(const term of theme.terms)for(const word of normalizedTerm(term).split(' '))productWords.delete(word);

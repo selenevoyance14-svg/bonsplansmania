@@ -17,3 +17,16 @@ test('general kitchen equipment without an age is not suggested to a teenager',(
 test('a precise search without an exact match can suggest compatible nearby collections',()=>{const clarins={...base,id:'clarins',title:'Calendrier Clarins',brand:'Clarins',interests:['Beauté'] as Gift['interests'],minAge:null};const c=shoppingCollections([clarins],now);const search=searchGifts([clarins],'coffret beauté Clarins',now);assert.equal(search.results.length,0);assert(similarCollections(c,'coffret beauté Clarins',[clarins],now).length>0);});
 test('explicit girl recipient avoids products labelled exclusively for men without imposing interests',()=>{const mens={...base,id:'mens',title:'Boxers homme',audiences:['Homme'],interests:['Mode'] as Gift['interests'],minAge:null};const r=searchGifts([base,mens],'cadeau fille 16 ans moins de 30 €',now);assert.equal(r.profile.audience,'Femme');assert(!r.results.some(g=>g.id==='mens'));assert(r.results.some(g=>g.id==='game'));});
 test('nearby beauty collections avoid unrequested baby or age universes',()=>{const skincare={...base,id:'cream',brand:'Clarins',title:'Calendrier Clarins',interests:['Beauté','Bébé'] as Gift['interests'],minAge:null};const c=shoppingCollections([skincare],now);const r=similarCollections(c,'coffret beauté Clarins',[skincare],now);assert(r.every(c=>c.id!=='world-Bébé'&&!c.id.startsWith('who-')&&!c.id.startsWith('age-')));});
+
+test('adult recipients exclude child toys by default while explicit Barbie searches remain possible',()=>{
+ const barbie:Gift={...base,id:'barbie',title:'Barbie Clara Casse-Noisette',brand:'Barbie',description:'Poupée dès 3 ans',minAge:3,audiences:[]};
+ const beauty:Gift={...base,id:'beauty',title:'Coffret beauté Clarins',brand:'Clarins',description:'Soins visage',minAge:null,interests:['Beauté'],audiences:[]};
+ for(const recipient of ['Femme','Homme','Maman','Papa']){
+  assert.deepEqual(recommend([barbie,beauty],{...emptyProfile,recipient},now).map(g=>g.id),['beauty']);
+ }
+ assert.deepEqual(searchGifts([barbie,beauty],'femme',now).results.map(g=>g.id),['beauty']);
+ assert.equal(searchGifts([barbie],'Barbie pour femme',now).results[0]?.id,'barbie');
+ assert.equal(recommend([barbie],{...emptyProfile,recipient:'Enfant',age:'5'},now)[0]?.id,'barbie');
+ const collector={...barbie,id:'collector',title:'LEGO collection adulte',brand:'LEGO',minAge:18};
+ assert.equal(recommend([collector],{...emptyProfile,recipient:'Femme'},now)[0]?.id,'collector');
+});
