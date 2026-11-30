@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-30T14:10:53.062Z",
-  "live": 76,
-  "reviewTotal": 1991,
+  "generatedAt": "2026-11-30T16:14:42.309Z",
+  "live": 86,
+  "reviewTotal": 2001,
   "reviewDueTotal": 1915,
   "rows": [
     {
@@ -299,17 +299,6 @@
       "missing": 5,
       "suggestion": "5 cadeaux Blissim à rechercher",
       "query": "Blissim",
-      "examples": []
-    },
-    {
-      "id": "brand-Bose",
-      "kind": "Marques",
-      "name": "Bose",
-      "count": 0,
-      "target": 5,
-      "missing": 5,
-      "suggestion": "5 cadeaux Bose à rechercher",
-      "query": "Bose",
       "examples": []
     },
     {
@@ -3679,6 +3668,28 @@
       "examples": []
     },
     {
+      "id": "brand-budget-La Sommelière-20",
+      "kind": "Marques & budgets",
+      "name": "La Sommelière · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux La Sommelière à moins de 20 €",
+      "query": "La Sommelière moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-La Sommelière-50",
+      "kind": "Marques & budgets",
+      "name": "La Sommelière · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux La Sommelière à moins de 50 €",
+      "query": "La Sommelière moins de 50 €",
+      "examples": []
+    },
+    {
       "id": "brand-budget-Laboratoires de Biarritz-20",
       "kind": "Marques & budgets",
       "name": "Laboratoires de Biarritz · moins de 20 €",
@@ -5862,22 +5873,6 @@
       ]
     },
     {
-      "id": "world-Lecture",
-      "kind": "Catégories",
-      "name": "Lecture",
-      "count": 1,
-      "target": 10,
-      "missing": 9,
-      "suggestion": "10 idées cadeaux lecture à comparer",
-      "query": "Lecture",
-      "examples": [
-        {
-          "title": "Le karaoké Minions Lexibook avec micro sans fil à 24,99 € livré",
-          "href": "/article/leclerc-karaoke-minions-lexibook-2026"
-        }
-      ]
-    },
-    {
       "id": "licence-Pokémon",
       "kind": "Licences",
       "name": "Pokémon : son univers en cadeau",
@@ -5990,26 +5985,6 @@
       ]
     },
     {
-      "id": "licence-Stitch",
-      "kind": "Licences",
-      "name": "Stitch : son univers en cadeau",
-      "count": 2,
-      "target": 10,
-      "missing": 8,
-      "suggestion": "10 idées cadeaux : Stitch : son univers en cadeau",
-      "query": "Stitch",
-      "examples": [
-        {
-          "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
-          "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
-        },
-        {
-          "title": "Stitch : le karaoké Lexibook avec micro sans fil à 29 €",
-          "href": "/article/leclerc-karaoke-stitch-lexibook-2026"
-        }
-      ]
-    },
-    {
       "id": "brand-Asus",
       "kind": "Marques",
       "name": "Asus",
@@ -6086,6 +6061,22 @@
         {
           "title": "Bosch Tassimo Finesse à 34,99 € : une offre de 15 € remboursés sous conditions",
           "href": "/article/leclerc-bosch-tassimo-finesse-tas1620-odr-2026"
+        }
+      ]
+    },
+    {
+      "id": "brand-Bose",
+      "kind": "Marques",
+      "name": "Bose",
+      "count": 1,
+      "target": 5,
+      "missing": 4,
+      "suggestion": "5 cadeaux Bose à rechercher",
+      "query": "Bose",
+      "examples": [
+        {
+          "title": "Bose SoundLink Flex 2 à 89,99 € : plusieurs coloris sur Amazon",
+          "href": "/article/bon-plan-amazon-bose-soundlink-flex-2-coloris-2026"
         }
       ]
     },
@@ -6278,6 +6269,22 @@
         {
           "title": "L’Occitane : l’huile de douche Amande 250 ml à 17,60 €",
           "href": "/article/bon-plan-loccitane-huile-douche-amande-250ml-2026"
+        }
+      ]
+    },
+    {
+      "id": "brand-La Sommelière",
+      "kind": "Marques",
+      "name": "La Sommelière",
+      "count": 1,
+      "target": 5,
+      "missing": 4,
+      "suggestion": "5 cadeaux La Sommelière à rechercher",
+      "query": "La Sommelière",
+      "examples": [
+        {
+          "title": "La Sommelière SMART36 à 299,99 € : la cave de service 36 bouteilles chez Darty",
+          "href": "/article/darty-la-sommeliere-smart36-cave-vin-2026"
         }
       ]
     },
@@ -7322,26 +7329,26 @@
       ]
     },
     {
-      "id": "licence-Disney",
+      "id": "licence-Stitch",
       "kind": "Licences",
-      "name": "Disney : son univers en cadeau",
+      "name": "Stitch : son univers en cadeau",
       "count": 4,
       "target": 10,
       "missing": 6,
-      "suggestion": "10 idées cadeaux : Disney : son univers en cadeau",
-      "query": "Disney",
+      "suggestion": "10 idées cadeaux : Stitch : son univers en cadeau",
+      "query": "Stitch",
       "examples": [
         {
           "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
           "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
         },
         {
-          "title": "Stitch : le karaoké Lexibook avec micro sans fil à 29 €",
-          "href": "/article/leclerc-karaoke-stitch-lexibook-2026"
+          "title": "Bébé Confort Hera I-fix Stitch à 67,07 € livré chez E.Leclerc",
+          "href": "/article/leclerc-bebe-confort-hera-ifix-stitch-2026"
         },
         {
-          "title": "La Reine des Neiges : le karaoké Lexibook avec micro sans fil à 29 €",
-          "href": "/article/leclerc-karaoke-reine-neiges-lexibook-2026"
+          "title": "Bébé Confort Hera I-fix à 67,07 € livré : Mickey, Minnie ou Stitch ?",
+          "href": "/article/leclerc-hera-ifix-disney-mickey-minnie-stitch-comparatif-2026"
         }
       ]
     },
@@ -7362,26 +7369,6 @@
         {
           "title": "Calendrier de l’Avent Payot 2026 à 115 € : 24 soins dans un vanity",
           "href": "/article/calendrier-avent-payot-2026-24-soins-valeur-326-euros"
-        }
-      ]
-    },
-    {
-      "id": "brand-Bébé Confort",
-      "kind": "Marques",
-      "name": "Bébé Confort",
-      "count": 2,
-      "target": 5,
-      "missing": 3,
-      "suggestion": "5 cadeaux Bébé Confort à rechercher",
-      "query": "Bébé Confort",
-      "examples": [
-        {
-          "title": "Rehausseur Bébé Confort Gaia i-Fix Spider-Man à 31,43 € chez E.Leclerc",
-          "href": "/article/leclerc-bebe-confort-gaia-ifix-spiderman-rehausseur-2026"
-        },
-        {
-          "title": "Chaise haute Bébé Confort Mallow à 55,23 € chez E.Leclerc : −30 % sur le prix conseillé",
-          "href": "/article/leclerc-bebe-confort-mallow-chaise-haute-mineral-green-2026"
         }
       ]
     },
@@ -7578,26 +7565,26 @@
       ]
     },
     {
-      "id": "world-Cuisine",
+      "id": "world-Lecture",
       "kind": "Catégories",
-      "name": "Cuisine",
-      "count": 6,
+      "name": "Lecture",
+      "count": 5,
       "target": 10,
-      "missing": 4,
-      "suggestion": "10 idées cadeaux cuisine à comparer",
-      "query": "Cuisine",
+      "missing": 5,
+      "suggestion": "10 idées cadeaux lecture à comparer",
+      "query": "Lecture",
       "examples": [
         {
-          "title": "Bosch Tassimo Finesse à 34,99 € : une offre de 15 € remboursés sous conditions",
-          "href": "/article/leclerc-bosch-tassimo-finesse-tas1620-odr-2026"
+          "title": "Bébé Confort Hera I-fix Stitch à 67,07 € livré chez E.Leclerc",
+          "href": "/article/leclerc-bebe-confort-hera-ifix-stitch-2026"
         },
         {
-          "title": "La plancha Siméo PLA470 de 2 200 W à 34,90 € chez E.Leclerc",
-          "href": "/article/leclerc-simeo-plancha-pla470-2026"
+          "title": "Bébé Confort Hera I-fix à 67,07 € livré : Mickey, Minnie ou Stitch ?",
+          "href": "/article/leclerc-hera-ifix-disney-mickey-minnie-stitch-comparatif-2026"
         },
         {
-          "title": "Mixeur Braun MQ10.00PWH à 14,99 € chez Carrefour : 15 € de remise immédiate",
-          "href": "/article/bon-plan-carrefour-braun-mixeur-mq10-00pwh-2026"
+          "title": "Bébé Confort Hera I-fix Mickey à 67,07 € livré chez E.Leclerc",
+          "href": "/article/leclerc-bebe-confort-hera-ifix-mickey-2026"
         }
       ]
     },
@@ -7722,6 +7709,54 @@
       ]
     },
     {
+      "id": "world-Cuisine",
+      "kind": "Catégories",
+      "name": "Cuisine",
+      "count": 7,
+      "target": 10,
+      "missing": 3,
+      "suggestion": "10 idées cadeaux cuisine à comparer",
+      "query": "Cuisine",
+      "examples": [
+        {
+          "title": "La Sommelière SMART36 à 299,99 € : la cave de service 36 bouteilles chez Darty",
+          "href": "/article/darty-la-sommeliere-smart36-cave-vin-2026"
+        },
+        {
+          "title": "Bosch Tassimo Finesse à 34,99 € : une offre de 15 € remboursés sous conditions",
+          "href": "/article/leclerc-bosch-tassimo-finesse-tas1620-odr-2026"
+        },
+        {
+          "title": "La plancha Siméo PLA470 de 2 200 W à 34,90 € chez E.Leclerc",
+          "href": "/article/leclerc-simeo-plancha-pla470-2026"
+        }
+      ]
+    },
+    {
+      "id": "licence-Disney",
+      "kind": "Licences",
+      "name": "Disney : son univers en cadeau",
+      "count": 8,
+      "target": 10,
+      "missing": 2,
+      "suggestion": "10 idées cadeaux : Disney : son univers en cadeau",
+      "query": "Disney",
+      "examples": [
+        {
+          "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
+          "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
+        },
+        {
+          "title": "Bébé Confort Hera I-fix Stitch à 67,07 € livré chez E.Leclerc",
+          "href": "/article/leclerc-bebe-confort-hera-ifix-stitch-2026"
+        },
+        {
+          "title": "Bébé Confort Hera I-fix à 67,07 € livré : Mickey, Minnie ou Stitch ?",
+          "href": "/article/leclerc-hera-ifix-disney-mickey-minnie-stitch-comparatif-2026"
+        }
+      ]
+    },
+    {
       "id": "brand-Baïja",
       "kind": "Marques",
       "name": "Baïja",
@@ -7797,23 +7832,23 @@
       "id": "age-16",
       "kind": "Âges",
       "name": "16 ans",
-      "count": 27,
+      "count": 36,
       "target": 7,
       "missing": 0,
       "suggestion": "7 cadeaux pour un enfant de 16 ans",
       "query": "cadeau enfant 16 ans",
       "examples": [
         {
+          "title": "Bose SoundLink Flex 2 à 89,99 € : plusieurs coloris sur Amazon",
+          "href": "/article/bon-plan-amazon-bose-soundlink-flex-2-coloris-2026"
+        },
+        {
           "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
           "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
         },
         {
-          "title": "Stitch : le karaoké Lexibook avec micro sans fil à 29 €",
-          "href": "/article/leclerc-karaoke-stitch-lexibook-2026"
-        },
-        {
-          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
-          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+          "title": "Bébé Confort Hera I-fix Stitch à 67,07 € livré chez E.Leclerc",
+          "href": "/article/leclerc-bebe-confort-hera-ifix-stitch-2026"
         }
       ]
     },
@@ -7965,23 +8000,23 @@
       "id": "world-Bébé",
       "kind": "Catégories",
       "name": "Bébé",
-      "count": 14,
+      "count": 18,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux bébé à comparer",
       "query": "Bébé",
       "examples": [
         {
+          "title": "Bébé Confort Hera I-fix Stitch à 67,07 € livré chez E.Leclerc",
+          "href": "/article/leclerc-bebe-confort-hera-ifix-stitch-2026"
+        },
+        {
+          "title": "Bébé Confort Hera I-fix à 67,07 € livré : Mickey, Minnie ou Stitch ?",
+          "href": "/article/leclerc-hera-ifix-disney-mickey-minnie-stitch-comparatif-2026"
+        },
+        {
           "title": "Bebeboutik : ventes privées bébé, jouets et cadeaux de novembre",
           "href": "/article/bebeboutik-ventes-privees-bebe-famille-mars-2026"
-        },
-        {
-          "title": "Calendrier de l’Avent Dr Pierre Ricaud 2026 : réédition 2025 à 62,30 €",
-          "href": "/article/calendrier-avent-dr-pierre-ricaud-2026-reedition-2025"
-        },
-        {
-          "title": "Calendrier de l’Avent Manucurist 2026 : 24 surprises manucure full size à 139 €",
-          "href": "/article/calendrier-avent-manucurist-2026-24-surprises-manucure-139-euros"
         }
       ]
     },
@@ -7989,12 +8024,16 @@
       "id": "world-High-tech",
       "kind": "Catégories",
       "name": "High-tech",
-      "count": 11,
+      "count": 12,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux high-tech à comparer",
       "query": "High-tech",
       "examples": [
+        {
+          "title": "Bose SoundLink Flex 2 à 89,99 € : plusieurs coloris sur Amazon",
+          "href": "/article/bon-plan-amazon-bose-soundlink-flex-2-coloris-2026"
+        },
         {
           "title": "Stitch : le karaoké Lexibook avec micro sans fil à 29 €",
           "href": "/article/leclerc-karaoke-stitch-lexibook-2026"
@@ -8002,10 +8041,6 @@
         {
           "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
           "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
-        },
-        {
-          "title": "Bluey : le karaoké Lexibook avec micro sans fil à 29 €",
-          "href": "/article/leclerc-karaoke-bluey-lexibook-2026"
         }
       ]
     },
@@ -8037,7 +8072,7 @@
       "id": "world-Maison",
       "kind": "Catégories",
       "name": "Maison",
-      "count": 12,
+      "count": 13,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux maison à comparer",
@@ -8061,7 +8096,7 @@
       "id": "world-Mode",
       "kind": "Catégories",
       "name": "Mode",
-      "count": 12,
+      "count": 16,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux mode à comparer",
@@ -8085,7 +8120,7 @@
       "id": "brand-Adidas",
       "kind": "Marques",
       "name": "Adidas",
-      "count": 8,
+      "count": 12,
       "target": 5,
       "missing": 0,
       "suggestion": "5 cadeaux Adidas à rechercher",
@@ -8102,6 +8137,30 @@
         {
           "title": "Adidas Firebird enfant vert à 22 € : le pantalon à −45 %",
           "href": "/article/adidas-pantalon-firebird-enfant-kc9502-2026"
+        }
+      ]
+    },
+    {
+      "id": "brand-Bébé Confort",
+      "kind": "Marques",
+      "name": "Bébé Confort",
+      "count": 6,
+      "target": 5,
+      "missing": 0,
+      "suggestion": "5 cadeaux Bébé Confort à rechercher",
+      "query": "Bébé Confort",
+      "examples": [
+        {
+          "title": "Bébé Confort Hera I-fix Stitch à 67,07 € livré chez E.Leclerc",
+          "href": "/article/leclerc-bebe-confort-hera-ifix-stitch-2026"
+        },
+        {
+          "title": "Bébé Confort Hera I-fix à 67,07 € livré : Mickey, Minnie ou Stitch ?",
+          "href": "/article/leclerc-hera-ifix-disney-mickey-minnie-stitch-comparatif-2026"
+        },
+        {
+          "title": "Bébé Confort Hera I-fix Mickey à 67,07 € livré chez E.Leclerc",
+          "href": "/article/leclerc-bebe-confort-hera-ifix-mickey-2026"
         }
       ]
     },

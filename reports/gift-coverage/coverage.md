@@ -24,7 +24,6 @@ Actualisé le 30/11/2026. Comptage des produits récents, actifs et adaptés aux
 | Manquant | VTech | Marques | 0 |
 | À enrichir | Box beauté et éditions limitées | Passions | 1 |
 | À enrichir | Clarins | Marques | 1 |
-| À enrichir | Lecture | Univers | 1 |
 | À enrichir | Nuxe | Marques | 1 |
 | À enrichir | Pokémon : son univers en cadeau | Licences | 1 |
 | À enrichir | Pour les amoureux du café | Passions | 1 |
@@ -35,21 +34,22 @@ Actualisé le 30/11/2026. Comptage des produits récents, actifs et adaptés aux
 | À enrichir | Expériences | Univers | 2 |
 | À enrichir | Gaming | Univers | 2 |
 | À enrichir | La Reine des Neiges : son univers en cadeau | Licences | 2 |
-| À enrichir | Stitch : son univers en cadeau | Licences | 2 |
 | Couvert | Bluey : son univers en cadeau | Licences | 3 |
 | Couvert | Loisirs créatifs | Univers | 3 |
 | Couvert | Parfums : une attention qui lui ressemble | Passions | 3 |
 | Couvert | Petits cadeaux qui sortent de l’ordinaire | Passions | 3 |
-| Couvert | Disney : son univers en cadeau | Licences | 4 |
 | Couvert | Gourmandises | Univers | 4 |
+| Couvert | Stitch : son univers en cadeau | Licences | 4 |
 | Couvert | Animaux | Univers | 5 |
 | Couvert | Bien-être | Univers | 5 |
-| Couvert | Cuisine | Univers | 6 |
+| Couvert | Lecture | Univers | 5 |
 | Couvert | Jardin | Univers | 6 |
 | Couvert | Sport | Univers | 6 |
-| Couvert | High-tech | Univers | 11 |
-| Couvert | Maison | Univers | 12 |
-| Couvert | Mode | Univers | 12 |
-| Couvert | Bébé | Univers | 14 |
+| Couvert | Cuisine | Univers | 7 |
+| Couvert | Disney : son univers en cadeau | Licences | 8 |
+| Couvert | High-tech | Univers | 12 |
+| Couvert | Maison | Univers | 13 |
 | Couvert | Jouets | Univers | 15 |
+| Couvert | Mode | Univers | 16 |
+| Couvert | Bébé | Univers | 18 |
 | Couvert | Beauté | Univers | 22 |

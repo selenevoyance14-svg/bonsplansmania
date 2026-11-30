@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-30T14:10:53.062Z",
-  "collections": 100,
+  "generatedAt": "2026-11-30T16:14:42.309Z",
+  "collections": 102,
   "rows": [
     {
       "kind": "Passions",
@@ -123,12 +123,6 @@
       "status": "À enrichir"
     },
     {
-      "kind": "Univers",
-      "name": "Lecture",
-      "count": 1,
-      "status": "À enrichir"
-    },
-    {
       "kind": "Marques",
       "name": "Nuxe",
       "count": 1,
@@ -190,12 +184,6 @@
     },
     {
       "kind": "Licences",
-      "name": "Stitch : son univers en cadeau",
-      "count": 2,
-      "status": "À enrichir"
-    },
-    {
-      "kind": "Licences",
       "name": "Bluey : son univers en cadeau",
       "count": 3,
       "status": "Couvert"
@@ -219,14 +207,14 @@
       "status": "Couvert"
     },
     {
-      "kind": "Licences",
-      "name": "Disney : son univers en cadeau",
+      "kind": "Univers",
+      "name": "Gourmandises",
       "count": 4,
       "status": "Couvert"
     },
     {
-      "kind": "Univers",
-      "name": "Gourmandises",
+      "kind": "Licences",
+      "name": "Stitch : son univers en cadeau",
       "count": 4,
       "status": "Couvert"
     },
@@ -244,8 +232,8 @@
     },
     {
       "kind": "Univers",
-      "name": "Cuisine",
-      "count": 6,
+      "name": "Lecture",
+      "count": 5,
       "status": "Couvert"
     },
     {
@@ -262,32 +250,44 @@
     },
     {
       "kind": "Univers",
+      "name": "Cuisine",
+      "count": 7,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Licences",
+      "name": "Disney : son univers en cadeau",
+      "count": 8,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
       "name": "High-tech",
-      "count": 11,
+      "count": 12,
       "status": "Couvert"
     },
     {
       "kind": "Univers",
       "name": "Maison",
-      "count": 12,
-      "status": "Couvert"
-    },
-    {
-      "kind": "Univers",
-      "name": "Mode",
-      "count": 12,
-      "status": "Couvert"
-    },
-    {
-      "kind": "Univers",
-      "name": "Bébé",
-      "count": 14,
+      "count": 13,
       "status": "Couvert"
     },
     {
       "kind": "Univers",
       "name": "Jouets",
       "count": 15,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Mode",
+      "count": 16,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Bébé",
+      "count": 18,
       "status": "Couvert"
     },
     {
