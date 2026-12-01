@@ -5,7 +5,7 @@
     <link>https://bonsplansmania.fr</link>
     <description>Les meilleurs bons plans, concours, tests gratuits et codes promo</description>
     <language>fr</language>
-    <lastBuildDate>Tue, 01 Dec 2026 17:37:15 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 20:02:08 GMT</lastBuildDate>
     <atom:link href="https://bonsplansmania.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Calendrier de l’Avent Schär : des offres quotidiennes à découvrir</title>
@@ -96,6 +96,15 @@
       <description>Achetez un produit Always Discreet éligible et participez avant le 31 décembre 2026 : 250 coffrets Wonderbox pour deux à gagner, une seule participation par personne.</description>
       <category>concours</category>
       <enclosure url="https://bonsplansmania.fr/images/articles/concours-always-discreet-weekend-wonderbox-2026.png" type="image/png" length="0"/>
+    </item>
+    <item>
+      <title>Concours Ancel : cartes cadeaux de 100 € et kits apéro à gagner jusqu’au 31 décembre 2026</title>
+      <link>https://bonsplansmania.fr/article/concours-ancel-cartes-cadeaux-kits-apero-decembre-2026</link>
+      <guid>https://bonsplansmania.fr/article/concours-ancel-cartes-cadeaux-kits-apero-decembre-2026</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Ancel met en jeu trois cartes cadeaux de 100 € et trois kits apéro pour Noël. Concours sans achat jusqu’au 31 décembre 2026, une participation par foyer.</description>
+      <category>concours</category>
+      <enclosure url="https://bonsplansmania.fr/images/articles/concours-ancel-cartes-cadeaux-kits-apero-decembre-2026.png" type="image/png" length="0"/>
     </item>
     <item>
       <title>Concours Ariel 60 ans : 60 lots d’un an de lessive à gagner avec achat</title>
@@ -447,15 +456,6 @@
       <description>Choisissez votre magasin et embarquez dans le train aux cadeaux IKEA Family. Un calendrier de l’Avent à retrouver chaque jour, avec des gains et des avantages soumis à conditions.</description>
       <category>concours</category>
       <enclosure url="https://bonsplansmania.fr/images/articles/concours-ikea-family-train-cadeaux-avent-2026.png" type="image/png" length="0"/>
-    </item>
-    <item>
-      <title>Grand jeu de Noël illicado 2026 : des cadeaux quotidiens et une carte de 1 000 € à gagner</title>
-      <link>https://bonsplansmania.fr/article/concours-illicado-grand-jeu-noel-2026</link>
-      <guid>https://bonsplansmania.fr/article/concours-illicado-grand-jeu-noel-2026</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Tentez votre chance chaque jour jusqu’au 24 décembre : instants gagnants et tirage au sort pour une carte cadeau illicado de 1 000 €.</description>
-      <category>concours</category>
-      <enclosure url="https://bonsplansmania.fr/images/articles/concours-illicado-grand-jeu-noel-2026.png" type="image/png" length="0"/>
     </item>
   </channel>
 </rss>
