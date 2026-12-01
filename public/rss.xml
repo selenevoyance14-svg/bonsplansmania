@@ -5,7 +5,7 @@
     <link>https://bonsplansmania.fr</link>
     <description>Les meilleurs bons plans, concours, tests gratuits et codes promo</description>
     <language>fr</language>
-    <lastBuildDate>Tue, 01 Dec 2026 15:36:56 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 16:15:35 GMT</lastBuildDate>
     <atom:link href="https://bonsplansmania.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Calendrier de l’Avent Schär : des offres quotidiennes à découvrir</title>
@@ -179,6 +179,15 @@
       <enclosure url="https://bonsplansmania.fr/images/articles/concours-but-calendrier-avent-2026.png" type="image/png" length="0"/>
     </item>
     <item>
+      <title>Calendrier de l’Avent BZB 2026 : 1 200 € de shopping et des cadeaux à gagner</title>
+      <link>https://bonsplansmania.fr/article/concours-bzb-calendrier-avent-shopping-2026</link>
+      <guid>https://bonsplansmania.fr/article/concours-bzb-calendrier-avent-shopping-2026</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Du 1er au 24 décembre, jouez chaque jour au calendrier BZB Magic Time : cadeaux par instants gagnants et tirage final pour douze cartes cadeaux de 100 €. Sans achat.</description>
+      <category>concours</category>
+      <enclosure url="https://bonsplansmania.fr/images/articles/concours-bzb-calendrier-avent-shopping-2026.png" type="image/png" length="0"/>
+    </item>
+    <item>
       <title>Calendrier Carte Noire 2026: cartes cadeaux Amazon, Decathlon et Fnac Darty à gagner</title>
       <link>https://bonsplansmania.fr/article/concours-carte-noire-gout-avent-2026</link>
       <guid>https://bonsplansmania.fr/article/concours-carte-noire-gout-avent-2026</guid>
@@ -213,6 +222,15 @@
       <description>Tentez de gagner douze pots de pâte à tartiner et une carte cadeau de 250 € chez Le Comptoir de Mathilde. Une inscription par e-mail, jusqu’au 31 décembre.</description>
       <category>concours</category>
       <enclosure url="https://bonsplansmania.fr/images/articles/concours-comptoir-mathilde-noel-pate-tartiner-carte-cadeau-2026.png" type="image/png" length="0"/>
+    </item>
+    <item>
+      <title>Jeu de Noël Confluence à Lyon : plus de 1 500 € de cadeaux à gagner</title>
+      <link>https://bonsplansmania.fr/article/concours-confluence-roue-noel-lyon-2026</link>
+      <guid>https://bonsplansmania.fr/article/concours-confluence-roue-noel-lyon-2026</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Du 1er au 31 décembre 2026, la Roue de Noël Confluence propose cartes cadeaux, boissons Starbucks et lots des enseignes. Programme fidélité requis et retrait à Lyon.</description>
+      <category>concours</category>
+      <enclosure url="https://bonsplansmania.fr/images/articles/concours-confluence-roue-noel-lyon-2026.webp" type="image/webp" length="0"/>
     </item>
     <item>
       <title>Calendrier de l’Avent Copmed 2026 : tentez votre chance jusqu’au 24 décembre</title>
@@ -438,24 +456,6 @@
       <description>Tentez de gagner un calendrier Kiehl’s, Lancôme, NYX ou L’Oréal Paris jusqu’au 15 décembre 2026. Instant gagnant gratuit, une seule participation autorisée.</description>
       <category>concours</category>
       <enclosure url="https://bonsplansmania.fr/images/articles/concours-kiehls-quatre-calendriers-avent-beaute-2026.png" type="image/png" length="0"/>
-    </item>
-    <item>
-      <title>Kriter de Sélection 2026 : 54 accessoires à gagner par instant gagnant</title>
-      <link>https://bonsplansmania.fr/article/concours-kriter-selection-instant-gagnant-2026</link>
-      <guid>https://bonsplansmania.fr/article/concours-kriter-selection-instant-gagnant-2026</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Parcourez huit affirmations puis accédez à l’instant gagnant Kriter jusqu’au 15 décembre : planches, sommeliers et sacs rafraîchissants.</description>
-      <category>concours</category>
-      <enclosure url="https://bonsplansmania.fr/images/articles/concours-kriter-selection-instant-gagnant-2026.png" type="image/png" length="0"/>
-    </item>
-    <item>
-      <title>Calendrier de l’Avent Lancôme 2026 : des soins, parfums et maquillages à gagner</title>
-      <link>https://bonsplansmania.fr/article/concours-lancome-ecalendrier-avent-2026</link>
-      <guid>https://bonsplansmania.fr/article/concours-lancome-ecalendrier-avent-2026</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Du 1er au 24 décembre, Lancôme propose son jeu gratuit E-Advent Calendar. Découvrez les cadeaux annoncés, les conditions d’accès et la limite de participation prévue au règlement.</description>
-      <category>concours</category>
-      <enclosure url="https://bonsplansmania.fr/images/articles/concours-lancome-ecalendrier-avent-2026.png" type="image/png" length="0"/>
     </item>
   </channel>
 </rss>
