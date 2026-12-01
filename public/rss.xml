@@ -5,7 +5,7 @@
     <link>https://bonsplansmania.fr</link>
     <description>Les meilleurs bons plans, concours, tests gratuits et codes promo</description>
     <language>fr</language>
-    <lastBuildDate>Tue, 01 Dec 2026 20:02:08 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 21:06:55 GMT</lastBuildDate>
     <atom:link href="https://bonsplansmania.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Calendrier de l’Avent Schär : des offres quotidiennes à découvrir</title>
@@ -41,7 +41,7 @@
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>Adopt organise son Jackpot de Noël pour les adultes en France métropolitaine et en Corse. Découvrez les lots et les conditions du règlement avant de participer.</description>
       <category>concours</category>
-      <enclosure url="https://bonsplansmania.fr/images/articles/concours-adopt-jackpot-noel-2026.png" type="image/png" length="0"/>
+      <enclosure url="https://bonsplansmania.fr/images/articles/concours-adopt-jackpot-noel-2026.jpg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Jeu Afflelou 2026 : un an de lentilles ou un bon de 10 € à gagner</title>
@@ -159,6 +159,15 @@
       <description>Découvrez le calendrier Bioderma annoncé 100 % gagnant dans une popup : routines, trousses et offres exclusives. Conditions de participation et d’utilisation des cadeaux à confirmer.</description>
       <category>concours</category>
       <enclosure url="https://bonsplansmania.fr/images/articles/concours-bioderma-calendrier-avent-2026.png" type="image/png" length="0"/>
+    </item>
+    <item>
+      <title>Calendrier de l’Avent B&amp;M : cadeaux à gagner chaque jour jusqu’au 24 décembre 2026</title>
+      <link>https://bonsplansmania.fr/article/concours-bm-calendrier-avent-2026</link>
+      <guid>https://bonsplansmania.fr/article/concours-bm-calendrier-avent-2026</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>B&amp;M propose des tirages quotidiens sans achat jusqu’au 24 décembre 2026 : jeux, jouets, cinéma, beauté et bon d’achat de 100 €. Une participation par personne et par jour.</description>
+      <category>concours</category>
+      <enclosure url="https://bonsplansmania.fr/images/articles/concours-bm-calendrier-avent-2026.png" type="image/png" length="0"/>
     </item>
     <item>
       <title>La Hotte de Noël Bonobo 2026 : 500 € de cartes cadeaux à gagner</title>
@@ -447,15 +456,6 @@
       <description>Participez chaque jour du 1er au 24 décembre aux tirages au sort Idées Box : photo, gourmandises et loisirs. Concours gratuit pour les adultes de France métropolitaine.</description>
       <category>concours</category>
       <enclosure url="https://bonsplansmania.fr/images/articles/concours-idees-box-calendrier-avent-2026.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Calendrier de l’Avent IKEA Family : le train aux cadeaux démarre le 1er décembre</title>
-      <link>https://bonsplansmania.fr/article/concours-ikea-family-train-cadeaux-calendrier-avent-2026</link>
-      <guid>https://bonsplansmania.fr/article/concours-ikea-family-train-cadeaux-calendrier-avent-2026</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Choisissez votre magasin et embarquez dans le train aux cadeaux IKEA Family. Un calendrier de l’Avent à retrouver chaque jour, avec des gains et des avantages soumis à conditions.</description>
-      <category>concours</category>
-      <enclosure url="https://bonsplansmania.fr/images/articles/concours-ikea-family-train-cadeaux-avent-2026.png" type="image/png" length="0"/>
     </item>
   </channel>
 </rss>
