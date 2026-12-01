@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-30T17:39:54.230Z",
-  "live": 98,
-  "reviewTotal": 2007,
-  "reviewDueTotal": 1909,
+  "generatedAt": "2026-12-01T06:14:43.688Z",
+  "live": 65,
+  "reviewTotal": 1990,
+  "reviewDueTotal": 1925,
   "rows": [
     {
       "id": "age-1",
@@ -214,6 +214,17 @@
       "examples": []
     },
     {
+      "id": "brand-Barbie",
+      "kind": "Marques",
+      "name": "Barbie",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Barbie à rechercher",
+      "query": "Barbie",
+      "examples": []
+    },
+    {
       "id": "brand-Beats",
       "kind": "Marques",
       "name": "Beats",
@@ -302,6 +313,17 @@
       "examples": []
     },
     {
+      "id": "brand-Bose",
+      "kind": "Marques",
+      "name": "Bose",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Bose à rechercher",
+      "query": "Bose",
+      "examples": []
+    },
+    {
       "id": "brand-BOSS",
       "kind": "Marques",
       "name": "BOSS",
@@ -310,6 +332,17 @@
       "missing": 5,
       "suggestion": "5 cadeaux BOSS à rechercher",
       "query": "BOSS",
+      "examples": []
+    },
+    {
+      "id": "brand-Braun",
+      "kind": "Marques",
+      "name": "Braun",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Braun à rechercher",
+      "query": "Braun",
       "examples": []
     },
     {
@@ -420,6 +453,17 @@
       "missing": 5,
       "suggestion": "5 cadeaux Clinique à rechercher",
       "query": "Clinique",
+      "examples": []
+    },
+    {
+      "id": "brand-Converse",
+      "kind": "Marques",
+      "name": "Converse",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Converse à rechercher",
+      "query": "Converse",
       "examples": []
     },
     {
@@ -720,6 +764,17 @@
       "examples": []
     },
     {
+      "id": "brand-Hasbro",
+      "kind": "Marques",
+      "name": "Hasbro",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Hasbro à rechercher",
+      "query": "Hasbro",
+      "examples": []
+    },
+    {
       "id": "brand-Hasbro Gaming",
       "kind": "Marques",
       "name": "Hasbro Gaming",
@@ -816,6 +871,17 @@
       "missing": 5,
       "suggestion": "5 cadeaux iSinwheel à rechercher",
       "query": "iSinwheel",
+      "examples": []
+    },
+    {
+      "id": "brand-Jazwares",
+      "kind": "Marques",
+      "name": "Jazwares",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Jazwares à rechercher",
+      "query": "Jazwares",
       "examples": []
     },
     {
@@ -995,6 +1061,17 @@
       "examples": []
     },
     {
+      "id": "brand-LEGO",
+      "kind": "Marques",
+      "name": "LEGO",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux LEGO à rechercher",
+      "query": "LEGO",
+      "examples": []
+    },
+    {
       "id": "brand-Lenovo",
       "kind": "Marques",
       "name": "Lenovo",
@@ -1047,6 +1124,17 @@
       "missing": 5,
       "suggestion": "5 cadeaux LOOKFANTASTIC à rechercher",
       "query": "LOOKFANTASTIC",
+      "examples": []
+    },
+    {
+      "id": "brand-Made in Sport",
+      "kind": "Marques",
+      "name": "Made in Sport",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Made in Sport à rechercher",
+      "query": "Made in Sport",
       "examples": []
     },
     {
@@ -1146,6 +1234,28 @@
       "missing": 5,
       "suggestion": "5 cadeaux Moroccanoil à rechercher",
       "query": "Moroccanoil",
+      "examples": []
+    },
+    {
+      "id": "brand-Motorola",
+      "kind": "Marques",
+      "name": "Motorola",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Motorola à rechercher",
+      "query": "Motorola",
+      "examples": []
+    },
+    {
+      "id": "brand-Moulinex",
+      "kind": "Marques",
+      "name": "Moulinex",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Moulinex à rechercher",
+      "query": "Moulinex",
       "examples": []
     },
     {
@@ -1314,6 +1424,17 @@
       "examples": []
     },
     {
+      "id": "brand-Philips",
+      "kind": "Marques",
+      "name": "Philips",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Philips à rechercher",
+      "query": "Philips",
+      "examples": []
+    },
+    {
       "id": "brand-Pin Up Secret",
       "kind": "Marques",
       "name": "Pin Up Secret",
@@ -1344,6 +1465,17 @@
       "missing": 5,
       "suggestion": "5 cadeaux Playmobil à rechercher",
       "query": "Playmobil",
+      "examples": []
+    },
+    {
+      "id": "brand-PM Studios",
+      "kind": "Marques",
+      "name": "PM Studios",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux PM Studios à rechercher",
+      "query": "PM Studios",
       "examples": []
     },
     {
@@ -1391,6 +1523,17 @@
       "examples": []
     },
     {
+      "id": "brand-Reebok",
+      "kind": "Marques",
+      "name": "Reebok",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Reebok à rechercher",
+      "query": "Reebok",
+      "examples": []
+    },
+    {
       "id": "brand-Rougier & Plé",
       "kind": "Marques",
       "name": "Rougier & Plé",
@@ -1399,6 +1542,17 @@
       "missing": 5,
       "suggestion": "5 cadeaux Rougier & Plé à rechercher",
       "query": "Rougier & Plé",
+      "examples": []
+    },
+    {
+      "id": "brand-Saint Algue",
+      "kind": "Marques",
+      "name": "Saint Algue",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Saint Algue à rechercher",
+      "query": "Saint Algue",
       "examples": []
     },
     {
@@ -1421,6 +1575,17 @@
       "missing": 5,
       "suggestion": "5 cadeaux Samsung à rechercher",
       "query": "Samsung",
+      "examples": []
+    },
+    {
+      "id": "brand-Scribble Snacks",
+      "kind": "Marques",
+      "name": "Scribble Snacks",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Scribble Snacks à rechercher",
+      "query": "Scribble Snacks",
       "examples": []
     },
     {
@@ -1523,6 +1688,17 @@
       "examples": []
     },
     {
+      "id": "brand-Tefal",
+      "kind": "Marques",
+      "name": "Tefal",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Tefal à rechercher",
+      "query": "Tefal",
+      "examples": []
+    },
+    {
       "id": "brand-Thalgo",
       "kind": "Marques",
       "name": "Thalgo",
@@ -1575,6 +1751,17 @@
       "missing": 5,
       "suggestion": "5 cadeaux TONSHEN à rechercher",
       "query": "TONSHEN",
+      "examples": []
+    },
+    {
+      "id": "brand-Triangle",
+      "kind": "Marques",
+      "name": "Triangle",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Triangle à rechercher",
+      "query": "Triangle",
       "examples": []
     },
     {
@@ -1641,6 +1828,17 @@
       "missing": 5,
       "suggestion": "5 cadeaux Vicloon à rechercher",
       "query": "Vicloon",
+      "examples": []
+    },
+    {
+      "id": "brand-Voyages Auchan",
+      "kind": "Marques",
+      "name": "Voyages Auchan",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Voyages Auchan à rechercher",
+      "query": "Voyages Auchan",
       "examples": []
     },
     {
@@ -1974,6 +2172,28 @@
       "examples": []
     },
     {
+      "id": "brand-budget-Barbie-20",
+      "kind": "Marques & budgets",
+      "name": "Barbie · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Barbie à moins de 20 €",
+      "query": "Barbie moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Barbie-50",
+      "kind": "Marques & budgets",
+      "name": "Barbie · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Barbie à moins de 50 €",
+      "query": "Barbie moins de 50 €",
+      "examples": []
+    },
+    {
       "id": "brand-budget-Béaba-20",
       "kind": "Marques & budgets",
       "name": "Béaba · moins de 20 €",
@@ -2282,6 +2502,28 @@
       "examples": []
     },
     {
+      "id": "brand-budget-Braun-20",
+      "kind": "Marques & budgets",
+      "name": "Braun · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Braun à moins de 20 €",
+      "query": "Braun moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Braun-50",
+      "kind": "Marques & budgets",
+      "name": "Braun · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Braun à moins de 50 €",
+      "query": "Braun moins de 50 €",
+      "examples": []
+    },
+    {
       "id": "brand-budget-Calor-20",
       "kind": "Marques & budgets",
       "name": "Calor · moins de 20 €",
@@ -2521,6 +2763,28 @@
       "missing": 5,
       "suggestion": "5 cadeaux Clinique à moins de 50 €",
       "query": "Clinique moins de 50 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Converse-20",
+      "kind": "Marques & budgets",
+      "name": "Converse · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Converse à moins de 20 €",
+      "query": "Converse moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Converse-50",
+      "kind": "Marques & budgets",
+      "name": "Converse · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Converse à moins de 50 €",
+      "query": "Converse moins de 50 €",
       "examples": []
     },
     {
@@ -3184,6 +3448,28 @@
       "examples": []
     },
     {
+      "id": "brand-budget-Hasbro-20",
+      "kind": "Marques & budgets",
+      "name": "Hasbro · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Hasbro à moins de 20 €",
+      "query": "Hasbro moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Hasbro-50",
+      "kind": "Marques & budgets",
+      "name": "Hasbro · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Hasbro à moins de 50 €",
+      "query": "Hasbro moins de 50 €",
+      "examples": []
+    },
+    {
       "id": "brand-budget-Hasbro Gaming-20",
       "kind": "Marques & budgets",
       "name": "Hasbro Gaming · moins de 20 €",
@@ -3379,6 +3665,28 @@
       "missing": 5,
       "suggestion": "5 cadeaux iSinwheel à moins de 50 €",
       "query": "iSinwheel moins de 50 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Jazwares-20",
+      "kind": "Marques & budgets",
+      "name": "Jazwares · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Jazwares à moins de 20 €",
+      "query": "Jazwares moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Jazwares-50",
+      "kind": "Marques & budgets",
+      "name": "Jazwares · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Jazwares à moins de 50 €",
+      "query": "Jazwares moins de 50 €",
       "examples": []
     },
     {
@@ -3753,6 +4061,28 @@
       "missing": 5,
       "suggestion": "5 cadeaux Lee Cooper à moins de 50 €",
       "query": "Lee Cooper moins de 50 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-LEGO-20",
+      "kind": "Marques & budgets",
+      "name": "LEGO · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux LEGO à moins de 20 €",
+      "query": "LEGO moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-LEGO-50",
+      "kind": "Marques & budgets",
+      "name": "LEGO · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux LEGO à moins de 50 €",
+      "query": "LEGO moins de 50 €",
       "examples": []
     },
     {
@@ -4559,6 +4889,17 @@
       "examples": []
     },
     {
+      "id": "brand-budget-Philips-50",
+      "kind": "Marques & budgets",
+      "name": "Philips · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Philips à moins de 50 €",
+      "query": "Philips moins de 50 €",
+      "examples": []
+    },
+    {
       "id": "brand-budget-Pin Up Secret-20",
       "kind": "Marques & budgets",
       "name": "Pin Up Secret · moins de 20 €",
@@ -4622,6 +4963,28 @@
       "missing": 5,
       "suggestion": "5 cadeaux Playmobil à moins de 50 €",
       "query": "Playmobil moins de 50 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-PM Studios-20",
+      "kind": "Marques & budgets",
+      "name": "PM Studios · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux PM Studios à moins de 20 €",
+      "query": "PM Studios moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-PM Studios-50",
+      "kind": "Marques & budgets",
+      "name": "PM Studios · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux PM Studios à moins de 50 €",
+      "query": "PM Studios moins de 50 €",
       "examples": []
     },
     {
@@ -4735,6 +5098,28 @@
       "examples": []
     },
     {
+      "id": "brand-budget-Reebok-20",
+      "kind": "Marques & budgets",
+      "name": "Reebok · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Reebok à moins de 20 €",
+      "query": "Reebok moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Reebok-50",
+      "kind": "Marques & budgets",
+      "name": "Reebok · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Reebok à moins de 50 €",
+      "query": "Reebok moins de 50 €",
+      "examples": []
+    },
+    {
       "id": "brand-budget-RIG-20",
       "kind": "Marques & budgets",
       "name": "RIG · moins de 20 €",
@@ -4812,6 +5197,17 @@
       "examples": []
     },
     {
+      "id": "brand-budget-Saint Algue-50",
+      "kind": "Marques & budgets",
+      "name": "Saint Algue · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Saint Algue à moins de 50 €",
+      "query": "Saint Algue moins de 50 €",
+      "examples": []
+    },
+    {
       "id": "brand-budget-Salomon-20",
       "kind": "Marques & budgets",
       "name": "Salomon · moins de 20 €",
@@ -4853,6 +5249,28 @@
       "missing": 5,
       "suggestion": "5 cadeaux Samsung à moins de 50 €",
       "query": "Samsung moins de 50 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Scribble Snacks-20",
+      "kind": "Marques & budgets",
+      "name": "Scribble Snacks · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Scribble Snacks à moins de 20 €",
+      "query": "Scribble Snacks moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Scribble Snacks-50",
+      "kind": "Marques & budgets",
+      "name": "Scribble Snacks · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Scribble Snacks à moins de 50 €",
+      "query": "Scribble Snacks moins de 50 €",
       "examples": []
     },
     {
@@ -5095,6 +5513,28 @@
       "missing": 5,
       "suggestion": "5 cadeaux Takara à moins de 50 €",
       "query": "Takara moins de 50 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Tefal-20",
+      "kind": "Marques & budgets",
+      "name": "Tefal · moins de 20 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Tefal à moins de 20 €",
+      "query": "Tefal moins de 20 €",
+      "examples": []
+    },
+    {
+      "id": "brand-budget-Tefal-50",
+      "kind": "Marques & budgets",
+      "name": "Tefal · moins de 50 €",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 cadeaux Tefal à moins de 50 €",
+      "query": "Tefal moins de 50 €",
       "examples": []
     },
     {
@@ -5769,6 +6209,65 @@
       "examples": []
     },
     {
+      "id": "original",
+      "kind": "Passions",
+      "name": "Petits cadeaux qui sortent de l’ordinaire",
+      "count": 0,
+      "target": 5,
+      "missing": 5,
+      "suggestion": "5 idées cadeaux : Petits cadeaux qui sortent de l’ordinaire",
+      "query": "Scribble Snacks",
+      "examples": []
+    },
+    {
+      "id": "world-Expériences",
+      "kind": "Catégories",
+      "name": "Expériences",
+      "count": 1,
+      "target": 10,
+      "missing": 9,
+      "suggestion": "10 idées cadeaux expériences à comparer",
+      "query": "Expériences",
+      "examples": [
+        {
+          "title": "Pirates World Les Sables d’Or : camping au Cap d’Agde, saison 2027",
+          "href": "/article/bon-plan-pirates-world-les-sables-dor-cap-agde-mobil-home-mai-2026"
+        }
+      ]
+    },
+    {
+      "id": "world-Gaming",
+      "kind": "Catégories",
+      "name": "Gaming",
+      "count": 1,
+      "target": 10,
+      "missing": 9,
+      "suggestion": "10 idées cadeaux gaming à comparer",
+      "query": "Gaming",
+      "examples": [
+        {
+          "title": "Casque RIG 600 MAX HS blanc à 60,90 € chez E.Leclerc pour jouer sur PS5",
+          "href": "/article/leclerc-rig-600-max-hs-blanc-ps5-2026"
+        }
+      ]
+    },
+    {
+      "id": "licence-Barbie",
+      "kind": "Licences",
+      "name": "Barbie : son univers en cadeau",
+      "count": 1,
+      "target": 10,
+      "missing": 9,
+      "suggestion": "10 idées cadeaux : Barbie : son univers en cadeau",
+      "query": "Barbie",
+      "examples": [
+        {
+          "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
+          "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
+        }
+      ]
+    },
+    {
       "id": "licence-Spiderman",
       "kind": "Licences",
       "name": "Spiderman : son univers en cadeau",
@@ -5781,6 +6280,22 @@
         {
           "title": "Rehausseur Bébé Confort Gaia i-Fix Spider-Man à 31,43 € chez E.Leclerc",
           "href": "/article/leclerc-bebe-confort-gaia-ifix-spiderman-rehausseur-2026"
+        }
+      ]
+    },
+    {
+      "id": "age-3",
+      "kind": "Âges",
+      "name": "3 ans",
+      "count": 1,
+      "target": 7,
+      "missing": 6,
+      "suggestion": "7 cadeaux pour un enfant de 3 ans",
+      "query": "cadeau enfant 3 ans",
+      "examples": [
+        {
+          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
+          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
         }
       ]
     },
@@ -5805,62 +6320,42 @@
       ]
     },
     {
-      "id": "world-Expériences",
+      "id": "world-Loisirs créatifs",
       "kind": "Catégories",
-      "name": "Expériences",
+      "name": "Loisirs créatifs",
       "count": 2,
       "target": 10,
       "missing": 8,
-      "suggestion": "10 idées cadeaux expériences à comparer",
-      "query": "Expériences",
+      "suggestion": "10 idées cadeaux loisirs créatifs à comparer",
+      "query": "Loisirs créatifs",
       "examples": [
         {
-          "title": "Pirates World Les Sables d’Or : camping au Cap d’Agde, saison 2027",
-          "href": "/article/bon-plan-pirates-world-les-sables-dor-cap-agde-mobil-home-mai-2026"
+          "title": "TIAKI Puzzle Advanced à 6,59 € chez Zooplus avec la remise de 40 %",
+          "href": "/article/zooplus-tiaki-puzzle-advanced-chien-chat-2026"
         },
         {
-          "title": "Auchan Voyages : Costa Brava dès 38 € et séjours tout compris dès 375 €",
-          "href": "/article/auchan-voyages-bons-plans-semaine-crete-tunisie-costa-brava-177-euros-2026"
+          "title": "Winsor & Newton : les 24 crayons aquarellables Studio à 17,05 € chez Rougier & Plé",
+          "href": "/article/bon-plan-rougier-ple-winsor-newton-crayons-aquarellables24-2026"
         }
       ]
     },
     {
-      "id": "world-Gaming",
-      "kind": "Catégories",
-      "name": "Gaming",
-      "count": 2,
-      "target": 10,
-      "missing": 8,
-      "suggestion": "10 idées cadeaux gaming à comparer",
-      "query": "Gaming",
-      "examples": [
-        {
-          "title": "Casque RIG 600 MAX HS blanc à 60,90 € chez E.Leclerc pour jouer sur PS5",
-          "href": "/article/leclerc-rig-600-max-hs-blanc-ps5-2026"
-        },
-        {
-          "title": "Bluey’s Quest for the Gold Pen sur PS5 à 10,99 € chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-bluey-quest-gold-pen-ps5-2026"
-        }
-      ]
-    },
-    {
-      "id": "licence-Barbie",
+      "id": "licence-Bluey",
       "kind": "Licences",
-      "name": "Barbie : son univers en cadeau",
+      "name": "Bluey : son univers en cadeau",
       "count": 2,
       "target": 10,
       "missing": 8,
-      "suggestion": "10 idées cadeaux : Barbie : son univers en cadeau",
-      "query": "Barbie",
+      "suggestion": "10 idées cadeaux : Bluey : son univers en cadeau",
+      "query": "Bluey",
       "examples": [
         {
-          "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
+          "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
+          "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
         },
         {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
+          "title": "Bluey : le karaoké Lexibook avec micro sans fil à 29 €",
+          "href": "/article/leclerc-karaoke-bluey-lexibook-2026"
         }
       ]
     },
@@ -5937,22 +6432,6 @@
       ]
     },
     {
-      "id": "brand-Barbie",
-      "kind": "Marques",
-      "name": "Barbie",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Barbie à rechercher",
-      "query": "Barbie",
-      "examples": [
-        {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
-        }
-      ]
-    },
-    {
       "id": "brand-Béaba",
       "kind": "Marques",
       "name": "Béaba",
@@ -5985,38 +6464,6 @@
       ]
     },
     {
-      "id": "brand-Bose",
-      "kind": "Marques",
-      "name": "Bose",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Bose à rechercher",
-      "query": "Bose",
-      "examples": [
-        {
-          "title": "Bose SoundLink Flex 2 à 89,99 € : plusieurs coloris sur Amazon",
-          "href": "/article/bon-plan-amazon-bose-soundlink-flex-2-coloris-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-Braun",
-      "kind": "Marques",
-      "name": "Braun",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Braun à rechercher",
-      "query": "Braun",
-      "examples": [
-        {
-          "title": "Mixeur Braun MQ10.00PWH à 14,99 € chez Carrefour : 15 € de remise immédiate",
-          "href": "/article/bon-plan-carrefour-braun-mixeur-mq10-00pwh-2026"
-        }
-      ]
-    },
-    {
       "id": "brand-Clarins",
       "kind": "Marques",
       "name": "Clarins",
@@ -6029,22 +6476,6 @@
         {
           "title": "Calendrier de l’Avent Clarins 2026 : 24 soins et maquillages",
           "href": "/article/calendrier-avent-clarins-2026-24-soins-maquillage"
-        }
-      ]
-    },
-    {
-      "id": "brand-Converse",
-      "kind": "Marques",
-      "name": "Converse",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Converse à rechercher",
-      "query": "Converse",
-      "examples": [
-        {
-          "title": "Converse Chuck Taylor Lift Hi à 9,99 € : les pointures 46, 46,5 et 48 chez Sport-Outlet",
-          "href": "/article/converse-chuck-taylor-lift-hi-560845c-sport-outlet-2026"
         }
       ]
     },
@@ -6129,38 +6560,6 @@
       ]
     },
     {
-      "id": "brand-Hasbro",
-      "kind": "Marques",
-      "name": "Hasbro",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Hasbro à rechercher",
-      "query": "Hasbro",
-      "examples": [
-        {
-          "title": "Play-Doh Disney Junior : le mégapack Mickey, Minnie et Donald à 12,56 €",
-          "href": "/article/bon-plan-cdiscount-playdoh-disney-megapack-mickey-minnie-donald-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-Jazwares",
-      "kind": "Marques",
-      "name": "Jazwares",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Jazwares à rechercher",
-      "query": "Jazwares",
-      "examples": [
-        {
-          "title": "Squishalongs Jazwares : le pack de 14 personnages à 10 € chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-squishalongs-pack14-jazwares-2026"
-        }
-      ]
-    },
-    {
       "id": "brand-L’Occitane",
       "kind": "Marques",
       "name": "L’Occitane",
@@ -6193,22 +6592,6 @@
       ]
     },
     {
-      "id": "brand-Made in Sport",
-      "kind": "Marques",
-      "name": "Made in Sport",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Made in Sport à rechercher",
-      "query": "Made in Sport",
-      "examples": [
-        {
-          "title": "iGraal : vérifier le cashback avant un achat ou une réservation",
-          "href": "/article/igraal-cashback-booste-disneyland-youscribe-expedia-avril-2026"
-        }
-      ]
-    },
-    {
       "id": "brand-Micromania",
       "kind": "Marques",
       "name": "Micromania",
@@ -6221,38 +6604,6 @@
         {
           "title": "Cartes Pokémon Micromania à 6,99 € : un pack acheté, le deuxième offert jusqu’au 21 décembre",
           "href": "/article/micromania-pack-rare-57-cartes-pokemon-occasion-699-euros"
-        }
-      ]
-    },
-    {
-      "id": "brand-Motorola",
-      "kind": "Marques",
-      "name": "Motorola",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Motorola à rechercher",
-      "query": "Motorola",
-      "examples": [
-        {
-          "title": "Motorola Edge 70 Plus 256 Go à 399 € chez Darty : 153 € d’économie",
-          "href": "/article/bon-plan-darty-motorola-edge70-plus-256go-gris-lilas-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-Moulinex",
-      "kind": "Marques",
-      "name": "Moulinex",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Moulinex à rechercher",
-      "query": "Moulinex",
-      "examples": [
-        {
-          "title": "Moulinex Freezi MJ803AF0 à 149,99 € chez Darty : 200 € d’économie",
-          "href": "/article/moulinex-freezi-mj803af0-sorbetiere-149-99-euros-darty-2026"
         }
       ]
     },
@@ -6305,22 +6656,6 @@
       ]
     },
     {
-      "id": "brand-PM Studios",
-      "kind": "Marques",
-      "name": "PM Studios",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux PM Studios à rechercher",
-      "query": "PM Studios",
-      "examples": [
-        {
-          "title": "Bluey’s Quest for the Gold Pen sur PS5 à 10,99 € chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-bluey-quest-gold-pen-ps5-2026"
-        }
-      ]
-    },
-    {
       "id": "brand-Pranarom",
       "kind": "Marques",
       "name": "Pranarom",
@@ -6333,22 +6668,6 @@
         {
           "title": "Calendrier de l’Avent Pranarôm : 24 surprises à 59,99 €",
           "href": "/article/calendrier-avent-pranarom-24-surprises-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-Reebok",
-      "kind": "Marques",
-      "name": "Reebok",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Reebok à rechercher",
-      "query": "Reebok",
-      "examples": [
-        {
-          "title": "Gilet Reebok kaki à 19,99 € : le sans-manches homme chez Sport-Outlet",
-          "href": "/article/reebok-gilet-sans-manches-kaki-ria00047-sport-outlet-2026"
         }
       ]
     },
@@ -6385,38 +6704,6 @@
       ]
     },
     {
-      "id": "brand-Saint Algue",
-      "kind": "Marques",
-      "name": "Saint Algue",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Saint Algue à rechercher",
-      "query": "Saint Algue",
-      "examples": [
-        {
-          "title": "Saint Algue Demeliss XCURLER : le lisseur boucleur à 22,65 € chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-saint-algue-demeliss-xcurler-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-Schleich",
-      "kind": "Marques",
-      "name": "Schleich",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Schleich à rechercher",
-      "query": "Schleich",
-      "examples": [
-        {
-          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
-          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
-        }
-      ]
-    },
-    {
       "id": "brand-Siméo",
       "kind": "Marques",
       "name": "Siméo",
@@ -6445,38 +6732,6 @@
         {
           "title": "TIAKI Puzzle Advanced à 6,59 € chez Zooplus avec la remise de 40 %",
           "href": "/article/zooplus-tiaki-puzzle-advanced-chien-chat-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-Triangle",
-      "kind": "Marques",
-      "name": "Triangle",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Triangle à rechercher",
-      "query": "Triangle",
-      "examples": [
-        {
-          "title": "Triangle Voce EZ à 299 € chez Darty : l’enceinte centrale économise 180 €",
-          "href": "/article/bon-plan-darty-triangle-voce-ez-enceinte-centrale-noir-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-Voyages Auchan",
-      "kind": "Marques",
-      "name": "Voyages Auchan",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Voyages Auchan à rechercher",
-      "query": "Voyages Auchan",
-      "examples": [
-        {
-          "title": "Auchan Voyages : Costa Brava dès 38 € et séjours tout compris dès 375 €",
-          "href": "/article/auchan-voyages-bons-plans-semaine-crete-tunisie-costa-brava-177-euros-2026"
         }
       ]
     },
@@ -6557,102 +6812,6 @@
         {
           "title": "Baïja × Nailmatic : le coffret Nails & Glitter Party bleu à 18,80 €",
           "href": "/article/baija-nailmatic-nails-glitter-party-lost-paradise-bleu-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Barbie-20",
-      "kind": "Marques & budgets",
-      "name": "Barbie · moins de 20 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Barbie à moins de 20 €",
-      "query": "Barbie moins de 20 €",
-      "examples": [
-        {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Barbie-50",
-      "kind": "Marques & budgets",
-      "name": "Barbie · moins de 50 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Barbie à moins de 50 €",
-      "query": "Barbie moins de 50 €",
-      "examples": [
-        {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Braun-20",
-      "kind": "Marques & budgets",
-      "name": "Braun · moins de 20 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Braun à moins de 20 €",
-      "query": "Braun moins de 20 €",
-      "examples": [
-        {
-          "title": "Mixeur Braun MQ10.00PWH à 14,99 € chez Carrefour : 15 € de remise immédiate",
-          "href": "/article/bon-plan-carrefour-braun-mixeur-mq10-00pwh-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Braun-50",
-      "kind": "Marques & budgets",
-      "name": "Braun · moins de 50 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Braun à moins de 50 €",
-      "query": "Braun moins de 50 €",
-      "examples": [
-        {
-          "title": "Mixeur Braun MQ10.00PWH à 14,99 € chez Carrefour : 15 € de remise immédiate",
-          "href": "/article/bon-plan-carrefour-braun-mixeur-mq10-00pwh-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Converse-20",
-      "kind": "Marques & budgets",
-      "name": "Converse · moins de 20 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Converse à moins de 20 €",
-      "query": "Converse moins de 20 €",
-      "examples": [
-        {
-          "title": "Converse Chuck Taylor Lift Hi à 9,99 € : les pointures 46, 46,5 et 48 chez Sport-Outlet",
-          "href": "/article/converse-chuck-taylor-lift-hi-560845c-sport-outlet-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Converse-50",
-      "kind": "Marques & budgets",
-      "name": "Converse · moins de 50 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Converse à moins de 50 €",
-      "query": "Converse moins de 50 €",
-      "examples": [
-        {
-          "title": "Converse Chuck Taylor Lift Hi à 9,99 € : les pointures 46, 46,5 et 48 chez Sport-Outlet",
-          "href": "/article/converse-chuck-taylor-lift-hi-560845c-sport-outlet-2026"
         }
       ]
     },
@@ -6753,70 +6912,6 @@
       ]
     },
     {
-      "id": "brand-budget-Hasbro-20",
-      "kind": "Marques & budgets",
-      "name": "Hasbro · moins de 20 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Hasbro à moins de 20 €",
-      "query": "Hasbro moins de 20 €",
-      "examples": [
-        {
-          "title": "Play-Doh Disney Junior : le mégapack Mickey, Minnie et Donald à 12,56 €",
-          "href": "/article/bon-plan-cdiscount-playdoh-disney-megapack-mickey-minnie-donald-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Hasbro-50",
-      "kind": "Marques & budgets",
-      "name": "Hasbro · moins de 50 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Hasbro à moins de 50 €",
-      "query": "Hasbro moins de 50 €",
-      "examples": [
-        {
-          "title": "Play-Doh Disney Junior : le mégapack Mickey, Minnie et Donald à 12,56 €",
-          "href": "/article/bon-plan-cdiscount-playdoh-disney-megapack-mickey-minnie-donald-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Jazwares-20",
-      "kind": "Marques & budgets",
-      "name": "Jazwares · moins de 20 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Jazwares à moins de 20 €",
-      "query": "Jazwares moins de 20 €",
-      "examples": [
-        {
-          "title": "Squishalongs Jazwares : le pack de 14 personnages à 10 € chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-squishalongs-pack14-jazwares-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Jazwares-50",
-      "kind": "Marques & budgets",
-      "name": "Jazwares · moins de 50 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Jazwares à moins de 50 €",
-      "query": "Jazwares moins de 50 €",
-      "examples": [
-        {
-          "title": "Squishalongs Jazwares : le pack de 14 personnages à 10 € chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-squishalongs-pack14-jazwares-2026"
-        }
-      ]
-    },
-    {
       "id": "brand-budget-L’Occitane-20",
       "kind": "Marques & budgets",
       "name": "L’Occitane · moins de 20 €",
@@ -6913,198 +7008,6 @@
       ]
     },
     {
-      "id": "brand-budget-Philips-50",
-      "kind": "Marques & budgets",
-      "name": "Philips · moins de 50 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Philips à moins de 50 €",
-      "query": "Philips moins de 50 €",
-      "examples": [
-        {
-          "title": "Philips OneBlade Pro 360 QP6542/19 à 43,30 € chez E.Leclerc",
-          "href": "/article/bon-plan-leclerc-philips-oneblade-pro360-qp6542-19-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-PM Studios-20",
-      "kind": "Marques & budgets",
-      "name": "PM Studios · moins de 20 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux PM Studios à moins de 20 €",
-      "query": "PM Studios moins de 20 €",
-      "examples": [
-        {
-          "title": "Bluey’s Quest for the Gold Pen sur PS5 à 10,99 € chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-bluey-quest-gold-pen-ps5-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-PM Studios-50",
-      "kind": "Marques & budgets",
-      "name": "PM Studios · moins de 50 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux PM Studios à moins de 50 €",
-      "query": "PM Studios moins de 50 €",
-      "examples": [
-        {
-          "title": "Bluey’s Quest for the Gold Pen sur PS5 à 10,99 € chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-bluey-quest-gold-pen-ps5-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Reebok-20",
-      "kind": "Marques & budgets",
-      "name": "Reebok · moins de 20 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Reebok à moins de 20 €",
-      "query": "Reebok moins de 20 €",
-      "examples": [
-        {
-          "title": "Gilet Reebok kaki à 19,99 € : le sans-manches homme chez Sport-Outlet",
-          "href": "/article/reebok-gilet-sans-manches-kaki-ria00047-sport-outlet-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Reebok-50",
-      "kind": "Marques & budgets",
-      "name": "Reebok · moins de 50 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Reebok à moins de 50 €",
-      "query": "Reebok moins de 50 €",
-      "examples": [
-        {
-          "title": "Gilet Reebok kaki à 19,99 € : le sans-manches homme chez Sport-Outlet",
-          "href": "/article/reebok-gilet-sans-manches-kaki-ria00047-sport-outlet-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Saint Algue-50",
-      "kind": "Marques & budgets",
-      "name": "Saint Algue · moins de 50 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Saint Algue à moins de 50 €",
-      "query": "Saint Algue moins de 50 €",
-      "examples": [
-        {
-          "title": "Saint Algue Demeliss XCURLER : le lisseur boucleur à 22,65 € chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-saint-algue-demeliss-xcurler-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Schleich-20",
-      "kind": "Marques & budgets",
-      "name": "Schleich · moins de 20 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Schleich à moins de 20 €",
-      "query": "Schleich moins de 20 €",
-      "examples": [
-        {
-          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
-          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Schleich-50",
-      "kind": "Marques & budgets",
-      "name": "Schleich · moins de 50 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Schleich à moins de 50 €",
-      "query": "Schleich moins de 50 €",
-      "examples": [
-        {
-          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
-          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Scribble Snacks-20",
-      "kind": "Marques & budgets",
-      "name": "Scribble Snacks · moins de 20 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Scribble Snacks à moins de 20 €",
-      "query": "Scribble Snacks moins de 20 €",
-      "examples": [
-        {
-          "title": "Scribble Snacks : la peluche pain d’épices glacé à 12,95 €",
-          "href": "/article/scribble-snacks-peluche-pain-epices-glace-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Scribble Snacks-50",
-      "kind": "Marques & budgets",
-      "name": "Scribble Snacks · moins de 50 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Scribble Snacks à moins de 50 €",
-      "query": "Scribble Snacks moins de 50 €",
-      "examples": [
-        {
-          "title": "Scribble Snacks : la peluche pain d’épices glacé à 12,95 €",
-          "href": "/article/scribble-snacks-peluche-pain-epices-glace-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Tefal-20",
-      "kind": "Marques & budgets",
-      "name": "Tefal · moins de 20 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Tefal à moins de 20 €",
-      "query": "Tefal moins de 20 €",
-      "examples": [
-        {
-          "title": "Tefal Fresh Mood 20 cm à 19,99 € : avantage Club Carrefour de 50 % affiché",
-          "href": "/article/bon-plan-carrefour-tefal-fresh-mood-poele-20cm-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-Tefal-50",
-      "kind": "Marques & budgets",
-      "name": "Tefal · moins de 50 €",
-      "count": 1,
-      "target": 5,
-      "missing": 4,
-      "suggestion": "5 cadeaux Tefal à moins de 50 €",
-      "query": "Tefal moins de 50 €",
-      "examples": [
-        {
-          "title": "Tefal Fresh Mood 20 cm à 19,99 € : avantage Club Carrefour de 50 % affiché",
-          "href": "/article/bon-plan-carrefour-tefal-fresh-mood-poele-20cm-2026"
-        }
-      ]
-    },
-    {
       "id": "brand-budget-Winsor & Newton-20",
       "kind": "Marques & budgets",
       "name": "Winsor & Newton · moins de 20 €",
@@ -7153,6 +7056,22 @@
       ]
     },
     {
+      "id": "creative",
+      "kind": "Passions",
+      "name": "Créer, dessiner et imaginer",
+      "count": 1,
+      "target": 5,
+      "missing": 4,
+      "suggestion": "5 idées cadeaux : Créer, dessiner et imaginer",
+      "query": "aquarelle",
+      "examples": [
+        {
+          "title": "Winsor & Newton : les 24 crayons aquarellables Studio à 17,05 € chez Rougier & Plé",
+          "href": "/article/bon-plan-rougier-ple-winsor-newton-crayons-aquarellables24-2026"
+        }
+      ]
+    },
+    {
       "id": "coffee",
       "kind": "Passions",
       "name": "Pour les amoureux du café",
@@ -7169,50 +7088,98 @@
       ]
     },
     {
-      "id": "world-Loisirs créatifs",
-      "kind": "Catégories",
-      "name": "Loisirs créatifs",
+      "id": "budget-10",
+      "kind": "Budgets",
+      "name": "Moins de 10 €",
       "count": 3,
       "target": 10,
       "missing": 7,
-      "suggestion": "10 idées cadeaux loisirs créatifs à comparer",
-      "query": "Loisirs créatifs",
+      "suggestion": "10 idées cadeaux à moins de 10 €",
+      "query": "moins de 10 €",
       "examples": [
         {
-          "title": "TIAKI Puzzle Advanced à 6,59 € chez Zooplus avec la remise de 40 %",
-          "href": "/article/zooplus-tiaki-puzzle-advanced-chien-chat-2026"
+          "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
+          "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
         },
         {
-          "title": "Play-Doh Disney Junior : le mégapack Mickey, Minnie et Donald à 12,56 €",
-          "href": "/article/bon-plan-cdiscount-playdoh-disney-megapack-mickey-minnie-donald-2026"
+          "title": "Cartes Pokémon Micromania à 6,99 € : un pack acheté, le deuxième offert jusqu’au 21 décembre",
+          "href": "/article/micromania-pack-rare-57-cartes-pokemon-occasion-699-euros"
         },
         {
-          "title": "Winsor & Newton : les 24 crayons aquarellables Studio à 17,05 € chez Rougier & Plé",
-          "href": "/article/bon-plan-rougier-ple-winsor-newton-crayons-aquarellables24-2026"
+          "title": "Françoise Saget : les 2 serviettes L’Arbre enchanteur à 3 € au lieu de 10 €",
+          "href": "/article/bon-plan-francoise-saget-serviettes-arbre-enchanteur-2026"
         }
       ]
     },
     {
-      "id": "licence-Bluey",
-      "kind": "Licences",
-      "name": "Bluey : son univers en cadeau",
+      "id": "world-Cuisine",
+      "kind": "Catégories",
+      "name": "Cuisine",
       "count": 3,
       "target": 10,
       "missing": 7,
-      "suggestion": "10 idées cadeaux : Bluey : son univers en cadeau",
-      "query": "Bluey",
+      "suggestion": "10 idées cadeaux cuisine à comparer",
+      "query": "Cuisine",
       "examples": [
         {
-          "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
-          "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
+          "title": "La Sommelière SMART36 à 299,99 € : la cave de service 36 bouteilles chez Darty",
+          "href": "/article/darty-la-sommeliere-smart36-cave-vin-2026"
         },
         {
-          "title": "Bluey : le karaoké Lexibook avec micro sans fil à 29 €",
-          "href": "/article/leclerc-karaoke-bluey-lexibook-2026"
+          "title": "Bosch Tassimo Finesse à 34,99 € : une offre de 15 € remboursés sous conditions",
+          "href": "/article/leclerc-bosch-tassimo-finesse-tas1620-odr-2026"
         },
         {
-          "title": "Bluey’s Quest for the Gold Pen sur PS5 à 10,99 € chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-bluey-quest-gold-pen-ps5-2026"
+          "title": "La plancha Siméo PLA470 de 2 200 W à 34,90 € chez E.Leclerc",
+          "href": "/article/leclerc-simeo-plancha-pla470-2026"
+        }
+      ]
+    },
+    {
+      "id": "world-Sport",
+      "kind": "Catégories",
+      "name": "Sport",
+      "count": 3,
+      "target": 10,
+      "missing": 7,
+      "suggestion": "10 idées cadeaux sport à comparer",
+      "query": "Sport",
+      "examples": [
+        {
+          "title": "Adidas Studio All Me : le legging 7/8 femme à 32,50 € au lieu de 65 €",
+          "href": "/article/adidas-legging-studio-all-me-hz0871-2026"
+        },
+        {
+          "title": "Plaid chauffant Dreamland Pyjama Days à 49 € chez E.Leclerc",
+          "href": "/article/leclerc-dreamland-pyjama-days-plaid-chauffant-2026"
+        },
+        {
+          "title": "Adidas : la doudoune bébé Badge of Sport noire à 50 € chez JD Sports",
+          "href": "/article/bon-plan-jd-sports-adidas-doudoune-bebe-kh0193-2026"
+        }
+      ]
+    },
+    {
+      "id": "world-Gourmandises",
+      "kind": "Catégories",
+      "name": "Gourmandises",
+      "count": 4,
+      "target": 10,
+      "missing": 6,
+      "suggestion": "10 idées cadeaux gourmandises à comparer",
+      "query": "Gourmandises",
+      "examples": [
+        {
+          "title": "Aromiel Rose de Russie Graines de Pèlerins : le pot de 250 g à 26,90 €",
+          "href": "/article/graines-de-pelerins-aromiel-rose-russie-250g-2026"
+        },
+        {
+          "title": "L’Occitane : l’huile de douche Amande 250 ml à 17,60 €",
+          "href": "/article/bon-plan-loccitane-huile-douche-amande-250ml-2026"
+        },
+        {
+          "title": "Prozis Nutzer Bar x10 à 11,99 €",
+          "href": "/article/bon-plan-prozis-nutzer-bar-noisette-chocolat-lait-x10-11-24-euros-2026"
         }
       ]
     },
@@ -7281,26 +7248,6 @@
       ]
     },
     {
-      "id": "brand-LEGO",
-      "kind": "Marques",
-      "name": "LEGO",
-      "count": 2,
-      "target": 5,
-      "missing": 3,
-      "suggestion": "5 cadeaux LEGO à rechercher",
-      "query": "LEGO",
-      "examples": [
-        {
-          "title": "LEGO City 60479 : le fourgon pénitentiaire à 12,90 € sur Amazon",
-          "href": "/article/lego-city-fourgon-penitentiaire-60479-amazon"
-        },
-        {
-          "title": "LEGO Fortnite Monsieur Tomate 77079 à 8,99 € sur Amazon",
-          "href": "/article/lego-fortnite-monsieur-tomate-77079-amazon"
-        }
-      ]
-    },
-    {
       "id": "brand-Nomad Tales",
       "kind": "Marques",
       "name": "Nomad Tales",
@@ -7317,26 +7264,6 @@
         {
           "title": "Niche Nomad Tales Outdoor Retreat à 21,29 € chez Zooplus avec la remise de 40 %",
           "href": "/article/zooplus-nomad-tales-outdoor-retreat-niche-chien-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-Philips",
-      "kind": "Marques",
-      "name": "Philips",
-      "count": 2,
-      "target": 5,
-      "missing": 3,
-      "suggestion": "5 cadeaux Philips à rechercher",
-      "query": "Philips",
-      "examples": [
-        {
-          "title": "Philips OneBlade Pro 360 QP6542/19 à 43,30 € chez E.Leclerc",
-          "href": "/article/bon-plan-leclerc-philips-oneblade-pro360-qp6542-19-2026"
-        },
-        {
-          "title": "Philips Sonicare 5300 HX7108/03 à 82 € chez E.Leclerc",
-          "href": "/article/bon-plan-leclerc-philips-sonicare5300-hx7108-03-2026"
         }
       ]
     },
@@ -7381,26 +7308,6 @@
       ]
     },
     {
-      "id": "brand-Tefal",
-      "kind": "Marques",
-      "name": "Tefal",
-      "count": 2,
-      "target": 5,
-      "missing": 3,
-      "suggestion": "5 cadeaux Tefal à rechercher",
-      "query": "Tefal",
-      "examples": [
-        {
-          "title": "Tefal Fresh Mood 20 cm à 19,99 € : avantage Club Carrefour de 50 % affiché",
-          "href": "/article/bon-plan-carrefour-tefal-fresh-mood-poele-20cm-2026"
-        },
-        {
-          "title": "Plancha Tefal Maxi XXL CB690D12 2300 W à 119 € chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-tefal-plancha-electrique-cb690d12-2300w-xxl-juillet-2026"
-        }
-      ]
-    },
-    {
       "id": "brand-Zooplus",
       "kind": "Marques",
       "name": "Zooplus",
@@ -7417,46 +7324,6 @@
         {
           "title": "Arbre à chat Natural Home II à 55,29 € chez Zooplus avec la remise de 30 %",
           "href": "/article/zooplus-natural-home-ii-arbre-chat-beige-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-LEGO-20",
-      "kind": "Marques & budgets",
-      "name": "LEGO · moins de 20 €",
-      "count": 2,
-      "target": 5,
-      "missing": 3,
-      "suggestion": "5 cadeaux LEGO à moins de 20 €",
-      "query": "LEGO moins de 20 €",
-      "examples": [
-        {
-          "title": "LEGO City 60479 : le fourgon pénitentiaire à 12,90 € sur Amazon",
-          "href": "/article/lego-city-fourgon-penitentiaire-60479-amazon"
-        },
-        {
-          "title": "LEGO Fortnite Monsieur Tomate 77079 à 8,99 € sur Amazon",
-          "href": "/article/lego-fortnite-monsieur-tomate-77079-amazon"
-        }
-      ]
-    },
-    {
-      "id": "brand-budget-LEGO-50",
-      "kind": "Marques & budgets",
-      "name": "LEGO · moins de 50 €",
-      "count": 2,
-      "target": 5,
-      "missing": 3,
-      "suggestion": "5 cadeaux LEGO à moins de 50 €",
-      "query": "LEGO moins de 50 €",
-      "examples": [
-        {
-          "title": "LEGO City 60479 : le fourgon pénitentiaire à 12,90 € sur Amazon",
-          "href": "/article/lego-city-fourgon-penitentiaire-60479-amazon"
-        },
-        {
-          "title": "LEGO Fortnite Monsieur Tomate 77079 à 8,99 € sur Amazon",
-          "href": "/article/lego-fortnite-monsieur-tomate-77079-amazon"
         }
       ]
     },
@@ -7497,26 +7364,6 @@
         {
           "title": "Prozis Nutzer Bar x10 à 11,99 €",
           "href": "/article/bon-plan-prozis-nutzer-bar-noisette-chocolat-lait-x10-11-24-euros-2026"
-        }
-      ]
-    },
-    {
-      "id": "creative",
-      "kind": "Passions",
-      "name": "Créer, dessiner et imaginer",
-      "count": 2,
-      "target": 5,
-      "missing": 3,
-      "suggestion": "5 idées cadeaux : Créer, dessiner et imaginer",
-      "query": "aquarelle",
-      "examples": [
-        {
-          "title": "Play-Doh Disney Junior : le mégapack Mickey, Minnie et Donald à 12,56 €",
-          "href": "/article/bon-plan-cdiscount-playdoh-disney-megapack-mickey-minnie-donald-2026"
-        },
-        {
-          "title": "Winsor & Newton : les 24 crayons aquarellables Studio à 17,05 € chez Rougier & Plé",
-          "href": "/article/bon-plan-rougier-ple-winsor-newton-crayons-aquarellables24-2026"
         }
       ]
     },
@@ -7569,30 +7416,6 @@
       ]
     },
     {
-      "id": "world-Gourmandises",
-      "kind": "Catégories",
-      "name": "Gourmandises",
-      "count": 5,
-      "target": 10,
-      "missing": 5,
-      "suggestion": "10 idées cadeaux gourmandises à comparer",
-      "query": "Gourmandises",
-      "examples": [
-        {
-          "title": "Aromiel Rose de Russie Graines de Pèlerins : le pot de 250 g à 26,90 €",
-          "href": "/article/graines-de-pelerins-aromiel-rose-russie-250g-2026"
-        },
-        {
-          "title": "L’Occitane : l’huile de douche Amande 250 ml à 17,60 €",
-          "href": "/article/bon-plan-loccitane-huile-douche-amande-250ml-2026"
-        },
-        {
-          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
-          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
-        }
-      ]
-    },
-    {
       "id": "world-Lecture",
       "kind": "Catégories",
       "name": "Lecture",
@@ -7617,146 +7440,50 @@
       ]
     },
     {
-      "id": "age-3",
-      "kind": "Âges",
-      "name": "3 ans",
-      "count": 4,
-      "target": 7,
-      "missing": 3,
-      "suggestion": "7 cadeaux pour un enfant de 3 ans",
-      "query": "cadeau enfant 3 ans",
-      "examples": [
-        {
-          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
-          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
-        },
-        {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
-        },
-        {
-          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
-          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
-        }
-      ]
-    },
-    {
-      "id": "budget-10",
+      "id": "budget-15",
       "kind": "Budgets",
-      "name": "Moins de 10 €",
+      "name": "Moins de 15 €",
       "count": 6,
       "target": 10,
       "missing": 4,
-      "suggestion": "10 idées cadeaux à moins de 10 €",
-      "query": "moins de 10 €",
+      "suggestion": "10 idées cadeaux à moins de 15 €",
+      "query": "moins de 15 €",
       "examples": [
         {
           "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
           "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
         },
         {
-          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
-          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
+          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
         },
         {
-          "title": "LEGO Fortnite Monsieur Tomate 77079 à 8,99 € sur Amazon",
-          "href": "/article/lego-fortnite-monsieur-tomate-77079-amazon"
+          "title": "Coffret Baïja Vertige Solaire à 12,60 €",
+          "href": "/article/bon-plan-baija-coffret-corps-vertige-solaire-bergamote-tubereuse-juin-2026"
         }
       ]
     },
     {
-      "id": "world-Sport",
+      "id": "world-High-tech",
       "kind": "Catégories",
-      "name": "Sport",
-      "count": 6,
-      "target": 10,
-      "missing": 4,
-      "suggestion": "10 idées cadeaux sport à comparer",
-      "query": "Sport",
-      "examples": [
-        {
-          "title": "Adidas Studio All Me : le legging 7/8 femme à 32,50 € au lieu de 65 €",
-          "href": "/article/adidas-legging-studio-all-me-hz0871-2026"
-        },
-        {
-          "title": "Plaid chauffant Dreamland Pyjama Days à 49 € chez E.Leclerc",
-          "href": "/article/leclerc-dreamland-pyjama-days-plaid-chauffant-2026"
-        },
-        {
-          "title": "Adidas : la doudoune bébé Badge of Sport noire à 50 € chez JD Sports",
-          "href": "/article/bon-plan-jd-sports-adidas-doudoune-bebe-kh0193-2026"
-        }
-      ]
-    },
-    {
-      "id": "brand-Scribble Snacks",
-      "kind": "Marques",
-      "name": "Scribble Snacks",
-      "count": 3,
-      "target": 5,
-      "missing": 2,
-      "suggestion": "5 cadeaux Scribble Snacks à rechercher",
-      "query": "Scribble Snacks",
-      "examples": [
-        {
-          "title": "Scribble Snacks : les chaussons Croissant Buddy dès 21,95 €",
-          "href": "/article/scribble-snacks-chaussons-croissant-buddy-2026"
-        },
-        {
-          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
-          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
-        },
-        {
-          "title": "Scribble Snacks : la peluche pain d’épices glacé à 12,95 €",
-          "href": "/article/scribble-snacks-peluche-pain-epices-glace-2026"
-        }
-      ]
-    },
-    {
-      "id": "original",
-      "kind": "Passions",
-      "name": "Petits cadeaux qui sortent de l’ordinaire",
-      "count": 3,
-      "target": 5,
-      "missing": 2,
-      "suggestion": "5 idées cadeaux : Petits cadeaux qui sortent de l’ordinaire",
-      "query": "Scribble Snacks",
-      "examples": [
-        {
-          "title": "Scribble Snacks : les chaussons Croissant Buddy dès 21,95 €",
-          "href": "/article/scribble-snacks-chaussons-croissant-buddy-2026"
-        },
-        {
-          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
-          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
-        },
-        {
-          "title": "Scribble Snacks : la peluche pain d’épices glacé à 12,95 €",
-          "href": "/article/scribble-snacks-peluche-pain-epices-glace-2026"
-        }
-      ]
-    },
-    {
-      "id": "world-Cuisine",
-      "kind": "Catégories",
-      "name": "Cuisine",
+      "name": "High-tech",
       "count": 7,
       "target": 10,
       "missing": 3,
-      "suggestion": "10 idées cadeaux cuisine à comparer",
-      "query": "Cuisine",
+      "suggestion": "10 idées cadeaux high-tech à comparer",
+      "query": "High-tech",
       "examples": [
         {
-          "title": "La Sommelière SMART36 à 299,99 € : la cave de service 36 bouteilles chez Darty",
-          "href": "/article/darty-la-sommeliere-smart36-cave-vin-2026"
+          "title": "Stitch : le karaoké Lexibook avec micro sans fil à 29 €",
+          "href": "/article/leclerc-karaoke-stitch-lexibook-2026"
         },
         {
-          "title": "Bosch Tassimo Finesse à 34,99 € : une offre de 15 € remboursés sous conditions",
-          "href": "/article/leclerc-bosch-tassimo-finesse-tas1620-odr-2026"
+          "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
+          "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
         },
         {
-          "title": "La plancha Siméo PLA470 de 2 200 W à 34,90 € chez E.Leclerc",
-          "href": "/article/leclerc-simeo-plancha-pla470-2026"
+          "title": "Bluey : le karaoké Lexibook avec micro sans fil à 29 €",
+          "href": "/article/leclerc-karaoke-bluey-lexibook-2026"
         }
       ]
     },
@@ -7788,9 +7515,9 @@
       "id": "licence-Disney",
       "kind": "Licences",
       "name": "Disney : son univers en cadeau",
-      "count": 8,
+      "count": 7,
       "target": 10,
-      "missing": 2,
+      "missing": 3,
       "suggestion": "10 idées cadeaux : Disney : son univers en cadeau",
       "query": "Disney",
       "examples": [
@@ -7805,6 +7532,30 @@
         {
           "title": "Bébé Confort Hera I-fix à 67,07 € livré : Mickey, Minnie ou Stitch ?",
           "href": "/article/leclerc-hera-ifix-disney-mickey-minnie-stitch-comparatif-2026"
+        }
+      ]
+    },
+    {
+      "id": "world-Maison",
+      "kind": "Catégories",
+      "name": "Maison",
+      "count": 8,
+      "target": 10,
+      "missing": 2,
+      "suggestion": "10 idées cadeaux maison à comparer",
+      "query": "Maison",
+      "examples": [
+        {
+          "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
+          "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
+        },
+        {
+          "title": "Calendrier de l’Avent Rituals 2026 : 24 surprises à 89,90 €",
+          "href": "/article/calendrier-avent-rituals-2026-24-surprises-beauty-success"
+        },
+        {
+          "title": "Baïja : le coffret Be My Crush Jardin Pallanca à 34,90 €",
+          "href": "/article/baija-coffret-be-my-crush-jardin-pallanca-2026"
         }
       ]
     },
@@ -7884,16 +7635,12 @@
       "id": "age-10",
       "kind": "Âges",
       "name": "10 ans",
-      "count": 18,
+      "count": 6,
       "target": 7,
-      "missing": 0,
+      "missing": 1,
       "suggestion": "7 cadeaux pour un enfant de 10 ans",
       "query": "cadeau enfant 10 ans",
       "examples": [
-        {
-          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
-          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
-        },
         {
           "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
           "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
@@ -7901,30 +7648,10 @@
         {
           "title": "Stitch : le karaoké Lexibook avec micro sans fil à 29 €",
           "href": "/article/leclerc-karaoke-stitch-lexibook-2026"
-        }
-      ]
-    },
-    {
-      "id": "age-16",
-      "kind": "Âges",
-      "name": "16 ans",
-      "count": 45,
-      "target": 7,
-      "missing": 0,
-      "suggestion": "7 cadeaux pour un enfant de 16 ans",
-      "query": "cadeau enfant 16 ans",
-      "examples": [
-        {
-          "title": "Bose SoundLink Flex 2 à 89,99 € : plusieurs coloris sur Amazon",
-          "href": "/article/bon-plan-amazon-bose-soundlink-flex-2-coloris-2026"
         },
         {
-          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
-          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
-        },
-        {
-          "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
-          "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
+          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
+          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
         }
       ]
     },
@@ -7932,16 +7659,12 @@
       "id": "age-6",
       "kind": "Âges",
       "name": "6 ans",
-      "count": 17,
+      "count": 6,
       "target": 7,
-      "missing": 0,
+      "missing": 1,
       "suggestion": "7 cadeaux pour un enfant de 6 ans",
       "query": "cadeau enfant 6 ans",
       "examples": [
-        {
-          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
-          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
-        },
         {
           "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
           "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
@@ -7949,30 +7672,10 @@
         {
           "title": "Stitch : le karaoké Lexibook avec micro sans fil à 29 €",
           "href": "/article/leclerc-karaoke-stitch-lexibook-2026"
-        }
-      ]
-    },
-    {
-      "id": "budget-15",
-      "kind": "Budgets",
-      "name": "Moins de 15 €",
-      "count": 17,
-      "target": 10,
-      "missing": 0,
-      "suggestion": "10 idées cadeaux à moins de 15 €",
-      "query": "moins de 15 €",
-      "examples": [
-        {
-          "title": "Avoine instantanée Prozis 1 kg à 4,67 €",
-          "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
         },
         {
-          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
-          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
-        },
-        {
-          "title": "LEGO City 60479 : le fourgon pénitentiaire à 12,90 € sur Amazon",
-          "href": "/article/lego-city-fourgon-penitentiaire-60479-amazon"
+          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
+          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
         }
       ]
     },
@@ -7980,9 +7683,9 @@
       "id": "budget-20",
       "kind": "Budgets",
       "name": "Moins de 20 €",
-      "count": 26,
+      "count": 9,
       "target": 10,
-      "missing": 0,
+      "missing": 1,
       "suggestion": "10 idées cadeaux à moins de 20 €",
       "query": "moins de 20 €",
       "examples": [
@@ -7991,12 +7694,36 @@
           "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
         },
         {
-          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
-          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
+          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
+          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
         },
         {
-          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
-          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+          "title": "L’Occitane : l’huile de douche Amande 250 ml à 17,60 €",
+          "href": "/article/bon-plan-loccitane-huile-douche-amande-250ml-2026"
+        }
+      ]
+    },
+    {
+      "id": "age-16",
+      "kind": "Âges",
+      "name": "16 ans",
+      "count": 25,
+      "target": 7,
+      "missing": 0,
+      "suggestion": "7 cadeaux pour un enfant de 16 ans",
+      "query": "cadeau enfant 16 ans",
+      "examples": [
+        {
+          "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
+          "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
+        },
+        {
+          "title": "Bébé Confort Hera I-fix Stitch à 67,07 € livré chez E.Leclerc",
+          "href": "/article/leclerc-bebe-confort-hera-ifix-stitch-2026"
+        },
+        {
+          "title": "Bébé Confort Hera I-fix à 67,07 € livré : Mickey, Minnie ou Stitch ?",
+          "href": "/article/leclerc-hera-ifix-disney-mickey-minnie-stitch-comparatif-2026"
         }
       ]
     },
@@ -8004,7 +7731,7 @@
       "id": "budget-30",
       "kind": "Budgets",
       "name": "Moins de 30 €",
-      "count": 31,
+      "count": 13,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux à moins de 30 €",
@@ -8015,12 +7742,12 @@
           "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
         },
         {
-          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
-          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
+          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
+          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
         },
         {
-          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
-          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+          "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
+          "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
         }
       ]
     },
@@ -8028,7 +7755,7 @@
       "id": "budget-50",
       "kind": "Budgets",
       "name": "Moins de 50 €",
-      "count": 38,
+      "count": 17,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux à moins de 50 €",
@@ -8039,12 +7766,12 @@
           "href": "/article/bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026"
         },
         {
-          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
-          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
+          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
+          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
         },
         {
-          "title": "Schleich Horse Club : le coffret Poulain joueur à 5,99 € chez E.Leclerc",
-          "href": "/article/leclerc-schleich-poulain-joueur-horse-club-42534-2026"
+          "title": "Falk Mighty Builder : le tracteur à pédales avec remorque à 43,82 €",
+          "href": "/article/tracteur-pedales-falk-mighty-builder-remorque-cdiscount"
         }
       ]
     },
@@ -8052,7 +7779,7 @@
       "id": "world-Beauté",
       "kind": "Catégories",
       "name": "Beauté",
-      "count": 23,
+      "count": 19,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux beauté à comparer",
@@ -8076,7 +7803,7 @@
       "id": "world-Bébé",
       "kind": "Catégories",
       "name": "Bébé",
-      "count": 19,
+      "count": 17,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux bébé à comparer",
@@ -8091,32 +7818,8 @@
           "href": "/article/leclerc-hera-ifix-disney-mickey-minnie-stitch-comparatif-2026"
         },
         {
-          "title": "LEGO City 60479 : le fourgon pénitentiaire à 12,90 € sur Amazon",
-          "href": "/article/lego-city-fourgon-penitentiaire-60479-amazon"
-        }
-      ]
-    },
-    {
-      "id": "world-High-tech",
-      "kind": "Catégories",
-      "name": "High-tech",
-      "count": 12,
-      "target": 10,
-      "missing": 0,
-      "suggestion": "10 idées cadeaux high-tech à comparer",
-      "query": "High-tech",
-      "examples": [
-        {
-          "title": "Bose SoundLink Flex 2 à 89,99 € : plusieurs coloris sur Amazon",
-          "href": "/article/bon-plan-amazon-bose-soundlink-flex-2-coloris-2026"
-        },
-        {
-          "title": "Stitch : le karaoké Lexibook avec micro sans fil à 29 €",
-          "href": "/article/leclerc-karaoke-stitch-lexibook-2026"
-        },
-        {
-          "title": "Microphone Barbie Lexibook à 27,30 € : un duo de micros pour chanter chez Cdiscount",
-          "href": "/article/bon-plan-cdiscount-microphone-barbie-lexibook-s160bb-2026"
+          "title": "Bebeboutik : ventes privées bébé, jouets et cadeaux de novembre",
+          "href": "/article/bebeboutik-ventes-privees-bebe-famille-mars-2026"
         }
       ]
     },
@@ -8124,16 +7827,12 @@
       "id": "world-Jouets",
       "kind": "Catégories",
       "name": "Jouets",
-      "count": 25,
+      "count": 12,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux jouets à comparer",
       "query": "Jouets",
       "examples": [
-        {
-          "title": "Rainbow High Swim & Style Sunny à 17,97 € sur Amazon",
-          "href": "/article/bon-plan-rainbow-high-swim-style-sunny-poupee-amazon-2026"
-        },
         {
           "title": "Karaokés Lexibook dès 24,99 € : Minions, Stitch, Bluey ou La Reine des Neiges ?",
           "href": "/article/karaokes-lexibook-stitch-bluey-minions-reine-neiges-leclerc-2026"
@@ -8141,30 +7840,10 @@
         {
           "title": "Stitch : le karaoké Lexibook avec micro sans fil à 29 €",
           "href": "/article/leclerc-karaoke-stitch-lexibook-2026"
-        }
-      ]
-    },
-    {
-      "id": "world-Maison",
-      "kind": "Catégories",
-      "name": "Maison",
-      "count": 16,
-      "target": 10,
-      "missing": 0,
-      "suggestion": "10 idées cadeaux maison à comparer",
-      "query": "Maison",
-      "examples": [
-        {
-          "title": "Rainbow High Be Dazzling : Adeline Rose à 19,99 € sur Amazon",
-          "href": "/article/rainbow-high-adeline-rose-be-dazzling-amazon"
         },
         {
-          "title": "Rainbow High Be Dazzling : Genevieve Bleue à 19,99 € sur Amazon",
-          "href": "/article/rainbow-high-genevieve-bleue-be-dazzling-amazon"
-        },
-        {
-          "title": "Rainbow High Be Dazzling : Noemie Violette à 19,99 € sur Amazon",
-          "href": "/article/rainbow-high-noemie-violette-be-dazzling-amazon"
+          "title": "2 Funko POP! pour 10 € chez Micromania : Pikachu, Rumi, Mira et Gimli",
+          "href": "/article/micromania-funko-pop-2-pour-10-euros-2026"
         }
       ]
     },
@@ -8172,23 +7851,23 @@
       "id": "world-Mode",
       "kind": "Catégories",
       "name": "Mode",
-      "count": 17,
+      "count": 11,
       "target": 10,
       "missing": 0,
       "suggestion": "10 idées cadeaux mode à comparer",
       "query": "Mode",
       "examples": [
         {
-          "title": "Rainbow High Skyler My Fashion Style : la poupée à 14,99 € sur Amazon",
-          "href": "/article/rainbow-high-skyler-my-fashion-style-amazon"
+          "title": "Adidas Firebird enfant rose à 20 € : le pantalon à −50 %",
+          "href": "/article/adidas-firebird-enfant-rose-ke0914-2026"
         },
         {
-          "title": "Scribble Snacks : les chaussons Croissant Buddy dès 21,95 €",
-          "href": "/article/scribble-snacks-chaussons-croissant-buddy-2026"
+          "title": "Adidas Studio All Me : le legging 7/8 femme à 32,50 € au lieu de 65 €",
+          "href": "/article/adidas-legging-studio-all-me-hz0871-2026"
         },
         {
-          "title": "Scribble Snacks : le coussin biscuit pain d’épices dès 23,95 €",
-          "href": "/article/scribble-snacks-coussin-biscuit-pain-epices-2026"
+          "title": "Adidas Firebird enfant vert à 22 € : le pantalon à −45 %",
+          "href": "/article/adidas-pantalon-firebird-enfant-kc9502-2026"
         }
       ]
     },
@@ -8196,7 +7875,7 @@
       "id": "brand-Adidas",
       "kind": "Marques",
       "name": "Adidas",
-      "count": 12,
+      "count": 11,
       "target": 5,
       "missing": 0,
       "suggestion": "5 cadeaux Adidas à rechercher",
@@ -8268,16 +7947,12 @@
       "id": "occasion-Noël",
       "kind": "Occasions",
       "name": "Noël",
-      "count": 15,
+      "count": 11,
       "target": 10,
       "missing": 0,
       "suggestion": "10 cadeaux pour Noël",
       "query": "Noël",
       "examples": [
-        {
-          "title": "Barbie Duo Sirènes à 14,95 € chez E.Leclerc (−50 %)",
-          "href": "/article/bon-plan-leclerc-barbie-duo-sirenes-2026"
-        },
         {
           "title": "Calendrier de l’Avent Dr Pierre Ricaud 2026 : réédition 2025 à 62,30 €",
           "href": "/article/calendrier-avent-dr-pierre-ricaud-2026-reedition-2025"
@@ -8285,6 +7960,10 @@
         {
           "title": "Calendrier de l’Avent Manucurist 2026 : 24 surprises manucure full size à 139 €",
           "href": "/article/calendrier-avent-manucurist-2026-24-surprises-manucure-139-euros"
+        },
+        {
+          "title": "Calendrier de l’Avent Nuxe 2026 à 139 € : 24 soins beauté",
+          "href": "/article/calendrier-avent-nuxe-2026-24-soins-94-euros"
         }
       ]
     }

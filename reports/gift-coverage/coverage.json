@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-30T17:39:54.230Z",
-  "collections": 106,
+  "generatedAt": "2026-12-01T06:14:43.688Z",
+  "collections": 83,
   "rows": [
     {
       "kind": "Passions",
@@ -51,6 +51,12 @@
       "status": "Manquant"
     },
     {
+      "kind": "Marques",
+      "name": "LEGO",
+      "count": 0,
+      "status": "Manquant"
+    },
+    {
       "kind": "Licences",
       "name": "Marvel : son univers en cadeau",
       "count": 0,
@@ -87,6 +93,12 @@
       "status": "Manquant"
     },
     {
+      "kind": "Passions",
+      "name": "Petits cadeaux qui sortent de l’ordinaire",
+      "count": 0,
+      "status": "Manquant"
+    },
+    {
       "kind": "Licences",
       "name": "Sonic : son univers en cadeau",
       "count": 0,
@@ -105,6 +117,12 @@
       "status": "Manquant"
     },
     {
+      "kind": "Licences",
+      "name": "Barbie : son univers en cadeau",
+      "count": 1,
+      "status": "À enrichir"
+    },
+    {
       "kind": "Passions",
       "name": "Box beauté et éditions limitées",
       "count": 1,
@@ -113,6 +131,24 @@
     {
       "kind": "Marques",
       "name": "Clarins",
+      "count": 1,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Passions",
+      "name": "Créer, dessiner et imaginer",
+      "count": 1,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Univers",
+      "name": "Expériences",
+      "count": 1,
+      "status": "À enrichir"
+    },
+    {
+      "kind": "Univers",
+      "name": "Gaming",
       "count": 1,
       "status": "À enrichir"
     },
@@ -142,25 +178,7 @@
     },
     {
       "kind": "Licences",
-      "name": "Barbie : son univers en cadeau",
-      "count": 2,
-      "status": "À enrichir"
-    },
-    {
-      "kind": "Passions",
-      "name": "Créer, dessiner et imaginer",
-      "count": 2,
-      "status": "À enrichir"
-    },
-    {
-      "kind": "Univers",
-      "name": "Expériences",
-      "count": 2,
-      "status": "À enrichir"
-    },
-    {
-      "kind": "Univers",
-      "name": "Gaming",
+      "name": "Bluey : son univers en cadeau",
       "count": 2,
       "status": "À enrichir"
     },
@@ -171,8 +189,8 @@
       "status": "À enrichir"
     },
     {
-      "kind": "Marques",
-      "name": "LEGO",
+      "kind": "Univers",
+      "name": "Loisirs créatifs",
       "count": 2,
       "status": "À enrichir"
     },
@@ -183,21 +201,21 @@
       "status": "À enrichir"
     },
     {
-      "kind": "Licences",
-      "name": "Bluey : son univers en cadeau",
+      "kind": "Univers",
+      "name": "Cuisine",
       "count": 3,
       "status": "Couvert"
     },
     {
       "kind": "Univers",
-      "name": "Loisirs créatifs",
+      "name": "Sport",
       "count": 3,
       "status": "Couvert"
     },
     {
-      "kind": "Passions",
-      "name": "Petits cadeaux qui sortent de l’ordinaire",
-      "count": 3,
+      "kind": "Univers",
+      "name": "Gourmandises",
+      "count": 4,
       "status": "Couvert"
     },
     {
@@ -226,25 +244,19 @@
     },
     {
       "kind": "Univers",
-      "name": "Gourmandises",
-      "count": 5,
-      "status": "Couvert"
-    },
-    {
-      "kind": "Univers",
       "name": "Lecture",
       "count": 5,
       "status": "Couvert"
     },
     {
-      "kind": "Univers",
-      "name": "Sport",
-      "count": 6,
+      "kind": "Licences",
+      "name": "Disney : son univers en cadeau",
+      "count": 7,
       "status": "Couvert"
     },
     {
       "kind": "Univers",
-      "name": "Cuisine",
+      "name": "High-tech",
       "count": 7,
       "status": "Couvert"
     },
@@ -255,45 +267,33 @@
       "status": "Couvert"
     },
     {
-      "kind": "Licences",
-      "name": "Disney : son univers en cadeau",
+      "kind": "Univers",
+      "name": "Maison",
       "count": 8,
       "status": "Couvert"
     },
     {
       "kind": "Univers",
-      "name": "High-tech",
-      "count": 12,
-      "status": "Couvert"
-    },
-    {
-      "kind": "Univers",
-      "name": "Maison",
-      "count": 16,
-      "status": "Couvert"
-    },
-    {
-      "kind": "Univers",
       "name": "Mode",
-      "count": 17,
-      "status": "Couvert"
-    },
-    {
-      "kind": "Univers",
-      "name": "Bébé",
-      "count": 19,
-      "status": "Couvert"
-    },
-    {
-      "kind": "Univers",
-      "name": "Beauté",
-      "count": 23,
+      "count": 11,
       "status": "Couvert"
     },
     {
       "kind": "Univers",
       "name": "Jouets",
-      "count": 25,
+      "count": 12,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Bébé",
+      "count": 17,
+      "status": "Couvert"
+    },
+    {
+      "kind": "Univers",
+      "name": "Beauté",
+      "count": 19,
       "status": "Couvert"
     }
   ]
