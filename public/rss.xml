@@ -5,7 +5,7 @@
     <link>https://bonsplansmania.fr</link>
     <description>Les meilleurs bons plans, concours, tests gratuits et codes promo</description>
     <language>fr</language>
-    <lastBuildDate>Wed, 02 Dec 2026 10:55:32 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 13:38:18 GMT</lastBuildDate>
     <atom:link href="https://bonsplansmania.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Calendrier AvivA 2026 : électroménager et cuisine équipée jusqu’à 2 499 € à gagner</title>
@@ -71,13 +71,31 @@
       <enclosure url="https://bonsplansmania.fr/images/articles/concours-fleurus-presse-calendrier-avent-2026.jpg" type="image/jpeg" length="0"/>
     </item>
     <item>
+      <title>Calendrier GARDENA France 2026 : des cadeaux jusqu’au 24 décembre</title>
+      <link>https://bonsplansmania.fr/article/concours-gardena-france-calendrier-avent-2026</link>
+      <guid>https://bonsplansmania.fr/article/concours-gardena-france-calendrier-avent-2026</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Une question quotidienne pour tenter de gagner un cadeau GARDENA. Sans achat, réservé aux adultes de France métropolitaine, jusqu’au 24 décembre 2026.</description>
+      <category>concours</category>
+      <enclosure url="https://bonsplansmania.fr/images/articles/concours-gardena-france-calendrier-avent-2026.jpg" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Calendrier Gas Bijoux 2026 : des créations à gagner jusqu’au 24 décembre</title>
+      <link>https://bonsplansmania.fr/article/concours-gas-bijoux-calendrier-avent-2026</link>
+      <guid>https://bonsplansmania.fr/article/concours-gas-bijoux-calendrier-avent-2026</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Ouvrez la case du jour du calendrier Gas Bijoux pour tenter de gagner une création. Jeu sans achat jusqu’au 24 décembre, une participation par jour.</description>
+      <category>concours</category>
+      <enclosure url="https://bonsplansmania.fr/images/articles/concours-gas-bijoux-calendrier-avent-2026.jpg" type="image/jpeg" length="0"/>
+    </item>
+    <item>
       <title>Calendrier de l’Avent Gigamic 2026 : des jeux à gagner chaque jour</title>
       <link>https://bonsplansmania.fr/article/concours-gigamic-calendrier-avent-2026</link>
       <guid>https://bonsplansmania.fr/article/concours-gigamic-calendrier-avent-2026</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
       <description>Gigamic propose d’ouvrir une case chaque jour pour tenter de gagner des jeux. Formulaire d’inscription accessible, conditions détaillées non confirmées.</description>
       <category>concours</category>
-      <enclosure url="https://bonsplansmania.fr/images/articles/concours-gigamic-calendrier-avent-2026.jpg" type="image/png" length="0"/>
+      <enclosure url="https://bonsplansmania.fr/images/articles/concours-gigamic-calendrier-avent-2026.jpg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Calendrier Groupe Chopard 2026 : 24 lots, séjours et vélo à gagner</title>
@@ -438,24 +456,6 @@
       <description>Tentez votre chance chaque jour jusqu’au 24 décembre pour gagner des nuits dans les îles. Le dernier lot comprend six nuits pour deux et les vols Paris–Pointe-à-Pitre.</description>
       <category>concours</category>
       <enclosure url="https://bonsplansmania.fr/images/articles/concours-des-hotels-des-iles-avent-2026.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Calendrier de l’Avent DHL 2026 : des cadeaux sport et musique à découvrir</title>
-      <link>https://bonsplansmania.fr/article/concours-dhl-calendrier-avent-2026</link>
-      <guid>https://bonsplansmania.fr/article/concours-dhl-calendrier-avent-2026</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>DHL InMotion propose une case et une question chaque jour jusqu’au 24 décembre. Découvrez les cadeaux annoncés ; les conditions d’éligibilité restent à confirmer.</description>
-      <category>concours</category>
-      <enclosure url="https://bonsplansmania.fr/images/articles/concours-dhl-calendrier-avent-2026.png" type="image/png" length="0"/>
-    </item>
-    <item>
-      <title>Calendrier de l’Avent Didier Jeunesse 2026 : des livres à gagner chaque jour</title>
-      <link>https://bonsplansmania.fr/article/concours-didier-jeunesse-calendrier-avent-2026</link>
-      <guid>https://bonsplansmania.fr/article/concours-didier-jeunesse-calendrier-avent-2026</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Du 1er au 24 décembre, jouez aux mini-jeux Didier Jeunesse pour tenter de gagner albums, romans et livres sonores. Gratuit, adultes en France métropolitaine et Corse.</description>
-      <category>concours</category>
-      <enclosure url="https://bonsplansmania.fr/images/articles/concours-didier-jeunesse-calendrier-avent-2026.png" type="image/png" length="0"/>
     </item>
   </channel>
 </rss>
