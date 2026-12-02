@@ -5,7 +5,7 @@
     <link>https://bonsplansmania.fr</link>
     <description>Les meilleurs bons plans, concours, tests gratuits et codes promo</description>
     <language>fr</language>
-    <lastBuildDate>Wed, 02 Dec 2026 20:31:55 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 21:01:34 GMT</lastBuildDate>
     <atom:link href="https://bonsplansmania.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>ASICS GEL-NYC marron à 90 € chez JD Sports : 40 % de réduction</title>
@@ -123,6 +123,15 @@
       <description>Ouvrez une case par jour pour ajouter une chance au tirage final du calendrier Astérix. Contenus numériques, codes promo et une hotte de cadeaux à gagner.</description>
       <category>concours</category>
       <enclosure url="https://bonsplansmania.fr/images/articles/concours-hager-calendrier-avent-2026.jpg" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Calendrier de l’Avent SharkNinja 2026 : trois lots à gagner et des codes promo chaque jour</title>
+      <link>https://bonsplansmania.fr/article/concours-calendrier-avent-sharkninja-2026</link>
+      <guid>https://bonsplansmania.fr/article/concours-calendrier-avent-sharkninja-2026</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Répondez à une question par jour et choisissez votre lot : machine à café Ninja, masque Shark CryoGlow ou aspirateur PowerLite. Jeu gratuit jusqu’au 24 décembre.</description>
+      <category>concours</category>
+      <enclosure url="https://bonsplansmania.fr/images/articles/calendrier-avent-sharkninja-2026.png" type="image/png" length="0"/>
     </item>
     <item>
       <title>Calendrier Celini 2026 : surprises quotidiennes et concours ghd annoncé le 24 décembre</title>
@@ -447,15 +456,6 @@
       <description>Un robot cuiseur connecté pour les préparations familiales, avec écran tactile, bol inox et accessoires. Découvrez le pack HF938E00 chez Boulanger.</description>
       <category>bon-plan</category>
       <enclosure url="https://bonsplansmania.fr/images/articles/moulinex-companion-hf938e00-boulanger-2026.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>Pack Logitech G29, Shifter et Gran Turismo 7 PS5 à 199,99 € chez Cdiscount</title>
-      <link>https://bonsplansmania.fr/article/pack-logitech-g29-shifter-gran-turismo-7-199-99-cdiscount-2026</link>
-      <guid>https://bonsplansmania.fr/article/pack-logitech-g29-shifter-gran-turismo-7-199-99-cdiscount-2026</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Ce pack associe le volant Logitech G29 avec pédales, le levier Driving Force Shifter et Gran Turismo 7 pour PS5. La console est à posséder séparément.</description>
-      <category>bon-plan</category>
-      <enclosure url="https://i2.cdscdn.com/pdt2/h/i/f/1/700x700/bunps5gt7g29shif/rw/pack-ps5-gran-turismo-7-volant-logitech-g29.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
