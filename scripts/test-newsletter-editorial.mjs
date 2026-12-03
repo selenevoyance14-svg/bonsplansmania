@@ -28,7 +28,7 @@ try {
  assert(imageCases.includes('src="https://images.merchant.example/product.jpg?w=680&amp;h=680"'));
  assert.equal((imageCases.match(/<img /g)||[]).length,2);
  assert(!imageCases.includes('src="https://bonsplansmania.fr"'));
- assert(rendered.includes('{{UNSUB_URL}}'));assert(rendered.includes('mailto:bonsplansmania@gmail.com'));assert(!rendered.includes('semaine'));assert(rendered.includes('&amp;'));assert(rendered.includes('width:100%;max-width:600px'));assert(!newsletterSubject([article(1)]).includes('0 autres'));
+ assert(rendered.includes('{{UNSUB_URL}}'));assert(!rendered.includes('Mes%20envies'));assert(!rendered.includes('Vous préférez recevoir'));assert(rendered.includes('À très vite,'));assert(!rendered.includes('semaine'));assert(rendered.includes('&amp;'));assert(rendered.includes('width:100%;max-width:600px'));assert(!newsletterSubject([article(1)]).includes('0 autres'));
  await writeFile('/private/tmp/bpm-newsletter-modele.html',rendered);
  console.log('OK : cadence sur 70 jours, dédoublonnage, cinq offres, concours, images, désabonnement et modèle responsive. Aucun e-mail envoyé.');
 } finally { await rm(dir,{recursive:true,force:true}); }
