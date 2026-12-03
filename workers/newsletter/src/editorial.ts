@@ -29,18 +29,32 @@ function url(value: string, site: string): string {
   const target = new URL(value, site);
   return target.origin === new URL(site).origin ? esc(target.href) : esc(site);
 }
+function imageUrl(value: string, site: string): string | undefined {
+  try {
+    const target = new URL(value, site);
+    // Merchant-hosted product photos are valid images too. Never replace an
+    // external image with the homepage HTML, which breaks email rendering.
+    if (target.protocol !== 'https:' || /\.svg(?:$)/i.test(target.pathname)) return undefined;
+    return esc(target.href);
+  } catch {
+    return undefined;
+  }
+}
 export function newsletterSubject(articles: ArticleInfo[]): string {
   const title = articles[0]?.title.replace(/\s+/g, ' ').trim() || 'Vos nouvelles trouvailles Bons Plans Mania';
   return title + (articles.length > 1 ? ` + ${articles.length - 1} trouvailles à découvrir` : '');
 }
 export function buildNewsletterHTML(articles: ArticleInfo[], site: string): string {
-  const cards = articles.map((a, i) => `<tr><td style="padding:0 24px 28px">
+  const cards = articles.map((a, i) => {
+    const image = imageUrl(a.image, site);
+    return `<tr><td style="padding:0 24px 28px">
     <p style="margin:0 0 10px;color:#b63050;font-size:13px;font-weight:bold">${i === 0 ? 'LE COUP DE CŒUR DE LA SÉLECTION' : a.category === 'concours' ? 'LE COIN CONCOURS' : ['test','test-gratuit'].includes(a.category) ? 'UNE CANDIDATURE À DÉCOUVRIR' : 'À DÉCOUVRIR AUSSI'}</p>
-    <a href="${url(a.url,site)}"><img src="${url(a.image,site)}" alt="${esc(a.title)}" width="552" style="display:block;width:100%;max-width:552px;height:auto;border:0;border-radius:12px"></a>
+    ${image ? `<a href="${url(a.url,site)}"><img src="${image}" alt="${esc(a.title)}" width="552" style="display:block;width:100%;max-width:552px;height:auto;border:0;border-radius:12px"></a>` : ''}
     <h2 style="font-size:${i===0?24:20}px;line-height:1.3;margin:16px 0 10px"><a href="${url(a.url,site)}" style="color:#153d3d;text-decoration:none">${esc(a.title)}</a></h2>
     <p style="font-size:16px;line-height:1.6;color:#455454;margin:0 0 16px">${esc(a.description)}</p>
     <table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="#137b75" style="border-radius:8px"><a href="${url(a.url,site)}" style="display:inline-block;padding:14px 20px;color:white;text-decoration:none;font-weight:bold">${a.category==='concours'?'Voir les lots et les conditions': ['test','test-gratuit'].includes(a.category)?'Découvrir le test et candidater':'Je découvre le bon plan'} →</a></td></tr></table>
-    </td></tr>`).join('');
+    </td></tr>`;
+  }).join('');
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les trouvailles de Nathalie — Bons Plans Mania</title></head>
   <body style="margin:0;background:#f4f7f6;font-family:Arial,Helvetica,sans-serif">
   <div style="display:none;max-height:0;overflow:hidden">${esc(articles[0]?.description || '')}</div>

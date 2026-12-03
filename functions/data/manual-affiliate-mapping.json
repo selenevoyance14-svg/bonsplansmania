@@ -6703,5 +6703,53 @@
   "comparatif-diffuseur-amazon-meross-mod150": {
     "url": "https://www.amazon.fr/dp/B0GP67C8G2?tag=lebrunnathali-21",
     "label": "Voir le Meross MOD150 sur Amazon"
+  },
+  "kayba-decouverte-marques-createurs": {
+    "url": "https://app.kayba.co/creator/brand-search/discover",
+    "label": "Découvrir les marques sur Kayba"
+  },
+  "clarins-selection-80081183": {
+    "url": "https://track.effiliation.com/servlet/effi.redir?id_compteur=23248736&url=https%3A%2F%2Fwww.clarins.fr%2Fcreme-jeunesse-mains%2F80081183.html",
+    "label": "Voir Crème Jeunesse des Mains chez Clarins"
+  },
+  "clarins-selection-80107590": {
+    "url": "https://track.effiliation.com/servlet/effi.redir?id_compteur=23248736&url=https%3A%2F%2Fwww.clarins.fr%2Fbaume-a-levres-hydratant---hydra-essentiel%2F80107590.html",
+    "label": "Voir Baume à lèvres Hydra-Essentiel chez Clarins"
+  },
+  "clarins-selection-80112880": {
+    "url": "https://track.effiliation.com/servlet/effi.redir?id_compteur=23248736&url=https%3A%2F%2Fwww.clarins.fr%2Fsos-primer-white%2F80112880.html",
+    "label": "Voir SOS Primer White chez Clarins"
+  },
+  "clarins-selection-80091408": {
+    "url": "https://track.effiliation.com/servlet/effi.redir?id_compteur=23248736&url=https%3A%2F%2Fwww.clarins.fr%2Fjoli-rouge-l-ecrin%2F80091408.html",
+    "label": "Voir Joli Rouge L’Écrin chez Clarins"
+  },
+  "clarins-selection-80121117": {
+    "url": "https://track.effiliation.com/servlet/effi.redir?id_compteur=23248736&url=https%3A%2F%2Fwww.clarins.fr%2Fcreme-jeunesse-des-mains---embrace-love-collection%2F80121117.html",
+    "label": "Voir Crème mains Embrace Love chez Clarins"
+  },
+  "scribble-peluche-sweet-cheeks-cupcake-plush": {
+    "url": "https://scribblesnacks.com/fr-fr/products/sweet-cheeks-cupcake-plush?utm_source=bonsplansmania&utm_medium=outreach&utm_campaign=main&utm_content=P2000",
+    "label": "Voir Peluche cupcake Sweet Cheeks chez Scribble Snacks"
+  },
+  "scribble-peluche-sushi-cat-plush-pillow": {
+    "url": "https://scribblesnacks.com/fr-fr/products/sushi-cat-plush-pillow?utm_source=bonsplansmania&utm_medium=outreach&utm_campaign=main&utm_content=P2000",
+    "label": "Voir Coussin chat sushi chez Scribble Snacks"
+  },
+  "scribble-peluche-burger-buddies-plush-pillow": {
+    "url": "https://scribblesnacks.com/fr-fr/products/burger-buddies-plush-pillow?utm_source=bonsplansmania&utm_medium=outreach&utm_campaign=main&utm_content=P2000",
+    "label": "Voir Coussin Burger Buddies chez Scribble Snacks"
+  },
+  "scribble-peluche-emulational-fruit-milky-tea-cup-pillow-plush-toy": {
+    "url": "https://scribblesnacks.com/fr-fr/products/emulational-fruit-milky-tea-cup-pillow-plush-toy?utm_source=bonsplansmania&utm_medium=outreach&utm_campaign=main&utm_content=P2000",
+    "label": "Voir Coussin bubble tea chez Scribble Snacks"
+  },
+  "scribble-peluche-avocado-plush-toy": {
+    "url": "https://scribblesnacks.com/fr-fr/products/avocado-plush-toy?utm_source=bonsplansmania&utm_medium=outreach&utm_campaign=main&utm_content=P2000",
+    "label": "Voir Peluche avocat chez Scribble Snacks"
+  },
+  "scribble-peluche-hiding-bunny-strawberry-plushie": {
+    "url": "https://scribblesnacks.com/fr-fr/products/hiding-bunny-strawberry-plushie?utm_source=bonsplansmania&utm_medium=outreach&utm_campaign=main&utm_content=P2000",
+    "label": "Voir Peluche lapin caché chez Scribble Snacks"
   }
 }
