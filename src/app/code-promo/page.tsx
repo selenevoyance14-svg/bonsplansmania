@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ChevronRight, Tag } from "lucide-react";
 import Header from "@/app/components/Header";
 import AdBlock from "@/app/components/AdBlock";
+import AliExpressChristmasPreview from "@/app/components/AliExpressChristmasPreview";
 import OfferGrid from "@/app/components/OfferGrid";
 import { CODE_PROMO_BRANDS } from "@/lib/code-promo-data";
 import { getActiveOffers } from "@/lib/code-promo-offers";
@@ -47,6 +48,8 @@ export default function CodePromoIndexPage() {
             </p>
           </div>
         </section>
+
+        <AliExpressChristmasPreview />
 
         {/* Mur d'offres */}
         <section className="section" style={{ paddingTop: "32px" }}>
