@@ -61,6 +61,15 @@
 - Utiliser un attribut `alt` vide pour une image purement décorative.
 - Ne jamais inventer une photo, une caractéristique visible ou un fichier absent.
 
+### Prix promotionnel et prix de référence : règle obligatoire
+
+- Pour toute création ou mise à jour d’une offre produit, rechercher et vérifier le prix promotionnel ET le prix de référence pour la même variante (format, taille, coloris, vendeur et état).
+- Lorsque les deux prix sont vérifiés, afficher systématiquement le prix promotionnel, le prix de référence et sa nature, ainsi que l’économie en euros et en pourcentage dans le tableau de l’offre. Renseigner également les champs de prix prévus par le projet (`price`, `originalPrice`, `discount`) afin que les cartes affichent la comparaison.
+- Distinguer un prix barré affiché par le marchand d’un ancien prix de vente vérifié ou d’un prix conseillé. Ne pas présenter ces références comme équivalentes.
+- Si aucun prix de référence fiable n’est disponible, le signaler explicitement dans le tableau (« Prix de référence non communiqué » ou « Prix de référence non vérifié »), sans inventer de prix ni calculer de remise.
+- Respecter les demandes de chapô sans prix : conserver la comparaison dans le tableau et les champs de prix, sans réintroduire de tarif dans la description ou le chapô.
+- Avant livraison, contrôler la présence et la cohérence de cette comparaison dans les champs, le tableau et le rendu public lorsque l’article est publié. Une comparaison absente alors que les deux prix ont été vérifiés doit être corrigée avant de terminer.
+
 ### Tableau récapitulatif
 
 - Pour chaque article consacré à une offre produit, placer après l'introduction un tableau compact comprenant, selon les informations disponibles : produit, prix promotionnel, prix de référence et nature de cette référence, économie en euros et en pourcentage, marchand, code promotionnel et conditions nécessaires.

@@ -115,6 +115,9 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
     (article) => !HOMEPAGE_EDITORIAL_CATEGORIES.has(article.meta.category),
   );
   const conversionOffers = active.filter(article => DEAL_CATEGORIES.has(article.meta.category) && article.meta.affiliateUrl && article.meta.price && !/\.svg(?:\?|$)/i.test(article.meta.image));
+  // Amazon prices can load on the client from the ASIN. Requiring a stored
+  // price here would keep newer Amazon offers out of the merchant selection.
+  const merchantOffers = active.filter(article => DEAL_CATEGORIES.has(article.meta.category) && article.meta.affiliateUrl && (article.meta.price || article.meta.amazonAsin) && !/\.svg(?:\?|$)/i.test(article.meta.image));
   const merchantCounts = new Map<string, number>();
   const highlights = conversionOffers.filter(article => {
     const merchant = article.meta.merchant || getBrandKey(article.meta.title);
@@ -154,7 +157,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
       <Header activePage="/" />
       {currentPage !== 1 && <h1 className={styles.visuallyHidden}>Dernières offres — page {currentPage}</h1>}
       {currentPage === 1 && <>
-        <HomeConversionSections highlights={highlights} offers={conversionOffers} />
+        <HomeConversionSections highlights={highlights} offers={merchantOffers} />
         <div className={styles.newsletterBand}><EditorialNewsletter /></div>
       </>}
 
