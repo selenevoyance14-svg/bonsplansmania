@@ -727,8 +727,22 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   },
 
   // ============================================================
-  // CARREFOUR — première commande Drive et livraison, automne 2026
+  // CARREFOUR — première commande Drive et livraison
   // ============================================================
+  {
+    id: "carrefour-magie20-premieres-commandes-decembre-2026",
+    brandSlug: "carrefour",
+    type: "code",
+    value: "20 €",
+    valueLabel: "DÈS 80 € · 1RE COMMANDE",
+    title: "Carrefour : 20 € dès 80 € avec MAGIE20, puis 4 × 10 € sous conditions",
+    code: "MAGIE20",
+    starts: "2026-11-30T00:00:00+01:00",
+    expires: "2026-12-31T23:59:59+01:00",
+    conditions: "Pour une commande passée du 30 novembre au 31 décembre 2026 inclus, MAGIE20 donne 20 € de remise immédiate dès 80 € sur une première commande Drive, livraison à domicile ou Express sur carrefour.fr ou l’application, une seule fois par utilisateur. Puis, dans les cinq jours suivant le retrait ou la livraison, une offre nominative et non cessible de 10 € dès 70 € est envoyée par e-mail, valable quatre fois sur les prochaines commandes. Jusqu’à 60 € de remises réparties sur cinq commandes : ce ne sont pas 60 € déduits de la première commande. Minimums hors remises immédiates, frais de livraison et sacs consignés. Hors Maison & Loisirs et Marketplace. Non cumulable avec d’autres offres promotionnelles. La durée d’utilisation des quatre remises suivantes n’est pas précisée dans les conditions transmises : consulter l’e-mail reçu. Conditions et capture Carrefour fournies le 5 décembre 2026 ; aucun test au panier effectué.",
+    affiliateUrl: "https://action.metaffiliation.com/trk.php?mclic=P51378757CD2D2131&redir=https%3A%2F%2Fwww.carrefour.fr%2F",
+    featured: true,
+  },
   {
     id: "carrefour-courses-20-euros-des-80-novembre-2026",
     brandSlug: "carrefour",

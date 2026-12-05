@@ -230,14 +230,14 @@ export const CODE_PROMO_BRANDS: CodePromoBrand[] = [
     slug: "carrefour",
     name: "Carrefour",
     affiliateUrl: "https://action.metaffiliation.com/trk.php?mclic=P51378757CD2D2131&redir=https%3A%2F%2Fwww.carrefour.fr%2Fcourses",
-    affiliateLabel: "Utiliser le code COURSES20 chez Carrefour",
+    affiliateLabel: "Utiliser le code MAGIE20 chez Carrefour",
     matchTags: ["carrefour", "carrefour drive"],
     color: "#0050AA",
     currentOffer: {
-      code: "COURSES20",
+      code: "MAGIE20",
       discount: "20 € offerts dès 80 € d'achat",
-      conditions: "Première commande Drive, livraison à domicile ou Express, une fois par utilisateur jusqu’au 29 novembre 2026. Hors Maison & Loisirs et Marketplace. Seuil hors remises immédiates, frais de livraison et sacs consignés. Non cumulable ; points de retrait et zones participants.",
-      verifiedAt: "2026-11-24",
+      conditions: "Du 30 novembre au 31 décembre 2026 : 20 € de remise immédiate dès 80 € pour une première commande Drive, livraison à domicile ou Express, une seule fois par utilisateur avec MAGIE20. Puis une offre nominative de 10 € dès 70 €, valable quatre fois sur les commandes suivantes, est envoyée par e-mail dans les cinq jours suivant le retrait ou la livraison. Minimums hors remises immédiates, frais de livraison et sacs consignés. Hors Maison & Loisirs et Marketplace ; non cumulable. Dates de validité des quatre remises à consulter dans l’e-mail reçu.",
+      verifiedAt: "2026-12-05",
     },
   },
   {
