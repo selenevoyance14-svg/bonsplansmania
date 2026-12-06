@@ -88,6 +88,8 @@ const timeline = [
 
 export default function CalendriersAventConcours2026Page() {
   const contests = getAllArticles()
+    // Same Kiehl’s campaign as the December article; keep both article URLs.
+    .filter((article) => article.meta.slug !== "concours-kiehls-calendriers-avent-novembre-2026")
     .filter(isAdventContest)
     .sort((a, b) => new Date(b.meta.date).getTime() - new Date(a.meta.date).getTime());
 
