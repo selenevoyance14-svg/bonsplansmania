@@ -1,6 +1,8 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { toRelatedArticle } from "./related-catalog";
+import { getAllPublishedArticles } from "../src/lib/articles";
 import { getAllArticles as getSanitizedArticles } from "../src/lib/articles";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
@@ -58,6 +60,8 @@ function getLatestArticles(): ArticleInfo[] {
     };
   });
 }
+
+fs.writeFileSync(path.join(process.cwd(), "public", "related-articles.json"), JSON.stringify({ version: 1, articles: getAllPublishedArticles().map(article => toRelatedArticle(article.meta)) }));
 
 const articles = getLatestArticles();
 fs.writeFileSync(OUTPUT_PATH, JSON.stringify(articles, null, 0));

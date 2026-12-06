@@ -1,3 +1,5 @@
+import { readRelatedCatalog, RELATED_CATALOG_PATH } from "../../_shared/related-catalog";
+import { updateRelatedCatalog } from "../../_shared/related-catalog-update";
 import { isAuthenticated, json, sameOrigin, type AdminEnv } from "./_auth";
 
 import { updateArticle, readFrontmatterValue, type DealAction } from "../../_shared/deal-update";
@@ -140,7 +142,9 @@ export const onRequestPost: PagesFunction<AdminEnv> = async ({ request, env }) =
       if (change.action === "restore" && readFrontmatterValue(article.source, "expired") !== "true") throw new Error(`Article non archivé : ${change.slug}`);
       return { path: article.path, content: updateArticle(article.source, change.action!, change.price) };
     }));
-    const commit = await commitChanges(files, env.GITHUB_TOKEN, snapshot);
+    const relatedCatalog = await readRelatedCatalog(env.GITHUB_TOKEN, snapshot);
+    const catalogContent = JSON.stringify(updateRelatedCatalog(relatedCatalog, files));
+    const commit = await commitChanges([...files, { path: RELATED_CATALOG_PATH, content: catalogContent }], env.GITHUB_TOKEN, snapshot);
     return json({
       ok: true,
       count: files.length,

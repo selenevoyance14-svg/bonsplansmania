@@ -1,3 +1,4 @@
+import LiveRelatedArticles from "@/app/components/LiveRelatedArticles";
 import RicaudNightGuide from "@/app/components/RicaudNightGuide";
 import AdoptMiniGuide from "@/app/components/AdoptMiniGuide";
 import SonicareGuide from "@/app/components/SonicareGuide";
@@ -551,37 +552,12 @@ export default async function ArticlePage({ params }: PageProps) {
             {/* Articles connexes AVANT la CTA affilié : si le visiteur ne clique pas sur l'affilié,
                 il doit voir 3 autres articles pertinents avant d'envisager de quitter le site.
                 Position-clé pour réduire le bounce rate (mesuré ~100% au 3 juin 2026). */}
-            {!hasCuratedGuide && relatedArticles.length > 0 && (
-              <section className="related-articles" style={{ margin: "32px 0" }}>
-                <h2 style={{ fontSize: "1.4rem", marginBottom: "6px" }}>À lire aussi</h2>
-                <p style={{ margin: "0 0 16px", color: "var(--text-muted, #6b7280)", fontSize: "0.88rem" }}>
-                  Des articles proches pour comparer, vérifier les conditions et trouver la meilleure offre.
-                </p>
-                <div className="articles-grid related-articles-grid">
-                  {relatedArticles.map((related) => {
-                    const relCat = categoryConfig[related.meta.category];
-                    return (
-                      <a key={related.meta.slug} href={`/article/${related.meta.slug}`} className="card" style={{ textDecoration: "none" }}>
-                        <div style={{ position: "relative", height: "140px", overflow: "hidden" }}>
-                          <Image src={related.meta.image.toLowerCase().endsWith(".svg") ? "/images/articles/_placeholder-bonsplansmania-beige.png" : related.meta.image} alt={related.meta.imageAlt} fill style={{ objectFit: "cover" }} sizes="25vw" />
-                        </div>
-                        <div className="card-body" style={{ padding: "12px" }}>
-                          <span style={{ fontSize: "0.7rem", fontWeight: 600, color: "var(--primary)", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                            {relCat?.emoji} {relCat?.label}
-                          </span>
-                          <h3 className="card-title" style={{ fontSize: "0.92rem", lineHeight: 1.3, margin: "6px 0 0" }}>{related.meta.title}</h3>
-                          {related.meta.price && (
-                            <span style={{ display: "inline-block", marginTop: "8px", fontWeight: 800, fontSize: "0.86rem", color: "var(--foreground)" }}>
-                              {related.meta.price}
-                            </span>
-                          )}
-                        </div>
-                      </a>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
+            {!hasCuratedGuide && relatedArticles.length > 0 && <LiveRelatedArticles
+              sourceSlug={slug}
+              initialSlugs={relatedArticles.map(article => article.meta.slug)}
+              excludedSlugs={affiliateRecommendations.map(article => article.meta.slug)}
+              categories={Object.fromEntries(Object.entries(categoryConfig).map(([key, value]) => [key, { emoji: value.emoji, label: value.label }]))}
+            />}
 
             {!hasCuratedGuide && affiliateRecommendations.length >= 3 && (
               <section className="similar-products" style={{ margin: "32px 0" }}>

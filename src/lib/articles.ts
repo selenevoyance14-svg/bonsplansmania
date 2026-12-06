@@ -589,7 +589,7 @@ export function getDealOfDay(): Article | null {
 }
 
 export function getRelatedArticles(slug: string, category: string, limit = 3, tags: string[] = []): Article[] {
-  const all = getAllArticles().filter((a) => a.meta.slug !== slug);
+  const all = getAllArticles().filter((a) => a.meta.slug !== slug && !a.meta.archiveOnly);
   const normalizedTags = new Set(tags.map(slugifyTag));
 
   // Scoring éditorial : un tag réellement commun pèse davantage que la seule
