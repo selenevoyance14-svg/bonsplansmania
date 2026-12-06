@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import type { Metadata } from "next";
 import { expiresSoon, getAllArticles, getAllPublishedArticles } from "@/lib/articles";
 import DealsCockpit, { type CockpitDeal, type CockpitSummary } from "./DealsCockpit";
@@ -36,11 +37,16 @@ function detectMerchant(tags: string[], affiliateUrl?: string): string {
 }
 
 export default function DealsAdministrationPage() {
+  // Local fixture mode is deliberately unavailable in production builds.
+  if (process.env.NODE_ENV === "development" && process.env.BPM_ADMIN_PREVIEW_FIXTURES) {
+    const fixture = JSON.parse(fs.readFileSync(process.env.BPM_ADMIN_PREVIEW_FIXTURES, "utf8")) as { deals: CockpitDeal[]; now: string };
+    return <DealsCockpit initialDeals={fixture.deals} summary={{ totalActive: fixture.deals.filter((deal) => !deal.expired).length, totalCodes: 0, totalArchived: fixture.deals.filter((deal) => deal.expired).length, displayed: fixture.deals.length }} initialNow={fixture.now} preview />;
+  }
   const activeArticles = getAllArticles().filter((article) => DEAL_CATEGORIES.has(article.meta.category));
   const publishedArticles = getAllPublishedArticles().filter((article) => DEAL_CATEGORIES.has(article.meta.category));
   const homepageSlugs = new Set(activeArticles.slice(0, 15).map(({ meta }) => meta.slug));
 
-  const deals: CockpitDeal[] = activeArticles.map(({ meta }) => {
+  const deals: CockpitDeal[] = publishedArticles.map(({ meta }) => {
     const missingLink = !meta.affiliateUrl || meta.affiliateUrl === "#";
     const missingImage = (!meta.image || meta.image.includes("placeholder")) && !meta.amazonAsin;
     const missingPrice = !meta.price && !meta.amazonAsin && meta.category !== "code-promo";
@@ -70,6 +76,10 @@ export default function DealsAdministrationPage() {
       amazonAsin: meta.amazonAsin,
       affiliateUrl: meta.affiliateUrl,
       endDate: meta.endDate,
+      expired: meta.expired,
+      offerEndConfirmed: meta.offerEndConfirmed,
+      offerEndReason: meta.offerEndReason,
+      offerEndSource: meta.offerEndSource,
     };
   });
 
@@ -80,5 +90,5 @@ export default function DealsAdministrationPage() {
     displayed: deals.length,
   };
 
-  return <DealsCockpit initialDeals={deals} summary={summary} />;
+  return <DealsCockpit initialDeals={deals} summary={summary} initialNow={new Date().toISOString()} />;
 }

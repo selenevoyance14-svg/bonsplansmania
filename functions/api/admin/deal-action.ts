@@ -1,8 +1,9 @@
 import { isAuthenticated, json, sameOrigin, type AdminEnv } from "./_auth";
 
-type DealAction = "update" | "raise" | "archive";
+import { updateArticle, readFrontmatterValue, type DealAction } from "../../_shared/deal-update";
+import { reviewDeal } from "../../../src/lib/deal-archive";
 type DealChange = { slug?: string; action?: DealAction; price?: string };
-type ActionBody = DealChange & { changes?: DealChange[] };
+type ActionBody = DealChange & { changes?: DealChange[]; confirmed?: boolean };
 type GitHubFile = { sha?: string; content?: string; encoding?: string; message?: string };
 
 const OWNER = "selenevoyance14-svg";
@@ -10,63 +11,10 @@ const REPOSITORY = "bonsplansmania";
 const BRANCH = "main";
 const API_VERSION = "2022-11-28";
 
-function todayInFrance(): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Paris",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
-}
-
 function decodeBase64(value: string): string {
   const binary = atob(value.replace(/\n/g, ""));
   const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
   return new TextDecoder().decode(bytes);
-}
-
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function readFrontmatterValue(source: string, key: string): string | undefined {
-  const match = source.match(new RegExp(`^${escapeRegExp(key)}:\\s*(?:"([^"]*)"|'([^']*)'|(.+?))\\s*$`, "m"));
-  return match ? match[1] ?? match[2] ?? match[3] : undefined;
-}
-
-function primaryEuroPrice(value?: string): string | undefined {
-  return value?.match(/\d{1,4}(?:[ .]\d{3})*(?:[,.]\d{1,2})?\s*€/u)?.[0];
-}
-
-function setFrontmatterValue(source: string, key: string, value: string | boolean): string {
-  const separator = source.indexOf("\n---", 3);
-  if (!source.startsWith("---\n") || separator < 0) throw new Error("Frontmatter introuvable");
-  const rendered = typeof value === "boolean" ? String(value) : `"${value.replace(/"/g, "\\\"")}"`;
-  const expression = new RegExp(`^${escapeRegExp(key)}:.*$`, "m");
-  if (expression.test(source.slice(0, separator))) return source.replace(expression, `${key}: ${rendered}`);
-  return `${source.slice(0, separator)}\n${key}: ${rendered}${source.slice(separator)}`;
-}
-
-function updateArticle(source: string, action: DealAction, requestedPrice?: string): string {
-  let next = source;
-  const price = requestedPrice?.trim();
-  if (action !== "archive" && price) {
-    const previousPrice = readFrontmatterValue(next, "price");
-    const previousPrimaryPrice = primaryEuroPrice(previousPrice) || primaryEuroPrice(readFrontmatterValue(next, "title"));
-    const requestedPrimaryPrice = primaryEuroPrice(price);
-    if (previousPrimaryPrice && requestedPrimaryPrice && previousPrimaryPrice !== requestedPrimaryPrice) {
-      next = next.replace(new RegExp(escapeRegExp(previousPrimaryPrice), "g"), requestedPrimaryPrice);
-    }
-    next = setFrontmatterValue(next, "price", price);
-  }
-  if (action === "archive") {
-    next = setFrontmatterValue(next, "expired", true);
-    next = setFrontmatterValue(next, "featured", false);
-  } else if (action === "raise") {
-    next = setFrontmatterValue(next, "updated", todayInFrance());
-    next = setFrontmatterValue(next, "expired", false);
-  }
-  return next;
 }
 
 async function githubRequest(path: string, token: string, init?: RequestInit): Promise<Response> {
@@ -82,9 +30,9 @@ async function githubRequest(path: string, token: string, init?: RequestInit): P
   });
 }
 
-async function readArticle(slug: string, token: string): Promise<{ source: string; path: string }> {
+async function readArticle(slug: string, token: string, ref: string): Promise<{ source: string; path: string }> {
   const path = `content/${slug}.mdx`;
-  const response = await githubRequest(`/contents/${encodeURIComponent(path)}?ref=${BRANCH}`, token);
+  const response = await githubRequest(`/contents/${encodeURIComponent(path)}?ref=${ref}`, token);
   const file = await response.json<GitHubFile>();
   if (!response.ok || !file.content) {
     throw new Error(response.status === 404 ? `Article introuvable : ${slug}` : `Lecture impossible : ${slug}`);
@@ -92,12 +40,13 @@ async function readArticle(slug: string, token: string): Promise<{ source: strin
   return { source: decodeBase64(file.content), path };
 }
 
-async function commitChanges(changes: Array<{ path: string; content: string }>, token: string): Promise<string | undefined> {
+async function commitChanges(changes: Array<{ path: string; content: string }>, token: string, expectedParent: string): Promise<string | undefined> {
   const refResponse = await githubRequest(`/git/ref/heads/${BRANCH}`, token);
   const ref = await refResponse.json<{ object?: { sha?: string } }>();
   const parentSha = ref.object?.sha;
   if (!refResponse.ok || !parentSha) throw new Error("Impossible de lire la branche principale.");
 
+  if (parentSha !== expectedParent) throw new Error("Le site vient d’être modifié. Rechargez les fiches avant confirmation.");
   const commitResponse = await githubRequest(`/git/commits/${parentSha}`, token);
   const parentCommit = await commitResponse.json<{ tree?: { sha?: string } }>();
   const baseTree = parentCommit.tree?.sha;
@@ -151,6 +100,7 @@ export const onRequestPost: PagesFunction<AdminEnv> = async ({ request, env }) =
   } catch {
     return json({ error: "Requête invalide." }, 400);
   }
+  if (body.confirmed !== true) return json({ error: "Confirmez la liste exacte des modifications avant publication." }, 400);
   const requestedChanges = body.changes?.length ? body.changes : [body];
   if (requestedChanges.length > 100) return json({ error: "Le lot est limité à 100 modifications." }, 400);
   const normalized = requestedChanges.map((change) => ({
@@ -158,17 +108,39 @@ export const onRequestPost: PagesFunction<AdminEnv> = async ({ request, env }) =
     action: change.action,
     price: change.price?.trim() || "",
   }));
-  if (normalized.some((change) => !/^[a-z0-9-]{3,180}$/.test(change.slug) || !change.action || !["update", "raise", "archive"].includes(change.action))) {
+  if (normalized.some((change) => !/^[a-z0-9-]{3,180}$/.test(change.slug) || !change.action || !["update", "raise", "archive", "restore"].includes(change.action))) {
     return json({ error: "Une action ou un article du lot est invalide." }, 400);
   }
+  if (new Set(normalized.map((change) => change.slug)).size !== normalized.length) return json({ error: "Un article apparaît plusieurs fois dans le lot." }, 400);
   if (normalized.some((change) => change.price.length > 80)) return json({ error: "Un prix saisi est trop long." }, 400);
 
+  const reviewSlugs: string[] = [];
   try {
+    const headResponse = await githubRequest(`/git/ref/heads/${BRANCH}`, env.GITHUB_TOKEN);
+    const head = await headResponse.json<{ object?: { sha?: string } }>();
+    if (!headResponse.ok || !head.object?.sha) throw new Error("Branche principale inaccessible.");
+    const snapshot = head.object.sha;
     const files = await Promise.all(normalized.map(async (change) => {
-      const article = await readArticle(change.slug, env.GITHUB_TOKEN);
+      const article = await readArticle(change.slug, env.GITHUB_TOKEN, snapshot);
+      if (change.action === "archive") {
+        const evidence = {
+          expired: readFrontmatterValue(article.source, "expired") === "true",
+          endDate: readFrontmatterValue(article.source, "endDate"),
+          offerEndConfirmed: readFrontmatterValue(article.source, "offerEndConfirmed") === "true",
+          offerEndSource: readFrontmatterValue(article.source, "offerEndSource"),
+          offerEndReason: readFrontmatterValue(article.source, "offerEndReason"),
+        };
+        if (reviewDeal(evidence).group !== "archive") { reviewSlugs.push(change.slug); throw new Error(`Fin non confirmée ou période encore valide : ${change.slug}. À vérifier.`); }
+        try {
+          const sourceResponse = await fetch(evidence.offerEndSource!, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(10000) });
+          if (!sourceResponse.ok) throw new Error("Source inaccessible");
+        } catch { reviewSlugs.push(change.slug); throw new Error(`Source inaccessible : ${change.slug}. À vérifier, aucun archivage effectué.`); }
+      }
+      if (change.action === "raise" && readFrontmatterValue(article.source, "expired") === "true") throw new Error("Utilisez Restaurer pour une fiche archivée.");
+      if (change.action === "restore" && readFrontmatterValue(article.source, "expired") !== "true") throw new Error(`Article non archivé : ${change.slug}`);
       return { path: article.path, content: updateArticle(article.source, change.action!, change.price) };
     }));
-    const commit = await commitChanges(files, env.GITHUB_TOKEN);
+    const commit = await commitChanges(files, env.GITHUB_TOKEN, snapshot);
     return json({
       ok: true,
       count: files.length,
@@ -176,6 +148,6 @@ export const onRequestPost: PagesFunction<AdminEnv> = async ({ request, env }) =
       message: `${files.length} modification${files.length > 1 ? "s" : ""} publiée${files.length > 1 ? "s" : ""} en un seul envoi. La mise en ligne est lancée.`,
     });
   } catch (error) {
-    return json({ error: error instanceof Error ? error.message : "La publication GitHub a échoué." }, 502);
+    return json({ error: error instanceof Error ? error.message : "La publication GitHub a échoué.", reviewSlugs }, 502);
   }
 };

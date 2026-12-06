@@ -1,20 +1,23 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AlertTriangle, Archive, ArrowDown, ArrowUp, CalendarClock, Check, ChevronDown, ExternalLink, ImageOff, Link2Off, LoaderCircle, RefreshCw, Search, ShoppingBag, Tag } from "lucide-react";
+import { reviewDeal, formatOfferEnd, type OfferEndEvidence } from "@/lib/deal-archive";
 import styles from "./cockpit.module.css";
 import { readAdminResponse } from "@/lib/read-admin-response";
 
 export type DealStatus = "ok" | "scheduled" | "due" | "unchecked" | "unavailable" | "missing-image" | "missing-price" | "price-check" | "missing-link" | "expiring";
-export type CockpitDeal = { slug: string; title: string; merchant: string; category: string; price: string; updated: string; image: string; status: DealStatus; onHomepage?: boolean; amazonAsin?: string; affiliateUrl?: string; endDate?: string };
+export type CockpitDeal = OfferEndEvidence & { slug: string; title: string; merchant: string; category: string; price: string; updated: string; image: string; status: DealStatus; onHomepage?: boolean; amazonAsin?: string; affiliateUrl?: string; endDate?: string };
 export type CockpitSummary = { totalActive: number; totalCodes: number; totalArchived: number; displayed: number };
 type AmazonOffer = { title?: string | null; image?: string | null; price?: string | null; oldPrice?: string | null; savingsPercent?: number | null; availability?: string | null; inStock?: boolean; checkedAt?: string; error?: string };
 type LinkMonitor = { slug?: string; ok?: boolean; status?: number; checkedAt?: string | null; error?: string };
 type PriceDrop = { slug: string; asin: string; title?: string; price: number; displayPrice: string; previousPrice?: number; change?: number; changePercent?: number; checkedAt: string };
-type PendingChange = { slug: string; title: string; action: "update" | "raise" | "archive"; price: string };
+type PendingChange = { slug: string; title: string; action: "update" | "raise" | "archive" | "restore"; price: string };
 
 const normalizeSearch = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+type Section = "archive" | "review" | "archived" | "deals" | "codes" | "homepage" | "price-drops";
+const actionLabels = { update: "Mettre à jour", raise: "Mettre à jour et remonter", archive: "Archiver", restore: "Restaurer" };
 const PAGE_SIZE = 50;
 const categoryLabels: Record<string, string> = { "bon-plan": "Bons plans", "bon-plan-beaute": "Bons plans beauté", "box-beaute": "Box beauté", "code-promo": "Codes promo" };
 
@@ -39,10 +42,32 @@ function currentStatus(deal: CockpitDeal, amazonOffer?: AmazonOffer, linkResult?
   return remainingDays >= 0 && remainingDays <= 7 ? "expiring" : "ok";
 }
 
-export default function DealsCockpit({ initialDeals, summary }: { initialDeals: CockpitDeal[]; summary: CockpitSummary }) {
+export default function DealsCockpit({ initialDeals, summary, initialNow, preview = false }: { initialDeals: CockpitDeal[]; summary: CockpitSummary; initialNow: string; preview?: boolean }) {
+  const [actionPending, setActionPending] = useState<"publish" | null>(null);
+  const [now, setNow] = useState(initialNow);
+  const [archiveOverrides, setArchiveOverrides] = useState<Record<string, boolean>>({});
+  const [checked, setChecked] = useState<string[]>([]);
+  const dialogRef = useRef<HTMLElement>(null);
+  const [confirmation, setConfirmation] = useState<PendingChange[] | null>(null);
+  useEffect(() => {
+    if (!confirmation) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !actionPending) { setConfirmation(null); return; }
+      if (event.key !== "Tab") return;
+      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>('a[href],button:not(:disabled),input:not(:disabled)');
+      if (!focusable?.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("keydown", onKey); previous?.focus(); };
+  }, [confirmation, actionPending]);
+  const effectiveDeals = useMemo(() => initialDeals.map((deal) => ({ ...deal, expired: archiveOverrides[deal.slug] ?? deal.expired })), [initialDeals, archiveOverrides]);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"all" | "issues" | DealStatus>("all");
-  const [section, setSection] = useState<"deals" | "codes" | "homepage" | "price-drops">("deals");
+  const [section, setSection] = useState<Section>("archive");
   const [merchant, setMerchant] = useState("all");
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState("default");
@@ -65,17 +90,24 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
   const [password, setPassword] = useState("");
   const [affilaePending, setAffilaePending] = useState(false);
   const [affilaeMessage, setAffilaeMessage] = useState("");
-  const [actionPending, setActionPending] = useState<"publish" | null>(null);
   const [actionError, setActionError] = useState("");
   const [pendingChanges, setPendingChanges] = useState<PendingChange[]>([]);
   const merchants = useMemo(() => [...new Set(initialDeals.map((deal) => deal.merchant))].sort((a, b) => a.localeCompare(b, "fr")), [initialDeals]);
   const statusFor = (deal: CockpitDeal) => currentStatus(deal, amazonState.asin === deal.amazonAsin ? amazonState.offer : undefined, linkResults[deal.slug], reminders[deal.slug]);
+  const reviewFor = (deal: CockpitDeal) => reviewDeal(deal, deal.status === "missing-link" ? { ok: false } : linkResults[deal.slug], new Date(now));
+  const archiveCount = effectiveDeals.filter((deal) => reviewFor(deal).group === "archive").length;
+  const reviewCount = effectiveDeals.filter((deal) => reviewFor(deal).group === "review").length;
+  const archivedCount = effectiveDeals.filter((deal) => deal.expired).length;
   const searchTerms = normalizeSearch(query.trim().replace(/^https?:\/\/[^/]+\/article\//, "")).split(/\s+/).filter(Boolean);
-  const filtered = initialDeals.filter((deal) => {
+  const filtered = effectiveDeals.filter((deal) => {
     const text = normalizeSearch(`${deal.title} ${deal.merchant} ${deal.slug} ${deal.amazonAsin || ""}`);
     return searchTerms.every((term) => text.includes(term))
       && (category === "all" || deal.category === category)
-      && (section === "deals" || (section === "codes" ? deal.category === "code-promo" : section === "homepage" ? deal.onHomepage : Boolean(priceDrops[deal.slug])))
+      && (section === "archive" ? reviewFor(deal).group === "archive"
+        : section === "review" ? reviewFor(deal).group === "review"
+        : section === "archived" ? Boolean(deal.expired)
+        : section === "deals" ? true
+        : !deal.expired && (section === "codes" ? deal.category === "code-promo" : section === "homepage" ? deal.onHomepage : Boolean(priceDrops[deal.slug])))
       && (status === "all" || (status === "issues" ? !["ok", "scheduled"].includes(statusFor(deal)) : statusFor(deal) === status))
       && (merchant === "all" || deal.merchant === merchant);
   });
@@ -86,7 +118,7 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
   const currentPage = Math.min(page, totalPages);
   const visibleDeals = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   const active = visibleDeals.find((deal) => deal.slug === selected) || visibleDeals[0];
-  const liveStatuses = initialDeals.map(statusFor);
+  const liveStatuses = effectiveDeals.filter((deal) => !deal.expired).map(statusFor);
   const issueCount = liveStatuses.filter((dealStatus) => !["ok", "scheduled"].includes(dealStatus)).length;
   const amazonOffer = active?.amazonAsin && amazonState.asin === active.amazonAsin ? amazonState.offer || null : null;
   const amazonLoading = Boolean(active?.amazonAsin && amazonState.asin !== active.amazonAsin);
@@ -98,6 +130,12 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
   const editablePrice = active
     ? manualPrices[active.slug] ?? (detectedPrice === "Non renseigné" || detectedPrice === "Prix Amazon en direct" ? "" : detectedPrice)
     : "";
+
+  useEffect(() => {
+    if (preview) return;
+    const timer = window.setInterval(() => setNow(new Date().toISOString()), 30000);
+    return () => window.clearInterval(timer);
+  }, [preview]);
 
   useEffect(() => {
     fetch("/api/admin/session", { credentials: "same-origin" })
@@ -118,9 +156,9 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
     const saved = localStorage.getItem(PENDING_CHANGES_KEY);
     if (!saved) return;
     queueMicrotask(() => {
-      try { setPendingChanges(JSON.parse(saved) as PendingChange[]); } catch { localStorage.removeItem(PENDING_CHANGES_KEY); }
+      try { const stored = JSON.parse(saved); if (!Array.isArray(stored)) throw new Error("Lot invalide"); setPendingChanges(stored.filter((item: PendingChange) => initialDeals.some((deal) => deal.slug === item.slug) && ["update", "raise", "archive", "restore"].includes(item.action))); } catch { localStorage.removeItem(PENDING_CHANGES_KEY); }
     });
-  }, []);
+  }, [initialDeals]);
 
   function saveReminder(slug: string, date?: string) {
     const next = { ...reminders };
@@ -135,7 +173,7 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
     saveReminder(slug, date.toLocaleDateString("sv-SE"));
   }
 
-  async function copyAction(action: "update" | "raise" | "archive") {
+  async function copyAction(action: "update" | "raise" | "archive" | "restore") {
     if (!active) return;
     const articleUrl = `https://bonsplansmania.fr/article/${active.slug}`;
     const priceInstruction = editablePrice.trim() ? ` avec le prix ${editablePrice.trim()}` : "";
@@ -161,8 +199,9 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
     window.setTimeout(() => setToast(""), 4500);
   }
 
-  function queueAction(action: "update" | "raise" | "archive") {
+  function queueAction(action: "update" | "raise" | "archive" | "restore") {
     if (!active) return;
+    if (action === "archive" && reviewFor(active).group !== "archive") return;
     const change: PendingChange = { slug: active.slug, title: active.title, action, price: editablePrice.trim() };
     const next = [...pendingChanges.filter((item) => item.slug !== active.slug), change];
     setPendingChanges(next);
@@ -177,9 +216,30 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
     localStorage.setItem(PENDING_CHANGES_KEY, JSON.stringify(next));
   }
 
-  async function publishPending() {
+  function reviewPending() {
     if (!pendingChanges.length || actionPending) return;
-    if (!authenticated) { setActionError(""); setShowLogin(true); return; }
+    setActionError("");
+    setConfirmation(pendingChanges.map((item) => ({ ...item })));
+  }
+
+  function queueChecked() {
+    const additions: PendingChange[] = effectiveDeals.filter((deal) => checked.includes(deal.slug) && reviewFor(deal).group === "archive").map((deal) => ({ slug: deal.slug, title: deal.title, action: "archive", price: "" }));
+    if (!additions.length) return;
+    if (additions.length + pendingChanges.length > 100) { setActionError("Limite de 100 modifications par lot."); return; }
+    const next = [...pendingChanges.filter((item) => !additions.some((deal) => deal.slug === item.slug)), ...additions];
+    setPendingChanges(next);
+    localStorage.setItem(PENDING_CHANGES_KEY, JSON.stringify(next));
+    setConfirmation(next.map((item) => ({ ...item })));
+    setActionError("");
+  }
+
+  async function publishPending() {
+    if (!confirmation?.length || actionPending) return;
+    const confirmedChanges = confirmation;
+    if (confirmedChanges.some((change) => change.action === "archive" && (!effectiveDeals.find((deal) => deal.slug === change.slug) || reviewFor(effectiveDeals.find((deal) => deal.slug === change.slug)!).group !== "archive"))) {
+      setActionError("Une fiche doit être revérifiée. Aucun archivage effectué."); return;
+    }
+    if (!authenticated) { setActionError(""); setConfirmation(null); setShowLogin(true); return; }
     setActionPending("publish");
     setActionError("");
     try {
@@ -187,16 +247,20 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ changes: pendingChanges.map(({ slug, action, price }) => ({ slug, action, price })) }),
+        body: JSON.stringify({ confirmed: true, changes: confirmedChanges.map(({ slug, action, price }) => ({ slug, action, price })) }),
       });
-      const payload = await response.json() as { message?: string; error?: string; commit?: string };
+      const payload = await response.json() as { message?: string; error?: string; commit?: string; reviewSlugs?: string[] };
       if (response.status === 401) {
         setAuthenticated(false);
         setShowLogin(true);
         throw new Error("Ta session a expiré. Reconnecte-toi.");
       }
+      if (payload.reviewSlugs?.length) setLinkResults((current) => ({ ...current, ...Object.fromEntries(payload.reviewSlugs!.map((slug) => [slug, { ok: false, error: "Source à vérifier" }])) }));
       if (!response.ok) throw new Error(payload.error || "La publication a échoué.");
       setToast(`${payload.message || "Publication lancée."}${payload.commit ? ` Commit ${payload.commit}.` : ""}`);
+      setArchiveOverrides((current) => ({ ...current, ...Object.fromEntries(confirmedChanges.filter((change) => ["archive", "restore"].includes(change.action)).map((change) => [change.slug, change.action === "archive"])) }));
+      setChecked([]);
+      setConfirmation(null);
       setPendingChanges([]);
       localStorage.removeItem(PENDING_CHANGES_KEY);
       window.setTimeout(() => setToast(""), 7000);
@@ -250,16 +314,17 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
   }
 
   useEffect(() => {
-    if (!active?.amazonAsin) return;
+    if (preview || !active?.amazonAsin) return;
     const controller = new AbortController();
     fetch(`/api/amazon/${active.amazonAsin}`, { signal: controller.signal })
       .then(async (response) => ({ ok: response.ok, body: await response.json() as AmazonOffer }))
       .then(({ ok, body }) => setAmazonState({ asin: active.amazonAsin, offer: ok ? body : { error: body.error || "Prix indisponible" } }))
       .catch((error: Error) => { if (error.name !== "AbortError") setAmazonState({ asin: active.amazonAsin, offer: { error: "Vérification momentanément indisponible" } }); });
     return () => controller.abort();
-  }, [active?.amazonAsin]);
+  }, [active?.amazonAsin, preview]);
 
   useEffect(() => {
+    if (preview) return;
     const slugs = initialDeals.filter((deal) => !deal.amazonAsin).map((deal) => deal.slug);
     if (!slugs.length) return;
     const controller = new AbortController();
@@ -267,21 +332,22 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
       const response = await fetch(`https://bonsplansmania-alerts.selenevoyance14.workers.dev/monitoring/statuses?slugs=${encodeURIComponent(batch.join(","))}`, { signal: controller.signal });
       return response.json() as Promise<{ results?: Record<string, LinkMonitor> }>;
     })).then((pages) => setLinkResults(Object.assign({}, ...pages.map((page) => page.results || {}))))
-      .catch((error: Error) => { if (error.name !== "AbortError") setLinkResults({}); });
+      .catch((error: Error) => { if (error.name !== "AbortError") setLinkResults(Object.fromEntries(slugs.map((slug) => [slug, { ok: false, error: "Contrôle du lien inaccessible" }]))); });
     return () => controller.abort();
-  }, [initialDeals]);
+  }, [initialDeals, preview]);
 
   useEffect(() => {
     const controller = new AbortController();
+    if (preview) return;
     fetch("https://bonsplansmania-alerts.selenevoyance14.workers.dev/monitoring/amazon-price-drops", { signal: controller.signal })
       .then((response) => response.json() as Promise<{ drops?: PriceDrop[] }>)
       .then((payload) => setPriceDrops(Object.fromEntries((payload.drops || []).map((drop) => [drop.slug, drop]))))
       .catch((error: Error) => { if (error.name !== "AbortError") setPriceDrops({}); });
     return () => controller.abort();
-  }, []);
+  }, [preview]);
 
   const liveImage = amazonOffer?.image || active?.image;
-  function showSection(nextSection: "deals" | "codes" | "homepage" | "price-drops") {
+  function showSection(nextSection: Section) {
     setSection(nextSection);
     setQuery("");
     setStatus("all");
@@ -291,9 +357,12 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
   return <main className={styles.shell}>
     <aside className={styles.sidebar}>
       <a className={styles.logo} href="/">Bons Plans <span>Mania</span></a><p className={styles.sideLabel}>Administration</p>
-      <nav>
+      <nav aria-label="Rubriques des offres">
+        <button className={section === "archive" ? styles.navActive : ""} onClick={() => showSection("archive")}><Archive size={18}/> À archiver <b>{archiveCount}</b></button>
+        <button className={section === "review" ? styles.navActive : ""} onClick={() => showSection("review")}><AlertTriangle size={18}/> À vérifier <b>{reviewCount}</b></button>
+        <button className={section === "archived" ? styles.navActive : ""} onClick={() => showSection("archived")}><Archive size={18}/> Fiches archivées <b>{archivedCount}</b></button>
         <a href="/administration/cadeaux"><ShoppingBag size={18}/> Collections cadeaux</a>
-        <button className={section === "deals" ? styles.navActive : ""} onClick={() => showSection("deals")}><ShoppingBag size={18}/> Bons plans <b>{summary.totalActive}</b></button>
+        <button className={section === "deals" ? styles.navActive : ""} onClick={() => showSection("deals")}><ShoppingBag size={18}/> Toutes les offres <b>{effectiveDeals.length}</b></button>
         <button className={section === "codes" ? styles.navActive : ""} onClick={() => showSection("codes")}><Tag size={18}/> Codes promo <b>{summary.totalCodes}</b></button>
         <button className={section === "homepage" ? styles.navActive : ""} onClick={() => showSection("homepage")}><ArrowUp size={18}/> Page d’accueil <b>15</b></button>
         <button className={section === "price-drops" ? styles.navActive : ""} onClick={() => showSection("price-drops")}><ArrowDown size={18}/> Prix en baisse <b>{Object.keys(priceDrops).length}</b></button>
@@ -320,7 +389,7 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
         <article><span className={styles.statIconGreen}><Check size={20}/></span><div><strong>{liveStatuses.filter((dealStatus) => dealStatus === "ok").length}</strong><small>fiches sans anomalie</small></div></article>
         <article><span className={styles.statIconPink}>€</span><div><strong>{liveStatuses.filter((dealStatus) => dealStatus === "missing-price" || dealStatus === "price-check").length}</strong><small>prix à contrôler</small></div></article>
         <article><span className={styles.statIconOrange}><AlertTriangle size={20}/></span><div><strong>{issueCount}</strong><small>points à vérifier</small></div></article>
-        <article><span className={styles.statIconBlue}><ShoppingBag size={20}/></span><div><strong>{summary.totalActive}</strong><small>offres actives au total</small></div></article>
+        <article><span className={styles.statIconBlue}><ShoppingBag size={20}/></span><div><strong>{effectiveDeals.filter((deal) => !deal.expired).length}</strong><small>offres actives au total</small></div></article>
       </section>
       <section className={styles.alertBox}><div><span>CONTRÔLE RÉEL</span><h2>{issueCount ? `${issueCount} fiches demandent ton attention` : "Aucune anomalie dans les fiches affichées"}</h2><p>Le cockpit analyse liens, images, prix renseignés et dates de fin. Amazon est interrogé en direct fiche par fiche.</p></div><button onClick={() => setStatus(issueCount ? "issues" : "all")}>Voir les contrôles <ArrowUp size={16}/></button></section>
       <div className={styles.toolbar}>
@@ -339,19 +408,24 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
         <span aria-live="polite">Page {currentPage} / {totalPages}</span>
         <button disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>Suivant</button>
       </nav>
-      <p className={styles.scopeNote}>{filtered.length} offre{filtered.length > 1 ? "s" : ""} affichée{filtered.length > 1 ? "s" : ""} sur {summary.totalActive} offres actives.</p>
+      <section className={styles.reviewIntro}>
+        <h2>{section === "archive" ? "À archiver" : section === "review" ? "À vérifier" : section === "archived" ? "Fiches archivées" : "Toutes les offres"}</h2>
+        <p>Seules les fins d’offre documentées et dépassées, heure de Paris, sont proposées à l’archivage. Aucun archivage automatique. Les dates non confirmées et les liens inaccessibles restent à vérifier.</p>
+        {section === "archive" ? <div className={styles.batchTools}><label><input type="checkbox" aria-label="Cocher les offres de cette page" checked={visibleDeals.length > 0 && visibleDeals.every((deal) => checked.includes(deal.slug))} onChange={(event) => setChecked((current) => event.target.checked ? [...new Set([...current, ...visibleDeals.map((deal) => deal.slug)])] : current.filter((slug) => !visibleDeals.some((deal) => deal.slug === slug)))}/> Cocher cette page</label><button disabled={!checked.length || Boolean(actionPending)} onClick={queueChecked}>Examiner l’archivage de {checked.length} offre(s)</button></div> : null}
+      </section>
+      <p className={styles.scopeNote}>{filtered.length} offre{filtered.length > 1 ? "s" : ""} affichée{filtered.length > 1 ? "s" : ""} sur {effectiveDeals.length} fiches, dont {effectiveDeals.filter((deal) => !deal.expired).length} actives.</p>
       <div className={styles.contentGrid}>
         <section className={styles.dealList}><div className={styles.listHead}><span>OFFRE</span><span>PRIX</span><span>ÉTAT</span></div>
-          {visibleDeals.map((deal) => <button key={deal.slug} className={`${styles.dealRow} ${active?.slug === deal.slug ? styles.selected : ""}`} onClick={() => setSelected(deal.slug)}>
-            <div className={styles.thumb}>{deal.image && !deal.image.includes("placeholder") ? <Image src={deal.image} alt="" width={44} height={44}/> : <ShoppingBag size={21}/>}</div>
-            <div className={styles.dealName}><a href={`/article/${deal.slug}`} target="_blank" onClick={(event) => event.stopPropagation()}>{deal.title} <ExternalLink size={12}/></a><span>{deal.merchant} · modifié le {new Date(`${deal.updated}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span></div><span className={styles.price}>{priceDrops[deal.slug]?.displayPrice || deal.price}</span><span className={`${styles.status} ${priceDrops[deal.slug] ? styles["price-drop"] : styles[statusFor(deal)]}`}>{priceDrops[deal.slug] ? `${priceDrops[deal.slug].changePercent}%` : statusLabel[statusFor(deal)]}</span>
-          </button>)}{filtered.length === 0 ? <p className={styles.empty}>Aucune offre ne correspond à ces filtres. Essaie un autre mot ou réinitialise les filtres.</p> : null}
+          {visibleDeals.map((deal) => <div key={deal.slug} className={`${styles.dealRow} ${active?.slug === deal.slug ? styles.selected : ""}`}>
+            <div className={styles.rowChoice}>{reviewFor(deal).group === "archive" ? <input type="checkbox" aria-label={`Cocher ${deal.title}`} checked={checked.includes(deal.slug)} onChange={(event) => setChecked((current) => event.target.checked ? [...current, deal.slug] : current.filter((slug) => slug !== deal.slug))}/> : null}<button aria-label={`Sélectionner ${deal.title}`} onClick={() => setSelected(deal.slug)} className={styles.thumb}>{deal.image && !deal.image.includes("placeholder") ? <Image src={deal.image} alt="" width={44} height={44}/> : <ShoppingBag size={21}/>}</button></div>
+            <div className={styles.dealName}><a href={`/article/${deal.slug}`} target="_blank" rel="noopener">{deal.title} <ExternalLink size={12}/></a><span>{deal.merchant}</span><p className={styles.reviewReason}><b>{formatOfferEnd(deal.endDate)}</b><br/>{reviewFor(deal).reason}</p><a href={deal.offerEndSource || `/article/${deal.slug}`} target="_blank" rel="noopener">Vérifier la source <ExternalLink size={12}/></a></div><span className={styles.price}>{priceDrops[deal.slug]?.displayPrice || deal.price}</span><span className={`${styles.status} ${styles.warning}`}>{reviewFor(deal).group === "archive" ? "Fin confirmée" : deal.expired ? "Archivée" : reviewFor(deal).group === "review" ? "À vérifier" : statusLabel[statusFor(deal)]}</span>
+          </div>)}{filtered.length === 0 ? <p className={styles.empty}>Aucune offre ne correspond à ces filtres. Essaie un autre mot ou réinitialise les filtres.</p> : null}
         </section>
         <aside className={styles.editor}>{active ? <><span className={styles.editorEyebrow}>FICHE SÉLECTIONNÉE</span>
           {liveImage && !liveImage.includes("placeholder") ? <div className={styles.previewImage}><Image src={liveImage} alt="" width={250} height={150}/></div> : null}
           <h2>{amazonOffer?.title || active.title}</h2><a href={`/article/${active.slug}`} target="_blank">Voir l’article <ExternalLink size={14}/></a>
           <div className={styles.field}><label>Marchand</label><input value={active.merchant} readOnly/></div><div className={styles.field}><label>{active.amazonAsin ? "Prix Amazon actuel ou prix à enregistrer" : "Prix à enregistrer"}</label><input value={amazonLoading ? "Vérification en cours…" : editablePrice} disabled={amazonLoading} onChange={(event) => setManualPrices((prices) => ({ ...prices, [active.slug]: event.target.value }))} placeholder="Exemple : 29,99 €"/></div>
-          {active.endDate ? <div className={styles.field}><label>Date de fin</label><input value={new Date(`${active.endDate}T12:00:00`).toLocaleDateString("fr-FR")} readOnly/></div> : null}
+          {active.endDate ? <div className={styles.field}><label>Date de fin</label><input value={formatOfferEnd(active.endDate)} readOnly/></div> : null}
           <div className={`${styles.audit} ${amazonOffer?.error ? styles.auditWarning : ""}`}>{amazonLoading ? <LoaderCircle className={styles.spin} size={17}/> : amazonOffer?.error ? <AlertTriangle size={17}/> : <Check size={17}/>}<div><b>{amazonLoading ? "Interrogation de l’API Amazon" : amazonOffer?.error || (active.amazonAsin ? amazonOffer?.availability || "Offre Amazon vérifiée" : "Données éditoriales analysées")}</b><small>{amazonOffer?.checkedAt ? `Vérifié le ${new Date(amazonOffer.checkedAt).toLocaleString("fr-FR")}` : "Aucune estimation inventée"}</small></div></div>
           {!active.amazonAsin && linkResult?.checkedAt ? <div className={`${styles.audit} ${linkResult.ok ? "" : styles.auditWarning}`}>{linkResult.ok ? <Check size={17}/> : <AlertTriangle size={17}/>}<div><b>{linkResult.ok ? `Lien marchand accessible (${linkResult.status})` : `Lien à vérifier (${linkResult.status || "réseau"})`}</b><small>Contrôlé automatiquement le {new Date(linkResult.checkedAt).toLocaleString("fr-FR")}</small></div></div> : null}
           {amazonOffer?.oldPrice ? <p className={styles.amazonSaving}>Prix précédent affiché : <b>{amazonOffer.oldPrice}</b>{amazonOffer.savingsPercent ? ` · -${amazonOffer.savingsPercent}%` : ""}</p> : null}
@@ -360,14 +434,15 @@ export default function DealsCockpit({ initialDeals, summary }: { initialDeals: 
             <div className={styles.actionInfo}><b>Actions {authenticated ? <span className={styles.connected}>Connectée</span> : null}</b><p>Ajoute la correction au lot.</p></div>
 
             {actionError ? <p className={styles.actionError}><AlertTriangle size={15}/> {actionError}</p> : null}
-            <div className={styles.actionButtons}><button className={styles.updateOnly} disabled={Boolean(actionPending)} onClick={() => queueAction("update")}><Check size={16}/> Mettre à jour</button><button className={styles.updateAndRaise} disabled={Boolean(actionPending)} onClick={() => queueAction("raise")}><ArrowUp size={16}/> Mettre à jour et remonter</button><button className={styles.archiveButton} disabled={Boolean(actionPending)} onClick={() => queueAction("archive")}><Archive size={16}/> Archiver</button></div>
+            <div className={styles.actionButtons}><button className={styles.updateOnly} disabled={Boolean(actionPending) || active.expired} onClick={() => queueAction("update")}><Check size={16}/> Mettre à jour</button><button className={styles.updateAndRaise} disabled={Boolean(actionPending) || active.expired} onClick={() => queueAction("raise")}><ArrowUp size={16}/> Mettre à jour et remonter</button><button className={styles.archiveButton} onClick={() => queueAction(active.expired ? "restore" : "archive")} disabled={Boolean(actionPending) || (!active.expired && reviewFor(active).group !== "archive")}><Archive size={16}/> {active.expired ? "Restaurer" : "Ajouter au lot d’archivage"}</button></div>
           </div>
           <div className={styles.reminderBox}><b><CalendarClock size={16}/> Programmer le prochain contrôle</b><div className={styles.reminderPresets}><button onClick={() => scheduleIn(active.slug, 1)}>Demain</button><button onClick={() => scheduleIn(active.slug, 3)}>Dans 3 jours</button><button onClick={() => scheduleIn(active.slug, 7)}>Dans 7 jours</button></div><label>Date précise<input type="date" min={new Date().toLocaleDateString("sv-SE")} value={reminders[active.slug] || ""} onChange={(event) => saveReminder(active.slug, event.target.value || undefined)}/></label>{reminders[active.slug] ? <p>Prochain contrôle le <strong>{new Date(`${reminders[active.slug]}T12:00:00`).toLocaleDateString("fr-FR")}</strong> <button onClick={() => saveReminder(active.slug)}>Annuler</button></p> : null}</div>
-          {pendingChanges.length ? <div className={styles.pendingBox}><b>{pendingChanges.length} modification{pendingChanges.length > 1 ? "s" : ""} en attente</b><div>{pendingChanges.map((change) => <p key={change.slug}><span>{change.title}</span><button onClick={() => removePending(change.slug)} aria-label={`Retirer ${change.title}`}>×</button></p>)}</div><button disabled={Boolean(actionPending)} onClick={publishPending}>{actionPending === "publish" ? <LoaderCircle className={styles.spin} size={16}/> : <Check size={16}/>} Publier toutes les modifications</button></div> : null}
+          {pendingChanges.length ? <div className={styles.pendingBox}><b>{pendingChanges.length} modification{pendingChanges.length > 1 ? "s" : ""} en attente</b><div>{pendingChanges.map((change) => <p key={change.slug}><span><b>{actionLabels[change.action]}</b> · {change.title}</span><button onClick={() => removePending(change.slug)} aria-label={`Retirer ${change.title}`}>×</button></p>)}</div><button disabled={Boolean(actionPending)} onClick={reviewPending}>{actionPending === "publish" ? <LoaderCircle className={styles.spin} size={16}/> : <Check size={16}/>} Vérifier le lot avant confirmation</button></div> : null}
           <button className={styles.copyFallback} onClick={() => copyAction("update")}>Copier la demande pour Codex</button>
         </> : null}</aside>
       </div>
     </section>
+    {confirmation ? <div className={styles.modalBackdrop}><section ref={dialogRef} className={styles.confirmDialog} role="dialog" aria-modal="true" aria-labelledby="confirm-title"><h2 id="confirm-title">Confirmer ce lot exact</h2><p>{confirmation.length} modification(s). Les articles archivés restent consultables à leur adresse avec le bandeau « Offre terminée » et peuvent être restaurés.</p><ul>{confirmation.map((change) => { const deal = effectiveDeals.find((item) => item.slug === change.slug); return <li key={change.slug}><strong>{actionLabels[change.action]} : {change.title}</strong><br/><a href={`/article/${change.slug}`} target="_blank" rel="noopener">/article/{change.slug}</a>{change.action === "archive" && deal ? <p>{formatOfferEnd(deal.endDate)} — {deal.offerEndReason}<br/><a href={deal.offerEndSource} target="_blank" rel="noopener">Vérifier la source</a></p> : ["update", "raise"].includes(change.action) && change.price ? <p>Prix demandé : {change.price}</p> : null}</li>; })}</ul>{actionError ? <p role="alert">{actionError}</p> : null}<div className={styles.confirmActions}><button autoFocus disabled={Boolean(actionPending)} onClick={() => setConfirmation(null)}>Annuler</button><button disabled={Boolean(actionPending)} onClick={publishPending}>{actionPending ? "Validation en cours…" : "Confirmer et publier ce lot"}</button></div></section></div> : null}
     {toast ? <div className={styles.toast} role="status">{toast}</div> : null}
   </main>;
 }

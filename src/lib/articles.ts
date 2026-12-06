@@ -1,3 +1,4 @@
+import { MANUAL_DEAL_CATEGORIES, offerHasEnded } from "./deal-archive";
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
@@ -212,6 +213,9 @@ let _allArticlesCache: Article[] | null = null;
 let _allPublishedArticlesCache: Article[] | null = null;
 
 export interface ArticleMeta {
+  offerEndConfirmed?: boolean;
+  offerEndSource?: string;
+  offerEndReason?: string;
   slug: string;
   title: string;
   description: string;
@@ -380,6 +384,9 @@ export function getArticleBySlug(slug: string): Article | null {
       archiveOnly: data.archiveOnly === true,
       evergreen: data.evergreen || false,
       endDate,
+      offerEndConfirmed: data.offerEndConfirmed === true,
+      offerEndSource: typeof data.offerEndSource === "string" ? data.offerEndSource : undefined,
+      offerEndReason: typeof data.offerEndReason === "string" ? data.offerEndReason : undefined,
       dealOfDay: data.dealOfDay || false,
       noindex: data.noindex || false,
     },
@@ -396,28 +403,17 @@ const TEMPORARY_DEAL_CATEGORIES = new Set([
   "calendrier-avent",
 ]);
 
-/**
- * Détermine si un article doit être considéré comme expiré :
- *   - flag manuel `expired: true` ;
- *   - date `endDate` dépassée (fin de journée incluse) ;
- *   - sans date de fin valide, coupon Amazon vérifié depuis plus de 21 jours ;
- *   - sans date de fin valide, offre remboursée ou cagnottée vérifiée depuis plus de 21 jours.
- *
- * Une mise à jour éditoriale remet le compteur de l’offre à zéro grâce à
- * `updated`, ce qui permet de conserver un bon plan réellement revérifié.
+/** Les offres du cockpit sont archivées uniquement par validation manuelle.
+ * Les autres types de contenu conservent leurs règles de fin existantes.
  */
 export function isEffectivelyExpired(
   meta: Pick<ArticleMeta, "expired" | "endDate"> &
     Partial<Pick<ArticleMeta, "title" | "description" | "price" | "tags" | "date" | "updated" | "category" | "evergreen">>
 ): boolean {
   if (meta.expired) return true;
-  if (meta.endDate) {
-    const end = new Date(meta.endDate + "T23:59:59");
-    if (Number.isFinite(end.getTime())) {
-      // Une date de fin explicite prime sur le délai de revérification.
-      return end.getTime() < Date.now();
-    }
-  }
+  // These offers enter the archive only after an explicit editorial action.
+  if (meta.category && MANUAL_DEAL_CATEGORIES.has(meta.category)) return false;
+  if (offerHasEnded(meta.endDate)) return true;
   const isAmazonCoupon = meta.tags?.some(
     (tag) => tag.toLocaleLowerCase("fr-FR") === "coupon-amazon"
   );

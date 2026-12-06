@@ -1,0 +1,45 @@
+/** Shared by the cockpit and the archive endpoint. A date alone is not proof. */
+export const MANUAL_DEAL_CATEGORIES = new Set(["bon-plan", "bon-plan-beaute", "box-beaute", "code-promo"]);
+export type OfferEndEvidence = {
+  endDate?: string;
+  offerEndConfirmed?: boolean;
+  offerEndSource?: string;
+  offerEndReason?: string;
+  expired?: boolean;
+};
+export type ReviewGroup = "archive" | "review" | "active" | "archived";
+export type LinkHealth = { ok?: boolean; checkedAt?: string | null; error?: string; status?: number };
+export function parisDay(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+export function validOfferEnd(value?: string): boolean {
+  if (!value) return false;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const parsed = new Date(`${value}T12:00:00Z`);
+    return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+  }
+  // An hour without its timezone is ambiguous. Do not silently use the browser timezone.
+  return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) && Number.isFinite(Date.parse(value));
+}
+export function offerHasEnded(value: string | undefined, now: Date = new Date()): boolean {
+  if (!validOfferEnd(value)) return false;
+  return value!.length === 10 ? value! < parisDay(now) : Date.parse(value!) < now.getTime();
+}
+export function hasConfirmedOfferEnd(deal: OfferEndEvidence): boolean {
+  return deal.offerEndConfirmed === true && validOfferEnd(deal.endDate)
+    && Boolean(deal.offerEndReason?.trim()) && /^https?:\/\//i.test(deal.offerEndSource || "");
+}
+export function reviewDeal(deal: OfferEndEvidence, link?: LinkHealth, now: Date = new Date()): { group: ReviewGroup; reason: string } {
+  if (deal.expired) return { group: "archived", reason: "Archivage validé manuellement" };
+  if (link && (link.ok === false || link.error || (link.status !== undefined && link.status >= 400))) {
+    return { group: "review", reason: "Lien inaccessible : la fin de l’offre n’est pas déduite d’un échec réseau" };
+  }
+  if (!hasConfirmedOfferEnd(deal)) return { group: "review", reason: "Date de fin non confirmée ou source manquante / contradictoire" };
+  if (!offerHasEnded(deal.endDate, now)) return { group: "active", reason: "La période annoncée n’est pas terminée (heure de Paris)" };
+  return { group: "archive", reason: deal.offerEndReason! };
+}
+export function formatOfferEnd(value?: string): string {
+  if (!validOfferEnd(value)) return "Date non confirmée";
+  const date = new Date(value!.length === 10 ? `${value}T12:00:00Z` : value!);
+  return date.toLocaleString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric", ...(value!.length === 10 ? {} : { hour: "2-digit", minute: "2-digit" }) }) + (value!.length === 10 ? " inclus · Paris" : " · Paris");
+}

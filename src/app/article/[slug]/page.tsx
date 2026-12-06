@@ -241,13 +241,13 @@ export default async function ArticlePage({ params }: PageProps) {
 
   // Bandeau rouge "expired: true" — texte adapté à la catégorie (sinon générique "offre terminée").
   const EXPIRED_MESSAGES: Record<string, { title: string; cta: { label: string; href: string } }> = {
-    "bon-plan":     { title: "Ce bon plan est terminé",     cta: { label: "bons plans en cours",     href: "/categorie/bon-plan" } },
-    "code-promo":   { title: "Ce code promo est terminé",   cta: { label: "codes promo en cours",    href: "/categorie/code-promo" } },
+    "bon-plan":     { title: "Offre terminée",     cta: { label: "bons plans en cours",     href: "/categorie/bon-plan" } },
+    "code-promo":   { title: "Offre terminée",   cta: { label: "codes promo en cours",    href: "/categorie/code-promo" } },
     "concours":     { title: "Ce concours est terminé",     cta: { label: "concours en cours",       href: "/categorie/concours" } },
     "test-gratuit": { title: "Ce test gratuit est terminé", cta: { label: "tests gratuits en cours", href: "/categorie/test-gratuit" } },
-    "box-beaute":   { title: "Cette box est terminée",      cta: { label: "box du moment",           href: "/categorie/box-beaute" } },
+    "box-beaute":   { title: "Offre terminée",      cta: { label: "box du moment",           href: "/categorie/box-beaute" } },
   };
-  const expiredMessage = EXPIRED_MESSAGES[article.meta.category] ?? { title: "Cette offre est terminée", cta: { label: "offres en cours", href: "/" } };
+  const expiredMessage = EXPIRED_MESSAGES[article.meta.category] ?? { title: "Offre terminée", cta: { label: "offres en cours", href: "/" } };
   const isExpired = isEffectivelyExpired(article.meta);
   const STALE_DAYS = 21;
   const referenceDateStr = article.meta.updated || article.meta.date;
