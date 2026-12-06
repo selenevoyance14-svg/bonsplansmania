@@ -28,9 +28,10 @@ function formatDate(iso: string | undefined, referenceDate: string): string | nu
 interface Props {
   offer: CodePromoOffer;
   referenceDate: string;
+  upcomingLabel?: string;
 }
 
-export default function OfferCard({ offer, referenceDate }: Props) {
+export default function OfferCard({ offer, referenceDate, upcomingLabel }: Props) {
   const [conditionsOpen, setConditionsOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -109,7 +110,7 @@ export default function OfferCard({ offer, referenceDate }: Props) {
                   fontWeight: expiryLabel.startsWith("Expire dans") || expiryLabel === "Expire demain" ? 700 : 500,
                 }}
               >
-                {expiryLabel}
+                {upcomingLabel || expiryLabel}
               </span>
             )}
           </div>
@@ -131,7 +132,11 @@ export default function OfferCard({ offer, referenceDate }: Props) {
 
         {/* Colonne droite : CTA */}
         <div className="offer-card-cta-col">
-          <a
+          {upcomingLabel ? (
+            <button type="button" className="offer-card-cta" disabled style={{ background: typeColor, opacity: 0.65, cursor: "default", border: 0 }}>
+              {upcomingLabel}
+            </button>
+          ) : (<a
             href={isCode ? "#" : affiliateUrl}
             target={isCode ? undefined : "_blank"}
             rel={isCode ? undefined : "nofollow sponsored noopener"}
@@ -140,7 +145,7 @@ export default function OfferCard({ offer, referenceDate }: Props) {
             style={{ background: typeColor }}
           >
             {ctaLabel}
-          </a>
+          </a>)}
         </div>
       </div>
 

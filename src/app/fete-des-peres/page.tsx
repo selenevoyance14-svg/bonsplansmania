@@ -6,6 +6,7 @@ import ArticleCard from "@/app/components/ArticleCard";
 import { getAllArticles, isEffectivelyExpired } from "@/lib/articles";
 import StickyAdMobile from "@/app/components/StickyAdMobile";
 import { matchesSeasonalKeywords } from "@/lib/seasonal-match";
+import { isFathersDayGift, isFathersDayPerfume } from "@/lib/fathers-day-selection";
 
 export const metadata: Metadata = {
   // La fête des pères 2026 avait lieu le 21 juin : la page est périmée depuis.
@@ -28,39 +29,11 @@ export const metadata: Metadata = {
 
 type ArticleType = ReturnType<typeof getAllArticles>[number];
 
-const KEYWORDS = [
-  "fete-des-peres",
-  "fête des pères",
-  "fete des peres",
-  "cadeau papa",
-  "cadeaux papa",
-  "papa",
-  "monsieur",
-  "homme",
-  "grooming",
-  "barbe",
-  "rasage",
-  "parfum homme",
-  "montre",
-  "watch",
-  "box-homme",
-  "box monsieur",
-];
-
-function matches(article: ArticleType): boolean {
-  const haystack = [
-    article.meta.title.toLowerCase(),
-    article.meta.description.toLowerCase(),
-    ...(article.meta.tags || []).map((t) => t.toLowerCase()),
-  ].join(" ");
-  return matchesSeasonalKeywords(haystack, KEYWORDS);
-}
-
 export default function FeteDesPeres2026Page() {
   const all = getAllArticles();
 
   const articles = all
-    .filter((a) => !isEffectivelyExpired(a.meta) && matches(a))
+    .filter((a) => a.meta.published !== false && a.meta.category !== "test-gratuit" && !a.meta.archiveOnly && !isEffectivelyExpired(a.meta) && isFathersDayGift(a.meta))
     .sort((a, b) => new Date(b.meta.date).getTime() - new Date(a.meta.date).getTime());
 
   const byKw = (kw: string | string[]) => {
@@ -68,7 +41,6 @@ export default function FeteDesPeres2026Page() {
     return articles.filter((a) => {
       const haystack = [
         a.meta.title.toLowerCase(),
-        a.meta.description.toLowerCase(),
         ...(a.meta.tags || []).map((t) => t.toLowerCase()),
       ].join(" ");
       return matchesSeasonalKeywords(haystack, kws);
@@ -76,7 +48,7 @@ export default function FeteDesPeres2026Page() {
   };
 
   const grooming = byKw(["grooming", "barbe", "rasage", "box-homme", "monsieur"]).slice(0, 6);
-  const parfums = byKw(["parfum homme", "eau de toilette homme", "eau de parfum"]).slice(0, 6);
+  const parfums = articles.filter((a) => isFathersDayPerfume(a.meta)).slice(0, 6);
   const hightech = byKw(["montre", "watch", "ecouteurs", "smartphone", "tablette", "casque"]).slice(0, 6);
   const concours = articles.filter((a) => a.meta.category === "concours").slice(0, 6);
   const featured = articles.filter((a) => a.meta.featured).slice(0, 6);
@@ -260,7 +232,7 @@ export default function FeteDesPeres2026Page() {
                 Cette année, la <strong>Fête des Pères tombe le dimanche 21 juin 2026</strong>. Pour t&apos;aider à trouver le cadeau parfait, on a sélectionné <strong>les meilleurs bons plans et idées</strong> par catégorie : <strong>grooming & rasage</strong> (Box Monsieur, baumes barbe), <strong>parfums</strong> (codes promo, coffrets), <strong>high-tech</strong> (montres connectées Garmin, Fitbit, Xiaomi), et <strong>concours</strong> à participer pour gagner un cadeau original.
               </p>
               <p style={{ lineHeight: 1.7, marginBottom: 0 }}>
-                <strong>Astuce</strong> : commande avant le <strong>17 juin</strong> pour être sûr(e) d&apos;être livré(e) à temps (Amazon Prime + 2 jours de marge).
+                <strong>Astuce</strong> : vérifie la date de livraison annoncée pour ton adresse avant de commander un cadeau.
               </p>
             </div>
           </div>

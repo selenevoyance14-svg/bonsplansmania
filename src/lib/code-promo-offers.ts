@@ -794,6 +794,19 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   // CAROLL — offres actualisées le 11 novembre 2026
   // ============================================================
   {
+    id: "caroll-remise-paliers-decembre-2026",
+    brandSlug: "caroll",
+    type: "offre",
+    value: "30 € / 50 €",
+    valueLabel: "REMISE AU PANIER",
+    title: "Caroll : 30 € dès 150 € ou 50 € par tranche de 200 € d’achat",
+    starts: "2026-12-01T00:00:00+01:00",
+    expires: "2026-12-14T23:59:59+01:00",
+    affiliateUrl: "https://action.metaffiliation.com/trk.php?mclic=P512E6157CD2D1F1&redir=https%3A%2F%2Fwww.caroll.com%2Ffr_fr%2F",
+    conditions: "Du 1er au 14 décembre 2026 inclus, heure de Paris, sur caroll.com, au Luxembourg et dans les boutiques Caroll France participantes. Collection Automne-Hiver 2026, hors Points Or, produits associatifs et SteamOne. Remise de 30 € entre 150 € et 199 € d’achat ; dès 200 €, 50 € par tranche de 200 € (100 € dès 400 €, 150 € dès 600 €). Remise déduite en caisse ou à la validation du panier, sans code annoncé. Les deux paliers ne s’additionnent pas. Non cumulable avec les autres promotions. Conditions officielles vérifiées le 6 décembre 2026 sur caroll.com/fr_fr/jeux-et-offres-en-cours ; liste des boutiques à consulter sur cette page.",
+    featured: true,
+  },
+  {
     id: "caroll-remise-paliers-novembre-2026",
     brandSlug: "caroll",
     type: "offre",
