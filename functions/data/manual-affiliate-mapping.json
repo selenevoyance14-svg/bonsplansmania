@@ -6349,20 +6349,20 @@
     "label": "Comparer les Roomba Plus sur Amazon"
   },
   "guide-sonicare-3100-amazon": {
-    "url": "https://www.amazon.fr/s?k=Philips+Sonicare+3100&tag=lebrunnathali-21",
-    "label": "Comparer les Sonicare 3100"
+    "url": "https://www.amazon.fr/dp/B099KRG2FF?th=1&tag=lebrunnathali-21",
+    "label": "Voir le prix de la 3100"
   },
   "guide-sonicare-5300-amazon": {
-    "url": "https://www.amazon.fr/s?k=Philips+Sonicare+5300&tag=lebrunnathali-21",
-    "label": "Comparer les Sonicare 5300"
+    "url": "https://www.amazon.fr/dp/B0DCGK4MT7?th=1&tag=lebrunnathali-21",
+    "label": "Voir le prix de la 5300"
   },
   "guide-sonicare-6100-amazon": {
-    "url": "https://www.amazon.fr/s?k=Philips+Sonicare+6100&tag=lebrunnathali-21",
-    "label": "Comparer les Sonicare 6100"
+    "url": "https://www.amazon.fr/dp/B0DCGLFBJM?th=1&tag=lebrunnathali-21",
+    "label": "Voir le prix de la 6100"
   },
   "guide-sonicare-diamondclean-amazon": {
-    "url": "https://www.amazon.fr/s?k=Philips+Sonicare+DiamondClean&tag=lebrunnathali-21",
-    "label": "Comparer les Sonicare diamondclean"
+    "url": "https://www.amazon.fr/dp/B08557LZMM?th=1&tag=lebrunnathali-21",
+    "label": "Voir la DiamondClean 9000"
   },
   "guide-essais-prime": {
     "url": "https://www.amazon.fr/amazonprime?tag=lebrunnathali-21",
@@ -6755,5 +6755,41 @@
   "carrefour-flexdrawer-af500euwh-comparatif": {
     "url": "https://action.metaffiliation.com/trk.php?mclic=P51378757CD2D2131&redir=https%3A%2F%2Fwww.carrefour.fr%2Fp%2Ffriteuse-sans-huile-airfryer-10-4l-foodi-flex-af500euwh-blanc-ninja-0622356303842",
     "label": "Voir le FlexDrawer blanc chez Carrefour"
+  },
+  "guide-sonicare-prestige-amazon": {
+    "url": "https://www.amazon.fr/dp/B08W23J183?th=1&tag=lebrunnathali-21",
+    "label": "Voir la Prestige 9900"
+  },
+  "guide-sonicare-recharges-c1": {
+    "url": "https://www.amazon.fr/dp/B0DHZQNHHL?th=1&tag=lebrunnathali-21",
+    "label": "Consulter les recharges C1"
+  },
+  "guide-sonicare-recharges-w2": {
+    "url": "https://www.amazon.fr/dp/B0DHZPM79N?th=1&tag=lebrunnathali-21",
+    "label": "Consulter les recharges W2"
+  },
+  "guide-sonicare-recharges-s2": {
+    "url": "https://www.amazon.fr/dp/B0FDBP9BKP?th=1&tag=lebrunnathali-21",
+    "label": "Consulter les recharges S2"
+  },
+  "guide-adopt-mini-monoi-des-iles": {
+    "url": "https://lb.affilae.com/r/?p=678fab80242409f9262715e4&af=65&lp=https%3A%2F%2Fwww.adopt.com%2Ffr%2Fmonoi-des-iles-eau-de-parfum-10ml-3701429830380-fr.html%3Futm_source%3Daffilae%26utm_medium%3Dcodes-promos%26utm_campaign%3Dbonsplansmania",
+    "label": "Voir Monoï des îles en 10 ml"
+  },
+  "guide-adopt-mini-cocon-blanc": {
+    "url": "https://lb.affilae.com/r/?p=678fab80242409f9262715e4&af=65&lp=https%3A%2F%2Fwww.adopt.com%2Ffr%2Fcocon-blanc-eau-de-parfum-10ml-3701429830083-fr.html%3Futm_source%3Daffilae%26utm_medium%3Dcodes-promos%26utm_campaign%3Dbonsplansmania",
+    "label": "Voir Cocon blanc en 10 ml"
+  },
+  "guide-adopt-mini-musc-blanc": {
+    "url": "https://lb.affilae.com/r/?p=678fab80242409f9262715e4&af=65&lp=https%3A%2F%2Fwww.adopt.com%2Ffr%2Fmusc-blanc-eau-de-parfum-10-ml-3701429829643-fr.html%3Futm_source%3Daffilae%26utm_medium%3Dcodes-promos%26utm_campaign%3Dbonsplansmania",
+    "label": "Voir Musc Blanc en 10 ml"
+  },
+  "guide-adopt-mini-patchouly": {
+    "url": "https://lb.affilae.com/r/?p=678fab80242409f9262715e4&af=65&lp=https%3A%2F%2Fwww.adopt.com%2Ffr%2Fpatchouly-eau-de-parfum-10-ml-3701429837358-fr.html%3Futm_source%3Daffilae%26utm_medium%3Dcodes-promos%26utm_campaign%3Dbonsplansmania",
+    "label": "Voir Patchouly en 10 ml"
+  },
+  "guide-adopt-mini-lady-glitter-gold": {
+    "url": "https://lb.affilae.com/r/?p=678fab80242409f9262715e4&af=65&lp=https%3A%2F%2Fwww.adopt.com%2Ffr%2Flady-glitter-gold-edition-eau-de-parfum-pailletee-10-ml-3701429844929-fr.html%3Futm_source%3Daffilae%26utm_medium%3Dcodes-promos%26utm_campaign%3Dbonsplansmania",
+    "label": "Voir Lady Glitter Gold Edition en 10 ml"
   }
 }

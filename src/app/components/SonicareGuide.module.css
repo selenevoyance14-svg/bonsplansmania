@@ -1,0 +1,45 @@
+.guide { min-width: 0; }
+.guide .intro { font-size: 1.08rem; line-height: 1.65; }
+.guide .disclosure { font-size: .82rem; color: var(--text-muted, #64748b); margin: 0 0 18px; }
+.choices, .comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.choice { display: flex; flex-direction: column; min-width: 0; padding: 20px; border: 1px solid #dce8e5; border-radius: 18px; background: #fff; scroll-margin-top: 100px; }
+.guide .kicker { color: var(--primary, #0d766e); font-size: .76rem; font-weight: 750; margin: 0 0 8px; }
+.photo { width: 100%; height: 190px; object-fit: contain; margin: 4px auto 16px; }
+.guide .choice h2 { font-size: 1.25rem; line-height: 1.25; margin: 0 0 8px; }
+.guide .reference { font-size: .82rem; color: var(--text-muted, #64748b); margin: 0 0 14px; }
+.guide .choice p { line-height: 1.55; }
+.guide .pack { font-size: .88rem; padding-top: 12px; border-top: 1px solid #e8eeed; }
+.guide .button { margin-top: auto; width: 100%; min-height: 48px; text-align: center; justify-content: center; white-space: normal; font-size: .9rem; line-height: 1.35; text-decoration: none; padding: 12px; }
+.guide > section { margin-top: 36px; }
+.guide > section > h2 { font-size: 1.7rem; line-height: 1.2; }
+.specs { min-width: 0; padding: 18px; background: #f5f8f7; border-radius: 14px; }
+.guide .specs h3 { margin: 0 0 14px; font-size: 1.15rem; }
+.specs h3 small, .specs dd small { display: block; font-size: .78rem; font-weight: 400; margin-top: 5px; }
+.specs dl, .specs dd { margin: 0; }
+.specs dl > div { padding: 12px 0; border-top: 1px solid #dce8e5; }
+.specs dt { font-weight: 700; font-size: .8rem; color: var(--primary, #0d766e); margin-bottom: 5px; }
+.specs dd { font-size: .92rem; line-height: 1.5; }
+.guide .note, .guide .sources p { font-size: .85rem; line-height: 1.6; color: var(--text-muted, #64748b); }
+.reason { border-left: 3px solid #c9ded8; padding-left: 16px; margin: 22px 0; }
+.guide .reason h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.connected { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.connected .specs { display: flex; flex-direction: column; }
+.shortcuts { display: grid; gap: 10px; }
+.shortcuts a { display: block; padding: 14px 18px; border: 1px solid #dce8e5; border-radius: 12px; font-weight: 650; text-decoration: none; }
+.shortcuts span { display: block; color: var(--text-muted, #64748b); font-size: .84rem; font-weight: 400; margin-top: 3px; }
+.guide a:focus-visible { outline: 3px solid var(--primary, #0d766e); outline-offset: 4px; }
+@media (max-width: 1000px) and (min-width: 701px) { .choices, .comparison { gap: 10px; } .choice, .specs { padding: 14px; } }
+@media (max-width: 700px) {
+  .choices, .comparison, .connected { grid-template-columns: minmax(0, 1fr); }
+  .choice { padding: 20px; }
+  .photo { height: 140px; width: 140px; margin: 0 auto 12px; }
+  .guide .choice h2 { font-size: 1.4rem; }
+  .guide .choice p { margin-bottom: 12px; }
+  .guide .button { font-size: 1rem; }
+  .specs dl > div { display: grid; grid-template-columns: minmax(90px, .7fr) minmax(0, 1.3fr); gap: 12px; }
+  .specs dt { margin: 0; }
+  .guide > section > h2 { font-size: 1.5rem; }
+}
+/* Keep the site's filled CTA treatment above its generic external-link rule. */
+.guide a.button[target="_blank"] { display: flex; color: #fff; background: var(--primary, #0d766e); border: 1px solid var(--primary, #0d766e); border-radius: 10px; padding: 12px; font-weight: 700; }
+.guide a.button[target="_blank"]:hover { background: var(--primary-hover, #0b625c); color: #fff; }

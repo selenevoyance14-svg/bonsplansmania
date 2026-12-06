@@ -1,3 +1,5 @@
+import AdoptMiniGuide from "@/app/components/AdoptMiniGuide";
+import SonicareGuide from "@/app/components/SonicareGuide";
 import { giftContext } from '@/lib/gift-context';
 import { replaceExactAffiliateUrl } from "@/lib/affiliate-content-links";
 import AmazonOfferText from "@/app/components/AmazonOfferText";
@@ -182,6 +184,9 @@ const categoryConfig: Record<string, { label: string; emoji: string }> = {
 
 export default async function ArticlePage({ params }: PageProps) {
   const { slug } = await params;
+  const isSonicareGuide = slug === "bon-plan-amazon-philips-sonicare-ventes-flash-printemps-2026";
+  const isAdoptMiniGuide = slug === "adopt-top-10-parfums-moins-10-euros-2026";
+  const hasCuratedGuide = isSonicareGuide || isAdoptMiniGuide;
   const article = getArticleBySlug(slug);
   if (!article) notFound();
 
@@ -472,7 +477,7 @@ export default async function ArticlePage({ params }: PageProps) {
               <AdBlock collapseWhenEmpty />
             </div>
 
-            <div className="article-hero-image">
+            {!hasCuratedGuide && <div className="article-hero-image">
               {article.meta.amazonAsin ? (
                 <AmazonProductImage
                   asin={article.meta.amazonAsin}
@@ -486,7 +491,7 @@ export default async function ArticlePage({ params }: PageProps) {
               ) : (
                 <Image src={article.meta.image.toLowerCase().endsWith(".svg") ? "/images/articles/_placeholder-bonsplansmania-beige.png" : article.meta.image} alt={article.meta.imageAlt} fill sizes="(max-width: 768px) 100vw, 800px" style={{ objectFit: "contain" }} priority />
               )}
-            </div>
+            </div>}
 
             {article.meta.amazonAsin && !shouldHideAmazonPrice(slug) && affiliateUrl !== "#" && !isExpired && (
               <AmazonLiveOffer asin={article.meta.amazonAsin} affiliateUrl={affiliateUrl} />
@@ -498,6 +503,7 @@ export default async function ArticlePage({ params }: PageProps) {
             {isFreebieCategory && <TopBonsPlansPremium currentSlug={slug} />}
 
             <div className="article-content">
+              {isSonicareGuide ? <SonicareGuide /> : isAdoptMiniGuide ? <AdoptMiniGuide /> : <>
               {articleIntroduction && (
                 <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleIntroduction, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateUrl : undefined, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateLabel : undefined, article.meta.image) }} />
               )}
@@ -515,9 +521,10 @@ export default async function ArticlePage({ params }: PageProps) {
               {hasBoxComparison && (
                 <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleAfterComparison, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateUrl : undefined, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateLabel : undefined) }} />
               )}
+              </>}
             </div>
             {/* CTA principal juste après la réponse éditoriale, avant les commentaires et les recommandations. */}
-            {affiliateUrl !== "#" && !isExpired && (
+            {!hasCuratedGuide && affiliateUrl !== "#" && !isExpired && (
               <div className="article-final-cta">
                 <p>Profiter de cette offre</p>
                 <a
@@ -542,7 +549,7 @@ export default async function ArticlePage({ params }: PageProps) {
             {/* Articles connexes AVANT la CTA affilié : si le visiteur ne clique pas sur l'affilié,
                 il doit voir 3 autres articles pertinents avant d'envisager de quitter le site.
                 Position-clé pour réduire le bounce rate (mesuré ~100% au 3 juin 2026). */}
-            {relatedArticles.length > 0 && (
+            {!hasCuratedGuide && relatedArticles.length > 0 && (
               <section className="related-articles" style={{ margin: "32px 0" }}>
                 <h2 style={{ fontSize: "1.4rem", marginBottom: "6px" }}>À lire aussi</h2>
                 <p style={{ margin: "0 0 16px", color: "var(--text-muted, #6b7280)", fontSize: "0.88rem" }}>
@@ -574,7 +581,7 @@ export default async function ArticlePage({ params }: PageProps) {
               </section>
             )}
 
-            {affiliateRecommendations.length >= 3 && (
+            {!hasCuratedGuide && affiliateRecommendations.length >= 3 && (
               <section className="similar-products" style={{ margin: "32px 0" }}>
                 <h2 style={{ fontSize: "1.4rem", marginBottom: "6px" }}>
                   {isFreebieCategory ? "Bons plans à découvrir" : "Produits similaires"}
@@ -707,7 +714,7 @@ export default async function ArticlePage({ params }: PageProps) {
       </main>
 
       {/* CTA sticky mobile (priorité au CTA affilié quand il existe) */}
-      {affiliateUrl !== "#" && !isExpired ? (
+      {!hasCuratedGuide && (affiliateUrl !== "#" && !isExpired ? (
         <div className="sticky-cta-mobile">
           <a
             href={affiliateUrl}
@@ -725,7 +732,7 @@ export default async function ArticlePage({ params }: PageProps) {
       ) : (
         /* Aucun bouton affilié à afficher sur mobile. */
         <StickyAdMobile />
-      )}
+      ))}
 
       <footer className="footer">
         <div className="container">
