@@ -1,3 +1,4 @@
+import RicaudNightGuide from "@/app/components/RicaudNightGuide";
 import AdoptMiniGuide from "@/app/components/AdoptMiniGuide";
 import SonicareGuide from "@/app/components/SonicareGuide";
 import { giftContext } from '@/lib/gift-context';
@@ -186,7 +187,8 @@ export default async function ArticlePage({ params }: PageProps) {
   const { slug } = await params;
   const isSonicareGuide = slug === "bon-plan-amazon-philips-sonicare-ventes-flash-printemps-2026";
   const isAdoptMiniGuide = slug === "adopt-top-10-parfums-moins-10-euros-2026";
-  const hasCuratedGuide = isSonicareGuide || isAdoptMiniGuide;
+  const isRicaudNightGuide = slug === "routine-soir-dr-pierre-ricaud-soins-visage-promo-mai-2026";
+  const hasCuratedGuide = isSonicareGuide || isAdoptMiniGuide || isRicaudNightGuide;
   const article = getArticleBySlug(slug);
   if (!article) notFound();
 
@@ -503,7 +505,7 @@ export default async function ArticlePage({ params }: PageProps) {
             {isFreebieCategory && <TopBonsPlansPremium currentSlug={slug} />}
 
             <div className="article-content">
-              {isSonicareGuide ? <SonicareGuide /> : isAdoptMiniGuide ? <AdoptMiniGuide /> : <>
+              {isSonicareGuide ? <SonicareGuide /> : isAdoptMiniGuide ? <AdoptMiniGuide /> : isRicaudNightGuide ? <RicaudNightGuide /> : <>
               {articleIntroduction && (
                 <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleIntroduction, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateUrl : undefined, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateLabel : undefined, article.meta.image) }} />
               )}
