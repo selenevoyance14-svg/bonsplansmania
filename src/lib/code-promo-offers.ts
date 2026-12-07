@@ -7,6 +7,7 @@
 // Une offre peut override affiliateUrl si elle pointe vers une landing différente.
 
 import { getBrandBySlug } from "./code-promo-data";
+import { isCodePromoOfferActive } from "./code-promo-status";
 
 export type OfferType = "code" | "offre" | "soldes" | "cashback" | "livraison" | "newsletter" | "parrainage" | "cadeau" | "fidelite";
 
@@ -4169,13 +4170,7 @@ export function getOffersByBrand(brandSlug: string): CodePromoOffer[] {
 }
 
 export function getActiveOffers(today = new Date()): CodePromoOffer[] {
-  return deduplicateOffers(CODE_PROMO_OFFERS.filter((o) => {
-    const start = o.starts ? new Date(o.starts.includes("T") ? o.starts : `${o.starts}T00:00:00.000`) : null;
-    const end = o.expires ? new Date(o.expires.includes("T") ? o.expires : `${o.expires}T23:59:59.999`) : null;
-    if (start && start > today) return false;
-    if (end && end < today) return false;
-    return true;
-  }));
+  return deduplicateOffers(CODE_PROMO_OFFERS.filter((offer) => isCodePromoOfferActive(offer, today)));
 }
 
 /**

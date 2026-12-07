@@ -1,26 +1,47 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useMemo, useState, useSyncExternalStore } from "react";
 import { X } from "lucide-react";
 import type { CodePromoOffer } from "@/lib/code-promo-offers";
 import { CODE_PROMO_BRANDS, getBrandBySlug } from "@/lib/code-promo-data";
 import OfferCard from "./OfferCard";
+import { isCodePromoOfferActive, parisDate } from "@/lib/code-promo-status";
 import ListAd from "./ListAd";
 
 interface Props {
   offers: CodePromoOffer[];
   referenceDate: string;
+  referenceTime?: string;
 }
 
-export default function OfferGrid({ offers, referenceDate }: Props) {
+function subscribeToClock(update: () => void) {
+  const timer = window.setInterval(update, 30_000);
+  document.addEventListener("visibilitychange", update);
+  return () => {
+    window.clearInterval(timer);
+    document.removeEventListener("visibilitychange", update);
+  };
+}
+const currentMinute = () => Math.floor(Date.now() / 60_000);
+
+export default function OfferGrid({ offers, referenceDate, referenceTime }: Props) {
   const [brandSlug, setBrandSlug] = useState<string>("");
+  const minute = useSyncExternalStore(subscribeToClock, currentMinute,
+    () => Math.floor(new Date(referenceTime || `${referenceDate}T12:00:00Z`).getTime() / 60_000));
+  const activeOffers = useMemo(() => {
+    const unique = new Map<string, CodePromoOffer>();
+    offers.filter((offer) => isCodePromoOfferActive(offer, new Date(minute * 60_000)))
+      .forEach((offer) => unique.set(`${offer.brandSlug}:${offer.id}`, offer));
+    return [...unique.values()];
+  }, [offers, minute]);
+  const displayDate = parisDate(new Date(minute * 60_000));
 
   // Registre complet des marques affichées en bas de /code-promo.
   // Le compteur reste limité aux offres actives du mur, mais une marque sans
   // offre du jour ne disparaît plus du menu déroulant.
   const availableBrands = useMemo(() => {
     const counts = new Map<string, number>();
-    offers.forEach((o) => {
+    activeOffers.forEach((o) => {
       counts.set(o.brandSlug, (counts.get(o.brandSlug) || 0) + 1);
     });
     return CODE_PROMO_BRANDS
@@ -30,12 +51,12 @@ export default function OfferGrid({ offers, referenceDate }: Props) {
         count: counts.get(brand.slug) || 0,
       }))
       .sort((a, b) => a.name.localeCompare(b.name, "fr", { sensitivity: "base" }));
-  }, [offers]);
+  }, [activeOffers]);
 
   const filtered = useMemo(() => {
     const list = brandSlug
-      ? offers.filter((offer) => offer.brandSlug === brandSlug)
-      : offers;
+      ? activeOffers.filter((offer) => offer.brandSlug === brandSlug)
+      : activeOffers;
     // Featured en premier, puis expires proches, puis permanents à la fin.
     return [...list].sort((a, b) => {
       if (a.featured !== b.featured) return a.featured ? -1 : 1;
@@ -44,7 +65,7 @@ export default function OfferGrid({ offers, referenceDate }: Props) {
       if (a.expires && b.expires) return a.expires.localeCompare(b.expires);
       return 0;
     });
-  }, [offers, brandSlug]);
+  }, [activeOffers, brandSlug]);
 
   const hasActiveFilters = brandSlug !== "";
   const reset = () => setBrandSlug("");
@@ -95,7 +116,7 @@ export default function OfferGrid({ offers, referenceDate }: Props) {
         ) : (
           filtered.map((offer, index) => (
             <Fragment key={`${offer.brandSlug}:${offer.id}`}>
-              <OfferCard offer={offer} referenceDate={referenceDate} />
+              <OfferCard offer={offer} referenceDate={displayDate} />
               <ListAd afterCard={index + 1} />
             </Fragment>
           ))

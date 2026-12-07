@@ -5,7 +5,6 @@ import { ChevronRight, ExternalLink } from "lucide-react";
 import Header from "@/app/components/Header";
 import AdBlock from "@/app/components/AdBlock";
 import NewsletterInline from "@/app/components/NewsletterInline";
-import AliExpressChristmasPreview from "@/app/components/AliExpressChristmasPreview";
 import OfferCard from "@/app/components/OfferCard";
 import { CODE_PROMO_BRANDS, getBrandBySlug } from "@/lib/code-promo-data";
 import { getActiveOffers } from "@/lib/code-promo-offers";
@@ -159,8 +158,6 @@ export default async function CodePromoBrandPage({ params }: PageProps) {
         <section className="container" style={{ padding: 0 }}>
           <AdBlock />
         </section>
-
-        {brand.slug === "aliexpress" && <AliExpressChristmasPreview />}
 
         {currentOffers.length > 0 && (
           <section className="section">

@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { ChevronRight, Tag } from "lucide-react";
 import Header from "@/app/components/Header";
 import AdBlock from "@/app/components/AdBlock";
-import AliExpressChristmasPreview from "@/app/components/AliExpressChristmasPreview";
 import OfferGrid from "@/app/components/OfferGrid";
 import { CODE_PROMO_BRANDS } from "@/lib/code-promo-data";
-import { getActiveOffers } from "@/lib/code-promo-offers";
+import { CODE_PROMO_OFFERS } from "@/lib/code-promo-offers";
 
 export const metadata: Metadata = {
   title: "Codes promo du moment vérifiés | BonsPlansMania",
@@ -14,8 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default function CodePromoIndexPage() {
-  const activeOffers = getActiveOffers();
-  const referenceDate = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const referenceDate = now.toLocaleDateString("en-CA", { timeZone: "Europe/Paris" });
   const alphabetizedBrands = [...CODE_PROMO_BRANDS].sort((a, b) =>
     a.name.localeCompare(b.name, "fr", { sensitivity: "base" }),
   );
@@ -43,18 +42,16 @@ export default function CodePromoIndexPage() {
               Codes promo du moment
             </h1>
             <p style={{ color: "#635C56", fontSize: "1.05rem", maxWidth: "780px", lineHeight: 1.6 }}>
-              <strong>{activeOffers.length} offres actives</strong> triées et vérifiées : soldes, codes promo, cashback, livraison offerte, ventes privées.
-              Mis à jour chaque jour par notre équipe.
+              Retrouve les codes promo, remises, cashback et offres de livraison en cours.
+              Consulte les dates et les conditions avant de commander.
             </p>
           </div>
         </section>
 
-        <AliExpressChristmasPreview />
-
         {/* Mur d'offres */}
         <section className="section" style={{ paddingTop: "32px" }}>
           <div className="container">
-            <OfferGrid offers={activeOffers} referenceDate={referenceDate} />
+            <OfferGrid offers={CODE_PROMO_OFFERS} referenceDate={referenceDate} referenceTime={now.toISOString()} />
           </div>
         </section>
 
