@@ -161,6 +161,8 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
         <div className={styles.newsletterBand}><EditorialNewsletter /></div>
       </>}
 
+      {currentPage === 1 && <aside className={styles.carrefourGuide}><div><h2>Soldes d’hiver 2027 : préparez vos achats</h2><p>Du 6 janvier au 2 février : calendrier par département, achats en ligne et conseils pour comparer les réductions.</p></div><Link href="/soldes-hiver">Dates et guide des soldes d’hiver <ArrowUpRight size={16} /></Link></aside>}
+
       <section className={styles.selection} id="selection">
         <header className={styles.sectionHeading}>
           <div><h2>Dernières offres</h2></div>

@@ -133,7 +133,7 @@ export default async function CodePromoBrandPage({ params }: PageProps) {
               )}
             </p>
             <a
-              href={brand.affiliateUrl}
+              href={brand.slug === "amazon" ? "/bons-plans-amazon" : brand.affiliateUrl}
               target="_blank"
               rel="nofollow sponsored noopener"
               style={{
@@ -150,10 +150,19 @@ export default async function CodePromoBrandPage({ params }: PageProps) {
                 boxShadow: "0 8px 18px -6px rgba(0,0,0,0.2)",
               }}
             >
-              {brand.affiliateLabel} <ExternalLink size={15} />
+              {brand.slug === "amazon" ? "Consulter la sélection Amazon" : brand.affiliateLabel} <ExternalLink size={15} />
             </a>
           </div>
         </section>
+
+        {brand.slug === "amazon" && <section className="section"><div className="container" style={{ maxWidth: 900 }}>
+          <h2>Code promo Amazon : vérifier les conditions avant de commander</h2>
+          <p>Un code Amazon peut dépendre du compte, d’un premier achat, de Prime, du vendeur ou d’une sélection de produits. Testez-le au panier : la réduction doit apparaître avant de payer. Aucun code universel n’est garanti sur cette page.</p>
+          <ul><li>Vérifiez les dates, le minimum d’achat et les produits éligibles.</li><li>Distinguez code à saisir, coupon à cocher et promotion déjà appliquée.</li><li>Comparez le coût total avec la livraison et une éventuelle adhésion.</li></ul>
+          <h3>Outlet, Seconde main et soldes : d’autres pistes à comparer</h3>
+          <p><a href="/amazon-outlet">Comprendre Amazon Outlet et Seconde main</a> aide à comparer les états. Pour janvier, consultez les <a href="/soldes-hiver">dates des soldes d’hiver 2027</a>. Les <a href="/bons-plans-amazon">bons plans Amazon</a> regroupent les fiches de la sélection.</p>
+          <p>Les dates indiquées sur une offre décrivent sa période annoncée ; elles ne constituent pas une preuve de test du code sur votre compte.</p>
+        </div></section>}
 
         <section className="container" style={{ padding: 0 }}>
           <AdBlock />

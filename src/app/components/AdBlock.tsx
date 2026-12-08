@@ -37,22 +37,36 @@ export default function AdBlock({
 }: AdBlockProps) {
   const adRef = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
+  const [requested, setRequested] = useState(false);
   const [adState, setAdState] = useState<AdState>("loading");
   const slotId = slot ?? SLOTS[format];
 
   useEffect(() => {
-    if (pushed.current) return;
-    pushed.current = true;
-
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch {
-      // Le script peut être retardé par le consentement ou un bloqueur.
-    }
+    const ad = adRef.current;
+    if (!ad) return;
+    const request = () => {
+      if (pushed.current) return;
+      pushed.current = true;
+      setRequested(true);
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch {
+        // Le script peut être retardé par le consentement ou un bloqueur.
+      }
+    };
+    if (!("IntersectionObserver" in window)) { request(); return; }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        request();
+        observer.disconnect();
+      }
+    }, { rootMargin: "200px" });
+    observer.observe(ad.parentElement || ad);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!collapseWhenEmpty) return;
+    if (!collapseWhenEmpty || !requested) return;
 
     const ad = adRef.current;
     if (!ad) return;
@@ -87,7 +101,7 @@ export default function AdBlock({
       observer.disconnect();
       window.clearTimeout(timeout);
     };
-  }, [collapseWhenEmpty, slotId]);
+  }, [collapseWhenEmpty, slotId, requested]);
 
   const hidden = collapseWhenEmpty && adState === "empty";
   const adStateProps = collapseWhenEmpty
@@ -98,7 +112,7 @@ export default function AdBlock({
     return (
       <div
         className={`ad-container ad-in-article ${className}`.trim()}
-        style={{ textAlign: "center", margin: hidden ? 0 : "32px 0", maxHeight: hidden ? 0 : undefined, overflow: "hidden" }}
+        style={{ minHeight: hidden ? 0 : 250, textAlign: "center", margin: hidden ? 0 : "32px 0", maxHeight: hidden ? 0 : undefined, overflow: "hidden" }}
         {...adStateProps}
       >
         <ins
@@ -118,7 +132,7 @@ export default function AdBlock({
     return (
       <div
         className={`ad-container ad-multiplex ${className}`.trim()}
-        style={{ margin: hidden ? 0 : "40px 0", maxHeight: hidden ? 0 : undefined, overflow: "hidden" }}
+        style={{ minHeight: hidden ? 0 : 250, margin: hidden ? 0 : "40px 0", maxHeight: hidden ? 0 : undefined, overflow: "hidden" }}
         {...adStateProps}
       >
         <ins
@@ -144,7 +158,7 @@ export default function AdBlock({
       style={{
         textAlign: "center",
         margin: hidden ? 0 : "24px 0",
-        minHeight: collapseWhenEmpty ? undefined : "250px",
+        minHeight: hidden ? 0 : "250px",
         maxHeight: hidden ? 0 : undefined,
         overflow: "hidden",
       }}

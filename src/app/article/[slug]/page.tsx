@@ -4,6 +4,7 @@ import AdoptMiniGuide from "@/app/components/AdoptMiniGuide";
 import SonicareGuide from "@/app/components/SonicareGuide";
 import { giftContext } from '@/lib/gift-context';
 import { replaceExactAffiliateUrl } from "@/lib/affiliate-content-links";
+import { canDescribeProduct } from "@/lib/seo-editorial";
 import AmazonOfferText from "@/app/components/AmazonOfferText";
 import { canUseLiveAmazonTitle } from "@/lib/amazon-title";
 import { notFound } from "next/navigation";
@@ -16,7 +17,6 @@ import NewsletterInline from "@/app/components/NewsletterInline";
 import AdBlock from "@/app/components/AdBlock";
 import StickyAdMobile from "@/app/components/StickyAdMobile";
 import IgraalConcoursCTA from "@/app/components/IgraalConcoursCTA";
-import TopBonsPlansPremium from "@/app/components/TopBonsPlansPremium";
 import { getStaticTagSlugs, slugifyTag } from "@/lib/tag-pages";
 import BoxBeautyComparison from "@/app/components/BoxBeautyComparison";
 import AmazonLiveOffer from "@/app/components/AmazonLiveOffer";
@@ -216,8 +216,7 @@ export default async function ArticlePage({ params }: PageProps) {
   const affiliateMerchant = getAffiliateMerchant(rawAffiliate);
   const affiliateLabel = article.meta.affiliateLabel || DEFAULT_OFFER_CTA;
   const hideAutomaticCtas = article.meta.hideAutomaticCtas === true;
-  // Articles "gratuit" : on cache le CTA en haut (l'utilisateur veut juste participer/recevoir)
-  // et on ajoute un bloc cross-sell "promo flash" après le contenu pour récupérer ce trafic
+  // Les programmes gratuits donnent priorité à la participation et aux conditions.
   const isFreebieCategory = article.meta.category === "concours" || article.meta.category === "test-gratuit";
   const boxComparisonMarker = "<!-- BOX_BEAUTY_COMPARISON -->";
   const boxComparisonSlugs = new Set([
@@ -351,7 +350,7 @@ export default async function ArticlePage({ params }: PageProps) {
       priceCurrency: "EUR",
       availability: productAvailability,
   } : null;
-  const productJsonLd = productOfferJsonLd || productReviewJsonLd ? {
+  const productJsonLd = canDescribeProduct(article.meta) && (productOfferJsonLd || productReviewJsonLd) ? {
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `https://bonsplansmania.fr/article/${slug}#product`,
@@ -501,10 +500,6 @@ export default async function ArticlePage({ params }: PageProps) {
               <AmazonLiveOffer asin={article.meta.amazonAsin} affiliateUrl={affiliateUrl} />
             )}
 
-            {/* Cross-sell PREMIUM en haut pour les articles freebies (concours / test-gratuit)
-                qui ne génèrent pas de revenu direct : on capte le visiteur AVANT qu'il clique
-                "Participer" en lui montrant nos vrais bons plans rémunérateurs (Awin, Igraal). */}
-            {isFreebieCategory && <TopBonsPlansPremium currentSlug={slug} />}
 
             <div className="article-content">
               {isSonicareGuide ? <SonicareGuide /> : isAdoptMiniGuide ? <AdoptMiniGuide /> : isRicaudNightGuide ? <RicaudNightGuide /> : <>

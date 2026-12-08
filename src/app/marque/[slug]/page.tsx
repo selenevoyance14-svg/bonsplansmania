@@ -232,6 +232,16 @@ export default async function BrandPage({ params }: PageProps) {
           </div>
         </section>
 
+        {slug === "envie-de-plus" && <section className="section-sm"><div className="container" style={{ maxWidth: 900 }}>
+          <h2>Envie de Plus : coupons, échantillons et remboursements</h2>
+          <p>Envie de Plus regroupe plusieurs mécanismes : réduction, échantillon, remboursement après achat et opération « satisfait ou remboursé ». Ils ne sont pas interchangeables. Pour un remboursement, vérifiez les références, les dates, les justificatifs et la procédure sur le site organisateur avant d’acheter.</p>
+          <h3>Mon compte Envie de Plus : les étapes à contrôler</h3>
+          <ol><li>Connectez-vous et choisissez une offre adaptée à un achat prévu.</li><li>Lisez ses conditions ; conservez votre ticket si la demande l’exige.</li><li>Envoyez les justificatifs dans le délai annoncé et suivez votre demande.</li></ol>
+          <p>Une garantie « satisfait ou remboursé » concerne une insatisfaction dans les conditions du règlement ; elle ne doit pas être présentée comme une méthode pour obtenir systématiquement des courses gratuites.</p>
+          <p>À comparer : <a href="/article/bon-plan-envie-de-bien-manger-30-bons-reduction-lactalis-2026">les bons Envie de Bien Manger</a>, <a href="/article/test-produit-gratuit-carrefour-mon-avis-le-rend-gratuit">Mon Avis Le Rend Gratuit Carrefour</a> et <a href="/tests-produits-gratuits-2026">les programmes de tests produits</a>.</p>
+          <p>Source consultée le 8 décembre 2026 : <a href="https://www.enviedeplus.com/">présentation officielle Envie de Plus</a>. Les conditions de chaque opération restent à vérifier au moment de participer.</p>
+        </div></section>}
+
         {editorialPage && (
           <section className="section-sm">
             <div className="container">

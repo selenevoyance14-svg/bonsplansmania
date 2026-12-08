@@ -1,3 +1,4 @@
+import { isNewTransientAmazonDeal } from "@/lib/seo-editorial";
 import type { MetadataRoute } from "next";
 import { getAllArticles, getAllPublishedArticles, shouldNoIndexArchivedArticle } from "@/lib/articles";
 // Une seule source de vérité pour les pages /marque/ : le sitemap dupliquait la règle
@@ -24,6 +25,9 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: MetadataR
   { path: "/bons-plans-en-cours",      priority: 0.9, changeFrequency: "daily" },
   { path: "/tenir-son-budget",         priority: 0.9, changeFrequency: "monthly" },
   { path: "/ete",                      priority: 0.9, changeFrequency: "daily" },
+  { path: "/echantillons-gratuits", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/amazon-outlet", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/soldes-hiver", priority: 0.9, changeFrequency: "weekly" },
   { path: "/noel",                     priority: 0.8, changeFrequency: "weekly" },
   { path: "/calendriers-de-l-avent-concours-2026", priority: 0.9, changeFrequency: "daily" },
   { path: "/calendriers-de-l-avent-2026", priority: 0.9, changeFrequency: "daily" },
@@ -92,7 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Les petites offres expirées restent accessibles mais sortent du sitemap.
   // Seuls les anciens contenus de fond encore utiles y restent proposés.
   const articleEntries: MetadataRoute.Sitemap = publishedArticles
-    .filter((a) => !shouldNoIndexArchivedArticle(a.meta) && !a.meta.canonical)
+    .filter((a) => !shouldNoIndexArchivedArticle(a.meta) && !a.meta.canonical && !isNewTransientAmazonDeal(a.meta))
     .map((a) => ({
       url: `${BASE}/article/${a.meta.slug}`,
       lastModified: new Date(a.meta.updated || a.meta.date),

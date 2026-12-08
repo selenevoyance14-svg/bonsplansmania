@@ -1,5 +1,6 @@
 import { MANUAL_DEAL_CATEGORIES, offerHasEnded } from "./deal-archive";
 import fs from "fs";
+import { sharesProductTopic } from "@/lib/seo-editorial";
 import path from "path";
 import matter from "gray-matter";
 import readingTime from "reading-time";
@@ -263,6 +264,10 @@ export interface ArticleMeta {
   endDate?: string;
   dealOfDay?: boolean;
   noindex?: boolean;
+  /** Produit précis vérifié, jamais un programme ni une sélection. */
+  schemaProduct?: boolean;
+  /** Conserver une offre expirée qui reçoit encore des clics, après audit Search Console. */
+  keepIndexedWhenExpired?: boolean;
 }
 
 export interface Article {
@@ -392,6 +397,8 @@ export function getArticleBySlug(slug: string): Article | null {
       offerEndReason: typeof data.offerEndReason === "string" ? data.offerEndReason : undefined,
       dealOfDay: data.dealOfDay || false,
       noindex: data.noindex || false,
+      schemaProduct: typeof data.schemaProduct === "boolean" ? data.schemaProduct : undefined,
+      keepIndexedWhenExpired: data.keepIndexedWhenExpired === true,
     },
     content: safeContent,
   };
@@ -551,7 +558,7 @@ export function getArchivedArticles(): Article[] {
 export function shouldNoIndexArchivedArticle(meta: ArticleMeta): boolean {
   if (!isEffectivelyExpired(meta)) return Boolean(meta.noindex);
   if (meta.noindex) return true;
-  if (meta.evergreen) return false;
+  if (meta.evergreen || meta.keepIndexedWhenExpired) return false;
   return meta.category !== "comparatif" && meta.category !== "test-avis";
 }
 
@@ -592,7 +599,10 @@ export function getDealOfDay(): Article | null {
 }
 
 export function getRelatedArticles(slug: string, category: string, limit = 3, tags: string[] = []): Article[] {
-  const all = getAllArticles().filter((a) => a.meta.slug !== slug && !a.meta.archiveOnly);
+  const source = getArticleBySlug(slug);
+  const all = getAllArticles().filter((a) => a.meta.slug !== slug && !a.meta.archiveOnly)
+    .filter((a) => !isEffectivelyExpired(a.meta))
+    .filter((a) => !source || sharesProductTopic(source.meta, a.meta));
   const normalizedTags = new Set(tags.map(slugifyTag));
 
   // Scoring éditorial : un tag réellement commun pèse davantage que la seule
@@ -627,7 +637,10 @@ export function getAffiliateRecommendations(
   tags: string[] = [],
   limit = 3
 ): Article[] {
-  const freebie = category === "concours" || category === "test-gratuit";
+  // Les lecteurs de programmes gratuits cherchent une inscription, pas un achat.
+  if (category === "concours" || category === "test-gratuit") return [];
+  const source = getArticleBySlug(slug);
+  if (!source || source.meta.schemaProduct === false) return [];
   const normalizedTags = new Set(tags.map(slugifyTag));
   const now = Date.now();
   const candidates = getAllArticles()
@@ -646,9 +659,8 @@ export function getAffiliateRecommendations(
       const featured = article.meta.featured ? 1 : 0;
       return { article, score: sharedTags * 4 + sameCategory + freshness + featured, sharedTags };
     })
-    // Sur une page produit, une recommandation doit réellement partager un tag.
-    // Sur un test/concours, les offres commerciales récentes servent de passerelle.
-    .filter((item) => freebie || item.sharedTags > 0)
+    // Filtrer par famille de produits, sans remplir avec une marque hors sujet.
+    .filter((item) => sharesProductTopic(source.meta, item.article.meta))
     .sort((a, b) => b.score - a.score);
 
   const selected: Article[] = [];

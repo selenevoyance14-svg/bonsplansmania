@@ -1,3 +1,4 @@
+import { hasKnownProductFamily, sharesProductTopic } from "./seo-editorial";
 import { MANUAL_DEAL_CATEGORIES, offerHasEnded } from "./deal-archive";
 
 export type RelatedArticle = {
@@ -46,19 +47,20 @@ export function resolveRelatedArticles(catalog: RelatedCatalog, sourceSlug: stri
   const bySlug = new Map(catalog.articles.map(article => [article.slug, article]));
   const source = bySlug.get(sourceSlug);
   if (!source) return [];
+  const isRelevant = (candidate: RelatedArticle) => !hasKnownProductFamily(source) || sharesProductTopic(source, candidate);
   const uniqueSlots = [...new Set(slots)].slice(0, 3);
   const reserved = new Set(uniqueSlots.filter(slug => { const a = bySlug.get(slug); return a && relatedIsActive(a, now); }));
   const used = new Set([sourceSlug, ...excluded]);
   const result: RelatedArticle[] = [];
   for (const slug of uniqueSlots) {
     const original = bySlug.get(slug);
-    if (original && relatedIsActive(original, now) && !used.has(slug)) {
+    if (original && relatedIsActive(original, now) && isRelevant(original) && !used.has(slug)) {
       result.push(original); used.add(slug); continue;
     }
     const anchor = original ?? source;
     const anchorTags = meaningfulTags(anchor);
     const candidates = catalog.articles.filter(candidate => {
-      if (used.has(candidate.slug) || reserved.has(candidate.slug) || !relatedIsActive(candidate, now) || candidate.category !== anchor.category) return false;
+      if (used.has(candidate.slug) || reserved.has(candidate.slug) || !relatedIsActive(candidate, now) || candidate.category !== anchor.category || !isRelevant(candidate)) return false;
       return anchor.themes.length ? common(anchor.themes, candidate.themes) : common(anchorTags, meaningfulTags(candidate));
     }).map(article => ({ article, brand: common(anchor.brands, article.brands) ? 1 : 0,
       tags: meaningfulTags(article).filter(tag => anchorTags.includes(tag)).length,
