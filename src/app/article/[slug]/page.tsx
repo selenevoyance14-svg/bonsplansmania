@@ -560,7 +560,7 @@ export default async function ArticlePage({ params }: PageProps) {
               categories={Object.fromEntries(Object.entries(categoryConfig).map(([key, value]) => [key, { emoji: value.emoji, label: value.label }]))}
             />}
 
-            {!hasCuratedGuide && affiliateRecommendations.length >= 3 && (
+            {!hasCuratedGuide && slug !== "comparatif-meilleurs-robots-aspirateurs-laveurs-amazon-2026" && affiliateRecommendations.length >= 3 && (
               <section className="similar-products" style={{ margin: "32px 0" }}>
                 <h2 style={{ fontSize: "1.4rem", marginBottom: "6px" }}>
                   {isFreebieCategory ? "Bons plans à découvrir" : "Produits similaires"}

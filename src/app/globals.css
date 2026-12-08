@@ -4182,21 +4182,21 @@ h1, h2, h3,
 .community-product-page .merchant-info ul { list-style: disc; padding-left: 1.2rem; }
 
 /* Comparatifs de choix : tableaux stables et fiches verticales sur mobile. */
-:is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) { max-width: 100%; overflow: visible; }
-:is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) .comparison-table { width: 100%; min-width: 0; table-layout: fixed; }
-:is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) caption { padding: 14px 16px; text-align: left; font-size: .82rem; color: var(--muted-foreground); }
-:is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) th, :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) td { min-width: 0; overflow-wrap: anywhere; vertical-align: top; }
-:is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) thead th:first-child { width: 27%; }
-:is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) tbody th { background: var(--muted); font-size: .88rem; }
+:is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) { max-width: 100%; overflow: visible; }
+:is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) .comparison-table { width: 100%; min-width: 0; table-layout: fixed; }
+:is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) caption { padding: 14px 16px; text-align: left; font-size: .82rem; color: var(--muted-foreground); }
+:is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) th, :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) td { min-width: 0; overflow-wrap: anywhere; vertical-align: top; }
+:is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) thead th:first-child { width: 27%; }
+:is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) tbody th { background: var(--muted); font-size: .88rem; }
 @media (max-width: 760px) {
-  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) { border: 0; background: transparent; }
-  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) .comparison-table { display: block; }
-  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) caption { display: block; padding: 0 0 14px; }
-  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) tbody { display: grid; gap: 16px; }
-  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) tr { display: block; border: 1px solid var(--border); border-radius: var(--radius); }
-  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) tbody th { display: block; padding: 16px; border-radius: var(--radius) var(--radius) 0 0; }
-  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) td { display: block; padding: 12px 16px; }
-  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: .75rem; font-weight: 800; color: var(--muted-foreground); }
-  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison) tr:hover td { background: transparent; }
+  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) { border: 0; background: transparent; }
+  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) .comparison-table { display: block; }
+  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) caption { display: block; padding: 0 0 14px; }
+  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) tbody { display: grid; gap: 16px; }
+  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) tr { display: block; border: 1px solid var(--border); border-radius: var(--radius); }
+  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) tbody th { display: block; padding: 16px; border-radius: var(--radius) var(--radius) 0 0; }
+  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) td { display: block; padding: 12px 16px; }
+  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: .75rem; font-weight: 800; color: var(--muted-foreground); }
+  :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) tr:hover td { background: transparent; }
 }
