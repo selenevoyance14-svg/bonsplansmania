@@ -26,13 +26,7 @@ export default function LaBelleProductPage() {
       watchOut={["Le sillage sucré peut ne pas convenir si vous préférez les parfums très frais", "La tenue varie selon la peau"]}
       editorialNote="Notre avis : La Belle convient surtout aux personnes qui aiment les parfums féminins gourmands, fruités et enveloppants. La poire apporte une ouverture juteuse, puis la vanille et le bois de santal donnent un fond plus chaud."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de parfum vaporisateur 30 ml",
-          price: "77,50 €",
-          checkedAt: "2026-08-14",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-jean-paul-gaultier-la-belle-eau-de-parfum-femme-c059722",
-        },
+        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur 30 ml","price":"54,25 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-jean-paul-gaultier-la-belle-eau-de-parfum-femme-c059722","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 30ML, sans code appliqué · Prix barré affiché par le marchand : 77,50 € · économie 23,25 € (30,00 %)"},
       ]}
     />
   );

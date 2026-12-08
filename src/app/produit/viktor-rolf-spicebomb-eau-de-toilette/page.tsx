@@ -26,30 +26,9 @@ export default function SpicebombProductPage() {
       watchOut={["Peut sembler puissant en journée", "À tester si vous êtes sensible aux notes épicées", "La tenue varie selon la peau"]}
       editorialNote="Notre avis : Spicebomb convient surtout aux personnes qui recherchent un parfum masculin épicé, chaleureux et marqué. Son caractère affirmé le rend particulièrement adapté à l’automne, à l’hiver et aux sorties. Le 150 ml offre le meilleur prix au millilitre, tandis que le 90 ml constitue un bon compromis entre budget et contenance."
       offers={[
-        {
-          merchant: "News Parfums",
-          note: "Eau de Toilette vaporisateur 50 ml — 0,92 € par ml",
-          price: "46,00 €",
-          checkedAt: "2026-09-19",
-          offer: "Baisse de 12,10 € par rapport à notre relevé du 14 août 2026 (58,10 €)",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23249990&url=https%3A%2F%2Fwww.news-parfums.com%2Ffr%2Fviktor-and-rolf-parfums%2F6345--viktor-rolf-spicebomb-eau-de-toilette-vapo50ml--3605521515629.html",
-        },
-        {
-          merchant: "News Parfums",
-          note: "Eau de Toilette vaporisateur 90 ml — environ 0,66 € par ml",
-          price: "59,50 €",
-          checkedAt: "2026-09-19",
-          offer: "40 ml supplémentaires pour 13,50 € de plus que le format 50 ml",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23249990&url=https%3A%2F%2Fwww.news-parfums.com%2Ffr%2Fviktor-and-rolf-parfums%2F6345--viktor-rolf-spicebomb-eau-de-toilette-vapo50ml--3605521515629.html",
-        },
-        {
-          merchant: "News Parfums",
-          note: "Eau de Toilette vaporisateur 150 ml — environ 0,59 € par ml",
-          price: "88,32 €",
-          checkedAt: "2026-09-19",
-          offer: "Meilleur prix au millilitre parmi les trois formats vérifiés",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23249990&url=https%3A%2F%2Fwww.news-parfums.com%2Ffr%2Fviktor-and-rolf-parfums%2F6345--viktor-rolf-spicebomb-eau-de-toilette-vapo50ml--3605521515629.html",
-        },
+        {"merchant":"News Parfums","note":"Eau de Toilette vaporisateur 50 ml","price":"48,99 €","checkedAt":"2026-12-08","offer":"Prix public pour le vaporisateur 50 ml, sans code appliqué · Prix conseillé par la marque, affiché par le marchand : 86,00 € · économie 37,01 € (43,03 %)","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23249990&url=https%3A%2F%2Fwww.news-parfums.com%2Ffr%2Fviktor-and-rolf-parfums%2F6345--viktor-rolf-spicebomb-eau-de-toilette-vapo50ml--3605521515629.html","verificationStatus":"verified","priceKind":"public"},
+        {"merchant":"News Parfums","note":"Eau de Toilette vaporisateur 90 ml","price":"64,60 €","checkedAt":"2026-12-08","offer":"Prix public pour le vaporisateur 90 ml, sans code appliqué · Prix conseillé par la marque, affiché par le marchand : 110,00 € · économie 45,40 € (41,27 %)","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23249990&url=https%3A%2F%2Fwww.news-parfums.com%2Ffr%2Fviktor-and-rolf-parfums%2F6345--viktor-rolf-spicebomb-eau-de-toilette-vapo50ml--3605521515629.html","verificationStatus":"verified","priceKind":"public"},
+        {"merchant":"News Parfums","note":"Eau de Toilette vaporisateur 150 ml","price":"88,32 €","checkedAt":"2026-12-08","offer":"Prix public pour le vaporisateur 150 ml, sans code appliqué · Prix conseillé par la marque, affiché par le marchand : 148,00 € · économie 59,68 € (40,32 %)","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23249990&url=https%3A%2F%2Fwww.news-parfums.com%2Ffr%2Fviktor-and-rolf-parfums%2F6345--viktor-rolf-spicebomb-eau-de-toilette-vapo50ml--3605521515629.html","verificationStatus":"verified","priceKind":"public"},
       ]}
     />
   );

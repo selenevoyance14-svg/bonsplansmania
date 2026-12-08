@@ -30,13 +30,7 @@ export default function SauvageProductPage() {
       watchOut={["L’ambroxan et le sillage peuvent sembler trop présents si vous préférez les parfums discrets", "La tenue varie selon la peau"]}
       editorialNote="Notre avis : Dior Sauvage Eau de Toilette convient surtout aux personnes qui recherchent un parfum masculin frais, poivré et boisé avec un sillage bien présent. Sa bergamote apporte de la vivacité tandis que l’ambroxan lui donne son caractère durable et reconnaissable."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de toilette rechargeable 30 ml",
-          price: "81,90 €",
-          checkedAt: "2026-08-14",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-dior-sauvage-eau-de-toilette-homme-c023461",
-        },
+        {"merchant":"Beauty Success","note":"Eau de toilette rechargeable 30 ml","price":"57,33 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-dior-sauvage-eau-de-toilette-homme-c023461","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 30ML, sans code appliqué · Prix barré affiché par le marchand : 81,90 € · économie 24,57 € (30,00 %)"},
       ]}
     />
   );

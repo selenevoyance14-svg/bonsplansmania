@@ -26,13 +26,7 @@ export default function MissDiorProductPage() {
       watchOut={["Cette nouvelle version est plus vanillée et gourmande que les anciennes éditions", "Ne pas la confondre avec Miss Dior Parfum, Blooming Bouquet ou le Roller-Pearl", "Le rendu et la tenue peuvent varier selon la peau"]}
       editorialNote="Notre avis : cette version de Miss Dior s’adresse surtout aux personnes qui aiment les floraux chaleureux. La rose reste bien présente, mais la vanille, la fève tonka et le santal lui donnent un caractère plus crémeux et sensuel que les anciennes compositions."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de parfum vaporisateur 30 ml",
-          price: "88,90 €",
-          checkedAt: "2026-09-19",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-dior-miss-dior-eau-de-parfum-notes-florales-vanillees-sensuelles-femme-2931370304",
-        },
+        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur 30 ml","price":"62,23 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-dior-miss-dior-eau-de-parfum-notes-florales-vanillees-sensuelles-femme-2931370304","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 30ML, sans code appliqué · Prix barré affiché par le marchand : 88,90 € · économie 26,67 € (30,00 %)"},
       ]}
     />
   );

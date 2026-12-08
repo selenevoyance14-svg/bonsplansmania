@@ -26,13 +26,7 @@ export default function UnMillionProductPage() {
       watchOut={["Son sillage puissant peut ne pas convenir aux personnes qui préfèrent les parfums discrets", "La cannelle et l’ambre apportent une tonalité assez chaude"]}
       editorialNote="Notre avis : Rabanne 1 Million Eau de Toilette convient surtout aux personnes qui aiment les parfums masculins chauds, épicés et très présents. La fraîcheur du pamplemousse et de la menthe laisse rapidement place à la cannelle, à l’ambre et au cuir."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de toilette 30 ml",
-          price: "59,90 €",
-          checkedAt: "2026-08-14",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-rabanne-1-million-eau-de-toilette-homme-c000282",
-        },
+        {"merchant":"Beauty Success","note":"Eau de toilette 30 ml","price":"41,93 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-rabanne-1-million-eau-de-toilette-homme-c000282","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 30ML, sans code appliqué · Prix barré affiché par le marchand : 59,90 € · économie 17,97 € (30,00 %)"},
       ]}
     />
   );

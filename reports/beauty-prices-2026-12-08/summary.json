@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-08",
+  "fiches": 192,
+  "sans_amazon": 187,
+  "mixtes": 5,
+  "offres": 201,
+  "prix_confirmes": 162,
+  "offres_a_verifier": 39,
+  "fiches_avec_une_offre_a_verifier": 37,
+  "fiches_entierement_verifiees": 155,
+  "prix_changes_depuis_affichage_initial": 68,
+  "prix_changes_depuis_releve_6_decembre": 6,
+  "amazon_seules_preservees": 30,
+  "offres_amazon_preservees": 36,
+  "publication": false
+}

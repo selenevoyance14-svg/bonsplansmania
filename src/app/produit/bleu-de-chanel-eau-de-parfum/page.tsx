@@ -30,13 +30,7 @@ export default function BleuDeChanelProductPage() {
       watchOut={["Le caractère boisé peut sembler trop marqué si vous préférez les parfums très frais", "La tenue et le sillage varient selon la peau"]}
       editorialNote="Notre avis : Bleu de Chanel Eau de Parfum convient particulièrement aux personnes qui recherchent un parfum masculin boisé, élégant et polyvalent. Le santal, le cèdre et les notes ambrées lui donnent davantage de profondeur que l’eau de toilette, tout en restant facile à porter."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de parfum vaporisateur 50 ml",
-          price: "113,50 €",
-          checkedAt: "2026-08-14",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-chanel-bleu-de-chanel-eau-de-parfum-vaporisateur-homme-c030627",
-        },
+        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur 50 ml","price":"79,80 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-chanel-bleu-de-chanel-eau-de-parfum-vaporisateur-homme-c030627","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 50ML, sans code appliqué · Prix barré affiché par le marchand : 114,00 € · économie 34,20 € (30,00 %)"},
       ]}
     />
   );

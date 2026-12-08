@@ -26,20 +26,8 @@ export default function LaVieEstBelleProductPage() {
       watchOut={["Son côté sucré est marqué et peut déplaire si vous préférez les parfums frais", "Ne pas le confondre avec La Vie Est Belle L’Elixir, Vanille Nude ou les autres déclinaisons", "Le prix varie fortement selon la contenance et le vendeur"]}
       editorialNote="Notre avis : La Vie Est Belle s’adresse aux amateurs de parfums floraux gourmands à l’iris. Comparez les contenances et le contenu de chaque offre : Beauty Success propose le parfum seul, tandis que le coffret Amazon réunit une eau de parfum rechargeable de 30 ml et un mascara Hypnôse de 2 ml."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de parfum vaporisateur 15 ml",
-          price: "39,90 €",
-          checkedAt: "2026-10-23",
-          href: "/go/la-vie-est-belle-beauty-success",
-        },
-        {
-          merchant: "Beauty Success",
-          note: "Eau de parfum vaporisateur 30 ml — sélectionner cette contenance",
-          price: "74,90 €",
-          checkedAt: "2026-10-23",
-          href: "/go/la-vie-est-belle-beauty-success",
-        },
+        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur 15 ml","price":"27,93 €","checkedAt":"2026-12-08","href":"/go/la-vie-est-belle-beauty-success","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 15ML, sans code appliqué · Prix barré affiché par le marchand : 39,90 € · économie 11,97 € (30,00 %)"},
+        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur 30 ml — sélectionner cette contenance","price":"52,43 €","checkedAt":"2026-12-08","href":"/go/la-vie-est-belle-beauty-success","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 30ML, sans code appliqué · Prix barré affiché par le marchand : 74,90 € · économie 22,47 € (30,00 %)"},
         {
           merchant: "Amazon — coffret parfum et mascara",
           note: "Eau de parfum rechargeable 30 ml + mascara Hypnôse 2 ml, Noir Hypnotic",

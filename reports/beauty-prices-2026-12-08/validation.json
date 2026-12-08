@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-08",
+  "amazonOnlyProductsUnchanged": 30,
+  "amazonOffersUnchanged": 36,
+  "affiliateDestinationsUnchanged": 201,
+  "addedAtUnchanged": true,
+  "nonAmazonOffersChecked": 201,
+  "verified": 162,
+  "toCheck": 39,
+  "publication": false,
+  "push": false,
+  "typescript": "PASS — tsc --noEmit --incremental false",
+  "eslint": "PASS — 38 fichiers ciblés",
+  "render": {
+    "ricaudPriceWelcomeUnitPriceDate": true,
+    "unverifiedOfferAndDate": true,
+    "affiliateAttribution": true
+  },
+  "productionBuild": true,
+  "validationStage": "Contrôles avant publication",
+  "releaseAuthorized": true,
+  "generatedProductPagesChecked": 192,
+  "generatedNonAmazonOffersChecked": 201,
+  "redirectsChecked": 201
+}

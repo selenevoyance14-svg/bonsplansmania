@@ -26,13 +26,7 @@ export default function PetiteRobeNoireProductPage() {
       watchOut={["Le côté cerise peut sembler très gourmand", "Le patchouli peut être marqué selon la peau", "La tenue varie selon la peau"]}
       editorialNote="Notre avis : La Petite Robe Noire convient aux personnes qui aiment les parfums féminins fruités, floraux et gourmands. La cerise noire domine l’ouverture, puis la rose et le patchouli donnent davantage de caractère au sillage."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de parfum vaporisateur rechargeable 20 ml",
-          price: "64,90 €",
-          checkedAt: "2026-10-23",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-guerlain-la-petite-robe-noire-eau-de-parfum-femme-c001009",
-        },
+        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur rechargeable 20 ml","price":"45,43 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-guerlain-la-petite-robe-noire-eau-de-parfum-femme-c001009","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 20ML, sans code appliqué · Prix barré affiché par le marchand : 64,90 € · économie 19,47 € (30,00 %)"},
       ]}
     />
   );

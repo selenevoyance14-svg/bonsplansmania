@@ -26,30 +26,9 @@ export default function AcquaDiGioProductPage() {
       watchOut={["Le sillage peut sembler trop léger si vous recherchez un parfum très puissant", "Ne pas le confondre avec Acqua di Giò Eau de Parfum, Profondo ou Parfum", "Les versions rechargeables et classiques n’ont pas toujours le même prix"]}
       editorialNote="Notre avis : Acqua di Giò Eau de Toilette convient particulièrement aux personnes qui recherchent un parfum masculin frais, marin et peu sucré. Le 30 ml rechargeable est intéressant pour commencer, tandis que les flacons de 100 et 200 ml offrent un meilleur prix au millilitre."
       offers={[
-        {
-          merchant: "Parfums Moins Chers",
-          note: "Eau de toilette rechargeable 30 ml",
-          price: "53,99 €",
-          checkedAt: "2026-09-19",
-          offer: "-23 % par rapport au prix indiqué de 70 €",
-          href: "https://zmk.parfumsmoinschers.com/?P4642357CD2D191&redir=https%3A%2F%2Fwww.parfumsmoinschers.com%2Fproduit%2F65010-acqua-di-gio-giorgio-armani-eau-de-toilette-spray-30-ml.html%3Futm_source%3DMicrosoftAds%26utm_medium%3DCPC%26utm_campaign%3DMicrosoftShopping%26kwkuniv%3DP46423557DE3100-ccp46423557de3191-ZGRiODVmMmNmM2I5M2YzZjllNzYyN2I3ZjZiMjdhNmQ%253D%26utm_content%3D359907",
-        },
-        {
-          merchant: "Parfums Moins Chers",
-          note: "Eau de toilette vaporisateur 100 ml",
-          price: "83,99 €",
-          checkedAt: "2026-09-19",
-          offer: "-26 % par rapport au prix indiqué de 114 €",
-          href: "https://zmk.parfumsmoinschers.com/?P4642357CD2D191&redir=https%3A%2F%2Fwww.parfumsmoinschers.com%2Fproduit%2F65010-acqua-di-gio-giorgio-armani-eau-de-toilette-spray-30-ml.html%3Futm_source%3DMicrosoftAds%26utm_medium%3DCPC%26utm_campaign%3DMicrosoftShopping%26kwkuniv%3DP46423557DE3100-ccp46423557de3191-ZGRiODVmMmNmM2I5M2YzZjllNzYyN2I3ZjZiMjdhNmQ%253D%26utm_content%3D359907",
-        },
-        {
-          merchant: "Parfums Moins Chers",
-          note: "Eau de toilette vaporisateur 200 ml",
-          price: "130,99 €",
-          checkedAt: "2026-09-19",
-          offer: "-27 % par rapport au prix indiqué de 179 €",
-          href: "https://zmk.parfumsmoinschers.com/?P4642357CD2D191&redir=https%3A%2F%2Fwww.parfumsmoinschers.com%2Fproduit%2F65010-acqua-di-gio-giorgio-armani-eau-de-toilette-spray-30-ml.html%3Futm_source%3DMicrosoftAds%26utm_medium%3DCPC%26utm_campaign%3DMicrosoftShopping%26kwkuniv%3DP46423557DE3100-ccp46423557de3191-ZGRiODVmMmNmM2I5M2YzZjllNzYyN2I3ZjZiMjdhNmQ%253D%26utm_content%3D359907",
-        },
+        {"merchant":"Parfums Moins Chers","note":"Eau de toilette rechargeable 30 ml","price":"56,99 €","checkedAt":"2026-12-08","offer":"Prix public du spray rechargeable 30 ml ; ne pas confondre avec le 30 ml standard à 57,99 € · Prix barré affiché par le marchand : 70,00 € · économie 13,01 € (18,59 %)","href":"https://zmk.parfumsmoinschers.com/?P4642357CD2D191&redir=https%3A%2F%2Fwww.parfumsmoinschers.com%2Fproduit%2F65010-acqua-di-gio-giorgio-armani-eau-de-toilette-spray-30-ml.html%3Futm_source%3DMicrosoftAds%26utm_medium%3DCPC%26utm_campaign%3DMicrosoftShopping%26kwkuniv%3DP46423557DE3100-ccp46423557de3191-ZGRiODVmMmNmM2I5M2YzZjllNzYyN2I3ZjZiMjdhNmQ%253D%26utm_content%3D359907","verificationStatus":"verified","priceKind":"public"},
+        {"merchant":"Parfums Moins Chers","note":"Eau de toilette vaporisateur 100 ml","price":"88,99 €","checkedAt":"2026-12-08","offer":"Prix public du spray standard 100 ml ; ne pas confondre avec le rechargeable 100 ml à 100,99 € · Prix barré affiché par le marchand : 114,00 € · économie 25,01 € (21,94 %)","href":"https://zmk.parfumsmoinschers.com/?P4642357CD2D191&redir=https%3A%2F%2Fwww.parfumsmoinschers.com%2Fproduit%2F65010-acqua-di-gio-giorgio-armani-eau-de-toilette-spray-30-ml.html%3Futm_source%3DMicrosoftAds%26utm_medium%3DCPC%26utm_campaign%3DMicrosoftShopping%26kwkuniv%3DP46423557DE3100-ccp46423557de3191-ZGRiODVmMmNmM2I5M2YzZjllNzYyN2I3ZjZiMjdhNmQ%253D%26utm_content%3D359907","verificationStatus":"verified","priceKind":"public"},
+        {"merchant":"Parfums Moins Chers","note":"Eau de toilette vaporisateur 200 ml","price":"137,99 €","checkedAt":"2026-12-08","offer":"Prix public du spray 200 ml, sans code appliqué · Prix barré affiché par le marchand : 179,00 € · économie 41,01 € (22,91 %)","href":"https://zmk.parfumsmoinschers.com/?P4642357CD2D191&redir=https%3A%2F%2Fwww.parfumsmoinschers.com%2Fproduit%2F65010-acqua-di-gio-giorgio-armani-eau-de-toilette-spray-30-ml.html%3Futm_source%3DMicrosoftAds%26utm_medium%3DCPC%26utm_campaign%3DMicrosoftShopping%26kwkuniv%3DP46423557DE3100-ccp46423557de3191-ZGRiODVmMmNmM2I5M2YzZjllNzYyN2I3ZjZiMjdhNmQ%253D%26utm_content%3D359907","verificationStatus":"verified","priceKind":"public"},
       ]}
     />
   );

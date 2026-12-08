@@ -26,13 +26,7 @@ export default function GoodGirlProductPage() {
       watchOut={["Son caractère intense peut ne pas convenir aux amateurs de parfums discrets", "La tenue varie selon la peau"]}
       editorialNote="Notre avis : Good Girl convient surtout aux personnes qui recherchent un parfum féminin floral, ambré et gourmand. Le jasmin apporte de la lumière, tandis que le cacao, le café et la fève tonka renforcent son caractère plus profond."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de parfum vaporisateur 30 ml",
-          price: "86,60 €",
-          checkedAt: "2026-08-14",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-carolina-herrera-good-girl-eau-de-parfum-femme-c070804",
-        },
+        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur 30 ml","price":"78,90 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-carolina-herrera-good-girl-eau-de-parfum-femme-c070804","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 30ML, sans code appliqué · Prix de référence non communiqué ou non vérifié"},
       ]}
     />
   );

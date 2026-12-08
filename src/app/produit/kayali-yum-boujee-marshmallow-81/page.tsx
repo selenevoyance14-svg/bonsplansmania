@@ -31,13 +31,7 @@ export default function KayaliYumBoujeeMarshmallowProductPage() {
           note: "Flacon 10 ml",
           href: "https://amzn.to/3TzJ8Vh",
         },
-        {
-          merchant: "KAYALI",
-          note: "Eau de parfum 10 ml Travel Spray",
-          price: "25,00 €",
-          checkedAt: "2026-08-14",
-          href: "https://kayali.com/en-fr/products/yum-boujee-marshmallow-81?variant=44390614761609",
-        },
+        {"merchant":"KAYALI","note":"Eau de parfum 10 ml Travel Spray","price":"25,00 €","checkedAt":"2026-12-08","href":"https://kayali.com/en-fr/products/yum-boujee-marshmallow-81?variant=44390614761609","verificationStatus":"verified","priceKind":"public","offer":"Prix public 10 ml Travel Spray réf. KY00296 ; ne pas confondre avec miniature 10 ml à 32 €. Disponibilité à confirmer : messages contradictoires sur la page · Prix de référence non communiqué ou non vérifié"},
       ]}
     />
   );

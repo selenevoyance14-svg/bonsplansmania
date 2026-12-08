@@ -26,13 +26,7 @@ export default function LibreProductPage() {
       watchOut={["Son sillage affirmé peut ne pas convenir si vous préférez les parfums très discrets", "La tenue et le rendu varient selon la peau"]}
       editorialNote="Notre avis : Libre convient aux personnes qui aiment les parfums floraux modernes avec une facette aromatique. La lavande apporte de la fraîcheur tandis que la fleur d’oranger donne un résultat plus chaud et sensuel."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de parfum vaporisateur 10 ml",
-          price: "29,90 €",
-          checkedAt: "2026-08-14",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-yves-saint-laurent-libre-eau-de-parfum-femme-c060061",
-        },
+        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur 10 ml","price":"20,93 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-yves-saint-laurent-libre-eau-de-parfum-femme-c060061","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 10ML, sans code appliqué · Prix barré affiché par le marchand : 29,90 € · économie 8,97 € (30,00 %)"},
       ]}
     />
   );

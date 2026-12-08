@@ -24,7 +24,7 @@ export default function OpiumProductPage() {
       idealFor={["Les amateurs de parfums ambrés, orientaux et épicés", "Les personnes qui apprécient les senteurs chaudes et enveloppantes", "Un parfum affirmé pour le soir et les saisons fraîches"]}
       strengths={["Accord ambré autour de la myrrhe", "Fond chaud de vanille, ambre et patchouli", "Formats 30, 50 et 90 ml selon les marchands"]}
       watchOut={["Ne pas confondre Opium avec Black Opium", "Son caractère intense peut sembler trop opulent si vous préférez les parfums légers", "Les prix et les disponibilités varient fortement selon la contenance", "L’offre Amazon est une eau de toilette 50 ml, différente de l’eau de parfum"]}
-      editorialNote="Notre avis : Opium s’adresse surtout aux personnes qui recherchent un parfum ambré très affirmé. La myrrhe et les épices lui donnent davantage de caractère qu’un parfum gourmand classique. Comparez une même contenance et une même concentration : l’offre Amazon ajoutée ici est une eau de toilette 50 ml, tandis que YSL Beauté propose l’eau de parfum 50 ml à 96 € lors de notre vérification du 23 octobre 2026."
+      editorialNote="Notre avis : Opium s’adresse surtout aux personnes qui recherchent un parfum ambré très affirmé. La myrrhe et les épices lui donnent davantage de caractère qu’un parfum gourmand classique."
       offers={[
         {
           merchant: "Amazon — Eau de toilette",
@@ -33,20 +33,8 @@ export default function OpiumProductPage() {
           amazonAsin: "B073VMFK2L",
           href: "/go/opium-edt-50ml-amazon",
         },
-        {
-          merchant: "YSL Beauté",
-          note: "Eau de parfum vaporisateur 50 ml",
-          price: "96,00 €",
-          checkedAt: "2026-10-23",
-          offer: "Ancien prix affiché 120 € · remise de 20 % · livraison offerte dès 50 € selon conditions",
-          href: "/go/opium-edp-50ml-ysl-beaute",
-        },
-        {
-          merchant: "Beauty Success",
-          note: "Eau de parfum vaporisateur 30 ml",
-          offer: "Prix à consulter sur la fiche du marchand : ancien relevé retiré",
-          href: "/go/opium-edp-beauty-success",
-        },
+        {"merchant":"YSL Beauté","note":"Eau de parfum vaporisateur 50 ml","checkedAt":"2026-12-08","offer":"À vérifier · Accès à la fiche officielle refusé (HTTP 403) ; tarif exact non confirmé · Contrôle tenté le 8 décembre 2026 ; aucun prix actuel confirmé","href":"/go/opium-edp-50ml-ysl-beaute","verificationStatus":"to-check"},
+        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur 30 ml","offer":"À vérifier · La variante exacte (teinte, format, version ou conditionnement) et son prix n’ont pas pu être confirmés sur cette destination · Contrôle tenté le 8 décembre 2026 ; aucun prix actuel confirmé","href":"/go/opium-edp-beauty-success","verificationStatus":"to-check","checkedAt":"2026-12-08"},
       ]}
     />
   );

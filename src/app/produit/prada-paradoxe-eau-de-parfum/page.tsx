@@ -26,13 +26,7 @@ export default function ParadoxeProductPage() {
       watchOut={["Le format 10 ml s’adresse surtout à la découverte ou au voyage", "La tenue varie selon la peau"]}
       editorialNote="Notre avis : Prada Paradoxe convient surtout aux personnes qui recherchent un floral ambré moderne et facile à porter. Le néroli et le jasmin apportent de la lumière, tandis que les accords ambrés et musqués donnent davantage de douceur."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de parfum vaporisateur 10 ml",
-          price: "29,90 €",
-          checkedAt: "2026-08-14",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-prada-paradoxe-eau-de-parfum-femme-c071661",
-        },
+        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur 10 ml","price":"20,93 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-prada-paradoxe-eau-de-parfum-femme-c071661","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 10ML, sans code appliqué · Prix barré affiché par le marchand : 29,90 € · économie 8,97 € (30,00 %)"},
       ]}
     />
   );

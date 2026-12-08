@@ -30,13 +30,7 @@ export default function LeMaleProductPage() {
       watchOut={["La vanille et la fève tonka peuvent sembler trop sucrées si vous préférez les parfums secs", "La tenue varie selon la peau"]}
       editorialNote="Notre avis : Jean Paul Gaultier Le Male convient surtout aux personnes qui aiment les parfums masculins aromatiques, chaleureux et légèrement gourmands. La fraîcheur de la menthe et de la lavande équilibre la vanille, la cannelle et la fève tonka."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de toilette 40 ml",
-          price: "62,90 €",
-          checkedAt: "2026-08-14",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-jean-paul-gaultier-le-male-eau-de-toilette-homme-c000510",
-        },
+        {"merchant":"Beauty Success","note":"Eau de toilette 40 ml","price":"43,33 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-jean-paul-gaultier-le-male-eau-de-toilette-homme-c000510","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 40ML, sans code appliqué · Prix barré affiché par le marchand : 61,90 € · économie 18,57 € (30,00 %)"},
       ]}
     />
   );

@@ -26,13 +26,7 @@ export default function BurberryGoddessProductPage() {
       watchOut={["Peut sembler sucré si vous préférez les parfums frais", "À tester en cas de sensibilité aux parfums puissants", "La tenue varie selon la peau"]}
       editorialNote="Notre avis : Burberry Goddess convient surtout aux personnes qui recherchent une vanille chaleureuse, gourmande et enveloppante. La lavande apporte un contraste aromatique qui évite une impression uniquement sucrée."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de parfum vaporisateur 30 ml",
-          price: "81,90 €",
-          checkedAt: "2026-08-14",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-burberry-goddess-eau-de-parfum-femme-c073665",
-        },
+        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur 30 ml","price":"57,33 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-burberry-goddess-eau-de-parfum-femme-c073665","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 30ML, sans code appliqué · Prix barré affiché par le marchand : 81,90 € · économie 24,57 € (30,00 %)"},
       ]}
     />
   );

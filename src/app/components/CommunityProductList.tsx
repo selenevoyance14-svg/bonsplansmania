@@ -211,6 +211,7 @@ export default function CommunityProductList() {
             <span>
               <span className={styles.brand}>{product.brand}</span>
               <strong className={styles.name}>{product.name}</strong>
+              {product.priceVerification === "to-check" && <span className={styles.teaser}>Prix hors Amazon à vérifier</span>}
               <span className={styles.teaser}>{evergreenTeaser(product.teaser, product.name)}</span>
               <span className={styles.cardFooter}>
                 <ProductReviewStat productSlug={product.slug} />

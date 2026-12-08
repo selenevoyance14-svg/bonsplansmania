@@ -26,13 +26,7 @@ export default function BossBottledProductPage() {
       watchOut={["Sa tonalité chaude peut moins convenir en plein été", "La tenue varie selon la peau"]}
       editorialNote="Notre avis : Boss Bottled convient surtout à celles et ceux qui recherchent un parfum masculin boisé, épicé et facile à porter. La pomme apporte une ouverture fruitée, tandis que la cannelle, le santal et le vétiver donnent un fond plus chaleureux."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de toilette vaporisateur 30 ml",
-          price: "64,90 €",
-          checkedAt: "2026-08-14",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-boss-boss-bottled-eau-de-toilette-homme-c000460",
-        },
+        {"merchant":"Beauty Success","note":"Eau de toilette vaporisateur 30 ml","price":"45,43 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-boss-boss-bottled-eau-de-toilette-homme-c000460","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 30ML, sans code appliqué · Prix barré affiché par le marchand : 64,90 € · économie 19,47 € (30,00 %)"},
       ]}
     />
   );

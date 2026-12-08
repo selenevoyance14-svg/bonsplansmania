@@ -26,13 +26,7 @@ export default function TerreDHermesProductPage() {
       watchOut={["Le caractère minéral peut surprendre", "À tester si vous préférez les parfums très doux", "La tenue varie selon la peau"]}
       editorialNote="Notre avis : Terre d’Hermès convient aux personnes qui préfèrent les parfums boisés, frais et peu sucrés. Son équilibre entre agrumes, notes minérales et vétiver permet de le porter facilement au quotidien."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de toilette vaporisateur 50 ml",
-          price: "85 €",
-          checkedAt: "2026-08-14",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-hermes-terre-d-hermes-eau-de-toilette-homme-c016961",
-        },
+        {"merchant":"Beauty Success","note":"Eau de toilette vaporisateur 50 ml","price":"59,50 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-hermes-terre-d-hermes-eau-de-toilette-homme-c016961","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 50ML, sans code appliqué · Prix barré affiché par le marchand : 85,00 € · économie 25,50 € (30,00 %)"},
       ]}
     />
   );

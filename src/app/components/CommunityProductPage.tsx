@@ -26,6 +26,8 @@ type MerchantOffer = {
   /** Prix saisi uniquement après contrôle chez un marchand hors Amazon. */
   price?: string;
   checkedAt?: string;
+  verificationStatus?: "verified" | "to-check";
+  priceKind?: "public" | "welcome";
   offer?: string;
   /** Amazon : le prix vient exclusivement de l'API officielle. */
   amazonAsin?: string;
@@ -160,11 +162,11 @@ export default function CommunityProductPage({
                       <a className="btn btn-primary btn-sm" href={offer.href} target="_blank" rel="nofollow sponsored noopener">Voir sur Amazon</a>
                     ) : (
                       <div className="merchant-live-offer">
-                        <span className="merchant-live-label">Prix chez {offer.merchant}</span>
-                        <strong>{offer.price || "Prix actuel à consulter"}</strong>
+                        <span className="merchant-live-label">{offer.priceKind === "welcome" ? "Offre de bienvenue" : `Prix chez ${offer.merchant}`}</span>
+                        <strong>{offer.verificationStatus === "to-check" ? "À vérifier" : (offer.price || "Prix actuel à consulter")}</strong>
                         {offer.checkedAt && (
                           <small>
-                            Prix au {new Date(`${offer.checkedAt}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}
+                            {offer.verificationStatus === "to-check" ? "Contrôle tenté le " : "Prix relevé le "}{new Date(`${offer.checkedAt}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" })}
                           </small>
                         )}
                         <a

@@ -26,13 +26,7 @@ export default function CocoMademoiselleProductPage() {
       watchOut={["Le patchouli peut être trop présent si vous préférez les parfums très légers", "La tenue et le rendu varient selon la peau"]}
       editorialNote="Notre avis : Coco Mademoiselle convient aux personnes qui recherchent un parfum élégant, frais en ouverture et plus profond en fond. Les agrumes apportent de l’éclat, puis la rose, le jasmin, le patchouli et le vétiver structurent un sillage plus affirmé."
       offers={[
-        {
-          merchant: "Beauty Success",
-          note: "Eau de parfum vaporisateur 35 ml",
-          price: "96,50 €",
-          checkedAt: "2026-08-14",
-          href: "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-chanel-coco-mademoiselle-eau-de-parfum-femme-c030521",
-        },
+        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur 35 ml","price":"67,55 €","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-chanel-coco-mademoiselle-eau-de-parfum-femme-c030521","verificationStatus":"verified","priceKind":"public","offer":"Prix public pour 35ML, sans code appliqué · Prix barré affiché par le marchand : 96,50 € · économie 28,95 € (30,00 %)"},
       ]}
     />
   );
