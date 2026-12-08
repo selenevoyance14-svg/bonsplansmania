@@ -245,6 +245,8 @@ export interface ArticleMeta {
   affiliateLinks?: Array<{ alias: string; url: string }>;
   affiliateLabel?: string;
   hideHeaderCta?: boolean;
+  /** Guides multi-produits : seuls les boutons éditoriaux du contenu sont affichés. */
+  hideAutomaticCtas?: boolean;
   amazonAsin?: string;
   readingTime: string;
   published: boolean;
@@ -373,6 +375,7 @@ export function getArticleBySlug(slug: string): Article | null {
         : undefined,
       affiliateLabel: data.affiliateLabel,
       hideHeaderCta: data.hideHeaderCta === true,
+      hideAutomaticCtas: data.hideAutomaticCtas === true,
       amazonAsin: amazonArticle ? extractAmazonAsin(data, content) : undefined,
       readingTime: stats.text.replace("min read", "min"),
       published: data.published !== false,

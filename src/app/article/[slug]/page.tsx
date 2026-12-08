@@ -215,6 +215,7 @@ export default async function ArticlePage({ params }: PageProps) {
   }
   const affiliateMerchant = getAffiliateMerchant(rawAffiliate);
   const affiliateLabel = article.meta.affiliateLabel || DEFAULT_OFFER_CTA;
+  const hideAutomaticCtas = article.meta.hideAutomaticCtas === true;
   // Articles "gratuit" : on cache le CTA en haut (l'utilisateur veut juste participer/recevoir)
   // et on ajoute un bloc cross-sell "promo flash" après le contenu pour récupérer ce trafic
   const isFreebieCategory = article.meta.category === "concours" || article.meta.category === "test-gratuit";
@@ -442,7 +443,7 @@ export default async function ArticlePage({ params }: PageProps) {
               <h1><AmazonOfferText asin={!isExpired && !shouldHideAmazonPrice(slug) && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${slug}`) ? article.meta.amazonAsin : undefined} title={article.meta.title} /></h1>
               <p className="article-subtitle">{article.meta.description}</p>
 
-              {(article.meta.rating || article.meta.price || (affiliateUrl !== "#" && !isFreebieCategory && !article.meta.hideHeaderCta)) && (
+              {(article.meta.rating || article.meta.price || (affiliateUrl !== "#" && !isFreebieCategory && !article.meta.hideHeaderCta && !hideAutomaticCtas)) && (
                 <div className="article-rating-bar">
                   {article.meta.rating && (
                     <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -459,7 +460,7 @@ export default async function ArticlePage({ params }: PageProps) {
                       <span className="article-price-current"><AmazonOfferText mode="price" asin={!isExpired && !shouldHideAmazonPrice(slug) && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${slug}`) ? article.meta.amazonAsin : undefined} price={article.meta.price} oldPrice={article.meta.prix_origine} /></span>
                     </span>
                   )}
-                  {affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !article.meta.hideHeaderCta && (
+                  {affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !article.meta.hideHeaderCta && !hideAutomaticCtas && (
                     <a
                       href={affiliateUrl}
                       className="btn btn-primary btn-sm article-primary-cta"
@@ -508,26 +509,26 @@ export default async function ArticlePage({ params }: PageProps) {
             <div className="article-content">
               {isSonicareGuide ? <SonicareGuide /> : isAdoptMiniGuide ? <AdoptMiniGuide /> : isRicaudNightGuide ? <RicaudNightGuide /> : <>
               {articleIntroduction && (
-                <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleIntroduction, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateUrl : undefined, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateLabel : undefined, article.meta.image) }} />
+                <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleIntroduction, affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !hideAutomaticCtas ? affiliateUrl : undefined, affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !hideAutomaticCtas ? affiliateLabel : undefined, article.meta.image) }} />
               )}
               <AdBlock format="in-article" collapseWhenEmpty />
               {articleMainFirst && (
-                <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleMainFirst, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateUrl : undefined, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateLabel : undefined, article.meta.image, introductionH2Count) }} />
+                <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleMainFirst, affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !hideAutomaticCtas ? affiliateUrl : undefined, affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !hideAutomaticCtas ? affiliateLabel : undefined, article.meta.image, introductionH2Count) }} />
               )}
               {articleMainRest && (
                 <>
                   <AdBlock format="in-article" collapseWhenEmpty />
-                  <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleMainRest, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateUrl : undefined, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateLabel : undefined, article.meta.image, introductionH2Count + mainFirstH2Count) }} />
+                  <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleMainRest, affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !hideAutomaticCtas ? affiliateUrl : undefined, affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !hideAutomaticCtas ? affiliateLabel : undefined, article.meta.image, introductionH2Count + mainFirstH2Count) }} />
                 </>
               )}
               {hasBoxComparison && <BoxBeautyComparison />}
               {hasBoxComparison && (
-                <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleAfterComparison, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateUrl : undefined, affiliateUrl !== "#" && !isFreebieCategory && !isExpired ? affiliateLabel : undefined) }} />
+                <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleAfterComparison, affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !hideAutomaticCtas ? affiliateUrl : undefined, affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !hideAutomaticCtas ? affiliateLabel : undefined) }} />
               )}
               </>}
             </div>
             {/* CTA principal juste après la réponse éditoriale, avant les commentaires et les recommandations. */}
-            {!hasCuratedGuide && affiliateUrl !== "#" && !isExpired && (
+            {!hasCuratedGuide && !hideAutomaticCtas && affiliateUrl !== "#" && !isExpired && (
               <div className="article-final-cta">
                 <p>Profiter de cette offre</p>
                 <a
@@ -692,7 +693,7 @@ export default async function ArticlePage({ params }: PageProps) {
       </main>
 
       {/* CTA sticky mobile (priorité au CTA affilié quand il existe) */}
-      {!hasCuratedGuide && (affiliateUrl !== "#" && !isExpired ? (
+      {!hasCuratedGuide && !hideAutomaticCtas && (affiliateUrl !== "#" && !isExpired ? (
         <div className="sticky-cta-mobile">
           <a
             href={affiliateUrl}
