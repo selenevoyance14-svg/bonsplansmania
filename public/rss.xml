@@ -5,7 +5,7 @@
     <link>https://bonsplansmania.fr</link>
     <description>Les meilleurs bons plans, concours, tests gratuits et codes promo</description>
     <language>fr</language>
-    <lastBuildDate>Wed, 09 Dec 2026 12:24:26 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 13:23:53 GMT</lastBuildDate>
     <atom:link href="https://bonsplansmania.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Concours Kiehl’s : 4 calendriers de l’Avent beauté à gagner</title>
@@ -78,6 +78,15 @@
       <description>Gardez votre nappe et votre vaisselle : un chemin de table, quelques motifs rouges et dorés et de petites boules à neige suffisent pour changer l’ambiance.</description>
       <category>guide</category>
       <enclosure url="https://bonsplansmania.fr/images/articles/table-noel-4-personnes-francoise-saget-20-70-euros-2026-presentation.webp" type="image/webp" length="0"/>
+    </item>
+    <item>
+      <title>Test Collosol : 30 places pour la Mousse Chantilly Micro-Peeling, jusqu’au 22 décembre</title>
+      <link>https://bonsplansmania.fr/article/test-collosol-mousse-chantilly-micro-peeling-tiktok-decembre-2026</link>
+      <guid>https://bonsplansmania.fr/article/test-collosol-mousse-chantilly-micro-peeling-tiktok-decembre-2026</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Collosol recrute 30 ambassadeurs pour découvrir sa Mousse Chantilly Micro-Peeling et réaliser une vidéo TikTok. Produit offert uniquement après sélection.</description>
+      <category>test-gratuit</category>
+      <enclosure url="https://bonsplansmania.fr/images/articles/test-collosol-mousse-chantilly-micro-peeling-tiktok-decembre-2026.png" type="image/png" length="0"/>
     </item>
     <item>
       <title>Test Algologie : 140 places pour découvrir la Routine du Rivage</title>
@@ -447,15 +456,6 @@
       <description>Le Valberg WF 714 A-30 F W566C réunit une capacité de 7 kg, une classe énergétique A, un essorage à 1 400 tr/min et des programmes vapeur et rapides.</description>
       <category>bon-plan</category>
       <enclosure url="https://bonsplansmania.fr/images/articles/electro-depot-valberg-wf-714-7kg-2026.webp" type="image/webp" length="0"/>
-    </item>
-    <item>
-      <title>Tefal Ingenio Emotion 5 pièces à 59,99 € chez Electro Dépôt</title>
-      <link>https://bonsplansmania.fr/article/bon-plan-electro-depot-tefal-ingenio-emotion-5-pieces-inox</link>
-      <guid>https://bonsplansmania.fr/article/bon-plan-electro-depot-tefal-ingenio-emotion-5-pieces-inox</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Le lot Tefal Ingenio Emotion réunit deux poêles antiadhésives, deux casseroles en inox et une poignée amovible, pour tous les feux dont l’induction.</description>
-      <category>bon-plan</category>
-      <enclosure url="https://bonsplansmania.fr/images/articles/bon-plan-electro-depot-tefal-ingenio-emotion-5-pieces-inox.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>
