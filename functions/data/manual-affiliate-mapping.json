@@ -286,7 +286,10 @@
   "opium-edp-beauty-success": {
     "url": "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-yves-saint-laurent-opium-eau-de-parfum-femme-c000806"
   },
-  "la-vie-est-belle-beauty-success": {"url": "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-lancome-la-vie-est-belle-eau-de-parfum-femme-c002321", "label": "Voir La Vie Est Belle chez Beauty Success"},
+  "la-vie-est-belle-beauty-success": {
+    "url": "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-lancome-la-vie-est-belle-eau-de-parfum-femme-c002321",
+    "label": "Voir La Vie Est Belle chez Beauty Success"
+  },
   "la-vie-est-belle-coffret-30ml-amazon": "https://www.amazon.fr/dp/B0GV19KZ92?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=2528377de98eeb3722898be229c9e5d5&ref_=as_li_ss_tl",
   "beauty-of-joseon-aqua-fresh-amazon": "https://www.amazon.fr/dp/B0DFMGBZ9Z?linkCode=ll2&tag=lebrunnathali-21&linkId=deac156497b5b93d0e5d0cf016178fbb&gaOptInStatus=true&ref_=as_li_ss_tl",
   "la-favorite-50ml-amazon": "https://www.amazon.fr/dp/B0HHQG492V?linkCode=ll2&tag=lebrunnathali-21&linkId=668ee96e80610d68bdb01eaa008abfae&ref_=as_li_ss_tl",
@@ -7067,5 +7070,29 @@
   "mbf-guide-teint-eclatant-decembre-2026": {
     "url": "https://track.effiliation.com/servlet/effi.redir?id_compteur=23249991&url=https%3A%2F%2Fmybeautyfactory.fr%2Fbox%2F1617-teint-eclatant-102226.html",
     "label": "Voir la box Teint Éclatant"
+  },
+  "saget-40-decorations-diner-enchante": {
+    "url": "https://aye.francoisesaget.com/?P51279357CD2D191&redir=https%3A%2F%2Fwww.francoisesaget.com%2Ffr-fr%2Fp%2Fdiner-enchante-40-decorations-de-table",
+    "label": "Voir les 40 décorations Dîner enchanté"
+  },
+  "saget-4-boules-neige-diner-enchante": {
+    "url": "https://aye.francoisesaget.com/?P51279357CD2D191&redir=https%3A%2F%2Fwww.francoisesaget.com%2Ffr-fr%2Fp%2Fdiner-enchante-4-cadeaux-de-table",
+    "label": "Voir les quatre boules à neige Dîner enchanté"
+  },
+  "gemo-robe-tee-shirt-noire-reveillon": {
+    "url": "https://ava.gemo.fr/?P4894B57CD2D191&redir=https%3A%2F%2Fwww.gemo.fr%2Fproduit%2Frobe-tee-shirt-a-manches-courtes-unie-femme%2FGEMO_843260",
+    "label": "La robe tee-shirt Gémo"
+  },
+  "gemo-robe-satinee-noire-reveillon": {
+    "url": "https://ava.gemo.fr/?P4894B57CD2D191&redir=https%3A%2F%2Fwww.gemo.fr%2Fproduit%2Frobe-courte-a-fines-bretelles-femme%2FGEMO_50068882",
+    "label": "La robe satinée à nœud Gémo"
+  },
+  "gemo-robe-paillettes-noire-reveillon": {
+    "url": "https://ava.gemo.fr/?P4894B57CD2D191&redir=https%3A%2F%2Fwww.gemo.fr%2Fproduit%2Frobe-a-paillettes-avec-epaulettes-femme%2FGEMO_836650",
+    "label": "La robe à paillettes Gémo"
+  },
+  "blancheporte-robe-plumetis-noire-reveillon": {
+    "url": "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247216&url=https%3A%2F%2Fwww.blancheporte.fr%2Ffr_FR%2Fp%2Frobe-housse-manches-plumetis%2F501303-01.html",
+    "label": "La robe-housse Blancheporte"
   }
 }
