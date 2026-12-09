@@ -833,6 +833,10 @@ function renderMarkdown(content: string, affiliateUrl?: string, affiliateLabel?:
   if (inBlockquote) out.push("</blockquote>");
 
   let html = out.join("\n");
+  // MDX is rendered as HTML here: turn editorial DealButton tags into real links.
+  html = html.replace(/<DealButton\s+href="(\/go\/[a-z0-9-]+)"\s*>([\s\S]*?)<\/DealButton>/g,
+    (_match, url, label) => `<a href="${url}" class="btn btn-primary btn-sm" target="_blank" rel="nofollow sponsored noopener">${label}</a>`);
+
   html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
   html = html.replace(/^## (.+)$/gm, (_match, title) => {
     h2Count++;
