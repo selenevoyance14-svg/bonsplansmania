@@ -176,7 +176,7 @@ const SLUG_TOKENS = [
   // Enseignes / parapharmacies
   "beauty-success-", "beautysuccess-", "lookfantastic-", "notino-",
   "perfumes-club-", "perfumesclub-", "origines-parfums-", "originesparfums-",
-  "parfums-moins-chers-", "greenweez-", "mademoiselle-bio-",
+  "parfums-moins-chers-", "mademoiselle-bio-",
   "cocooncenter-", "easypara-", "easyparapharmacie-",
   // Plateformes K-beauty
   "yesstyle-", "-yesstyle-", "stylevana-",
@@ -268,6 +268,8 @@ const BEBE_TOKENS = [
 // - jouets Barbie/Monster High/Rainbow High : univers jouet, pas beauté
 // - électroménager (fer à repasser, aspirateur, etc.)
 const NON_BEAUTE_TOKENS = [
+  // Les aéroglisseurs LEGO ne sont pas des lisseurs pour cheveux.
+  "lego-", "-lego-",
   // Montres Braun : accessoires de mode, distincts des rasoirs de la marque.
   "braun-chronographe-",
   // Gamme Dyson V8 : aspirateurs, distincts des appareils de coiffure.

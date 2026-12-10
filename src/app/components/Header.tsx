@@ -10,8 +10,6 @@ const menus = [
     label: "Catégories",
     active: ["/bon-plan", "/bons-plans-"],
     links: [
-      ["Soldes d’hiver 2027", "/soldes-hiver"],
-      ["Amazon Outlet et Seconde main", "/amazon-outlet"],
       ["Air Fryer & Ninja", "/bons-plans-ninja"],
       ["Bons plans en cours", "/bons-plans-en-cours"],
       ["Cagnotté / remboursé", "/offres-du-jour"],
