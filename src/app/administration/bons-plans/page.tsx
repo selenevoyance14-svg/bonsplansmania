@@ -1,4 +1,7 @@
 import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+import { classifyProductRecord } from "@/lib/admin-product-deals";
 import type { Metadata } from "next";
 import { expiresSoon, getAllArticles, getAllPublishedArticles } from "@/lib/articles";
 import DealsCockpit, { type CockpitDeal, type CockpitSummary } from "./DealsCockpit";
@@ -9,33 +12,6 @@ export const metadata: Metadata = {
 };
 
 const DEAL_CATEGORIES = new Set(["bon-plan", "bon-plan-beaute", "box-beaute", "code-promo"]);
-const KNOWN_MERCHANTS = [
-  "Amazon", "Lookfantastic", "Prozis", "Cdiscount", "YesStyle", "Carrefour", "iGraal",
-  "Poulpeo", "Pranarom", "Electro Depot", "Léa Nature", "Greenweez", "Darty", "Adopt",
-];
-
-function merchantFromUrl(value?: string): string | undefined {
-  if (!value) return undefined;
-  try {
-    const parsed = new URL(value);
-    for (const key of ["ued", "url", "redir", "lp"]) {
-      const destination = parsed.searchParams.get(key);
-      if (destination) return merchantFromUrl(decodeURIComponent(destination));
-    }
-    return parsed.hostname.replace(/^www\./, "").split(".")[0]?.replace(/-/g, " ");
-  } catch {
-    return undefined;
-  }
-}
-
-function detectMerchant(tags: string[], affiliateUrl?: string): string {
-  const source = `${tags.join(" ")} ${affiliateUrl || ""}`.toLowerCase();
-  return KNOWN_MERCHANTS.find((name) => source.includes(name.toLowerCase()))
-    || merchantFromUrl(affiliateUrl)
-    || tags[0]
-    || "Autre";
-}
-
 export default function DealsAdministrationPage() {
   // Local fixture mode is deliberately unavailable in production builds.
   if (process.env.NODE_ENV === "development" && process.env.BPM_ADMIN_PREVIEW_FIXTURES) {
@@ -47,6 +23,10 @@ export default function DealsAdministrationPage() {
   const homepageSlugs = new Set(activeArticles.slice(0, 15).map(({ meta }) => meta.slug));
 
   const deals: CockpitDeal[] = publishedArticles.map(({ meta }) => {
+    const source = matter(fs.readFileSync(path.join(process.cwd(), "content", `${meta.slug}.mdx`), "utf8"));
+    const raw = source.data;
+    const commercialDestinations = new Set([...source.content.matchAll(/\/go\/([a-z0-9-]+)/g)].map((match) => match[1])).size;
+    const classification = classifyProductRecord({ ...raw, category: meta.category, merchant: raw.merchant, commercialDestinations });
     const missingLink = !meta.affiliateUrl || meta.affiliateUrl === "#";
     const missingImage = (!meta.image || meta.image.includes("placeholder")) && !meta.amazonAsin;
     const missingPrice = !meta.price && !meta.amazonAsin && meta.category !== "code-promo";
@@ -66,7 +46,11 @@ export default function DealsAdministrationPage() {
     return {
       slug: meta.slug,
       title: meta.title,
-      merchant: meta.merchant || detectMerchant(meta.tags, meta.affiliateUrl),
+      merchant: typeof raw.merchant === "string" && raw.merchant.trim() ? raw.merchant.trim() : "Marchand à renseigner",
+      productRecord: classification.product,
+      metadataIssue: classification.issue,
+      publishedAt: meta.date,
+      activeRecord: !meta.archiveOnly,
       category: meta.category,
       price: meta.price || (meta.amazonAsin ? "Prix Amazon en direct" : "Non renseigné"),
       updated: meta.updated || meta.date,
@@ -76,7 +60,7 @@ export default function DealsAdministrationPage() {
       amazonAsin: meta.amazonAsin,
       affiliateUrl: meta.affiliateUrl,
       endDate: meta.endDate,
-      expired: meta.expired,
+      expired: Boolean(meta.expired || meta.archiveOnly),
       offerEndConfirmed: meta.offerEndConfirmed,
       offerEndReason: meta.offerEndReason,
       offerEndSource: meta.offerEndSource,
