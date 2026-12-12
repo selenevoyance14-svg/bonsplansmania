@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const calendar = [
   ["Calendrier national, Bas-Rhin, Haut-Rhin et Corse", "6 janvier 2027 à 8 h", "2 février 2027"],
-  ["Meurthe-et-Moselle, Meuse, Moselle et Vosges", "2 janvier 2027", "29 janvier 2027"],
+  ["Meurthe-et-Moselle, Meuse, Moselle et Vosges", "Lundi 4 janvier 2027", "31 janvier 2027"],
   ["Guadeloupe", "2 janvier 2027", "29 janvier 2027"],
   ["Martinique, Guyane et Mayotte", "6 janvier 2027", "2 février 2027"],
   ["Saint-Pierre-et-Miquelon", "20 janvier 2027", "16 février 2027"],
@@ -52,7 +52,7 @@ export default function WinterSalesPage() {
       <section id="calendrier"><h2>Quelle est la date des soldes d’hiver 2027 dans votre département ?</h2>
         <p>Le deuxième mercredi de janvier tombe le 13 en 2027. La règle nationale avance donc l’ouverture au premier mercredi, le 6 janvier. Les exceptions suivantes concernent les magasins des territoires indiqués.</p>
         <div className={styles.tableWrap}><table><caption>Calendrier des soldes d’hiver 2027 — fin de période incluse</caption><thead><tr><th scope="col">Territoire</th><th scope="col">Début</th><th scope="col">Fin</th></tr></thead><tbody>{calendar.map(([area, start, end]) => <tr key={area}><th scope="row">{area}</th><td>{start}</td><td>{end}</td></tr>)}</tbody></table></div>
-        <p><strong>Alsace-Moselle : attention à la distinction.</strong> Le Bas-Rhin et le Haut-Rhin suivent le 6 janvier. La Moselle suit le calendrier lorrain avancé au 2 janvier. À La Réunion, les soldes de janvier en ligne ne doivent pas être confondus avec les soldes d’hiver austral de septembre.</p>
+        <p><strong>Alsace-Moselle : attention à la distinction.</strong> Le Bas-Rhin et le Haut-Rhin suivent le 6 janvier. En Moselle, les soldes en magasin commencent le lundi 4 janvier 2027, comme en Meurthe-et-Moselle, dans la Meuse et dans les Vosges. À La Réunion, les soldes de janvier en ligne ne doivent pas être confondus avec les soldes d’hiver austral de septembre.</p>
       </section>
       <section id="amazon"><h2>Soldes Amazon et grandes enseignes : où chercher les bons plans ?</h2>
         <p>Avant l’ouverture, utilisez ces rubriques pour établir votre liste et noter les prix. Pendant les soldes, contrôlez toujours la variante et le panier final chez le marchand. Nous ne présentons pas une fiche ancienne comme une promotion encore disponible.</p>
