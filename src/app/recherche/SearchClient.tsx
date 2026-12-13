@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
+import { giftSearchLink } from "@/lib/gift-shortcuts";
 import SearchAlertSignup from "@/app/components/SearchAlertSignup";
 import { searchArticles } from "@/lib/article-search";
 import { DEFAULT_OFFER_CTA } from "@/lib/article-commerce";
@@ -48,6 +50,7 @@ export default function SearchClient({ articles }: { articles: ArticleData[] }) 
   }, [searchParams]);
 
   const results = searchArticles(articles, q);
+  const giftLink = giftSearchLink(q);
 
   return (
     <main style={{ minHeight: "80vh" }}>
@@ -84,6 +87,9 @@ export default function SearchClient({ articles }: { articles: ArticleData[] }) 
               Rechercher
             </button>
           </form>
+          {giftLink && <Link href={giftLink} prefetch={false} style={{ display: "block", textAlign: "center", marginTop: 16, color: "white", textDecoration: "underline" }}>
+            Explorer les idées cadeaux avec la Fabrique →
+          </Link>}
         </div>
       </section>
 
@@ -114,7 +120,7 @@ export default function SearchClient({ articles }: { articles: ArticleData[] }) 
               </p>
               <div className="articles-grid">
                 {results.slice(0, 50).map((article) => (
-                  <a key={article.slug} href={`/article/${article.slug}`} className="card" style={{ textDecoration: "none" }}>
+                  <a data-affiliate-position="search" key={article.slug} href={`/article/${article.slug}`} className="card" style={{ textDecoration: "none" }}>
                     <div style={{ position: "relative", height: "180px", overflow: "hidden" }}>
                       <Image src={article.image.toLowerCase().endsWith(".svg") ? "/images/articles/_placeholder-bonsplansmania-beige.png" : article.image} alt={article.imageAlt} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
                     </div>

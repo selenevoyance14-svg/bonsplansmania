@@ -1,3 +1,5 @@
+import OfferCodes from "@/app/components/OfferCodes";
+import {multipleChoices,purchaseTerms,wheyExample} from "@/lib/article-commerce";
 import LiveRelatedArticles from "@/app/components/LiveRelatedArticles";
 import RicaudNightGuide from "@/app/components/RicaudNightGuide";
 import AdoptMiniGuide from "@/app/components/AdoptMiniGuide";
@@ -215,7 +217,9 @@ export default async function ArticlePage({ params }: PageProps) {
   }
   const affiliateMerchant = getAffiliateMerchant(rawAffiliate);
   const affiliateLabel = article.meta.affiliateLabel || DEFAULT_OFFER_CTA;
-  const hideAutomaticCtas = article.meta.hideAutomaticCtas === true;
+  const multi = multipleChoices(article.content);
+  const terms = purchaseTerms(article);
+  const hideAutomaticCtas = article.meta.hideAutomaticCtas === true || multi;
   // Les programmes gratuits donnent priorité à la participation et aux conditions.
   const isFreebieCategory = article.meta.category === "concours" || article.meta.category === "test-gratuit";
   const boxComparisonMarker = "<!-- BOX_BEAUTY_COMPARISON -->";
@@ -439,9 +443,12 @@ export default async function ArticlePage({ params }: PageProps) {
                 </span>
               </div>
 
-              <h1><AmazonOfferText asin={!isExpired && !shouldHideAmazonPrice(slug) && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${slug}`) ? article.meta.amazonAsin : undefined} title={article.meta.title} /></h1>
+              <h1>{slug===wheyExample ? "Prozis Whey Prime Isolate + Creatine 907 g, exemple de panier du 13 décembre 2026" : <AmazonOfferText asin={!isExpired && !shouldHideAmazonPrice(slug) && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${slug}`) ? article.meta.amazonAsin : undefined} title={article.meta.title} />}</h1>
               <p className="article-subtitle">{article.meta.description}</p>
 
+              {!isExpired && slug === wheyExample && <OfferCodes />}
+              {!isExpired && terms && slug !== wheyExample && <p><strong>{terms}</strong> · Voir les conditions ci-dessous</p>}
+              {article.meta.price && !isExpired && <p>{[article.meta.merchant,article.meta.seller,article.meta.variant].filter(Boolean).join(" · ")} · Livraison {article.meta.deliveryPrice || "à vérifier"}</p>}
               {(article.meta.rating || article.meta.price || (affiliateUrl !== "#" && !isFreebieCategory && !article.meta.hideHeaderCta && !hideAutomaticCtas)) && (
                 <div className="article-rating-bar">
                   {article.meta.rating && (
@@ -454,7 +461,7 @@ export default async function ArticlePage({ params }: PageProps) {
                       <strong>{article.meta.rating}/5</strong>
                     </div>
                   )}
-                  {article.meta.price && (
+                  {!terms && article.meta.price && (
                     <span className="article-price-group">
                       <span className="article-price-current"><AmazonOfferText mode="price" asin={!isExpired && !shouldHideAmazonPrice(slug) && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${slug}`) ? article.meta.amazonAsin : undefined} price={article.meta.price} oldPrice={article.meta.prix_origine} /></span>
                     </span>
@@ -501,7 +508,7 @@ export default async function ArticlePage({ params }: PageProps) {
             )}
 
 
-            <div className="article-content">
+            <div className="article-content" id={multi?"selection":undefined} style={{scrollMarginTop:120}}>
               {isSonicareGuide ? <SonicareGuide /> : isAdoptMiniGuide ? <AdoptMiniGuide /> : isRicaudNightGuide ? <RicaudNightGuide /> : <>
               {articleIntroduction && (
                 <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleIntroduction, affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !hideAutomaticCtas ? affiliateUrl : undefined, affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !hideAutomaticCtas ? affiliateLabel : undefined, article.meta.image) }} />
@@ -688,6 +695,7 @@ export default async function ArticlePage({ params }: PageProps) {
       </main>
 
       {/* CTA sticky mobile (priorité au CTA affilié quand il existe) */}
+      {multi && !isExpired && <div className="sticky-cta-mobile"><a href="#selection" className="btn btn-primary">Voir la sélection</a></div>}
       {!hasCuratedGuide && !hideAutomaticCtas && (affiliateUrl !== "#" && !isExpired ? (
         <div className="sticky-cta-mobile">
           <a

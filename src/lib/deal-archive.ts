@@ -43,3 +43,19 @@ export function formatOfferEnd(value?: string): string {
   const date = new Date(value!.length === 10 ? `${value}T12:00:00Z` : value!);
   return date.toLocaleString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric", ...(value!.length === 10 ? {} : { hour: "2-digit", minute: "2-digit" }) }) + (value!.length === 10 ? " inclus · Paris" : " · Paris");
 }
+
+// Filtre d’affichage uniquement, sans changement du statut dans le cockpit.
+export function priorityEligible(meta:{slug:string;expired?:boolean;archiveOnly?:boolean;endDate?:string},now=new Date()){
+  if(meta.expired || meta.archiveOnly || offerHasEnded(meta.endDate,now)) return false;
+  const day=parisDay(now);
+  const year=day.slice(0,4);
+  const campaign=meta.slug.match(/(?:^|-)(20\d\d)(?:-|$)/)?.[1];
+  if(/black-(?:friday|week)|cyber-monday/.test(meta.slug)){
+    const thanksgiving=new Date(Date.UTC(+year,10,22));
+    thanksgiving.setUTCDate(22+(4-thanksgiving.getUTCDay()+7)%7+4);
+    return (!campaign || campaign===year) && day>=year+"-11-01" && day<=thanksgiving.toISOString().slice(0,10);
+  }
+  if(/(?:^|-)(noel|secret-santa|calendrier-avent)(?:-|$)/.test(meta.slug))
+    return (!campaign || campaign===year) && day<=year+"-12-25";
+  return true;
+}

@@ -394,7 +394,7 @@
 .merchantOfferPrice { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 9px; margin-top:8px; }
 .merchantBlock .merchantOfferPrice>strong { display:inline; margin:0; font-size:25px; line-height:1.25; font-weight:800; }
 .merchantOfferPrice .priceComparison { font-size:11px; }
-.highlightCopy h2 { -webkit-line-clamp:2; }
+.highlightCopy h2 { display:block; overflow:visible; }
 .cardCopy h3 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .cardCopy p { -webkit-line-clamp:2; }
 .cardFooter .offerButton,.conversionOfferButton { min-height:48px; padding:13px 20px; border-radius:10px; font-size:15px; font-weight:800; background:#8c2948; border-color:#8c2948; color:#fff; }
@@ -406,9 +406,11 @@
 .merchantOfferPrice>.promoCodeBadge,
 .priceGroup>.promoCodeBadge { flex-basis:100%; width:max-content; max-width:100%; margin-top:3px; }
 .promoCodeBadge { justify-content:center; text-align:center; }
-.conversionPartner { max-width:1280px; margin:32px auto 0; padding:0 20px; }
+.conversionPartner { max-width:1280px; margin:0 auto; padding:20px; }
 .conversionPartner:empty { display:none; }
-@media(max-width:600px) { .conversionPartner { margin-top:26px; padding:0 16px; } }
+.conversionSection:has(+ .conversionPartner:not(:empty)) { padding-bottom:0; }
+.conversionPartner:not(:empty) + .conversionSection { padding-top:0; }
+@media(max-width:600px) { .conversionPartner { padding-inline:16px; } }
 
 /* Partenaire : format discret, accordé à la palette de l’accueil. */
 .conversionPartner :global(.featured-partner-section) { padding:0; }
@@ -517,3 +519,93 @@
 }
 
 .giftPromo{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#f2e5e6;border-bottom:1px solid #decbd0;padding:22px clamp(22px,5vw,72px);color:#57253e}.giftPromo strong{font:1.5rem Georgia,serif}.giftPromo p{font-size:.88rem;line-height:1.6;margin:8px 0 0;max-width:720px}.giftPromo>a{flex-shrink:0;background:#762d50;color:#fff;text-decoration:none;border-radius:24px;padding:13px 22px;font-weight:750;font-size:.88rem}@media(max-width:680px){.giftPromo{align-items:flex-start;flex-direction:column;padding:20px}.giftPromo strong{font-size:1.3rem}}
+
+.giftBar, .recipientLinks {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:10px 18px; padding:16px; color:var(--wine); background:var(--cream);
+}
+.giftIntro, .recipientLinks strong { font:700 21px/1.2 Georgia,serif; }
+.giftHint { color:#625b55; font-size:14px; }
+.giftBudgets { display:flex; gap:8px; }
+.giftBudgets a, .recipientLinks a {
+  display:flex; align-items:center; justify-content:center; min-height:44px;
+  padding:0 15px; border:1px solid #c9b4b1; border-radius:24px;
+  background:var(--paper); color:var(--wine); font-size:14px; font-weight:700;
+}
+.giftBudgets a:hover, .recipientLinks a:hover { background:var(--wine); color:white; }
+.recipientLinks { max-width:1240px; margin:24px auto; }
+.pickGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.pickCard {
+  display:flex; align-items:center; gap:18px; padding:16px; background:white;
+  border:1px solid var(--line); color:var(--ink); text-decoration:none;
+}
+.pickCard img { flex:none; width:100px; height:100px; object-fit:contain; }
+.pickCard h3 { margin:0 0 8px; font:700 20px/1.3 Georgia,serif; }
+.pickCard span { font-size:14px; font-weight:700; color:var(--wine); }
+.pickCard:hover, .pickCard:focus-visible { border-color:var(--wine); }
+.pickCard:hover h3, .giftIntro:hover { text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:850px) {
+  .pickGrid { grid-template-columns:1fr; }
+  .giftBar, .recipientLinks { gap:8px; }
+  .giftHint { font-size:13px; }
+  .recipientLinks strong { width:100%; text-align:center; }
+}
+@media (max-width:560px) {
+  .giftBar { padding:12px 16px; gap:6px; }
+  .giftHint { width:100%; text-align:center; }
+  .giftBudgets { display:grid; width:100%; grid-template-columns:1fr 1fr; gap:6px; }
+  .giftBudgets a { padding:0 6px; }
+  .pickCard { gap:12px; padding:12px; }
+  .pickCard img { width:72px; height:82px; }
+  .pickCard h3 { font-size:17px; }
+}
+
+/* Réserver la ligne du lien secondaire sur toutes les cartes de la rangée. */
+.highlightCopy .offerDetails { line-height: 18px; }
+.highlightCopy:not(:has(.offerDetails))::after { content: ""; flex: 0 0 18px; }
+.highlightCopy{gap:8px;padding:14px 18px}
+.highlightPrice{min-height:0;gap:4px 10px}
+.highlightPrice small,.merchantOfferPrice small{flex-basis:100%;font:normal 13px/1.35 Arial;color:#65554d}
+.highlightPrice>strong{font-size:30px}
+.highlightImage{height:184px}
+.conversionSection{padding-top:27px}
+.pickCard{padding:10px 18px 10px 10px;overflow:hidden;border-radius:16px;box-shadow:0 4px 16px #56213408}
+.pickCard img{width:37%;height:174px;border-radius:10px}
+.pickCard h3{margin-bottom:14px}
+.pickCard:hover img{transform:scale(1.03)}
+.merchantGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));align-items:start;gap:16px}
+.merchantGrid .merchantBlock{background:white;border:1px solid #e8dad3;border-radius:16px;padding:18px}
+.merchantGrid .merchantBlock h3{display:block;color:var(--wine);margin:0}
+.merchantGrid .merchantBlock ul{display:block;margin:0 0 6px}
+.merchantBlock .merchantOfferPrice{display:flex;flex-wrap:wrap;gap:4px 8px}
+.merchantOfferCopy{display:flex;flex-direction:column;gap:4px}
+.merchantOfferTitle{display:block;font-size:15px;font-weight:600}
+.merchantBlock li a{padding:10px 0}
+.merchantBlock .merchantAll{font-size:14px;padding-top:10px}
+@media(max-width:800px){
+ .conversionPartner :global(.partner-compact){display:grid;grid-template-columns:31% 1fr;gap:9px 12px;padding:0 12px 0 0}
+ .conversionPartner :global(.partner-compact) img{grid-row:1/3;height:100%;min-height:148px;width:100%;object-position:48% center}
+ .conversionPartner :global(.partner-compact) span{padding-top:14px;align-self:end}
+ .conversionPartner :global(.partner-compact) small{font-size:9px;letter-spacing:.6px}
+ .conversionPartner :global(.partner-compact) strong{font-size:20px}
+ .conversionPartner :global(.partner-compact) em{display:none}
+ .conversionPartner :global(.partner-compact) b{font-size:12px;padding:12px 5px;text-align:center;margin-bottom:12px;align-self:start}
+ .pickCard img{height:136px}
+ .highlightCopy{padding:12px}
+ .conversionSection{padding:22px 16px 0}
+}
+.merchantGrid{align-items:stretch}
+.merchantGrid .merchantBlock .merchantAll{margin-top:auto}
+.merchantGrid .merchantBlock img{width:80px;height:80px}
+@media(max-width:600px){
+ .highlightImage{height:150px}
+ .highlightCopy h2{font-size:17px}
+ .conversionHeading{margin-bottom:10px}
+ .conversionHeading>a{margin-top:5px}
+ .merchantGrid .merchantBlock .merchantAll{padding:10px 0 0;border:0;border-top:1px solid #eee;border-radius:0;min-height:36px}
+}
+.conversionPartner:not(:empty) + .conversionSection .conversionHeading h2 { margin-top:0; }
+@media(max-width:600px) {
+  /* Les cartes du carrousel ont déjà 16 px sous elles. */
+  .conversionSection + .conversionPartner { padding-top:4px; }
+}

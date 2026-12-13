@@ -1,0 +1,49 @@
+
+/* Le coupon s’adapte à la largeur de son emplacement. */
+.bpm-slot{container:coupon / inline-size;width:100%;max-width:1240px;margin:0 auto;--bpm-wine:#812940;--bpm-paper:#fbfaf7;--bpm-line:#c8afa3;--bpm-ink:#261e1c}
+.bpm-slot *{box-sizing:border-box}
+.bpm-ticket{display:grid;grid-template-columns:20% 25% 35% 20%;align-items:center;color:var(--bpm-ink);background:#fff;border:1px solid var(--bpm-line);border-radius:15px;box-shadow:0 6px 12px #50331d10;font-family:Arial,Helvetica,sans-serif;line-height:1.25}
+.bpm-brand{display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;text-align:center;border-right:1px solid var(--bpm-line);margin-block:14px;color:#0a4b9d;font:700 clamp(19px,2.25cqw,29px)/1 Georgia,serif;letter-spacing:-.04em}
+.bpm-brand svg{width:clamp(55px,6.45cqw,80px);height:auto;display:block}
+.bpm-amount{font:800 clamp(44px,6.75cqw,84px)/1 Arial,Helvetica,sans-serif;color:var(--bpm-wine);white-space:nowrap;letter-spacing:-.04em;font-variant-numeric:lining-nums;text-align:center}
+.bpm-copy{padding:10px 12px 10px 1.5cqw;min-width:0}
+.bpm-copy .bpm-label{display:block;color:var(--bpm-wine);font:bold clamp(11px,1.15cqw,15px)/1.2 Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:.045em}
+.bpm-copy .bpm-title{margin:3px 0 4px;font:bold clamp(20px,2.55cqw,32px)/1.08 Georgia,serif;color:#211b19;letter-spacing:-.027em}
+.bpm-copy .bpm-terms{margin:0;color:#453f3b;font:400 clamp(14px,1.38cqw,17px)/1.35 Arial,Helvetica,sans-serif}
+.bpm-stub{position:relative;align-self:stretch;border-left:2px dashed #d9c6bd;display:grid;align-items:center;justify-items:center;padding:12px 1.25cqw}
+.bpm-stub::before,.bpm-stub::after{content:"";position:absolute;left:-13px;width:24px;height:12px;box-sizing:border-box;background:var(--bpm-paper);border:1px solid var(--bpm-line)}
+.bpm-stub::before{top:-1px;border-top:0;border-radius:0 0 14px 14px}
+.bpm-stub::after{bottom:-1px;border-bottom:0;border-radius:14px 14px 0 0}
+.bpm-stub .bpm-cta{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px clamp(13px,1.9cqw,24px);border:0;border-radius:9px;color:#fff;background:var(--bpm-wine);box-shadow:0 3px 6px #65112521;text-decoration:none;cursor:pointer;font:700 clamp(15px,1.6cqw,20px)/1.25 Arial,Helvetica,sans-serif;white-space:nowrap}
+.bpm-stub .bpm-cta:hover{background:#631d32}
+.bpm-stub .bpm-cta:focus-visible{outline:3px solid #1264a7;outline-offset:4px}
+@container coupon (max-width:850px){
+ .bpm-ticket{grid-template-columns:17% 23% 38% 22%}
+ .bpm-copy .bpm-title{font-size:clamp(18px,2.7cqw,23px)}
+ .bpm-stub .bpm-cta{font-size:14px;gap:6px;padding:12px 10px}
+ .bpm-brand{font-size:18px}
+ .bpm-amount{font-size:6.25cqw}
+}
+@container coupon (max-width:650px){
+ .bpm-ticket{grid-template-columns:32% 68%;border-radius:13px}
+ .bpm-brand{grid-column:1;grid-row:1/3;align-self:stretch;margin-block:16px;font-size:clamp(16px,5.2cqw,23px)}
+ .bpm-brand svg{width:clamp(48px,15cqw,68px)}
+ .bpm-amount{grid-column:2;grid-row:1;text-align:left;padding:13px 10px 0 5cqw;font-size:clamp(34px,11cqw,46px)}
+ .bpm-copy{grid-column:2;grid-row:2;display:flex;flex-direction:column;padding:1px 10px 12px 5cqw}
+ .bpm-copy .bpm-label{font-size:10px;letter-spacing:.055em;margin-top:6px;order:3}
+ .bpm-copy .bpm-title{font-size:clamp(19px,5.7cqw,26px);margin:2px 0 4px}
+ .bpm-copy .bpm-terms{font-size:13px;line-height:1.35;text-wrap:balance}
+ .bpm-stub{grid-column:1/-1;border-left:0;border-top:2px dashed #d9c6bd;padding:11px 17px}
+ .bpm-stub::before,.bpm-stub::after{top:-13px;bottom:auto;height:24px;width:12px;border:1px solid var(--bpm-line)}
+ .bpm-stub::before{left:-1px;border-left:0;border-radius:0 14px 14px 0}
+ .bpm-stub::after{left:auto;right:-1px;border-right:0;border-radius:14px 0 0 14px}
+ .bpm-stub .bpm-cta{width:100%;font-size:16px;min-height:44px}
+}
+
+.bpm-brand {min-width:0;overflow-wrap:anywhere}
+.bpm-brand img {max-width:85%;height:64px;object-fit:contain}
+.bpm-ticket .bpm-copy sup {font-size:.7em}
+.bpm-copy .bpm-validity {font-size:12px;margin-top:4px}
+.bpm-copy button {background:#f8edef;color:#812940;padding:5px 9px;border-radius:6px;border:0;cursor:pointer;margin-top:4px}
+.bpm-slot .bpm-amount.long {font-size:min(4.5cqw,56px)}
+@container coupon (max-width:650px){.bpm-slot .bpm-amount.long{font-size:min(8cqw,42px)}}

@@ -56,3 +56,23 @@ export function hasDirectMerchantCta({
     /^https?:\/\//i.test(affiliateUrl)
   );
 }
+
+export const wheyExample = "prozis-whey-opportunity-free-bonsmania-decembre-2026";
+export function multipleChoices(content: string) {
+  return new Set(Array.from(content.matchAll(/(?:\(|href=["'])\/go\/([\w.-]+)/gi), m => m[1])).size > 1;
+}
+export function purchaseTerms({meta,content}: {meta:{slug:string;title:string;description:string;price?:string},content:string}) {
+  if (meta.slug === wheyExample) return "Exemple de panier après deux codes";
+  const text = [meta.title,meta.description,meta.price,content].join(" ");
+  const conditions = [
+    [/cagnotte|sur (?:la |votre )?carte|fidélité|avantage carte/i,"Avantage carte à vérifier"],
+    [/rembours(?:és?|ement)|\bodr\b/i,"Remboursement à confirmer"],
+    [/abonnement|abonnez-vous/i,"Conditions d’abonnement"],
+    [/coupon|\bcode (?:promo|[A-Z0-9]*[0-9][A-Z0-9]*)\b/i,"Code ou coupon à vérifier"],
+    [/remise immédiate/i,"Remise immédiate"],
+  ] as const;
+  return conditions.filter(([pattern]) => pattern.test(text)).map(([,label]) => label).join(" · ");
+}
+export function withoutAmount(title:string) {
+  return title.replace(/\s+(?:(?:à partir de|dès|à|pour|de|au lieu de|passe à)\s+)?\d[\d .,  ]*[€%].*$/i,"").trim() || "Détails de l’offre";
+}

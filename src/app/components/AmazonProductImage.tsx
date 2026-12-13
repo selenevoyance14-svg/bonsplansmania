@@ -67,6 +67,7 @@ export default function AmazonProductImage({
   objectFit = "cover",
   padding,
 }: Props) {
+  const [failedSrc,setFailedSrc]=useState("");
   const [offer, setOffer] = useState<AmazonOffer | null>(() => {
     if (!asin) return null;
     const key = asin.toUpperCase();
@@ -125,8 +126,10 @@ export default function AmazonProductImage({
     );
   }
 
+  if (failedSrc===fallbackSrc && fallbackSrc) return <span style={{position:"absolute",inset:0,display:"grid",placeItems:"center",padding:24,textAlign:"center",background:"#f8f2ed",color:"#79243b"}}>{alt || "Découvrir la fiche"}</span>;
   return (
     <Image
+      onError={()=>setFailedSrc(fallbackSrc)}
       src={fallbackSrc}
       alt={alt}
       fill

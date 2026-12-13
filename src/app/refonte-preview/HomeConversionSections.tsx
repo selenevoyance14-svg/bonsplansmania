@@ -1,57 +1,107 @@
 import Link from "next/link";
 import Image from "next/image";
 import FeaturedPartner from "@/app/components/FeaturedPartner";
-import { FEATURED_PARTNER, isFeaturedPartnerActive } from "@/lib/featured-partner";
+import generated from "../../../functions/data/affiliate-mapping.json";
+import manual from "../../../functions/data/manual-affiliate-mapping.json";
+import { coversCampaign, FEATURED_PARTNER } from "@/lib/featured-partner";
 import AmazonProductImage from "@/app/components/AmazonProductImage";
 import HomeOfferPrice from "./HomeOfferPrice";
 import { type Article } from "@/lib/articles";
 import { formatCardTitle } from "@/lib/display-title";
+import { GIFT_CAPS, GIFT_RECIPIENTS } from "@/lib/gift-shortcuts";
 import styles from "./refonte.module.css";
 
 const merchants = [
-  { name: "Prozis", match: "prozis", href: "/marque/prozis", note: "Code BONSMANIA · conditions dans chaque offre" },
+  { name: "Prozis", match: "prozis", href: "/marque/prozis", note: "Conditions propres à chaque offre" },
   { name: "Carrefour", match: "carrefour", href: "/marque/carrefour", note: "Remises et avantages carte : consultez les conditions" },
   { name: "Amazon", match: "amazon", href: "/bons-plans-amazon", note: "Prix et coupons à vérifier sur la fiche produit" },
 ];
 
-export function ProzisCodeBadge({ article }: { article: Article }) {
-  const isProzis = /prozis/i.test(`${article.meta.merchant || ""} ${article.meta.affiliateUrl || ""}`);
-  return isProzis ? <span className={styles.promoCodeBadge} title="Réductions et cadeaux selon les conditions de l’offre">Code BONSMANIA</span> : null;
+import { purchaseTerms, withoutAmount, wheyExample } from "@/lib/article-commerce";
+function cardTitle(article: Article) {
+  return formatCardTitle(purchaseTerms(article) ? withoutAmount(article.meta.title) : article.meta.title);
+}
+function CardPrice({article}:{article:Article}) {
+  const terms = purchaseTerms(article);
+  const {meta} = article;
+  const example = meta.slug === wheyExample;
+  const kenwood = meta.slug === "kenwood-chef-xl-kvl4110s-cdiscount-2026";
+  const details = [meta.seller,meta.variant,meta.deliveryPrice ? "Livraison "+meta.deliveryPrice : meta.slug==="valise-vertical-studio-silkstrom-24-verte-sport-outlet-2026" ? "Livraison 8 € · offerte dès 100 €" : "",
+    example ? "Exemple du 13 déc. hors port · FREE puis BONSMANIA" :
+    kenwood ? "Prix payé · remboursement éventuel en plus" : terms].filter(Boolean).join(" · ");
+  return <>
+    {example || kenwood ? <strong>{meta.price}</strong> :
+      terms ? <span>Voir les conditions</span> :
+      <HomeOfferPrice mode="price" asin={meta.amazonAsin} price={meta.price} originalPrice={meta.prix_origine} />}
+    {details && <small>{details}</small>}
+  </>;
 }
 
-export default function HomeConversionSections({ highlights, offers }: { highlights: Article[]; offers: Article[] }) {
+export default function HomeConversionSections({ highlights, offers, picks }: { highlights: Article[]; offers: Article[]; picks: Article[] }) {
+  const alias = FEATURED_PARTNER.primaryCtaHref.slice(4);
+  const destination = manual[alias as keyof typeof manual] ?? generated[alias as keyof typeof generated];
+  const campaign = coversCampaign(FEATURED_PARTNER,typeof destination === "string" ? {url:destination} : destination) ? FEATURED_PARTNER : {...FEATURED_PARTNER,active:false};
+  const groups = merchants.map(merchant => {
+    const matches = offers.filter(a => a.meta.merchant?.toLowerCase().includes(merchant.match));
+    const other = matches.filter(a=>a.meta.price && !highlights.some(h=>h.meta.slug===a.meta.slug));
+    const priced = matches.filter(a=>a.meta.price);
+    return {merchant, items:(other.length ? other : priced.length ? priced : matches).slice(0,1)};
+  }).filter(group=>group.items.length);
   return <>
+    <nav className={styles.giftBar} aria-label="Idées cadeaux par budget">
+      <Link href="/idees-cadeaux" className={styles.giftIntro}>La Fabrique à Cadeaux <span aria-hidden="true">→</span></Link>
+      <div className={styles.giftBudgets}>
+        {GIFT_CAPS.map(cap => <Link key={cap} href={`/idees-cadeaux?moins=${cap}`} prefetch={false}>Moins de {cap} €</Link>)}
+      </div>
+    </nav>
     <section className={styles.conversionSection} aria-labelledby="today-title">
       <div className={styles.conversionHeading}><div><p className={styles.eyebrow}>La sélection Bons Plans Mania</p><h1 id="today-title">À ne pas manquer aujourd’hui</h1></div><Link href="/bons-plans-en-cours">Tous les bons plans →</Link></div>
       <OfferCards articles={highlights} />
     </section>
     <div className={styles.conversionPartner} id="partenaire-a-la-une">
-      <FeaturedPartner partner={FEATURED_PARTNER} initiallyActive={isFeaturedPartnerActive(FEATURED_PARTNER, new Date())} />
+      <FeaturedPartner partner={campaign} initiallyActive={false} />
     </div>
-    <section className={styles.conversionSection} aria-labelledby="merchant-title">
-      <div className={styles.conversionHeading}><div><h2 id="merchant-title">Offres qui cartonnent</h2><p>Trois marchands à explorer, avec notre sélection d’offres récentes.</p></div></div>
-      <div className={styles.merchantGrid}>{merchants.map(merchant => {
-        const items = offers.filter(a => (a.meta.merchant || a.meta.affiliateUrl || "").toLowerCase().includes(merchant.match)).slice(0, 3);
-        return <article className={styles.merchantBlock} key={merchant.name}><h3>{merchant.name}</h3><p>{merchant.note}</p><ul>{items.map(a => <li key={a.meta.slug}><a
+    {picks.length > 0 && <section className={styles.conversionSection} aria-labelledby="picks-title">
+      <div className={styles.conversionHeading}>
+        <div>
+          <h2 id="picks-title">Les sélections de Nathalie</h2>
+          <p>Mes idées pour trouver le cadeau qui lui fera plaisir.</p>
+        </div>
+      </div>
+      <div className={styles.pickGrid}>
+        {picks.map(({ meta }) => <Link key={meta.slug} href={`/article/${meta.slug}`} data-affiliate-position="home_selection" className={styles.pickCard}>
+          <Image src={meta.image} alt="" width={360} height={260} loading="lazy" />
+          <div><h3>{meta.title}</h3><span>Lire la sélection <span aria-hidden="true">→</span></span></div>
+        </Link>)}
+      </div>
+    </section>}
+    <nav className={styles.recipientLinks} aria-label="Idées cadeaux par destinataire">
+      <strong>Un cadeau pour qui ?</strong>
+      {GIFT_RECIPIENTS.map(recipient => <Link key={recipient} href={`/idees-cadeaux?pour=${encodeURIComponent(recipient)}`} prefetch={false}>{recipient}</Link>)}
+    </nav>
+    {groups.length>0 && <section className={styles.conversionSection} aria-labelledby="merchant-title">
+      <div className={styles.conversionHeading}><h2 id="merchant-title">Chez nos marchands</h2></div>
+      <div className={styles.merchantGrid}>{groups.map(({merchant,items}) => {
+        return <article className={styles.merchantBlock} key={merchant.name}><h3>{merchant.name}</h3><ul>{items.map(a => <li key={a.meta.slug}><a
           className={styles.merchantOfferLink}
-          href={/^https?:\/\//i.test(a.meta.affiliateUrl || "") ? `/go/${a.meta.affiliateAlias || a.meta.slug}` : `/article/${a.meta.slug}`}
+          data-affiliate-merchant={merchant.name} data-affiliate-position="home_merchant" href={!purchaseTerms(a) && /^https?:\/\//i.test(a.meta.affiliateUrl || "") ? `/go/${a.meta.affiliateAlias || a.meta.slug}` : `/article/${a.meta.slug}`}
           target="_blank"
           rel="nofollow sponsored noopener"
-          aria-label={`Voir l’offre : ${formatCardTitle(a.meta.title)} chez ${merchant.name}`}
-        ><Image src={a.meta.image} alt="" width={64} height={64} loading="lazy" /><span className={styles.merchantOfferCopy}><span className={styles.merchantOfferTitle}>{formatCardTitle(a.meta.title)}</span><span className={styles.merchantOfferPrice}><HomeOfferPrice mode="price" asin={a.meta.amazonAsin} price={a.meta.price} originalPrice={a.meta.prix_origine} /><ProzisCodeBadge article={a} /></span></span></a></li>)}</ul><Link className={styles.merchantAll} href={merchant.href}>Voir toutes les offres {merchant.name} →</Link></article>;
+          aria-label={`Voir l’offre : ${cardTitle(a)} chez ${merchant.name}`}
+        ><Image src={a.meta.image} alt="" width={64} height={64} loading="lazy" /><span className={styles.merchantOfferCopy}><span className={styles.merchantOfferTitle}>{cardTitle(a)}</span><span className={styles.merchantOfferPrice}><CardPrice article={a} /></span></span></a></li>)}</ul><Link className={styles.merchantAll} href={merchant.href}>Voir toutes les offres {merchant.name} →</Link></article>;
       })}</div>
-    </section>
+    </section>}
   </>;
 }
 
 function OfferCards({ articles, emptyMessage }: { articles: Article[]; emptyMessage?: string }) {
   if (!articles.length) return <p className={styles.emptyOfferPanel}>{emptyMessage} <Link href="/bons-plans-en-cours">Voir les bons plans en cours →</Link></p>;
   return (<div className={styles.highlightGrid}>{articles.map((article, index) => <article className={styles.highlightCard} key={article.meta.slug}>
-        <Link href={`/article/${article.meta.slug}`} className={styles.highlightImage}><AmazonProductImage asin={article.meta.amazonAsin} fallbackSrc={article.meta.image} alt={article.meta.imageAlt} priority={index === 0} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw" objectFit="contain" padding="16px" /></Link>
-        <div className={styles.highlightCopy}><span className={styles.offerMerchant}>{article.meta.merchant || "Bon plan"}</span><h2><Link href={`/article/${article.meta.slug}`}>{formatCardTitle(article.meta.title)}</Link></h2>
-          <div className={styles.highlightPrice}><HomeOfferPrice mode="price" asin={article.meta.amazonAsin} price={article.meta.price} originalPrice={article.meta.prix_origine} /><ProzisCodeBadge article={article} /></div>
-          <a className={styles.conversionOfferButton} href={`/go/${article.meta.slug}`} target="_blank" rel="nofollow sponsored noopener">Voir l’offre <span aria-hidden>↗</span></a>
-          <Link className={styles.offerDetails} href={`/article/${article.meta.slug}`}>Détails et conditions</Link>
+        <Link href={`/article/${article.meta.slug}`} className={styles.highlightImage}><AmazonProductImage asin={article.meta.amazonAsin} fallbackSrc={article.meta.image} alt={article.meta.imageAlt} priority={index === 0} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw" objectFit="contain" padding="8px" /></Link>
+        <div className={styles.highlightCopy}><span className={styles.offerMerchant}>{article.meta.merchant || "Bon plan"}</span><h2><Link href={`/article/${article.meta.slug}`}>{cardTitle(article)}</Link></h2>
+          <div className={styles.highlightPrice}><CardPrice article={article} /></div>
+          {purchaseTerms(article) ? <Link className={styles.conversionOfferButton} href={`/article/${article.meta.slug}`}>Voir les conditions</Link> : <><a data-affiliate-merchant={article.meta.merchant} data-affiliate-position="home_highlight" className={styles.conversionOfferButton} href={`/go/${article.meta.affiliateAlias || article.meta.slug}`} target="_blank" rel="nofollow sponsored noopener">Voir l’offre <span aria-hidden>↗</span></a>
+          <Link className={styles.offerDetails} href={`/article/${article.meta.slug}`}>Détails et conditions</Link></>}
         </div>
       </article>)}</div>);
 }

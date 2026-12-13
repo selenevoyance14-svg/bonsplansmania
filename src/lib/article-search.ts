@@ -1,4 +1,5 @@
-import { extractPriceAmount, parsePrice } from "@/lib/price";
+import { extractPriceAmount, formatPriceLabel, parsePrice } from "./price";
+import { amount as giftAmount } from "./gift-engine";
 
 export interface SearchableArticle {
   slug: string;
@@ -23,7 +24,6 @@ export function normalizeSearchText(value: string): string {
 }
 
 const SEARCH_STOP_WORDS = new Set(["a", "au", "aux", "de", "des", "du", "en", "et", "la", "le", "les", "l", "d", "pour", "sur", "un", "une"]);
-const BUDGET_WORDS = new Set(["euro", "euros", "entre", "moins", "plus", "jusqua", "maximum", "minimum"]);
 const GIFT_SHOPPING_CATEGORIES = new Set([
   "bon-plan",
   "bon-plan-beaute",
@@ -39,35 +39,38 @@ type SearchBudget = {
   maxInclusive: boolean;
 };
 
-function parseSearchBudget(normalizedQuery: string): SearchBudget | null {
-  if (!/\beuros?\b/.test(normalizedQuery)) return null;
-
-  const amounts = Array.from(normalizedQuery.matchAll(/\b\d+(?:[.,]\d+)?\b/g))
-    .map((match) => Number.parseFloat(match[0].replace(",", ".")))
-    .filter(Number.isFinite);
-  if (amounts.length === 0) return null;
-
-  if (/\bmoins\b/.test(normalizedQuery)) {
-    return { max: amounts[0], minInclusive: true, maxInclusive: false };
-  }
-  if (/\bplus\b/.test(normalizedQuery)) {
-    return { min: amounts[0], minInclusive: false, maxInclusive: true };
-  }
-  if (amounts.length >= 2) {
+// Extraire les montants avant normalisation pour conserver les centimes et le signe €.
+// Un âge ou un numéro de modèle doit rester un critère de recherche distinct.
+function parseSearchBudget(query: string): { budget: SearchBudget; rest: string } | null {
+  const match = /\b(moins de|plus de|sous|jusqu['’ ]à|maximum|max|entre)\s+(\d+(?:[.,]\d{1,2})?)\s*(?:(?:€|euros?)?\s*et\s*(\d+(?:[.,]\d{1,2})?)\s*)?(?:€|euros?\b)/i.exec(query.replace(/\s/g, " "));
+  if (!match) {
+    const range = /\b(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)?\s*(?:à|a|-|et)\s*(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?\b)/i.exec(query);
+    if (!range) return null;
+    const amounts = range.slice(1).map(n => Number(n.replace(",", ".")));
     return {
-      min: Math.min(amounts[0], amounts[1]),
-      max: Math.max(amounts[0], amounts[1]),
-      minInclusive: true,
-      maxInclusive: true,
+      rest: query.replace(range[0], " "),
+      budget: { min: Math.min(...amounts), max: Math.max(...amounts), minInclusive: true, maxInclusive: true },
     };
   }
-  return null;
+  const keyword = match[1].toLowerCase();
+  const amount = Number(match[2].replace(",", "."));
+  const rest = query.slice(0, match.index) + " " + query.slice(match.index + match[0].length);
+  if (keyword === "entre") {
+    if (!match[3]) return null;
+    const other = Number(match[3].replace(",", "."));
+    return { rest, budget: { min: Math.min(amount, other), max: Math.max(amount, other), minInclusive: true, maxInclusive: true } };
+  }
+  if (keyword === "plus de") return { rest, budget: { min: amount, minInclusive: false, maxInclusive: true } };
+  return { rest, budget: { max: amount, minInclusive: true, maxInclusive: !["moins de", "sous"].includes(keyword) } };
 }
 
-function matchesBudget(article: SearchableArticle, budget: SearchBudget): boolean {
-  const amount = parsePrice(article.price).nowAmount
+function matchesBudget(article: SearchableArticle, budget: SearchBudget, gift: boolean): boolean {
+  const label = formatPriceLabel(article.price)?.split(/\s+au lieu de\s+/i)[0];
+  // Une fourchette, une remise ou un montant cité dans un guide ne sont pas un prix d'achat.
+  if (gift && (!label || !/^\d[\d\s]*(?:[.,]\d{1,2})?\s*€(?:\s*\([-−]?\d+\s*%\))?$/i.test(label))) return false;
+  const amount = gift ? giftAmount(label) : parsePrice(article.price).nowAmount
     ?? extractPriceAmount(`${article.title} ${article.description}`);
-  if (amount === undefined) return false;
+  if (amount == null) return false;
   if (budget.min !== undefined) {
     if (budget.minInclusive ? amount < budget.min : amount <= budget.min) return false;
   }
@@ -81,13 +84,12 @@ export function searchArticles<T extends SearchableArticle>(articles: T[], query
   const normalizedQuery = normalizeSearchText(query);
   if (!normalizedQuery) return [];
 
-  const budget = parseSearchBudget(normalizedQuery);
+  const parsed = parseSearchBudget(query);
+  const budget = parsed?.budget;
   const isGiftBudgetSearch = !!budget && /\bcadeaux?\b/.test(normalizedQuery);
-  const words = normalizedQuery.split(" ");
-  const terms = words.filter((word) =>
-    !SEARCH_STOP_WORDS.has(word)
-    && (!budget || (!BUDGET_WORDS.has(word) && !/^\d+(?:[.,]\d+)?$/.test(word)))
-  );
+  const age = normalizedQuery.match(/\b(\d+) ans?\b/)?.[1];
+  const words = normalizeSearchText(parsed?.rest ?? query).replace(/\bcadeaux\b/g, "cadeau").split(" ").filter(Boolean);
+  const terms = words.filter(word => !SEARCH_STOP_WORDS.has(word));
   const searchedTerms = terms.length ? terms : words;
 
   return articles
@@ -99,13 +101,14 @@ export function searchArticles<T extends SearchableArticle>(articles: T[], query
       const slug = normalizeSearchText(article.slug);
       const all = `${title} ${description} ${tags} ${category} ${slug}`;
 
+      if (age && !new RegExp(`\\b${age} ans?\\b`).test([title,description,tags].join(" "))) return null;
       // Une recherche « cadeau + budget » doit proposer des articles que le
       // lecteur peut réellement acheter dans cette tranche de prix. On écarte
       // donc les concours, tests, guides, comparatifs et codes promo génériques.
       if (isGiftBudgetSearch && (article.expired || !GIFT_SHOPPING_CATEGORIES.has(article.category))) {
         return null;
       }
-      if (budget && !matchesBudget(article, budget)) return null;
+      if (budget && !matchesBudget(article, budget, isGiftBudgetSearch)) return null;
 
       // Chaque mot peut se trouver dans un champ différent et une recherche au
       // pluriel retrouve aussi la forme singulière (ex. « glaçons »).

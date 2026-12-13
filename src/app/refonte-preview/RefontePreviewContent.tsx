@@ -1,3 +1,7 @@
+import {recentObservation} from "@/lib/offer-observation";
+import {purchaseTerms,withoutAmount} from "@/lib/article-commerce";
+import {priorityEligible} from "@/lib/deal-archive";
+import { homeSelections } from "@/lib/home-selections";
 import { canUseLiveAmazonTitle } from "@/lib/amazon-title";
 import HomeOfferPrice from "./HomeOfferPrice";
 import { Fragment } from "react";
@@ -6,7 +10,7 @@ import { ArrowUpRight, Truck } from "lucide-react";
 import { getAllArticles, isEffectivelyExpired, type Article } from "@/lib/articles";
 import ListAd from "@/app/components/ListAd";
 import Header from "@/app/components/Header";
-import HomeConversionSections, { ProzisCodeBadge } from "./HomeConversionSections";
+import HomeConversionSections from "./HomeConversionSections";
 import EditorialNewsletter from "./EditorialNewsletter";
 import AmazonProductImage from "@/app/components/AmazonProductImage";
 import ArticleDateLabel from "@/app/components/ArticleDateLabel";
@@ -108,27 +112,33 @@ function selectDiverse<T extends { meta: { slug: string; title: string } }>(
 export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
   const currentPage = Math.min(3, Math.max(1, page));
   const active = getAllArticles().filter(
-    (article) => !isEffectivelyExpired(article.meta)
+    (article) => priorityEligible(article.meta) && !isEffectivelyExpired(article.meta)
       && article.meta.slug !== "bon-plan-amazon-aestemon-monster-trucks-dinosaures-lot-2-septembre-2026",
   );
   const homepageEligible = active.filter(
     (article) => !HOMEPAGE_EDITORIAL_CATEGORIES.has(article.meta.category),
   );
-  const conversionOffers = active.filter(article => DEAL_CATEGORIES.has(article.meta.category) && article.meta.affiliateUrl && article.meta.price && !/\.svg(?:\?|$)/i.test(article.meta.image));
+  const now = new Date();
+  const recent = active.filter(a=>DEAL_CATEGORIES.has(a.meta.category) && recentObservation(a.content,a.meta.merchant || "",now));
+  const conversionOffers = recent.filter(article => DEAL_CATEGORIES.has(article.meta.category) && article.meta.affiliateUrl && article.meta.price && !/\.svg(?:\?|$)/i.test(article.meta.image));
   // Amazon prices can load on the client from the ASIN. Requiring a stored
   // price here would keep newer Amazon offers out of the merchant selection.
-  const merchantOffers = active.filter(article => DEAL_CATEGORIES.has(article.meta.category) && article.meta.affiliateUrl && (article.meta.price || article.meta.amazonAsin) && !/\.svg(?:\?|$)/i.test(article.meta.image));
+  const merchantOffers = recent.filter(article => DEAL_CATEGORIES.has(article.meta.category) && article.meta.affiliateUrl && (article.meta.price || article.meta.amazonAsin) && !/\.svg(?:\?|$)/i.test(article.meta.image));
   const merchantCounts = new Map<string, number>();
-  const highlights = conversionOffers.filter(article => {
+  const visualRank = (a: Article) => Number(!a.meta.image.startsWith("/") && !a.meta.amazonAsin);
+  const highlights = [...conversionOffers].sort((a,b)=>visualRank(a)-visualRank(b)).filter(article => {
+    if (/carrefour/i.test(article.meta.merchant || "")) return false;
     const merchant = article.meta.merchant || getBrandKey(article.meta.title);
     const count = merchantCounts.get(merchant) || 0;
     if (count >= 1) return false;
     merchantCounts.set(merchant, count + 1);
     return true;
   }).slice(0, 6);
-  // Une seule liste paginée, sans les six offres déjà mises en avant.
+  // Les trois pages partagent les mêmes exclusions pour éviter les doublons.
   const highlightedSlugs = new Set(highlights.map(article => article.meta.slug));
-  const homepageDeals = selectDiverse(homepageEligible, 120, highlightedSlugs);
+  const picks = homeSelections(active, highlightedSlugs);
+  const featuredSlugs = new Set([...highlightedSlugs, ...picks.map(a => a.meta.slug)]);
+  const homepageDeals = selectDiverse(homepageEligible, 120, featuredSlugs);
   const deals = homepageDeals.slice((currentPage - 1) * 40, currentPage * 40);
 
   const websiteJsonLd = {
@@ -157,7 +167,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
       <Header activePage="/" />
       {currentPage !== 1 && <h1 className={styles.visuallyHidden}>Dernières offres — page {currentPage}</h1>}
       {currentPage === 1 && <>
-        <HomeConversionSections highlights={highlights} offers={merchantOffers} />
+        <HomeConversionSections highlights={highlights} picks={picks} offers={merchantOffers} />
         <div className={styles.newsletterBand}><EditorialNewsletter /></div>
       </>}
 
@@ -171,7 +181,9 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
         <div className={styles.editorialGrid}>
           {deals.map((article, index) => {
             const { originalPrice } = getHomepagePriceDetails(article);
-            const directMerchantCta = hasDirectMerchantCta({
+            const terms = purchaseTerms(article) || (article.meta.price && !recentObservation(article.content,article.meta.merchant || "",now) ? "Prix à confirmer chez le marchand" : "");
+            const datedPrice = ["kenwood-chef-xl-kvl4110s-cdiscount-2026","prozis-whey-opportunity-free-bonsmania-decembre-2026"].includes(article.meta.slug) && recentObservation(article.content,article.meta.merchant || "",now);
+            const directMerchantCta = !terms && hasDirectMerchantCta({
               category: article.meta.category,
               affiliateUrl: article.meta.affiliateUrl,
               expired: false,
@@ -200,12 +212,11 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
                   updated={article.meta.updated}
                   variant="posted"
                 />
-                <h3><Link href={`/article/${article.meta.slug}`}>{BON_PLAN_CATEGORIES.has(article.meta.category) ? <HomeOfferPrice mode="title" hideReferencePriceInTitle={article.meta.hideReferencePriceInTitle} title={article.meta.title} originalPrice={originalPrice} price={article.meta.price} asin={!article.meta.expired && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${article.meta.slug}`) ? article.meta.amazonAsin : undefined} /> : formatCardTitle(article.meta.title)}</Link></h3>
-                <p>{article.meta.description}</p>
+                <h3><Link href={`/article/${article.meta.slug}`}>{terms ? withoutAmount(article.meta.title) : BON_PLAN_CATEGORIES.has(article.meta.category) ? <HomeOfferPrice mode="title" hideReferencePriceInTitle={article.meta.hideReferencePriceInTitle} title={article.meta.title} originalPrice={originalPrice} price={article.meta.price} asin={!article.meta.expired && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${article.meta.slug}`) ? article.meta.amazonAsin : undefined} /> : formatCardTitle(article.meta.title)}</Link></h3>
+                <p>{terms ? <small>{terms}</small> : article.meta.description}</p>
                 <div className={styles.cardFooter}>
                   <div className={styles.priceGroup}>
-                    <HomeOfferPrice mode="price" price={article.meta.price} originalPrice={originalPrice} asin={!article.meta.expired && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${article.meta.slug}`) ? article.meta.amazonAsin : undefined} />
-                    <ProzisCodeBadge article={article} />
+                    {datedPrice ? <strong>{article.meta.price}</strong> : !terms && <HomeOfferPrice mode="price" price={article.meta.price} originalPrice={originalPrice} asin={!article.meta.expired && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${article.meta.slug}`) ? article.meta.amazonAsin : undefined} />}
                     {article.meta.deliveryPrice ? (
                       <span className={styles.deliveryPrice} aria-label={`Livraison : ${article.meta.deliveryPrice}`} title="Prix de livraison">
                         <Truck size={17} aria-hidden />
@@ -213,16 +224,16 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
                       </span>
                     ) : null}
                     {directMerchantCta && article.meta.merchant ? (
-                      <a className={styles.merchantName} href={`/go/${article.meta.slug}`} target="_blank" rel="nofollow sponsored noopener" aria-label={`Voir l’offre chez ${article.meta.merchant}`}>{article.meta.merchant}</a>
+                      <a className={styles.merchantName} href={`/go/${article.meta.affiliateAlias || article.meta.slug}`} target="_blank" rel="nofollow sponsored noopener" aria-label={`Voir l’offre chez ${article.meta.merchant}`}>{article.meta.merchant}</a>
                     ) : null}
                   </div>
                   {directMerchantCta ? (
-                    <a className={styles.offerButton} href={`/go/${article.meta.slug}`} target="_blank" rel="nofollow sponsored noopener" aria-label={`Voir l’offre ${article.meta.title} sur le site marchand`}>
+                    <a data-affiliate-position="home_latest" data-affiliate-merchant={article.meta.merchant} className={styles.offerButton} href={`/go/${article.meta.affiliateAlias || article.meta.slug}`} target="_blank" rel="nofollow sponsored noopener" aria-label={`Voir l’offre ${article.meta.title} sur le site marchand`}>
                       <span>Voir l’offre</span><ArrowUpRight size={15} />
                     </a>
                   ) : (
                     <Link className={styles.articleButton} href={`/article/${article.meta.slug}`} aria-label={`Lire l’article ${article.meta.title}`}>
-                      <span>Lire l’article</span><ArrowUpRight size={15} />
+                      <span>{terms ? "Voir les conditions" : "Lire l’article"}</span><ArrowUpRight size={15} />
                     </Link>
                   )}
                 </div>

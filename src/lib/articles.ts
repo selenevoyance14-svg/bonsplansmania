@@ -1,4 +1,4 @@
-import { MANUAL_DEAL_CATEGORIES, offerHasEnded } from "./deal-archive";
+import { priorityEligible, MANUAL_DEAL_CATEGORIES, offerHasEnded } from "./deal-archive";
 import fs from "fs";
 import { sharesProductTopic } from "@/lib/seo-editorial";
 import path from "path";
@@ -233,6 +233,8 @@ export interface ArticleMeta {
   /** Prix habituel affiché barré à côté du prix promotionnel. */
   prix_origine?: string;
   /** Frais de livraison affichés à côté du prix (ex. "Gratuit" ou "4,99 €"). */
+  seller?: string;
+  variant?: string;
   deliveryPrice?: string;
   /** Nom de l'enseigne affiché avec le prix. Déduit automatiquement du lien affilié. */
   merchant?: string;
@@ -357,6 +359,8 @@ export function getArticleBySlug(slug: string): Article | null {
       prix_origine: [data.prix_origine, data.oldPrice, data.originalPrice]
         .find((value): value is string => typeof value === "string" && Boolean(value.trim()))
         ?.trim(),
+      seller: typeof data.seller==="string" ? data.seller : undefined,
+      variant: typeof data.variant==="string" ? data.variant : undefined,
       deliveryPrice: [data.deliveryPrice, data.shippingPrice, data.livraison]
         .find((value): value is string => typeof value === "string" && Boolean(value.trim()))
         ?.trim(),
@@ -574,7 +578,7 @@ export function getFeaturedArticles(): Article[] {
  * Returns null if nothing qualifies.
  */
 export function getDealOfDay(): Article | null {
-  const all = getAllArticles().filter((a) => !isEffectivelyExpired(a.meta));
+  const all = getAllArticles().filter((a) => priorityEligible(a.meta) && !isEffectivelyExpired(a.meta));
 
   const manual = all.find((a) => a.meta.dealOfDay);
   if (manual) return manual;
@@ -601,7 +605,7 @@ export function getDealOfDay(): Article | null {
 export function getRelatedArticles(slug: string, category: string, limit = 3, tags: string[] = []): Article[] {
   const source = getArticleBySlug(slug);
   const all = getAllArticles().filter((a) => a.meta.slug !== slug && !a.meta.archiveOnly)
-    .filter((a) => !isEffectivelyExpired(a.meta))
+    .filter((a) => priorityEligible(a.meta) && !isEffectivelyExpired(a.meta))
     .filter((a) => !source || sharesProductTopic(source.meta, a.meta));
   const normalizedTags = new Set(tags.map(slugifyTag));
 
@@ -646,7 +650,7 @@ export function getAffiliateRecommendations(
   const candidates = getAllArticles()
     .filter((article) => article.meta.slug !== slug)
     .filter((article) => !!article.meta.affiliateUrl && article.meta.affiliateUrl !== "#")
-    .filter((article) => !isEffectivelyExpired(article.meta))
+    .filter((article) => priorityEligible(article.meta) && !isEffectivelyExpired(article.meta))
     .filter((article) => article.meta.category !== "concours" && article.meta.category !== "test-gratuit")
     .map((article) => {
       const sharedTags = article.meta.tags.reduce(
@@ -756,7 +760,7 @@ export function getTopPremiumDeals(currentSlug: string, limit = 4): Article[] {
 
   const candidates = getAllArticles()
     .filter((a) => a.meta.slug !== currentSlug)
-    .filter((a) => !isEffectivelyExpired(a.meta))
+    .filter((a) => priorityEligible(a.meta) && !isEffectivelyExpired(a.meta))
     .filter((a) => isPremium(a.meta.affiliateUrl))
     .filter((a) => a.meta.image && a.meta.image !== "/images/placeholder.svg");
 

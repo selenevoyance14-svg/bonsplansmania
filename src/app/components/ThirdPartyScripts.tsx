@@ -1,4 +1,5 @@
 "use client";
+import { measurementAllowed } from "@/lib/gift-metrics";
 
 import { useEffect } from "react";
 
@@ -11,6 +12,8 @@ export default function ThirdPartyScripts() {
 
     function getClickLocation(anchor: HTMLAnchorElement): string {
       if (anchor.dataset.affiliatePosition) return anchor.dataset.affiliatePosition;
+      if (anchor.closest(".sticky-cta-mobile")) return "article_mobile";
+      if (anchor.closest("#selection .article-content, .article-content#selection")) return "article_selection";
       if (anchor.closest(".similar-products")) return "similar_products";
       if (anchor.closest(".bpm-card")) return "article_card";
       if (anchor.closest(".article-rating-bar")) return "article_header";
@@ -72,6 +75,7 @@ export default function ThirdPartyScripts() {
     }
 
     function trackClick(event: MouseEvent) {
+      if (!measurementAllowed()) return;
       const target = event.target;
       if (!(target instanceof Element)) return;
 
@@ -94,6 +98,7 @@ export default function ThirdPartyScripts() {
         click_location: getClickLocation(anchor),
         merchant: anchor.dataset.affiliateMerchant || articleMerchant,
         offer_name: anchor.dataset.affiliateOffer || "",
+        ...(anchor.dataset.campaignId ? {campaign_id:anchor.dataset.campaignId} : {}),
         button_position:
           anchor.dataset.affiliatePosition || getClickLocation(anchor),
         content_category: contentCategory,
@@ -129,8 +134,7 @@ export default function ThirdPartyScripts() {
       }
 
       if (
-        window.location.pathname.startsWith("/article/") &&
-        url.pathname.startsWith("/article/")
+        url.pathname.startsWith("/article/") && url.pathname !== window.location.pathname
       ) {
         window.gtag("event", "internal_article_click", {
           ...commonParams,

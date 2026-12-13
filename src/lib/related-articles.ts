@@ -1,5 +1,5 @@
 import { hasKnownProductFamily, sharesProductTopic } from "./seo-editorial";
-import { MANUAL_DEAL_CATEGORIES, offerHasEnded } from "./deal-archive";
+import { priorityEligible, MANUAL_DEAL_CATEGORIES, offerHasEnded } from "./deal-archive";
 
 export type RelatedArticle = {
   slug: string; title: string; category: string; tags: string[]; brands: string[]; themes: string[];
@@ -47,9 +47,9 @@ export function resolveRelatedArticles(catalog: RelatedCatalog, sourceSlug: stri
   const bySlug = new Map(catalog.articles.map(article => [article.slug, article]));
   const source = bySlug.get(sourceSlug);
   if (!source) return [];
-  const isRelevant = (candidate: RelatedArticle) => !hasKnownProductFamily(source) || sharesProductTopic(source, candidate);
+  const isRelevant = (candidate: RelatedArticle) => priorityEligible(candidate,now) && (!hasKnownProductFamily(source) || sharesProductTopic(source, candidate));
   const uniqueSlots = [...new Set(slots)].slice(0, 3);
-  const reserved = new Set(uniqueSlots.filter(slug => { const a = bySlug.get(slug); return a && relatedIsActive(a, now); }));
+  const reserved = new Set(uniqueSlots.filter(slug => { const a = bySlug.get(slug); return a && priorityEligible(a,now) && relatedIsActive(a, now); }));
   const used = new Set([sourceSlug, ...excluded]);
   const result: RelatedArticle[] = [];
   for (const slug of uniqueSlots) {

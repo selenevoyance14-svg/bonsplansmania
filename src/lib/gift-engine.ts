@@ -29,6 +29,7 @@ export type Gift = {
     occasions: string[];
 };
 export type GiftProfile = {
+    ageMonths?: string;
     allowPractical?: boolean;
     allowChildToys?: boolean;
     audience?: string;
@@ -42,7 +43,7 @@ export type GiftProfile = {
 };
 export const emptyProfile: GiftProfile = { recipient: '', age: '', budget: '', interests: [], brands: [], occasion: 'Pour faire plaisir', sort: 'pertinence' };
 export const euro = (n: number) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(n);
-export function amount(value: unknown): number | null { if (typeof value !== 'string' || /dès|a partir|à partir|mois|abonn|cagnott|rembours|après|lot de.*€/i.test(value))
+export function amount(value: unknown): number | null { if (typeof value !== 'string' || /dès|\d\s*€?\s*(?:à|[-–])\s*\d|a partir|à partir|mois|abonn|cagnott|rembours|après|lot de.*€/i.test(value))
     return null; const m = value.replace(/[\u00a0\u202f]/g, ' ').match(/(?:^|\s)(\d[\d ]*(?:[.,]\d{1,2})?)\s*€/); if (!m)
     return null; const n = Number(m[1].replace(/ /g, '').replace(',', '.')); return Number.isFinite(n) && n > 0 ? n : null; }
 export function fresh(g: Gift, now = Date.now()) { return Boolean(g.checked && g.checked <= new Date(now).toISOString().slice(0, 10) && reviewDue(g.checked, g.merchant, g.ends) >= now); }
@@ -54,8 +55,10 @@ export function eligible(g: Gift, p: GiftProfile, now = Date.now()) {
     const audience=p.audience || (['Femme','Homme'].includes(p.recipient)?p.recipient:'');
     const opposite=audience==='Femme'?'Homme':audience==='Homme'?'Femme':'';
     if (opposite && g.audiences.includes(opposite) && !g.audiences.includes(audience)) return false;
-    const age = p.age.trim() === '' ? null : Number(p.age);
-    if (age !== null && (!Number.isFinite(age) || age < 0 || age > 120))
+    const months = p.ageMonths?.trim() ? Number(p.ageMonths) : null;
+    if (months !== null && (!Number.isInteger(months) || months<0 || months>35)) return false;
+    const age = months!==null ? months/12 : p.age.trim() === '' ? null : Number(p.age);
+    if (age !== null && ((months===null && !Number.isInteger(age)) || age < 0 || age > 120))
         return false;
     const child = ['Bébé', 'Enfant', 'Adolescent'].includes(p.recipient) || (age !== null && age < 18);
     const teen = (age !== null && age >= 13 && age < 18) || (age === null && p.recipient === 'Adolescent');
@@ -64,9 +67,10 @@ export function eligible(g: Gift, p: GiftProfile, now = Date.now()) {
     const explicitToy = p.allowChildToys || p.brands.length > 0 || p.interests.some(i => ['Jouets', 'Bébé'].includes(i));
     if (adult && childToy && !explicitToy && !(g.minAge !== null && g.minAge >= 18)) return false;
     const preschool = /prescolair|eveil|hochets?|duplo|empil formes|premiere? (?:console|jouet)|des (?:deux|trois|2|3) ans/.test(giftText(g));
-    if (teen && preschool) return false;
-    const teenGeneral = teen && g.minAge === null && g.interests.some(i => ['Mode','Lecture','Gaming','High-tech'].includes(i) || (i === 'Loisirs créatifs' && !g.interests.includes('Jouets')));
-    if (child && (g.adultOnly || (g.minAge === null && !teenGeneral) || (g.minAge !== null && g.minAge > (age ?? (p.recipient === 'Bébé' ? 1 : p.recipient === 'Enfant' ? 7 : 15)))))
+    if (teen && (preschool || (childToy && g.minAge !== null && g.minAge < 6))) return false;
+    if (((age !== null && age >= 6) || (age === null && p.recipient==='Enfant')) && childToy && g.minAge !== null && g.minAge < 2 && !p.allowChildToys) return false;
+    const teenGeneral = age === null && teen && !childToy && g.minAge === null && g.interests.some(i => ['Mode','Lecture','Gaming','High-tech'].includes(i) || (i === 'Loisirs créatifs' && !g.interests.includes('Jouets')));
+    if (child && (g.adultOnly || (g.minAge === null && !teenGeneral) || (g.minAge !== null && g.minAge > (age ?? (p.recipient === 'Bébé' ? 0 : p.recipient === 'Enfant' ? 7 : 15)))))
         return false;
     if (p.budget === '100+' && (g.price === null || g.price <= 100))
         return false;
@@ -75,7 +79,7 @@ export function eligible(g: Gift, p: GiftProfile, now = Date.now()) {
         if (!Number.isFinite(b) || b <= 0 || g.price === null || g.price > b)
             return false;
     }
-    if (p.brands.length && !p.brands.includes(g.brand))
+    if (p.brands.length && !p.brands.some(b=>b.toLowerCase()===g.brand.toLowerCase()))
         return false;
     if (p.interests.length && !p.interests.some(i => g.interests.includes(i as GiftInterest)))
         return false;
@@ -122,13 +126,13 @@ export function readList(text: string | null): GiftList { try {
     const seen = new Set<string>();
     const people: GiftPerson[] = [];
     for (const p of x.people.slice(0, 50)) {
-        if (typeof p.id !== 'string' || seen.has(p.id) || typeof p.name !== 'string' || !Number.isFinite(p.budget) || p.budget < 0 || !Array.isArray(p.items))
+        if (!p || typeof p.id !== 'string' || seen.has(p.id) || typeof p.name !== 'string' || !Number.isFinite(p.budget) || p.budget < 0 || !Array.isArray(p.items))
             continue;
         seen.add(p.id);
         const ids = new Set();
         const items: SavedGift[] = [];
         for (const i of p.items.slice(0, 50)) {
-            if (typeof i.giftId !== 'string' || ids.has(i.giftId) || typeof i.title !== 'string' || typeof i.href !== 'string' || !i.href.startsWith('/article/') || typeof i.image !== 'string' || !i.image.startsWith('/images/'))
+            if (!i || typeof i.giftId !== 'string' || ids.has(i.giftId) || typeof i.title !== 'string' || typeof i.href !== 'string' || !i.href.startsWith('/article/') || typeof i.image !== 'string' || (!i.image.startsWith('/images/') && !(i.image === '' && i.giftId.startsWith('guide-'))))
                 continue;
             ids.add(i.giftId);
             const valid = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && n >= 0;

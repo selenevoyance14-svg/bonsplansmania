@@ -1,6 +1,12 @@
 /** Only catalogue identifiers and coarse facets. Never raw searches, names, ages or list content. */
 export type GiftMetric = { event: 'gift_search' | 'gift_search_empty' | 'gift_collection' | 'gift_affiliate_click'; dimension: string; count: number };
 export const GIFT_METRICS_KEY = 'bpm-gift-metrics-consent-v1';
+export const CLICK_KEY="bpm-commerce-measurement-v1";
+export function measurementAllowed() {
+  try {
+    return localStorage.getItem(CLICK_KEY)==="yes" && navigator.doNotTrack!=="1" && !(navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl;
+  } catch {return false;}
+}
 export function trackGift(event: string, detail: Record<string, string | number> = {}) {
   try {
     if (localStorage.getItem(GIFT_METRICS_KEY) !== 'yes' || navigator.doNotTrack === '1' || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return;
