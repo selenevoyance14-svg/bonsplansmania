@@ -6,6 +6,8 @@ import { AlertTriangle, Archive, ArrowDown, ArrowUp, CalendarClock, Check, Chevr
 import { reviewDeal, formatOfferEnd, type OfferEndEvidence } from "@/lib/deal-archive";
 import styles from "./cockpit.module.css";
 import { activeProductDeals, productMerchantOptions, merchantKey } from "@/lib/admin-product-deals";
+import OfferTriage from "./OfferTriage";
+import type { TriageOffer } from "@/lib/offer-triage";
 import MerchantChecks from "./MerchantChecks";
 import { outsideAmazon } from "@/lib/merchant-check";
 import { readAdminResponse } from "@/lib/read-admin-response";
@@ -19,7 +21,7 @@ type PriceDrop = { slug: string; asin: string; title?: string; price: number; di
 type PendingChange = { slug: string; title: string; action: "update" | "raise" | "archive" | "restore"; price: string };
 
 const normalizeSearch = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-type Section = "merchant-checks" | "archive" | "review" | "archived" | "deals" | "codes" | "homepage" | "price-drops" | "products";
+type Section = "triage" | "merchant-checks" | "archive" | "review" | "archived" | "deals" | "codes" | "homepage" | "price-drops" | "products";
 const actionLabels = { update: "Mettre à jour", raise: "Mettre à jour et remonter", archive: "Archiver", restore: "Restaurer" };
 const PAGE_SIZE = 50;
 const categoryLabels: Record<string, string> = { "bon-plan": "Bons plans", "bon-plan-beaute": "Bons plans beauté", "box-beaute": "Box beauté", "code-promo": "Codes promo" };
@@ -46,7 +48,7 @@ function currentStatus(deal: CockpitDeal, amazonOffer?: AmazonOffer, linkResult?
   return remainingDays >= 0 && remainingDays <= 7 ? "expiring" : "ok";
 }
 
-export default function DealsCockpit({ initialDeals, summary, initialNow, preview = false }: { initialDeals: CockpitDeal[]; summary: CockpitSummary; initialNow: string; preview?: boolean }) {
+export default function DealsCockpit({ initialDeals, summary, initialNow, preview = false, triage }: { triage?: TriageOffer[]; initialDeals: CockpitDeal[]; summary: CockpitSummary; initialNow: string; preview?: boolean }) {
   const [actionPending, setActionPending] = useState<"publish" | null>(null);
   const [now, setNow] = useState(initialNow);
   const [archiveOverrides, setArchiveOverrides] = useState<Record<string, boolean>>({});
@@ -69,10 +71,11 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
     return () => { document.removeEventListener("keydown", onKey); previous?.focus(); };
   }, [confirmation, actionPending]);
   const effectiveDeals = useMemo(() => initialDeals.map((deal) => ({ ...deal, expired: archiveOverrides[deal.slug] ?? deal.expired })), [initialDeals, archiveOverrides]);
+  const tracked = useMemo(() => triage?.filter(offer => !archiveOverrides[offer.slug]) || [], [triage,archiveOverrides]);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"all" | "issues" | DealStatus>("all");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [section, setSection] = useState<Section>("products");
+  const [section, setSection] = useState<Section>(triage ? "triage" : "products");
   const [merchant, setMerchant] = useState("all");
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState("default");
@@ -127,7 +130,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const visibleDeals = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
-  const active = section === "merchant-checks" ? undefined : visibleDeals.find((deal) => deal.slug === selected) || visibleDeals[0];
+  const active = section === "merchant-checks" || section === "triage" ? undefined : visibleDeals.find((deal) => deal.slug === selected) || visibleDeals[0];
   const liveStatuses = effectiveDeals.filter((deal) => !deal.expired).map(statusFor);
   const issueCount = liveStatuses.filter((dealStatus) => !["ok", "scheduled"].includes(dealStatus)).length;
   const amazonOffer = active?.amazonAsin && amazonState.asin === active.amazonAsin ? amazonState.offer || null : null;
@@ -381,12 +384,12 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   useEffect(() => {
     function fromHash() {
       if (window.location.hash === "#hors-amazon") setSection("merchant-checks");
-      else setSection(previous => previous === "merchant-checks" ? "products" : previous);
+      else setSection(previous => previous === "merchant-checks" ? (triage ? "triage" : "products") : previous);
     }
     queueMicrotask(fromHash);
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
-  }, []);
+  }, [triage]);
 
   const liveImage = amazonOffer?.image || active?.image;
   function showSection(nextSection: Section) {
@@ -406,8 +409,9 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
       <a className={styles.logo} href="/">Bons Plans <span>Mania</span></a><p className={styles.sideLabel}>Administration</p>
       <button type="button" className={styles.mobileMenu} aria-controls="rubriques" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>Menu <ChevronDown size={16}/></button>
       <nav id="rubriques" className={menuOpen ? undefined : styles.collapsed} aria-label="Rubriques des offres">
+        {triage && <button className={section === "triage" ? styles.navActive : ""} onClick={() => showSection("triage")}><CalendarClock size={18}/> Suivi hors Amazon</button>}
         <button className={section === "products" ? styles.navActive : ""} onClick={() => showSection("products")}><ShoppingBag size={18}/> Fiches produit actives <b>{products.length}</b></button>
-        <button className={section === "merchant-checks" ? styles.navActive : ""} onClick={() => showSection("merchant-checks")}><RefreshCw size={18}/> Hors Amazon <b>{merchantDeals.length}</b></button>
+        <button className={section === "merchant-checks" ? styles.navActive : ""} onClick={() => showSection("merchant-checks")}><RefreshCw size={18}/> Prix des produits <b>{merchantDeals.length}</b></button>
         <button className={section === "archive" ? styles.navActive : ""} onClick={() => showSection("archive")}><Archive size={18}/> À archiver <b>{archiveCount}</b></button>
         <button className={section === "review" ? styles.navActive : ""} onClick={() => showSection("review")}><AlertTriangle size={18}/> À vérifier <b>{reviewCount}</b></button>
         <button className={section === "archived" ? styles.navActive : ""} onClick={() => showSection("archived")}><Archive size={18}/> Fiches archivées <b>{archivedCount}</b></button>
@@ -425,9 +429,9 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
     </aside>
     <section className={styles.workspace}>
       <header className={styles.header}>
-        <div><p>Cockpit éditorial</p><h1>{section === "merchant-checks" ? "Contrôle hors Amazon" : "Bonjour Nathalie 👋"}</h1></div>
-        <button className={styles.checkButton} onClick={() => showSection(section === "merchant-checks" ? "products" : "merchant-checks")}>
-          <RefreshCw size={17}/> {section === "merchant-checks" ? "Toutes les fiches" : "Vérifier hors Amazon"}
+        <div><p>Cockpit éditorial</p><h1>{section === "triage" ? "Offres hors Amazon" : section === "merchant-checks" ? "Contrôle hors Amazon" : "Bonjour Nathalie 👋"}</h1></div>
+        <button className={styles.checkButton} onClick={() => showSection(section === "triage" ? "products" : triage ? "triage" : section === "merchant-checks" ? "products" : "merchant-checks")}>
+          <RefreshCw size={17}/> {section === "triage" || (!triage && section === "merchant-checks") ? "Fiches produit" : "Vérifier hors Amazon"}
         </button>
       </header>
       <section className={styles.connectionPanel} aria-label="Connexion administrateur et Affilae">
@@ -442,7 +446,14 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
       </section>
 
       {monitorError && <p role="status">Une partie des tests de liens est indisponible. Les fiches concernées restent à contrôler.</p>}
-      {section === "merchant-checks" ? <MerchantChecks deals={merchantDeals} authenticated={authenticated}
+      {section === "triage" ? <OfferTriage offers={tracked} asOf={Date.parse(now)} authenticated={authenticated}
+        onLogin={() => {setAuthenticated(false);setShowLogin(true);setActionError("");window.scrollTo(0,0);}}
+        pending={pendingChanges.map(c=>c.slug)} onReview={reviewPending} onPrepare={(slug,price) => {
+          const deal = effectiveDeals.find(d=>d.slug===slug && d.productRecord && !d.expired && outsideAmazon(d));
+          if(!deal) return "À traiter dans le bilan avec Codex.";
+          return preparePrice(deal,price);
+        }} eligible={merchantDeals.map(d=>d.slug)} />
+      : section === "merchant-checks" ? <MerchantChecks deals={merchantDeals} authenticated={authenticated}
         onLogin={() => { setAuthenticated(false); setShowLogin(true); setActionError(""); }}
         onEdit={deal => { showSection("products"); setQuery(deal.slug); setCategory("all"); setSort("default"); setSelected(deal.slug); }}
         links={linkResults} reminders={reminders} pending={pendingChanges} onPrepare={preparePrice} onReview={reviewPending}/>

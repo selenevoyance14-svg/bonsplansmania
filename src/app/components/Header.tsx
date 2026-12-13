@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Gift, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import styles from "./EditorialHeader.module.css";
 
@@ -63,7 +63,6 @@ export default function Header({ activePage = "" }: { activePage?: string }) {
       <div className={styles.navBar}>
         <nav className={styles.desktopNav} aria-label="Navigation principale">
           <Link href="/" className={activePage === "/" ? styles.active : ""}>Accueil</Link>
-          <Link href="/idees-cadeaux" className={activePage === "/idees-cadeaux" ? styles.active : ""}>Idées cadeaux</Link>
           {menus.slice(0, 2).map((menu) => (
             <div className={styles.dropdown} key={menu.label}>
               <button type="button" aria-expanded={openMenu === menu.label} onClick={() => setOpenMenu(openMenu === menu.label ? null : menu.label)} className={menu.active.some((path) => activePage.includes(path)) ? styles.active : ""}>{menu.label}<span>⌄</span></button>
@@ -82,7 +81,6 @@ export default function Header({ activePage = "" }: { activePage?: string }) {
             <Search size={17} aria-hidden="true" />
           </Link>
         </nav>
-        <Link href="/idees-cadeaux" className={styles.mobileQuick}><Gift size={17} aria-hidden="true" /> Idées cadeaux</Link>
         <Link href="/recherche" className={styles.mobileQuick}><Search size={17} aria-hidden="true" /> Rechercher</Link>
         <button type="button" className={styles.burger} aria-expanded={mobileOpen} aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setMobileOpen(!mobileOpen)}><span /><span /><span /></button>
       </div>

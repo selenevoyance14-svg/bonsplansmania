@@ -1,0 +1,284 @@
+"use client";
+import {useEffect,useMemo,useRef,useState} from "react";
+import {CalendarClock, Check, ChevronDown, ClipboardList, Clock3, Copy, ExternalLink, FileText, ListFilter, Pencil, RefreshCw, Search, ShoppingBag, X} from "lucide-react";
+import {offerHasEnded} from "@/lib/deal-archive";
+import {euros, priceCents, type MerchantReading} from "@/lib/merchant-check";
+import {readAdminResponse} from "@/lib/read-admin-response";
+import {DAY,LABELS,TYPES,bucket,canValidate,currentEntry,due,exportText,norm,scanLabel,
+ type RecordEntry,type Entries,type Scan,type TriageOffer,type Decision} from "@/lib/offer-triage";
+import s from "./triage.module.css";
+const modes = {old:"Plus de 3 semaines",soon:"D’ici 3 jours",all:"Toutes les offres",done:"Mes relevés"};
+type Mode=keyof typeof modes;
+const fmt=(v:string)=>v.slice(0,10).split("-").reverse().join("/");
+const stamp=(time:number)=>new Date(time).toLocaleString("fr-FR",{timeZone:"Europe/Paris",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const actions=Object.keys(LABELS) as Decision[];
+const pageSize=10;
+const domain="https://bonsplansmania.fr";
+type Props={
+  offers:TriageOffer[]; asOf:number; offline?:boolean; authenticated?:boolean; onLogin?:()=>void;
+  pending?:string[]; eligible?:string[]; onReview?:()=>void; onPrepare?:(slug:string,price:string)=>string;
+};
+type Row={item:TriageOffer;entry?:RecordEntry;scan?:Scan;late:boolean;band:string;todo:boolean};
+function useModal(){
+  const ref=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{
+    const dialog=ref.current!;
+    dialog.showModal();
+    return ()=>dialog.close();
+  },[]);
+  return ref;
+}
+function Art({item}:{item:TriageOffer}) {
+  const [lost,setLost]=useState(false);
+  return <div className={s.art}>{item.image&&!lost?
+    <img alt="" src={item.image} onError={()=>setLost(true)} loading="lazy"/>:<ShoppingBag size={26}/>}</div>;
+}
+function Note({row,now,close,save,forward,left}:{row:Row;left:number;now:number;close:()=>void;save:(r?:RecordEntry)=>void;forward?:()=>void}){
+  const dialog=useModal();
+  const {item,entry,scan,late}=row;
+  const [action,choose]=useState<Decision|undefined>(entry?.action);
+  const [note,setNote]=useState(entry?.note||"");
+  const [amount,price]=useState(entry?.cents?euros(entry.cents):"");
+  const cents=priceCents(amount);
+  const valid=canValidate(item,now);
+  const invalid=!action || action==="same"&&!valid || action==="changed"&&(
+    (!!amount.trim()&&!cents)||(!note.trim()&&(!cents||item.multi||!priceCents(item.price)||cents===priceCents(item.price)))) ||
+    action==="out"&&!note.trim() || action==="same"&&(!item.price||item.multi||!item.link||item.category==="code-promo")&&!note.trim();
+  return <dialog ref={dialog} className={s.modal} onCancel={close} aria-labelledby="trTitle">
+    <div className={s.line}><b>{item.merchant} · {TYPES[item.category]}{forward?" · "+left+" dans la série":""}</b><button aria-label="Fermer la fenêtre" onClick={close}><X size={20}/></button></div>
+    <div className={s.product}><Art item={item}/><h2 id="trTitle">{item.title}</h2></div>
+    <div className={s.box}>
+      <div>Prix publié<strong>{item.price||"Pas de prix unique"}</strong></div>
+      <div>Fiche du<strong>{fmt(item.updated)}</strong></div>
+      {item.endDate&&<div>Fin annoncée<strong>{fmt(item.endDate)}</strong></div>}
+    </div>
+    {late&&<p className={s.warning}>Date de fin dépassée. Vérifie les conditions ou la nouvelle période avant toute correction.</p>}
+    {scan&&<p className={s.warning}>{scanLabel(item,scan)} · {stamp(Date.parse(scan.checkedAt))}. {scan.product} {scan.message}</p>}
+    <div className={s.tools}>
+      {item.link&&<a href={domain+"/go/"+item.link} target="_blank" rel="noopener nofollow sponsored noreferrer" className={s.primary}>Voir chez le marchand <ExternalLink size={16}/></a>}
+      <a href={domain+"/article/"+item.slug} target="_blank" rel="noopener noreferrer">Lire mon article <FileText size={17}/></a>
+    </div>
+    {item.link&&<small>Lien affilié. Bons Plans Mania peut percevoir une commission sur les achats effectués via ce lien.</small>}
+    <p>{item.multi?"Vérifie chaque produit dans l’article. Un lien ne couvre pas toute la sélection.":item.merchant==="Prozis"||item.category==="code-promo"?"Vérifie le code au panier, les cadeaux, le seuil d’achat et les exclusions.":item.merchant==="Carrefour"?"Vérifie le magasin, le vendeur, la variante, le stock et le prix payé. Distingue la remise immédiate du montant crédité sur la carte.":"Vérifie le produit, le vendeur, le stock, le prix final et les conditions."}</p>
+    <form onSubmit={e=>{e.preventDefault();if(!action||invalid)return;save({action,version:item.version,note:note.trim(),cents:action==="changed"?cents:undefined,time:Date.now()});}}>
+      <div className={s.decisions}>{actions.map(a=><button type="button" key={a} aria-pressed={a===action} disabled={a==="same"&&!valid} onClick={()=>choose(a)}>{LABELS[a]}</button>)}</div>
+      {action==="changed"&&!item.multi&&<label>Prix constaté en euros, si applicable<input inputMode="decimal" placeholder="Ex. 19,90" value={amount} onChange={e=>price(e.target.value)}/></label>}
+      <label>{action==="out"?"Précise ce que tu as vu chez le marchand":action==="changed"?"Correction à apporter":"Note de contrôle"}
+        <textarea value={note} rows={2} placeholder="Code testé, nouvelle condition, rupture de stock…" maxLength={520} onChange={e=>setNote(e.target.value)}/></label>
+      {action&&invalid&&<small role="status">{action==="changed"&&amount.trim()&&!cents?"Saisis un montant en euros.":"Ajoute une précision sur ton contrôle ou choisis un autre résultat."}</small>}
+      <div className={s.tools}><button className={s.primary} type="submit" disabled={!!invalid}><Check size={18}/>{forward?"Enregistrer et continuer":"Enregistrer"}</button>
+        {forward&&<button type="button" onClick={forward}>Passer</button>}
+        {entry&&<button type="button" onClick={()=>save()}>Annuler ce relevé</button>}
+      </div>
+      <small>Relevé privé dans ce navigateur. Aucune modification du site. « À revoir » revient dans 24 h, les autres dans 7 jours ou à la prochaine modification de la fiche.</small>
+    </form>
+  </dialog>;
+}
+function Report({body,close}:{body:string;close:()=>void}){
+  const dialog=useModal();
+  const field=useRef<HTMLTextAreaElement>(null);
+  const [message,set]=useState("");
+  return <dialog ref={dialog} className={s.modal} onCancel={close} aria-labelledby="trReport">
+    <div className={s.line}><h2 id="trReport">Mon bilan pour Codex</h2><button aria-label="Fermer la fenêtre" onClick={close}><X size={20}/></button></div>
+    <p>Relis les observations filtrées avant de les copier. Les fiches « À revoir » restent à part. Aucun envoi automatique.</p>
+    <textarea aria-label="Bilan à copier" ref={field} rows={12} defaultValue={body}/>
+    <div className={s.tools}><button className={s.primary} onClick={async()=>{
+      try{await navigator.clipboard.writeText(field.current!.value);set("Bilan copié.");}
+      catch{field.current?.focus();field.current?.select();set("Texte sélectionné. Copie-le avec ⌘ C ou Ctrl C.");}
+    }}><Copy size={17}/>Copier le bilan</button><button onClick={close}>Fermer</button></div>
+    <p role="status">{message}</p>
+  </dialog>
+}
+
+export default function OfferTriage({offers,asOf,offline=false,authenticated,onLogin,pending=[],eligible=[],onReview,onPrepare}:Props){
+  const key="bpm:hors-amazon:v1:"+(offline?"fichier":"admin");
+  const [entries,put]=useState<Entries>({});
+  const [scans,setScans]=useState<Record<string,Scan>>({});
+  const [lost,setLost]=useState(false);
+  const [clock,now]=useState(asOf);
+  const [mode,tab]=useState<Mode>("old");
+  const [merchant,store]=useState("");
+  const [kind,filter]=useState("");
+  const [term,search]=useState("");
+  const [page,go]=useState(0);
+  const [current,setCurrent]=useState("");
+  // Garder la version au début de la saisie, même après un événement storage.
+  const opened=useRef<string|undefined>(undefined);
+  function focus(slug:string){
+    opened.current=JSON.stringify(entries[slug]);
+    setCurrent(slug);
+  }
+  const [report,setReport]=useState("");
+  const [status,tell]=useState("");
+  const [left,limit]=useState(0);
+  const [loading,setLoading]=useState(false);
+  const controller=useRef<AbortController|null>(null);
+  const start=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    function reload(){
+      now(Date.now());
+      try{
+        const data=JSON.parse(localStorage.getItem(key)||"{}");
+        if(!data||typeof data!=="object"||Array.isArray(data))throw new Error();
+        put(data);
+      }catch{setLost(true)}
+    }
+    function sync(e:StorageEvent){if(e.key===key||e.key===null)reload()}
+    queueMicrotask(reload);
+    const timer=window.setInterval(()=>now(Date.now()),60000);
+    window.addEventListener("storage",sync);
+    return ()=>{clearInterval(timer);window.removeEventListener("storage",sync);controller.current?.abort()};
+  },[key]);
+  const all=useMemo(()=>offers.map(item=>{
+    const entry=currentEntry(item,entries[item.slug],clock);
+    const raw=scans[item.slug];
+    const scan=raw?.version===item.version&&clock-Date.parse(raw.checkedAt)<DAY?raw:undefined;
+    return {item,entry,scan,late:offerHasEnded(item.endDate,new Date(clock)),band:bucket(item,clock),todo:due(item,entry,clock)};
+  }),[offers,entries,asOf,clock,scans]);
+  function inMode(r:Row,v:Mode){return v==="done"?!!r.entry:r.todo&&(v==="all"||r.band===v)}
+  const subset=all.filter(r=>inMode(r,mode));
+  const stores=new Map<string,number>();
+  for (const {item} of subset) stores.set(item.merchant,(stores.get(item.merchant)||0)+1);
+  const query=norm(term.replace(/^https?:\/\/[^/]+\/article\//,"")).split(/\s+/).filter(Boolean);
+  function typeMatch(r:Row) {
+    if(!kind)return true;
+    if(mode==="done")return r.entry?.action===kind;
+    if(kind==="late")return r.late;
+    if(kind==="multi")return r.item.multi;
+    if(kind==="scan")return r.item.canScan;
+    if(kind==="manual")return !r.item.canScan;
+    if(kind==="delta")return r.scan&&(r.scan.stock==="out"||!!r.scan.priceCents&&r.scan.priceCents!==priceCents(r.item.price));
+    return r.item.category===kind;
+  }
+  const rank=(r:Row)=>r.scan&&(r.scan.stock==="out"||r.scan.priceCents&&r.scan.priceCents!==priceCents(r.item.price))?0:r.late?1:r.item.endDate?2:3;
+  const order=(a:Row,b:Row)=>mode==="done"?(b.entry?.time||0)-(a.entry?.time||0):
+    rank(a)-rank(b)||(rank(a)===2?a.item.endDate!.localeCompare(b.item.endDate!):0)
+    ||(mode==="soon"?1:-1)*a.item.updated.localeCompare(b.item.updated)||a.item.slug.localeCompare(b.item.slug);
+  const rows=subset.filter(r=>(!merchant||r.item.merchant===merchant)&&typeMatch(r)
+    &&query.every(t=>norm(r.item.merchant+" "+r.item.title+" "+r.item.slug).includes(t))).sort(order);
+  const total=Math.ceil(rows.length/pageSize);
+  const pos=Math.min(page,Math.max(0,total-1));
+  const visible=rows.slice(pos*pageSize,(pos+1)*pageSize);
+  const active=current?all.find(r=>r.item.slug===current):undefined;
+  const ix=rows.findIndex(r=>r.item.slug===current);
+  const next=left>1&&ix>=0&&rows.length>1 ? rows[(ix+1)%rows.length] : undefined;
+  const queue=rows.filter(r=>r.item.canScan&&!r.scan).slice(0,25);
+  function reset(v=mode){tab(v);filter("");store("");search("");go(0);tell("")}
+  function navigate(n:number){go(n);start.current?.scrollIntoView({block:"start"})}
+  function begin(slug:string){
+    limit(Math.min(rows.length,pageSize));focus(slug);
+  }
+  function save(r?:RecordEntry) {
+    if(!active)return;
+    if(r?.action==="same"&&!canValidate(active.item,Date.now())){
+      now(Date.now());return;
+    }
+    const updated={...entries};
+    if(r)updated[current]=r;else delete updated[current];
+    try{
+      const latest=JSON.parse(localStorage.getItem(key)||"{}");
+      if(JSON.stringify(latest[current])!==opened.current){
+        put(latest);tell("Ce relevé a changé dans un autre onglet. Relis-le avant de le remplacer.");focus("");return;
+      }
+      Object.assign(updated,latest);
+      for(const id of Object.keys(updated))if(id!==current&&!latest[id])delete updated[id];
+      if(r)updated[current]=r;else delete updated[current];
+      localStorage.setItem(key,JSON.stringify(updated));setLost(false);
+    }catch{setLost(true)}
+    now(Date.now());put(updated);
+    tell(r?"Relevé enregistré dans Mes relevés.":"Fiche remise dans la liste.");
+    if(r&&mode!=="done"&&!next)tell("Série terminée. Retrouve tes contrôles dans Mes relevés.");
+    limit(n=>n-1);focus(r&&mode!=="done"&&next?next.item.slug:"");
+  }
+  async function scanBatch(){
+    if(offline||!queue.length||controller.current)return;
+    if(!authenticated){onLogin?.();return}
+    const task=new AbortController();controller.current=task;setLoading(true);
+    let count=0;
+    try{
+      for (const {item} of queue){
+        if(task.signal.aborted)break;
+        tell("Lecture "+(count+1)+" sur "+queue.length+" · "+item.merchant);
+        const res=await fetch("/api/admin/merchant-check",{method:"POST",credentials:"same-origin",cache:"no-store",signal:task.signal,
+          headers:{"Content-Type":"application/json"},body:JSON.stringify({slug:item.slug})});
+        if(res.status===401){onLogin?.();tell("Reconnecte-toi pour continuer.");return}
+        if(!res.ok)throw new Error();
+        const value=await readAdminResponse<MerchantReading>(res);
+        if(!Number.isFinite(Date.parse(value.checkedAt))||!["unknown","in","out"].includes(value.stock)
+          ||typeof value.message!=="string"||(value.product!=null&&typeof value.product!=="string")
+          ||value.priceCents!=null&&(!Number.isSafeInteger(value.priceCents)||value.priceCents<=0))throw new Error();
+        if(task.signal.aborted)break;
+        setScans(prev=>({...prev,[item.slug]:{...value,version:item.version}}));count++;
+        if(count<queue.length)await new Promise(resolve=>setTimeout(resolve,count%5===0?1600:450));
+      }
+      tell((task.signal.aborted?"Lecture arrêtée. ":"")+count+" fiche(s) consultée(s). Confirme les prix et les conditions avant toute correction.");
+    }catch{tell((task.signal.aborted?"Lecture arrêtée. ":"Lecture interrompue. ")+count+" relevé(s) récupéré(s). Les autres fiches restent à vérifier.")}
+    finally{setLoading(false);controller.current=null}
+  }
+  const history=mode==="done";
+  const late=subset.filter(r=>r.late&&(!merchant||r.item.merchant===merchant)
+    &&query.every(t=>norm(r.item.merchant+" "+r.item.title+" "+r.item.slug).includes(t))).length;
+  return <section className={s.root} aria-label="Suivi hors Amazon">
+    <div className={s.tabs}>{(Object.keys(modes) as Mode[]).map((v,i)=>{
+      const Icon=[CalendarClock,Clock3,ShoppingBag,ClipboardList][i];
+      return <button key={v} disabled={loading} aria-pressed={mode===v} onClick={()=>reset(v)}>
+        <Icon size={20}/> {modes[v]} <b>{all.filter(r=>inMode(r,v)).length}</b></button>})}</div>
+    <div className={s.panel} ref={start}>
+      <div className={s.head}>
+        <div><h2>{history?"Mes contrôles":mode==="old"?"À vérifier en priorité":mode==="soon"?"Bientôt trois semaines":"Toutes mes offres hors Amazon"}</h2>
+          <p>{history?"Relevés de ce navigateur. Tu peux modifier ou annuler chaque contrôle.":mode==="soon"?"Fiches qui atteindront le seuil du bandeau dans les 72 heures.":mode==="old"?"Le bandeau dépend de la dernière génération du site. Vérifie la validité de l’offre.":"Les fiches permanentes et archivées sont écartées."}</p></div>
+        {history?<button className={s.primary} disabled={!rows.some(r=>r.entry?.action!=="later")} onClick={()=>setReport(exportText(rows))}><Copy size={18}/> Bilan pour Codex</button>:
+          <button className={s.primary} disabled={!rows.length||loading} onClick={()=>begin(visible[0].item.slug)}><ClipboardList size={18}/>{rows.length>1?"Vérifier "+Math.min(rows.length,pageSize)+" fiches":"Vérifier la fiche"}</button>}
+      </div>
+      <div className={s.controls}>
+        <label><Search size={19}/><input aria-label="Rechercher une offre" type="search" placeholder="Produit, marque, article…" value={term} onChange={e=>{search(e.target.value);go(0)}}/></label>
+        <label><ShoppingBag size={18}/><select aria-label="Marchand" value={merchant} onChange={e=>{store(e.target.value);go(0)}}>
+          <option value="">Tous les marchands</option>
+          {merchant&&!stores.has(merchant)&&<option value={merchant}>{merchant} (0)</option>}
+          {[...stores.keys()].sort((a,b)=>a.localeCompare(b,"fr")).map(m=><option key={m} value={m}>{m} ({stores.get(m)})</option>)}
+        </select><ChevronDown size={16}/></label>
+        <label><ListFilter size={20}/><select aria-label="Filtrer les offres" value={kind} onChange={e=>{filter(e.target.value);go(0)}}>
+          <option value="">{history?"Tous les résultats":"Tous les types"}</option>
+          {history?actions.map(k=><option key={k} value={k}>{LABELS[k]}</option>):<>
+          <option value="late">Date de fin dépassée</option><option value="multi">Sélections</option>
+          {Object.entries(TYPES).map(([v,label])=><option key={v} value={v}>{label}</option>)}
+          {!offline&&<><option value="scan">Lecture possible</option><option value="manual">Contrôle manuel</option><option value="delta">Écarts et ruptures possibles</option></>}
+          </>}
+        </select><ChevronDown size={16}/></label>
+      </div>
+      <div className={s.quick}>{["Carrefour","Prozis","Greenweez"].map(m=>stores.has(m)&&<button key={m} aria-pressed={merchant===m} onClick={()=>{store(merchant===m?"":m);go(0)}}>{m} <b>{stores.get(m)}</b></button>)}
+        {!history&&(late>0||kind==="late")&&<button aria-pressed={kind==="late"} onClick={()=>{filter(kind==="late"?"":"late");go(0)}}>Date dépassée <b>{late}</b></button>}
+        {(term||merchant||kind)&&<button onClick={()=>reset()}><X size={15}/>Effacer les filtres</button>}
+      </div>
+      <div className={s.strip}><strong>{rows.length} fiche{rows.length===1?"":"s"} {history?"dans le bilan":"à contrôler"}</strong>
+        {!offline&&!history&&<button disabled={!loading&&!queue.length} onClick={()=>loading?controller.current?.abort():scanBatch()}><RefreshCw size={17}/>{loading?"Arrêter":queue.length?"Lire "+queue.length+" prix en ligne":"Aucun prix à lire"}</button>}
+        {pending.length>0&&<button onClick={onReview}>Mon lot ({pending.length})</button>}
+        <span>{history?"Relevés les plus récents":"Dates de fin dépassées en priorité"}</span>
+      </div>
+      {lost&&<p className={s.warning} role="alert">Stockage indisponible. Copie tes relevés avant de quitter la page.</p>}
+      <div role="status">{status&&<p className={s.info}>{status}</p>}</div>
+      {!rows.length&&<p className={s.blank}>{history?"Aucun relevé dans cette vue.":"Aucune fiche restante dans cette vue."} <button onClick={()=>reset("all")}>Voir toutes les offres</button></p>}
+      {visible.map(({item,entry,late,scan})=><article key={item.slug} className={s.row}>
+        <Art item={item}/>
+        <div className={s.main}>
+          <div className={s.meta}><b>{item.merchant}</b><span>{item.multi?"Sélection":TYPES[item.category]}</span>
+            {history&&entry?<em>{LABELS[entry.action]} · {stamp(entry.time)}</em>:late?<em>Fin annoncée le {fmt(item.endDate!)}</em>:null}</div>
+          <h3><a href={domain+"/article/"+item.slug} target="_blank" rel="noopener noreferrer">{item.title}</a></h3>
+          <div className={s.detail}>Fiche du {fmt(item.updated)}{item.endDate&&!late?" · Fin annoncée le "+fmt(item.endDate):""}
+          {!history&&entry&&" · Dernier relevé le "+stamp(entry.time)}{pending.includes(item.slug)&&" · Déjà dans le lot"}</div>
+          {scan&&!history&&<b className={s.reading}>{scanLabel(item,scan)}</b>}
+          {history&&entry&&<p>{entry.cents?"Prix constaté "+euros(entry.cents)+" · ":""}{entry.note}</p>}
+        </div>
+        <div className={s.published}><span>Prix publié</span><strong>{item.price||"Non précisé"}</strong></div>
+        <div className={s.column}>
+          <button aria-label={(history?"Revoir ":"Contrôler ")+item.title} onClick={()=>begin(item.slug)} disabled={loading}>{history?<Pencil size={16}/>:<Search size={16}/>}{history?"Revoir":"Contrôler"}</button>
+          {history&&entry?.action==="changed"&&entry.cents&&entry.cents!==priceCents(item.price)&&canValidate(item,clock)&&item.canScan&&eligible.includes(item.slug)&&!pending.includes(item.slug)&&onPrepare&&
+            <button onClick={()=>{tell(onPrepare(item.slug,euros(entry.cents!)));start.current?.scrollIntoView()}}>Ajouter au lot</button>}
+        </div>
+      </article>)}
+      {total>1&&<div className={s.foot}><button disabled={!pos} onClick={()=>navigate(pos-1)}>Précédent</button><span>Page {pos+1} sur {total}</span><button disabled={pos+1>=total} onClick={()=>navigate(pos+1)}>Suivant</button></div>}
+    </div>
+    {active&&<Note key={active.item.slug} row={active} left={left} now={clock} close={()=>focus("")} forward={!history&&next?()=>{limit(n=>n-1);focus(next.item.slug)}:undefined} save={save}/>}
+    {report&&<Report body={report} close={()=>setReport("")}/>}
+  </section>;
+}

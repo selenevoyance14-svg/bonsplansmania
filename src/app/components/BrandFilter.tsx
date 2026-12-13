@@ -84,7 +84,7 @@ function getSortablePrice(article: ArticleListItem): number | undefined {
   return extractPriceAmount(`${article.title} ${article.description}`);
 }
 
-type SortBy = "recent" | "oldest" | "price-asc" | "price-desc";
+type SortBy = "discount" | "recent" | "oldest" | "price-asc" | "price-desc";
 type PriceRange = "all" | "lt20" | "20to50" | "50to100" | "gt100";
 
 export default function BrandFilter({
@@ -96,6 +96,7 @@ export default function BrandFilter({
   sortBrandsBy = "count",
   adEvery,
   showPriceFilter = false,
+  carrefour = false,
 }: {
   articles: ArticleListItem[];
   brands: BrandDef[];
@@ -105,6 +106,7 @@ export default function BrandFilter({
   sortBrandsBy?: "count" | "alpha";
   adEvery?: number;
   showPriceFilter?: boolean;
+  carrefour?: boolean;
 }) {
   const [visible, setVisible] = useState(PER_PAGE);
   const [selectedBrand, setSelectedBrand] = useState<string>("");
@@ -147,7 +149,7 @@ export default function BrandFilter({
       }
       const productSearchText = normalize([
         a.title,
-        a.description,
+        carrefour ? "" : a.description,
         a.slug,
         ...(a.tags || []),
       ].join(" "));
@@ -160,9 +162,9 @@ export default function BrandFilter({
             })
             .map((productType) => productType.key);
       const parsed = parsePrice(a.price);
-      return { article: a, matchedKeys, matchedProductTypeKeys, ...parsed, nowNum: getSortablePrice(a) };
+      return { article: a, matchedKeys, matchedProductTypeKeys, ...parsed, nowNum: carrefour ? (/^\d[\d \u00a0\u202f]*(?:[.,]\d{1,2})?\s*€(?:\s+au lieu de\s+.+)?$/i.test(a.price?.trim() ?? "") ? parsed.nowAmount : undefined) : getSortablePrice(a) };
     });
-  }, [articles, uniqueBrands, productTypes]);
+  }, [articles, uniqueBrands, productTypes, carrefour]);
 
   // Marques disponibles (≥ 1 article)
   const availableBrands = useMemo(() => {
@@ -218,7 +220,9 @@ export default function BrandFilter({
       const bExp = b.article.expired ? 1 : 0;
       return aExp - bExp;
     };
-    if (sortBy === "recent") {
+    if (sortBy === "discount") {
+      sorted.sort((a,b) => (b.discountPct ?? -1) - (a.discountPct ?? -1));
+    } else if (sortBy === "recent") {
       sorted.sort((a, b) => expiredFirst(a, b) || (new Date(b.article.date).getTime() - new Date(a.article.date).getTime()));
     } else if (sortBy === "oldest") {
       sorted.sort((a, b) => expiredFirst(a, b) || (new Date(a.article.date).getTime() - new Date(b.article.date).getTime()));
@@ -341,6 +345,7 @@ export default function BrandFilter({
           <option value="oldest">Plus ancien</option>
           {hasPriceData && <option value="price-asc">Prix croissant</option>}
           {hasPriceData && <option value="price-desc">Prix décroissant</option>}
+          {carrefour && <option value="discount">Plus grosse réduction</option>}
         </select>
 
         <span style={{ marginLeft: "auto", color: "#6b7280", fontSize: "0.88rem" }}>
@@ -379,7 +384,7 @@ export default function BrandFilter({
         <>
           <div className="bpm-card-h-grid">
             {shown.map((article, index) => {
-              const cta = CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
+              const cta = carrefour ? "Voir les conditions" : CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
               const badge = BADGE_BY_COLOR[article.categoryColor];
               const { now, was, savings } = parsePrice(article.price);
               const originalPrice = article.prix_origine || was;

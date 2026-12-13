@@ -1,0 +1,65 @@
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px;
+  margin: 8px 0 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff7ef;
+  scroll-margin-top: 100px;
+}
+.controls label {
+  display: grid;
+  gap: 5px;
+  font: 700 13px Arial;
+  color: #62545a;
+  text-transform: uppercase;
+}
+.controls select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: #1f2937;
+  font: 700 16px Arial;
+  cursor: pointer;
+  min-height: 44px;
+}
+.controls button {
+  display: block;
+  color: #812940;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px 0;
+  font-size: 15px;
+}
+.more {
+  display: block;
+  background: #812940;
+  color: white;
+  margin: 24px auto;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 12px;
+  font: 700 16px Arial;
+  cursor: pointer;
+}
+.controls ~ div article {
+  overflow-wrap: anywhere;
+}
+.controls ~ div small {
+  color: #705a52;
+}
+@media (max-width: 600px) {
+  .controls > div {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

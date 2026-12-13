@@ -18,6 +18,7 @@ const merchants = [
   { name: "Amazon", match: "amazon", href: "/bons-plans-amazon", note: "Prix et coupons à vérifier sur la fiche produit" },
 ];
 
+import { recentObservation } from "@/lib/offer-observation";
 import { purchaseTerms, withoutAmount, wheyExample } from "@/lib/article-commerce";
 function cardTitle(article: Article) {
   return formatCardTitle(purchaseTerms(article) ? withoutAmount(article.meta.title) : article.meta.title);
@@ -38,11 +39,12 @@ function CardPrice({article}:{article:Article}) {
   </>;
 }
 
-export default function HomeConversionSections({ highlights, offers, picks }: { highlights: Article[]; offers: Article[]; picks: Article[] }) {
+export default function HomeConversionSections({ highlights, offers, picks, prozis }: { prozis?:Article; highlights: Article[]; offers: Article[]; picks: Article[] }) {
   const alias = FEATURED_PARTNER.primaryCtaHref.slice(4);
   const destination = manual[alias as keyof typeof manual] ?? generated[alias as keyof typeof generated];
   const campaign = coversCampaign(FEATURED_PARTNER,typeof destination === "string" ? {url:destination} : destination) ? FEATURED_PARTNER : {...FEATURED_PARTNER,active:false};
   const groups = merchants.map(merchant => {
+    if (merchant.match==="prozis") return {merchant, items:prozis?[prozis]:[]};
     const matches = offers.filter(a => a.meta.merchant?.toLowerCase().includes(merchant.match));
     const other = matches.filter(a=>a.meta.price && !highlights.some(h=>h.meta.slug===a.meta.slug));
     const priced = matches.filter(a=>a.meta.price);
@@ -85,13 +87,18 @@ export default function HomeConversionSections({ highlights, offers, picks }: { 
     {groups.length>0 && <section className={styles.conversionSection} aria-labelledby="merchant-title">
       <div className={styles.conversionHeading}><h2 id="merchant-title">Chez nos marchands</h2></div>
       <div className={styles.merchantGrid}>{groups.map(({merchant,items}) => {
-        return <article className={styles.merchantBlock} key={merchant.name}><h3>{merchant.name}</h3><ul>{items.map(a => <li key={a.meta.slug}><a
+        return <article className={styles.merchantBlock} key={merchant.name}><h3>{merchant.name}</h3><ul>{items.map(a => <li key={a.meta.slug}>{merchant.match==="prozis" && !recentObservation(a.content,"Prozis") ?
+          <Link className={styles.merchantOfferLink} href={`/article/${a.meta.slug}`}>
+            <Image src={a.meta.image} alt="" width={64} height={64} loading="lazy" />
+            <span className={styles.merchantOfferCopy}><span className={styles.merchantOfferTitle}>{withoutAmount(a.meta.title)}</span>
+              <span className={styles.merchantOfferPrice}>Voir le produit →</span></span>
+          </Link> : <a
           className={styles.merchantOfferLink}
           data-affiliate-merchant={merchant.name} data-affiliate-position="home_merchant" href={!purchaseTerms(a) && /^https?:\/\//i.test(a.meta.affiliateUrl || "") ? `/go/${a.meta.affiliateAlias || a.meta.slug}` : `/article/${a.meta.slug}`}
           target="_blank"
           rel="nofollow sponsored noopener"
           aria-label={`Voir l’offre : ${cardTitle(a)} chez ${merchant.name}`}
-        ><Image src={a.meta.image} alt="" width={64} height={64} loading="lazy" /><span className={styles.merchantOfferCopy}><span className={styles.merchantOfferTitle}>{cardTitle(a)}</span><span className={styles.merchantOfferPrice}><CardPrice article={a} /></span></span></a></li>)}</ul><Link className={styles.merchantAll} href={merchant.href}>Voir toutes les offres {merchant.name} →</Link></article>;
+        ><Image src={a.meta.image} alt="" width={64} height={64} loading="lazy" /><span className={styles.merchantOfferCopy}><span className={styles.merchantOfferTitle}>{cardTitle(a)}</span><span className={styles.merchantOfferPrice}><CardPrice article={a} /></span></span></a>}</li>)}</ul><Link className={styles.merchantAll} href={merchant.href}>Voir toutes les offres {merchant.name} →</Link></article>;
       })}</div>
     </section>}
   </>;

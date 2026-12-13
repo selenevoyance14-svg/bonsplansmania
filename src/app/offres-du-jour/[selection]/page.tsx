@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { OffersSelectionPage, type Selection } from "../page";
+import { OffersSelectionPage, type Selection } from "../OffersSelectionPage";
 
 const routeSelections: Record<string, Selection> = {
   partenaire: "partner",

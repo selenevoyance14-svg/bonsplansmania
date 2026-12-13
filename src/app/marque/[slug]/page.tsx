@@ -1,3 +1,6 @@
+import CarrefourBrand from '@/app/components/CarrefourBrand';
+import { campaign, card } from '@/lib/carrefour-brand-data';
+import { priorityEligible } from '@/lib/deal-archive';
 import ProzisOffer from '@/app/components/ProzisOffer';
 import { observed } from '@/lib/offer-observation';
 import { reviewDue } from '@/lib/gift-freshness';
@@ -109,6 +112,11 @@ interface PageProps { params: Promise<{ slug: string }>; }
 
 /** Regroupe les variantes de tags déclarées pour chaque marque du répertoire. */
 function getBrandArticles(slug: string, rawTag: string) {
+  const articles = groupedArticles(slug, rawTag);
+  return slug === "carrefour" ? articles.filter(a => priorityEligible(a.meta)) : articles;
+}
+
+function groupedArticles(slug: string, rawTag: string) {
   const brand = BRAND_DEFINITION_BY_SLUG.get(slug);
   if (brand) {
     const normalizedTags = getNormalizedBrandTags(brand);
@@ -223,7 +231,7 @@ export default async function BrandPage({ params }: PageProps) {
       />
       <Header />
       <main>
-        <section className="category-header" style={slug==="prozis"?{paddingBlock:"16px"}:undefined}>
+        <section className="category-header" style={slug==="prozis" || slug==="carrefour"?{paddingBlock:"16px"}:undefined}>
           <div className="container">
             <nav className="breadcrumbs">
               <a href="/">Accueil</a>
@@ -240,6 +248,7 @@ export default async function BrandPage({ params }: PageProps) {
         </section>
 
         {slug === 'prozis' && <ProzisOffer />}
+        {slug === 'carrefour' && <CarrefourBrand rows={articles.map(card)} campaign={campaign()} buildTime={Date.now()} />}
         {slug === "envie-de-plus"  && <section className="section-sm"><div className="container" style={{ maxWidth: 900 }}>
           <h2>Envie de Plus : coupons, échantillons et remboursements</h2>
           <p>Envie de Plus regroupe plusieurs mécanismes : réduction, échantillon, remboursement après achat et opération « satisfait ou remboursé ». Ils ne sont pas interchangeables. Pour un remboursement, vérifiez les références, les dates, les justificatifs et la procédure sur le site organisateur avant d’acheter.</p>
@@ -253,14 +262,14 @@ export default async function BrandPage({ params }: PageProps) {
         {editorialPage && (
           <section className="section-sm">
             <div className="container">
-              {editorialPage.commercialPartnershipActive && (
+              {slug !== "carrefour" && editorialPage.commercialPartnershipActive && (
                 <p style={{ margin: "0 0 18px", color: "var(--muted-foreground)", fontSize: "0.85rem" }}>
                   Liens affiliés : Bons Plans Mania peut percevoir une commission sur les achats éligibles, sans surcoût pour vous.
                 </p>
               )}
 
               <div style={{ padding: "24px", border: "1px solid var(--border)", borderRadius: "16px", background: "white" }}>
-                <p style={{ marginTop: 0 }}>{editorialPage.introduction}</p>
+                {slug !== "carrefour" && <p style={{ marginTop: 0 }}>{editorialPage.introduction}</p>}
 
                 <h2 style={{ marginTop: "28px" }}>Services {display} vérifiés</h2>
                 <div className="grid grid-2" style={{ gap: "14px" }}>
@@ -275,6 +284,7 @@ export default async function BrandPage({ params }: PageProps) {
                   ))}
                 </div>
 
+                {slug !== "carrefour" && <>
                 <h2 style={{ marginTop: "28px" }}>Offres {display} vérifiées</h2>
                 {activeOffers.length === 0 ? (
                   <p style={{ padding: "14px", borderRadius: "10px", background: "#F8FAFC" }}>
@@ -303,6 +313,7 @@ export default async function BrandPage({ params }: PageProps) {
                   </div>
                 )}
 
+                </>}
                 <h2 style={{ marginTop: "28px" }}>Questions fréquentes</h2>
                 {editorialPage.faq.map((item) => (
                   <details key={item.question} style={{ padding: "12px 0", borderBottom: "1px solid var(--border)" }}>
@@ -341,7 +352,7 @@ export default async function BrandPage({ params }: PageProps) {
         {slug!=='prozis' && <section className="container" style={{ paddingTop: "0", paddingBottom: "0" }}>
           <AdBlock />
         </section>}
-        <section className="section" style={slug==="prozis"?{paddingTop:8}:undefined}>
+        {slug !== "carrefour" && <section className="section" style={slug==="prozis"?{paddingTop:8}:undefined}>
           <div className="container">
             {articles.length === 0 ? (
               <p style={{ textAlign: "center", color: "var(--muted-foreground)", padding: "64px 0" }}>
@@ -355,7 +366,7 @@ export default async function BrandPage({ params }: PageProps) {
               )
             )}
           </div>
-        </section>
+        </section>}
         {slug==='prozis' && <section className="container" style={{ paddingTop: "0", paddingBottom: "0" }}>
           <AdBlock />
         </section>}

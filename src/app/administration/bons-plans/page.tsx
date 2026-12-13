@@ -1,3 +1,5 @@
+import { triageItem } from "@/lib/triage-catalogue";
+import type { TriageOffer } from "@/lib/offer-triage";
 import { createHash } from "node:crypto";
 import { merchantDestination } from "../../../../functions/lib/merchant-destination";
 import fs from "node:fs";
@@ -24,9 +26,18 @@ export default function DealsAdministrationPage() {
   const publishedArticles = getAllPublishedArticles().filter((article) => DEAL_CATEGORIES.has(article.meta.category));
   const homepageSlugs = new Set(activeArticles.slice(0, 15).map(({ meta }) => meta.slug));
 
+  const triage: TriageOffer[] = [];
+  for (const {meta} of getAllPublishedArticles().filter(article => article.meta.category === "calendrier-avent")) {
+    const source = matter(fs.readFileSync(path.join(process.cwd(),"content",meta.slug+".mdx"),"utf8"));
+    const offer = triageItem(meta,source.data,source.content);
+    if (offer) triage.push(offer);
+  }
+
   const deals: CockpitDeal[] = publishedArticles.map(({ meta }) => {
     const source = matter(fs.readFileSync(path.join(process.cwd(), "content", `${meta.slug}.mdx`), "utf8"));
     const raw = source.data;
+    const offer = triageItem(meta, raw, source.content);
+    if (offer) triage.push(offer);
     const commercialDestinations = new Set([...source.content.matchAll(/\/go\/([a-z0-9-]+)/g)].map((match) => match[1])).size;
     const classification = classifyProductRecord({ ...raw, category: meta.category, merchant: raw.merchant, commercialDestinations });
     const missingLink = !meta.affiliateUrl || meta.affiliateUrl === "#";
@@ -81,5 +92,5 @@ export default function DealsAdministrationPage() {
     displayed: deals.length,
   };
 
-  return <DealsCockpit initialDeals={deals} summary={summary} initialNow={new Date().toISOString()} />;
+  return <DealsCockpit initialDeals={deals} triage={triage} summary={summary} initialNow={new Date().toISOString()} />;
 }

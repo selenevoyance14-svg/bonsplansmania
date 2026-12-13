@@ -1,21 +1,9 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {active,blank,campaignId,shop,type Campaign} from '@/lib/prozis';
-import {measurementAllowed} from '@/lib/gift-metrics';
+import PartnerCode from './PartnerCode';
 import styles from './prozis.module.css';
 
-function Copy({code,id,place}:{code:string;id:string;place:string}){
- const [state,set]=useState('');
- async function copy(){
-  try{await navigator.clipboard.writeText(code)}
-  catch{set('Sélectionnez le code ci-dessous pour le copier manuellement.');return}
-  set('Code copié');
-  if(measurementAllowed()&&!['localhost','127.0.0.1'].includes(location.hostname))
-   window.gtag?.('event','promo_code_copy',{merchant:'Prozis',promo_code:code,campaign_id:id,click_location:place,page_path:location.pathname});
- }
- return <div><div className={styles.code}><strong>{code}</strong><button type="button" aria-label={'Copier le code '+code} onClick={copy}>Copier le code</button></div>
- <div role="status">{state}</div>{state.startsWith('Sélectionnez')&&<input readOnly aria-label="Code à copier" value={code} onFocus={e=>e.target.select()}/>}</div>
-}
 export function Offer({campaign:c,place,preview=false}:{campaign:Campaign;place:string;preview?:boolean}){
  const id=c.position==='hidden'?'prozis-boutique':campaignId(c);
  return <section className={styles.hero}>
@@ -27,7 +15,7 @@ export function Offer({campaign:c,place,preview=false}:{campaign:Campaign;place:
  {c.stacking&&<p>Cumul · {c.stacking}</p>}
  {c.startsAt&&c.endsAt&&<p>Du {new Date(c.startsAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris'})} au {new Date(c.endsAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris'})} (Paris).</p>}
  <small>Lien affilié · Bons Plans Mania peut percevoir une commission sur vos achats.</small></div>
- <div className={styles.actions}>{[c.first,'BONSMANIA'].filter(Boolean).map(code=>preview?<strong key={code}>{code}</strong>:<Copy key={code} code={code} id={id} place={place}/>)}
+ <div className={styles.actions}>{[c.first,'BONSMANIA'].filter(Boolean).map(code=>preview?<strong key={code}>{code}</strong>:<PartnerCode merchant="Prozis" key={code} code={code} id={id} place={place}/>)}
  {preview?<span>Voir l’offre chez Prozis →</span>:<a data-affiliate-merchant="Prozis" data-campaign-id={id} data-affiliate-position={place} href={shop} rel="nofollow sponsored noopener" target="_blank">Voir l’offre chez Prozis →</a>}</div>
  </section>
 }

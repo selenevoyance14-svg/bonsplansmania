@@ -1,33 +1,20 @@
+import LatestOffers from "./LatestOffers";
+import { isBeauteArticle } from "@/lib/beaute-article";
+import { isMaisonArticle } from "@/lib/maison-article";
+import { isJouetsArticle } from "@/lib/jouets-article";
 import {recentObservation} from "@/lib/offer-observation";
-import {purchaseTerms,withoutAmount} from "@/lib/article-commerce";
+import {purchaseTerms} from "@/lib/article-commerce";
 import {priorityEligible} from "@/lib/deal-archive";
 import { homeSelections } from "@/lib/home-selections";
-import { canUseLiveAmazonTitle } from "@/lib/amazon-title";
-import HomeOfferPrice from "./HomeOfferPrice";
-import { Fragment } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Truck } from "lucide-react";
 import { getAllArticles, isEffectivelyExpired, type Article } from "@/lib/articles";
-import ListAd from "@/app/components/ListAd";
 import Header from "@/app/components/Header";
 import HomeConversionSections from "./HomeConversionSections";
 import EditorialNewsletter from "./EditorialNewsletter";
-import AmazonProductImage from "@/app/components/AmazonProductImage";
-import ArticleDateLabel from "@/app/components/ArticleDateLabel";
 import { hasDirectMerchantCta } from "@/lib/article-commerce";
 import { formatCardTitle } from "@/lib/display-title";
 import { extractPriceAmount, parsePrice } from "@/lib/price";
 import styles from "./refonte.module.css";
-
-const labels: Record<string, string> = {
-  "bon-plan": "Bon plan repéré",
-  "bon-plan-beaute": "Trouvaille beauté",
-  "box-beaute": "Box du mois",
-  "code-promo": "Code à retenir",
-  concours: "Concours ouvert",
-  "test-gratuit": "Test gratuit",
-  comparatif: "Le guide",
-};
 
 const DEAL_CATEGORIES = new Set([
   "bon-plan",
@@ -127,6 +114,8 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
   const merchantCounts = new Map<string, number>();
   const visualRank = (a: Article) => Number(!a.meta.image.startsWith("/") && !a.meta.amazonAsin);
   const highlights = [...conversionOffers].sort((a,b)=>visualRank(a)-visualRank(b)).filter(article => {
+    // En attente de nouvelles échéances de résiliation confirmées.
+    if (article.meta.slug === "glowria-4-routines-12-euros-sans-engagement-juin-2026") return false;
     if (/carrefour/i.test(article.meta.merchant || "")) return false;
     const merchant = article.meta.merchant || getBrandKey(article.meta.title);
     const count = merchantCounts.get(merchant) || 0;
@@ -138,8 +127,30 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
   const highlightedSlugs = new Set(highlights.map(article => article.meta.slug));
   const picks = homeSelections(active, highlightedSlugs);
   const featuredSlugs = new Set([...highlightedSlugs, ...picks.map(a => a.meta.slug)]);
+  const prozis = merchantOffers.find(a => /prozis/i.test(a.meta.merchant || "") && !featuredSlugs.has(a.meta.slug))
+    ?? active.find(a => a.meta.slug === "bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026" && !featuredSlugs.has(a.meta.slug));
+  if (prozis) featuredSlugs.add(prozis.meta.slug);
   const homepageDeals = selectDiverse(homepageEligible, 120, featuredSlugs);
-  const deals = homepageDeals.slice((currentPage - 1) * 40, currentPage * 40);
+  const items = homepageDeals.map(article => {
+    const { originalPrice } = getHomepagePriceDetails(article);
+    const terms = purchaseTerms(article) || (article.meta.price && !recentObservation(article.content,article.meta.merchant || "",now) ? "Prix à confirmer chez le marchand" : "");
+    const datedPrice = ["kenwood-chef-xl-kvl4110s-cdiscount-2026","prozis-whey-opportunity-free-bonsmania-decembre-2026"].includes(article.meta.slug) && recentObservation(article.content,article.meta.merchant || "",now);
+    const directMerchantCta = !terms && hasDirectMerchantCta({
+      category: article.meta.category,
+      affiliateUrl: article.meta.affiliateUrl,
+      expired: false,
+      endDate: article.meta.endDate,
+    });
+
+    const {slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,expired} = article.meta;
+    const amazon = amazonAsin || /amazon/i.test(merchant || "") || /amazon\.fr|amzn\.(to|eu)|link\.amazon/i.test(article.meta.affiliateUrl || "");
+    const filters = [amazon ? "Amazon" : "Hors Amazon"];
+    if (category==="bon-plan-beaute" || category==="box-beaute" || isBeauteArticle(article.meta)) filters.push("Beauté");
+    if (isJouetsArticle(article.meta)) filters.push("Jouets");
+    if (isMaisonArticle(article.meta)) filters.push("Maison");
+    return { meta:{slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,expired},
+      filters,originalPrice,terms,datedPrice,directMerchantCta };
+  });
 
   const websiteJsonLd = {
     "@context": "https://schema.org",
@@ -167,119 +178,12 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
       <Header activePage="/" />
       {currentPage !== 1 && <h1 className={styles.visuallyHidden}>Dernières offres — page {currentPage}</h1>}
       {currentPage === 1 && <>
-        <HomeConversionSections highlights={highlights} picks={picks} offers={merchantOffers} />
+        <HomeConversionSections highlights={highlights} picks={picks} offers={merchantOffers} prozis={prozis} />
         <div className={styles.newsletterBand}><EditorialNewsletter /></div>
       </>}
 
 
-      <section className={styles.selection} id="selection">
-        <header className={styles.sectionHeading}>
-          <div><h2>Dernières offres</h2></div>
-          <Link href="/bons-plans-en-cours">Voir toutes les offres <ArrowUpRight size={15} /></Link>
-        </header>
-
-        <div className={styles.editorialGrid}>
-          {deals.map((article, index) => {
-            const { originalPrice } = getHomepagePriceDetails(article);
-            const terms = purchaseTerms(article) || (article.meta.price && !recentObservation(article.content,article.meta.merchant || "",now) ? "Prix à confirmer chez le marchand" : "");
-            const datedPrice = ["kenwood-chef-xl-kvl4110s-cdiscount-2026","prozis-whey-opportunity-free-bonsmania-decembre-2026"].includes(article.meta.slug) && recentObservation(article.content,article.meta.merchant || "",now);
-            const directMerchantCta = !terms && hasDirectMerchantCta({
-              category: article.meta.category,
-              affiliateUrl: article.meta.affiliateUrl,
-              expired: false,
-              endDate: article.meta.endDate,
-            });
-
-            return (
-            <Fragment key={article.meta.slug}>
-            <article className={index === 0 ? styles.featuredCard : styles.card}>
-              <Link href={`/article/${article.meta.slug}`} className={styles.imageWrap}>
-                <AmazonProductImage
-                  asin={article.meta.amazonAsin}
-                  fallbackSrc={article.meta.image}
-                  alt={article.meta.imageAlt}
-                  sizes={index === 0 ? "(max-width: 800px) 90vw, 50vw" : "(max-width: 800px) 75vw, 24vw"}
-                  priority={index === 0}
-                  objectFit="contain"
-                  padding="12px"
-                />
-                <span>{labels[article.meta.category] ?? "Nouveau"}</span>
-              </Link>
-              <div className={styles.cardCopy}>
-                <ArticleDateLabel
-                  className={styles.postedBadge}
-                  date={article.meta.date}
-                  updated={article.meta.updated}
-                  variant="posted"
-                />
-                <h3><Link href={`/article/${article.meta.slug}`}>{terms ? withoutAmount(article.meta.title) : BON_PLAN_CATEGORIES.has(article.meta.category) ? <HomeOfferPrice mode="title" hideReferencePriceInTitle={article.meta.hideReferencePriceInTitle} title={article.meta.title} originalPrice={originalPrice} price={article.meta.price} asin={!article.meta.expired && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${article.meta.slug}`) ? article.meta.amazonAsin : undefined} /> : formatCardTitle(article.meta.title)}</Link></h3>
-                <p>{terms ? <small>{terms}</small> : article.meta.description}</p>
-                <div className={styles.cardFooter}>
-                  <div className={styles.priceGroup}>
-                    {datedPrice ? <strong>{article.meta.price}</strong> : !terms && <HomeOfferPrice mode="price" price={article.meta.price} originalPrice={originalPrice} asin={!article.meta.expired && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${article.meta.slug}`) ? article.meta.amazonAsin : undefined} />}
-                    {article.meta.deliveryPrice ? (
-                      <span className={styles.deliveryPrice} aria-label={`Livraison : ${article.meta.deliveryPrice}`} title="Prix de livraison">
-                        <Truck size={17} aria-hidden />
-                        <span>{article.meta.deliveryPrice}</span>
-                      </span>
-                    ) : null}
-                    {directMerchantCta && article.meta.merchant ? (
-                      <a className={styles.merchantName} href={`/go/${article.meta.affiliateAlias || article.meta.slug}`} target="_blank" rel="nofollow sponsored noopener" aria-label={`Voir l’offre chez ${article.meta.merchant}`}>{article.meta.merchant}</a>
-                    ) : null}
-                  </div>
-                  {directMerchantCta ? (
-                    <a data-affiliate-position="home_latest" data-affiliate-merchant={article.meta.merchant} className={styles.offerButton} href={`/go/${article.meta.affiliateAlias || article.meta.slug}`} target="_blank" rel="nofollow sponsored noopener" aria-label={`Voir l’offre ${article.meta.title} sur le site marchand`}>
-                      <span>Voir l’offre</span><ArrowUpRight size={15} />
-                    </a>
-                  ) : (
-                    <Link className={styles.articleButton} href={`/article/${article.meta.slug}`} aria-label={`Lire l’article ${article.meta.title}`}>
-                      <span>{terms ? "Voir les conditions" : "Lire l’article"}</span><ArrowUpRight size={15} />
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </article>
-            {(index + 1) % 5 === 0 ? (
-              <ListAd
-                afterCard={index + 1}
-                every={5}
-                force
-                ariaLabel={`Publicité après l'offre ${index + 1}`}
-              />
-            ) : null}
-            {currentPage === 1 && index === 7 ? (
-              <aside className={styles.carrefourGuide} aria-labelledby="carrefour-guide-title">
-                <div>
-                  <h2 id="carrefour-guide-title">🛒 Vos produits Carrefour 100% gratuits !</h2>
-                  <p>Économisez sur vos courses et testez gratuitement de grandes marques en magasin grâce au programme officiel <em>MonAvisLeRendGratuit</em>. Consultez les produits disponibles et les conditions de participation directement sur Carrefour.</p>
-                </div>
-                <a
-                  href="https://communaute.carrefour.fr/app/730/channel/tester-des-produits-2238"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="Voir les produits à tester sur le site officiel MonAvisLeRendGratuit"
-                >
-                  Voir les produits à tester <ArrowUpRight size={16} />
-                </a>
-              </aside>
-            ) : null}
-            </Fragment>
-            );
-          })}
-        </div>
-        <nav className={styles.pagination} aria-label="Pages des bons plans">
-          {[1, 2, 3].map((pageNumber) => (
-            <Link
-              key={pageNumber}
-              href={pageNumber === 1 ? "/#selection" : `/page/${pageNumber}#selection`}
-              className={pageNumber === currentPage ? styles.paginationActive : ""}
-              aria-current={pageNumber === currentPage ? "page" : undefined}
-            >
-              {pageNumber}
-            </Link>
-          ))}
-        </nav>
-      </section>
+      <LatestOffers key={currentPage} items={items} currentPage={currentPage} />
 
       <section className={styles.manifesto}>
       </section>

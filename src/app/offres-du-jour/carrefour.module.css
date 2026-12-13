@@ -1,0 +1,19 @@
+.catalog > div:first-child {
+  padding:16px;
+  background:#fff7ef;
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+.catalog select {
+  flex:1 1 200px;
+  min-width:0;
+  max-width:100%;
+  min-height:44px;
+  font-size:16px !important;
+}
+.catalog :global(.bpm-card-h-title) {
+  display:block;
+  overflow:visible;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
