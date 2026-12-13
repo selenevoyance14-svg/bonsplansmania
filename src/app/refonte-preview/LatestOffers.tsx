@@ -25,7 +25,7 @@ const labels: Record<string, string> = {
 const BON_PLAN_CATEGORIES = new Set(["bon-plan", "bon-plan-beaute"]);
 
 
-const filters = ["Tous","Amazon","Hors Amazon","Beauté","Jouets","Maison"] as const;
+const filters = ["Beauté", "Jouets", "Box beauté", "Maison", "Bébé", "Coin Tech", "Mode", "Prozis", "Ninja", "Jardin & animaux"];
 type Item = {
   meta: Pick<Article["meta"], "slug"|"category"|"title"|"description"|"image"|"imageAlt"|"date"|"updated"|"amazonAsin"|"merchant"|"price"|"deliveryPrice"|"affiliateAlias"|"hideReferencePriceInTitle"|"expired">;
   filters:string[];
@@ -36,10 +36,10 @@ type Item = {
 };
 
 export default function LatestOffers({items,currentPage}:{items:Item[];currentPage:number}){
-  const [filter,setFilter]=useState<typeof filters[number]>("Tous");
+  const [filter,setFilter]=useState("");
   const [limit,setLimit]=useState(40);
-  const filtered=filter==="Tous"?items:items.filter(i=>i.filters.includes(filter));
-  const deals=filter==="Tous"?items.slice((currentPage-1)*40,currentPage*40):filtered.slice(0,limit);
+  const filtered=!filter?items:items.filter(i=>i.filters.includes(filter));
+  const deals=!filter?items.slice((currentPage-1)*40,currentPage*40):filtered.slice(0,limit);
   return (
       <section className={styles.selection} id="selection">
         <header className={styles.sectionHeading}>
@@ -47,11 +47,14 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
           <Link href="/bons-plans-en-cours">Voir toutes les offres <ArrowUpRight size={15} /></Link>
         </header>
 
-        <div role="group" aria-label="Filtrer les dernières offres" className={styles.quickFilters}>
-          {filters.map(label => <button key={label} type="button" aria-pressed={filter===label}
-            onClick={()=>{setFilter(label);setLimit(40)}}>{label}</button>)}
-          <span role="status">{filtered.length} offre{filtered.length!==1?"s":""}</span>
-        </div>
+        <select className={styles.offerSelect} aria-label="Filtrer les dernières offres par rubrique"
+          value={filter} onChange={event => {
+            setFilter(event.target.value);
+            setLimit(40);
+          }}>
+          <option value="">Toutes les offres</option>
+          {filters.map(label => <option key={label} value={label}>{label}</option>)}
+        </select>
         {!deals.length && <p>Aucune offre dans cette rubrique pour le moment.</p>}
         <div className={styles.editorialGrid}>
           {deals.map((article, index) => {
@@ -133,7 +136,7 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
             );
           })}
         </div>
-        {filter==="Tous" ? <nav className={styles.pagination} aria-label="Pages des bons plans">
+        {!filter ? <nav className={styles.pagination} aria-label="Pages des bons plans">
           {[1, 2, 3].map((pageNumber) => (
             <Link
               key={pageNumber}
@@ -144,7 +147,7 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
               {pageNumber}
             </Link>
           ))}
-        </nav> : filtered.length > limit && <div className={styles.quickFilters}>
+        </nav> : filtered.length > limit && <div className={styles.moreOffers}>
           <button type="button" onClick={()=>setLimit(n=>n+40)}>Voir plus d’offres ({filtered.length-limit})</button>
         </div>}
       </section>

@@ -610,10 +610,20 @@
   .conversionSection + .conversionPartner { padding-top:4px; }
 }
 
-.quickFilters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 24px}
-.quickFilters button{cursor:pointer;min-height:44px;background:white;border:1px solid #d5b9b4;border-radius:24px;color:#812940;padding:9px 18px;font:700 16px/1.2 Arial,sans-serif}
-.quickFilters button:hover{background:#f8e9e9}
-.quickFilters button[aria-pressed=true]{color:white;background:#812940;border-color:#812940}
-.quickFilters button:focus-visible{outline:3px solid #812940;outline-offset:3px}
-.quickFilters span{margin-left:auto;color:#675452;font-size:15px}
-@media(max-width:600px){.quickFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.quickFilters button{padding:7px 3px;font-size:15px}.quickFilters span,.quickFilters button:only-child{grid-column:1/-1}}
+.offerSelect, .moreOffers button {
+  display:block;
+  width:min(100%, 480px);
+  min-height:50px;
+  padding:12px 18px;
+  border:1px solid var(--wine);
+  border-radius:12px;
+  background:white;
+  color:var(--wine);
+  font:inherit;
+  font-size:17px;
+  font-weight:700;
+  cursor:pointer;
+}
+.offerSelect { margin:0 0 24px; }
+.moreOffers button { margin:24px auto 0; }
+.offerSelect:focus-visible, .moreOffers button:focus-visible { outline:3px solid var(--wine); outline-offset:3px; }

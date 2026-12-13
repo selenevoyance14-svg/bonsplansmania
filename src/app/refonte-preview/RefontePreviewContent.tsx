@@ -1,3 +1,7 @@
+import { isTechArticle } from "@/lib/tech-article";
+import { isModeArticle } from "@/lib/mode-article";
+import { isBebeArticle } from "@/lib/bebe-article";
+import { isJardinArticle } from "@/lib/jardin-article";
 import LatestOffers from "./LatestOffers";
 import { isBeauteArticle } from "@/lib/beaute-article";
 import { isMaisonArticle } from "@/lib/maison-article";
@@ -143,11 +147,18 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
     });
 
     const {slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,expired} = article.meta;
-    const amazon = amazonAsin || /amazon/i.test(merchant || "") || /amazon\.fr|amzn\.(to|eu)|link\.amazon/i.test(article.meta.affiliateUrl || "");
-    const filters = [amazon ? "Amazon" : "Hors Amazon"];
-    if (category==="bon-plan-beaute" || category==="box-beaute" || isBeauteArticle(article.meta)) filters.push("Beauté");
+    const filters: string[] = [];
+    if (category === "box-beaute") filters.push("Box beauté");
+    else if (category === "bon-plan-beaute" || isBeauteArticle(article.meta)) filters.push("Beauté");
     if (isJouetsArticle(article.meta)) filters.push("Jouets");
     if (isMaisonArticle(article.meta)) filters.push("Maison");
+    if (isBebeArticle(article.meta)) filters.push("Bébé");
+    if (isTechArticle(article.meta)) filters.push("Coin Tech");
+    if (isModeArticle(article.meta)) filters.push("Mode");
+    const brands = [merchant, slug, ...(article.meta.tags ?? [])].join(" ");
+    if (/\bprozis\b/i.test(brands)) filters.push("Prozis");
+    if (/\bninja\b/i.test(brands)) filters.push("Ninja");
+    if (isJardinArticle(article.meta)) filters.push("Jardin & animaux");
     return { meta:{slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,expired},
       filters,originalPrice,terms,datedPrice,directMerchantCta };
   });
