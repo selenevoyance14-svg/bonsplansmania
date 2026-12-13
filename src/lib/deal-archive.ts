@@ -9,8 +9,16 @@ export type OfferEndEvidence = {
 };
 export type ReviewGroup = "archive" | "review" | "active" | "archived";
 export type LinkHealth = { ok?: boolean; checkedAt?: string | null; error?: string; status?: number };
+const parisFormatter = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });
+let lastSecond = NaN;
+let lastDay = "";
 export function parisDay(now: Date = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+  const second = Math.floor(now.getTime() / 1000);
+  if (second !== lastSecond) {
+    lastDay = parisFormatter.format(now);
+    lastSecond = second;
+  }
+  return lastDay;
 }
 export function validOfferEnd(value?: string): boolean {
   if (!value) return false;

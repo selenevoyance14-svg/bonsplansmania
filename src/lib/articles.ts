@@ -1,6 +1,6 @@
 import { priorityEligible, MANUAL_DEAL_CATEGORIES, offerHasEnded } from "./deal-archive";
 import fs from "fs";
-import { sharesProductTopic } from "@/lib/seo-editorial";
+import { productTopicMatcher } from "@/lib/seo-editorial";
 import path from "path";
 import matter from "gray-matter";
 import readingTime from "reading-time";
@@ -604,9 +604,10 @@ export function getDealOfDay(): Article | null {
 
 export function getRelatedArticles(slug: string, category: string, limit = 3, tags: string[] = []): Article[] {
   const source = getArticleBySlug(slug);
+  const matches = source && productTopicMatcher(source.meta);
   const all = getAllArticles().filter((a) => a.meta.slug !== slug && !a.meta.archiveOnly)
     .filter((a) => priorityEligible(a.meta) && !isEffectivelyExpired(a.meta))
-    .filter((a) => !source || sharesProductTopic(source.meta, a.meta));
+    .filter((a) => !matches || matches(a.meta));
   const normalizedTags = new Set(tags.map(slugifyTag));
 
   // Scoring éditorial : un tag réellement commun pèse davantage que la seule
@@ -644,6 +645,7 @@ export function getAffiliateRecommendations(
   // Les lecteurs de programmes gratuits cherchent une inscription, pas un achat.
   if (category === "concours" || category === "test-gratuit") return [];
   const source = getArticleBySlug(slug);
+  const matches = source && productTopicMatcher(source.meta);
   if (!source || source.meta.schemaProduct === false) return [];
   const normalizedTags = new Set(tags.map(slugifyTag));
   const now = Date.now();
@@ -652,6 +654,7 @@ export function getAffiliateRecommendations(
     .filter((article) => !!article.meta.affiliateUrl && article.meta.affiliateUrl !== "#")
     .filter((article) => priorityEligible(article.meta) && !isEffectivelyExpired(article.meta))
     .filter((article) => article.meta.category !== "concours" && article.meta.category !== "test-gratuit")
+    .filter(article => matches && matches(article.meta))
     .map((article) => {
       const sharedTags = article.meta.tags.reduce(
         (score, tag) => score + (normalizedTags.has(slugifyTag(tag)) ? 1 : 0),
@@ -663,8 +666,6 @@ export function getAffiliateRecommendations(
       const featured = article.meta.featured ? 1 : 0;
       return { article, score: sharedTags * 4 + sameCategory + freshness + featured, sharedTags };
     })
-    // Filtrer par famille de produits, sans remplir avec une marque hors sujet.
-    .filter((item) => sharesProductTopic(source.meta, item.article.meta))
     .sort((a, b) => b.score - a.score);
 
   const selected: Article[] = [];
@@ -788,8 +789,9 @@ export function getTopPremiumDeals(currentSlug: string, limit = 4): Article[] {
     );
   };
 
+  const scores = new Map(candidates.map(a => [a, score(a)]));
   candidates.sort((a, b) => {
-    const scoreDifference = score(b) - score(a);
+    const scoreDifference = scores.get(b)! - scores.get(a)!;
     if (scoreDifference !== 0) return scoreDifference;
     return new Date(b.meta.date).getTime() - new Date(a.meta.date).getTime();
   });

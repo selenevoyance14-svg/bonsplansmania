@@ -23,12 +23,16 @@ export function hasKnownProductFamily(article: { title: string; tags: string[] }
 
 /** Une marque commune ou le tag Amazon ne suffisent pas à recommander un produit. */
 export function sharesProductTopic(source: { title: string; tags: string[] }, candidate: { title: string; tags: string[] }): boolean {
+  return productTopicMatcher(source)(candidate);
+}
+
+type Topic = { title: string; tags: string[] };
+export function productTopicMatcher(source: Topic): (candidate: Topic) => boolean {
   const sourceText = normalized([source.title, ...source.tags].join(" "));
-  const candidateText = normalized([candidate.title, ...candidate.tags].join(" "));
   const family = productFamilies.find((pattern) => pattern.test(sourceText));
-  if (family) return family.test(candidateText);
-  const tags = new Set(source.tags.map(normalized).filter((tag) => !genericTags.test(tag)));
-  return candidate.tags.some((tag) => tags.has(normalized(tag)));
+  if (family) return candidate => family.test(normalized([candidate.title, ...candidate.tags].join(" ")));
+  const tags = new Set(source.tags.map(normalized).filter(tag => !genericTags.test(tag)));
+  return candidate => candidate.tags.some(tag => tags.has(normalized(tag)));
 }
 
 /** Nouvelles fiches Amazon ponctuelles : découverte via les hubs, sans soumission automatique. */
