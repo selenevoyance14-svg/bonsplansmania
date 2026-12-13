@@ -1,3 +1,4 @@
+import DartyWeekend from "./DartyWeekend";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -154,6 +155,8 @@ export default async function CodePromoBrandPage({ params }: PageProps) {
             </a>
           </div>
         </section>
+
+        {brand.slug === "darty" && <DartyWeekend />}
 
         {brand.slug === "amazon" && <section className="section"><div className="container" style={{ maxWidth: 900 }}>
           <h2>Code promo Amazon : vérifier les conditions avant de commander</h2>
