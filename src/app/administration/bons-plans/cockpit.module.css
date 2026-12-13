@@ -71,3 +71,19 @@
 .shell .connectionButtons button,.shell .actionDock .actionInfo b,.shell .actionDock .actionInfo p{font-size:16px}
 
 @media(max-width:700px){.toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.toolbar label,.toolbar .selectWrap{width:100%;min-width:0}.toolbar .selectWrap select{width:100%;min-height:48px}}
+.mobileMenu { display:none }
+.connectionPanel { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 18px; margin-bottom:16px }
+.connectionPanel p,.connectionPanel .connectionButtons { margin:0 }
+.connectionPanel>p:first-child { flex:1 1 270px }
+.connectionPanel .loginBox,.connectionPanel p[role] { flex-basis:100% }
+@media(max-width:700px){
+  .sidebar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:14px 12px }
+  .sidebar .logo { margin:0 }
+  .sidebar .sideLabel,.sidebar nav.collapsed { display:none }
+  .sidebar nav { flex-basis:100%; margin-top:10px }
+  .mobileMenu { display:flex; align-items:center; gap:5px; padding:8px 10px; border-radius:8px; color:white; background:#25484a; border:1px solid #6f8887; font-weight:700 }
+  .header { margin-bottom:14px }
+  .connectionPanel { padding:12px }
+  .connectionPanel .connectionButtons { flex-wrap:wrap; gap:6px }
+  .connectionButtons .checkButton { font-size:16px; padding:9px 10px }
+}

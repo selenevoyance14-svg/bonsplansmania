@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { merchantDestination } from "../../../../functions/lib/merchant-destination";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -58,7 +60,12 @@ export default function DealsAdministrationPage() {
       status,
       onHomepage: homepageSlugs.has(meta.slug),
       amazonAsin: meta.amazonAsin,
-      affiliateUrl: meta.affiliateUrl,
+      affiliateAlias: meta.affiliateAlias,
+      hasLink: !missingLink,
+      ...(classification.product && !meta.amazonAsin && typeof raw.affiliateUrl === "string" ? {
+        destinationId: createHash("sha256").update(raw.affiliateUrl).digest("hex").slice(0, 16),
+        canRead: Boolean(merchantDestination(raw.affiliateUrl)),
+      } : {}),
       endDate: meta.endDate,
       expired: Boolean(meta.expired || meta.archiveOnly),
       offerEndConfirmed: meta.offerEndConfirmed,

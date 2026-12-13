@@ -45,6 +45,9 @@ globalThis.fetch = async (input, init) => {
  const path = url.pathname.replace('/repos/selenevoyance14-svg/bonsplansmania', '');
  const body = init?.body ? JSON.parse(String(init.body)) : {};
  if (path === '/git/ref/heads/main') return Response.json({ object: { sha: conflict && ++headReads > 1 ? 'other-head' : 'head' } });
+ if (path === '/contents/public/related-articles.json') return Response.json(JSON.parse(files.get('public/related-articles.json') || JSON.stringify({
+   version: 1, articles: [{ slug: 'valid-one' }, { slug: 'valid-two' }]
+ })));
  if (path.startsWith('/contents/')) { const source = files.get(decodeURIComponent(path.slice(10))); return source ? Response.json({ content: btoa(unescape(encodeURIComponent(source))) }) : Response.json({}, {status:404}); }
  if (path === '/git/commits/head') return Response.json({tree:{sha:'base-tree'}});
  if (path === '/git/blobs') { const sha = 'blob'+blobs.size; blobs.set(sha,body.content); return Response.json({sha}); }
@@ -63,10 +66,19 @@ try {
  reachable=false;assert.equal((await post([{slug:'valid-one',action:'archive'}])).status,502);assert.equal(writes,0);reachable=true;
  conflict=true;headReads=0;assert.equal((await post([{slug:'valid-one',action:'archive'}])).status,502);assert.equal(writes,0);conflict=false;
  const result=await post([{slug:'valid-one',action:'archive'},{slug:'valid-two',action:'archive'}]);assert.equal(result.status,200);assert.equal(writes,1);
+ assert.equal(JSON.parse(files.get('public/related-articles.json')!).articles[0].expired, true);
  for(const source of [...files.values()].slice(0,2))assert.equal(isEffectivelyExpired(matter(source).data as never),true);
  assert.equal((await post([{slug:'valid-one',action:'restore'}])).status,200);
  assert.equal(isEffectivelyExpired(matter(files.get('content/valid-one.mdx')!).data as never),false);
  assert.equal(isEffectivelyExpired(matter(files.get('content/valid-two.mdx')!).data as never),true);
+ assert.equal(JSON.parse(files.get('public/related-articles.json')!).articles[0].expired, false);
+ const before = matter(files.get('content/valid-one.mdx')!).data;
+ assert.equal((await post([{slug:'valid-one',action:'update',price:'12,30 €'}])).status,200);
+ const after = matter(files.get('content/valid-one.mdx')!).data;
+ assert.equal(after.price, '12,30 €');
+ assert.equal(after.updated, before.updated);
+ assert.equal(after.date, before.date);
+ assert.equal(after.remount, before.remount);
  console.log('PASS : limite Paris hiver/été, dates inconnues, liens inaccessibles, confirmation, lot atomique, conflit Git, archivage, conservation et restauration.');
 } finally { globalThis.fetch=originalFetch; }
 }
