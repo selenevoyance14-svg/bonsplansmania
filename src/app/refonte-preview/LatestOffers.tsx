@@ -47,15 +47,17 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
           <Link href="/bons-plans-en-cours">Voir toutes les offres <ArrowUpRight size={15} /></Link>
         </header>
 
-        <select className={styles.offerSelect} aria-label="Filtrer les dernières offres par rubrique"
-          value={filter} onChange={event => {
-            setFilter(event.target.value);
-            setLimit(40);
-          }}>
-          <option value="">Toutes les offres</option>
-          {filters.map(label => <option key={label} value={label}>{label}</option>)}
-        </select>
-        {!deals.length && <p>Aucune offre dans cette rubrique pour le moment.</p>}
+        <div className={styles.offerToolbar}>
+          <select className={styles.offerSelect} aria-label="Filtrer les dernières offres par catégorie"
+            value={filter} onChange={event => {
+              setFilter(event.target.value);
+              setLimit(40);
+            }}>
+            <option value="">Choisir une catégorie</option>
+            {filters.map(label => <option key={label} value={label}>{label}</option>)}
+          </select>
+        </div>
+        {!deals.length && <p>Aucune offre dans cette catégorie pour le moment.</p>}
         <div className={styles.editorialGrid}>
           {deals.map((article, index) => {
             const { originalPrice, terms, datedPrice, directMerchantCta } = article;

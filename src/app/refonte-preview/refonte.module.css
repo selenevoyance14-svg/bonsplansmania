@@ -216,7 +216,8 @@
 .sectionHeading>div { text-align:left; }
 .sectionHeading h2 { margin:0; font:400 clamp(29px,3vw,42px)/1.08 Georgia,serif; letter-spacing:-.025em; }
 .sectionHeading>a { position:absolute; right:0; bottom:0; display:flex; align-items:center; gap:7px; padding:10px 13px; border-radius:2px; background:var(--wine); color:#fff; font-size:11px; font-weight:800; }
-.editorialGrid { max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1fr; gap:16px; align-items:stretch; }
+.offerToolbar, .editorialGrid { max-width:1180px; margin:0 auto; }
+.editorialGrid { display:grid; grid-template-columns:1fr; gap:16px; align-items:stretch; }
 .featuredCard { grid-row:auto; }
 .card,.featuredCard { min-width:0; min-height:210px; display:grid; grid-template-columns:220px minmax(0,1fr); overflow:hidden; border:1px solid #ded5cd; border-radius:14px; background:#fff; box-shadow:0 4px 14px rgba(46,31,30,.05); }
 .imageWrap { height:100%; min-height:210px; position:relative; display:block; overflow:hidden; background:white; }
@@ -624,6 +625,13 @@
   font-weight:700;
   cursor:pointer;
 }
-.offerSelect { margin:0 0 24px; }
+.offerSelect {
+  box-sizing:border-box;
+  width:min(100%, 360px);
+  min-height:44px;
+  padding:8px 14px;
+  font-size:16px;
+  margin:0 0 16px;
+}
 .moreOffers button { margin:24px auto 0; }
 .offerSelect:focus-visible, .moreOffers button:focus-visible { outline:3px solid var(--wine); outline-offset:3px; }
