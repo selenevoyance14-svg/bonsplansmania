@@ -5,7 +5,8 @@ import {prozisHost,readCsv,report,aliasesFor} from '../src/lib/prozis-revenue';
 import {handle} from '../functions/api/prozis';
 import {createSessionCookie} from '../functions/api/admin/_auth';
 const day='2026-12-13';
-const now=Date.parse(day);
+// Simuler la campagne Prozis en dehors des dates réservées à Carrefour.
+const now=Date.parse('2026-10-15');
 const c:Campaign={...blank,title:'Exemple',conditions:'Test',position:'after',validated:true,startsAt:new Date(now-1).toISOString(),endsAt:new Date(now+100).toISOString()};
 test('prix unitaires stricts, inconnus en dernier',()=>{
  for(const bad of ['dès 20 €','30 € offerts','12 € avec un code','avant 40 €','cadeau 8 €',''])assert.equal(unit(bad),null);

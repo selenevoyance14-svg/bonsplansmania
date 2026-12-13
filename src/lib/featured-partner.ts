@@ -16,17 +16,18 @@ export type FeaturedPartnerConfig = {
 // Une campagne à la fois. Renseigner les dates ISO avec fuseau et un alias
 // /go/ existant. Ne passer active à true qu’après validation commerciale.
 export const FEATURED_PARTNER: FeaturedPartnerConfig = {
-  active: false,
-  id: "",
-  brandName: "",
-  merchant: "",
+  active: true,
+  id: "carrefour-magie20-premieres-commandes-decembre-2026",
+  brandName: "Carrefour",
+  merchant: "carrefour",
   logo: "",
-  amount: "",
-  title: "",
-  conditions: "",
-  startsAt: "",
-  endsAt: "",
-  primaryCtaHref: "",
+  amount: "− 20 €",
+  title: "dès 80 € de courses",
+  conditions: "1ʳᵉ commande en Drive, livraison à domicile ou Express. Hors frais, sacs consignés, Maison & Loisirs et Marketplace. Non cumulable.",
+  startsAt: "2026-11-30T00:00:00+01:00",
+  endsAt: "2026-12-31T23:59:59+01:00",
+  primaryCtaHref: "/go/code-promo-carrefour-carrefour-magie20-premieres-commandes-decembre-2026",
+  promoCode: "MAGIE20",
 };
 
 export function isFeaturedPartnerActive(p: FeaturedPartnerConfig, date: Date): boolean {
