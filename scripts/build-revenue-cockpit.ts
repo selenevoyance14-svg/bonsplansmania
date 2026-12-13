@@ -1,3 +1,6 @@
+import os from "node:os";
+import { prozisAliases } from "../src/lib/prozis-aliases";
+import { prozisHost, report, readCsv } from "../src/lib/prozis-revenue";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -34,8 +37,8 @@ type ArticleRow = {
 
 const ROOT = process.cwd();
 const CONTENT_DIR = path.join(ROOT, "content");
-const DATA_DIR = path.join(ROOT, "data", "revenue");
-const REPORT_DIR = path.join(ROOT, "reports", "revenue");
+const DATA_DIR = path.join(os.homedir(), ".bonsplansmania", "revenue");
+const REPORT_DIR = path.join(DATA_DIR, "reports");
 const TODAY = new Date().toISOString().slice(0, 10);
 
 function walkMdx(dir: string): string[] {
@@ -79,6 +82,7 @@ function parseCsv<T extends Record<string, string>>(file: string): T[] {
 
 function destination(url?: string): { network: string; merchant: string } {
   if (!url) return { network: "Sans affiliation", merchant: "" };
+  if (prozisHost(url) || prozisAliases.includes(url.replace(/^\/go\//, ""))) return {network:"Prozis",merchant:"Prozis"};
   if (url.startsWith("/")) return { network: "Interne", merchant: "bonsplansmania.fr" };
   try {
     const host = new URL(url).hostname.replace(/^www\./, "");
@@ -130,12 +134,14 @@ function csvCell(value: unknown): string {
 }
 
 const articles = readArticles();
-const clicks = parseCsv<ClickRow>(path.join(DATA_DIR, "ga4-affiliate-clicks.csv"));
-const commissions = parseCsv<CommissionRow>(path.join(DATA_DIR, "affiliate-commissions.csv"));
+const inputs=["ga4-affiliate-clicks.csv","affiliate-commissions.csv"].map(name=>path.join(DATA_DIR,name));
+const records=inputs.flatMap(file=>fs.existsSync(file)?readCsv(fs.readFileSync(file,"utf8")):[]);
+const clicks = parseCsv<ClickRow & {event_name?:string}>(inputs[0]).filter(r=>!r.event_name||r.event_name==="affiliate_click");
+const commissions = parseCsv<CommissionRow & {status?:string}>(inputs[1]);
 const clickTotals = new Map<string, { total: number; card: number; inline: number; header: number }>();
 
 for (const click of clicks) {
-  const slug = (click.source_slug || click.affiliate_slug).trim();
+  const slug = (click.source_slug || click.page_path?.match(/^\/article\/([\w-]+)/)?.[1] || "").trim();
   if (!slug) continue;
   const count = Number(click.clicks) || 0;
   const current = clickTotals.get(slug) || { total: 0, card: 0, inline: 0, header: 0 };
@@ -152,7 +158,6 @@ const rows = articles
     const click = clickTotals.get(article.slug) || { total: 0, card: 0, inline: 0, header: 0 };
     const optimizationPriority =
       click.total >= 20 ? "Analyser la conversion" :
-      article.price && click.total === 0 ? "Améliorer la visibilité" :
       "Collecter des données";
     return { ...article, ...click, optimizationPriority };
   })
@@ -160,7 +165,7 @@ const rows = articles
 
 const networkRevenue = commissions.reduce<Record<string, { orders: number; sales: number; commission: number }>>(
   (totals, row) => {
-    const network = row.network || "Non renseigné";
+    const network = (row.network || "Non renseigné")+" · "+(row.status || "Statut non communiqué");
     totals[network] ||= { orders: 0, sales: 0, commission: 0 };
     totals[network].orders += Number(row.orders) || 0;
     totals[network].sales += Number(row.sales_eur) || 0;
@@ -170,7 +175,9 @@ const networkRevenue = commissions.reduce<Record<string, { orders: number; sales
   {},
 );
 
-fs.mkdirSync(REPORT_DIR, { recursive: true });
+fs.mkdirSync(REPORT_DIR, { recursive: true, mode:0o700 });
+const paris=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
+fs.writeFileSync(path.join(REPORT_DIR,'prozis.json'),JSON.stringify(([7,30] as const).map(days=>report(records,new Set(prozisAliases),paris,days)),null,2),{mode:0o600});
 const columns = [
   "slug", "title", "category", "date", "network", "merchant", "price",
   "total", "card", "inline", "header", "optimizationPriority",
@@ -193,9 +200,9 @@ fs.writeFileSync(
     totals: {
       activeAffiliateArticles: rows.length,
       affiliateClicks: rows.reduce((sum, row) => sum + row.total, 0),
-      orders: Object.values(networkRevenue).reduce((sum, row) => sum + row.orders, 0),
-      salesEur: Object.values(networkRevenue).reduce((sum, row) => sum + row.sales, 0),
-      commissionEur: Object.values(networkRevenue).reduce((sum, row) => sum + row.commission, 0),
+      orders: Object.entries(networkRevenue).filter(([k])=>/ · (approved|validated|confirmed|paid|validée?)$/i.test(k)).map(([,v])=>v).reduce((sum, row) => sum + row.orders, 0),
+      salesEur: Object.entries(networkRevenue).filter(([k])=>/ · (approved|validated|confirmed|paid|validée?)$/i.test(k)).map(([,v])=>v).reduce((sum, row) => sum + row.sales, 0),
+      commissionEur: Object.entries(networkRevenue).filter(([k])=>/ · (approved|validated|confirmed|paid|validée?)$/i.test(k)).map(([,v])=>v).reduce((sum, row) => sum + row.commission, 0),
     },
     networkRevenue,
     articles: rows,
@@ -206,5 +213,5 @@ console.log("Cockpit revenus généré");
 console.log(`  ${rows.length} articles affiliés actifs`);
 console.log(`  ${clicks.length} lignes de clics GA4 importées`);
 console.log(`  ${commissions.length} lignes de commissions importées`);
-console.log(`  reports/revenue/articles.csv`);
-console.log(`  reports/revenue/cockpit.json`);
+console.log(`  ~/.bonsplansmania/revenue/reports/articles.csv`);
+console.log(`  ~/.bonsplansmania/revenue/reports/cockpit.json`);

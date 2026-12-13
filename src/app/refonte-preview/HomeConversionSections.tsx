@@ -1,3 +1,4 @@
+import ProzisOffer from '../components/ProzisOffer';
 import Link from "next/link";
 import Image from "next/image";
 import FeaturedPartner from "@/app/components/FeaturedPartner";
@@ -48,6 +49,7 @@ export default function HomeConversionSections({ highlights, offers, picks }: { 
     return {merchant, items:(other.length ? other : priced.length ? priced : matches).slice(0,1)};
   }).filter(group=>group.items.length);
   return <>
+    <ProzisOffer place="top" />
     <nav className={styles.giftBar} aria-label="Idées cadeaux par budget">
       <Link href="/idees-cadeaux" className={styles.giftIntro}>La Fabrique à Cadeaux <span aria-hidden="true">→</span></Link>
       <div className={styles.giftBudgets}>
@@ -61,6 +63,7 @@ export default function HomeConversionSections({ highlights, offers, picks }: { 
     <div className={styles.conversionPartner} id="partenaire-a-la-une">
       <FeaturedPartner partner={campaign} initiallyActive={false} />
     </div>
+    {highlights.length>=6 && <ProzisOffer place="after" />}
     {picks.length > 0 && <section className={styles.conversionSection} aria-labelledby="picks-title">
       <div className={styles.conversionHeading}>
         <div>

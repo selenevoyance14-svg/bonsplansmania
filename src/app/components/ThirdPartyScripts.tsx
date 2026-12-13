@@ -1,4 +1,5 @@
 "use client";
+import { prozisHost } from "@/lib/prozis-revenue";
 import { measurementAllowed } from "@/lib/gift-metrics";
 
 import { useEffect } from "react";
@@ -27,6 +28,7 @@ export default function ThirdPartyScripts() {
 
     function getAffiliateNetwork(url: URL): string {
       const hostname = url.hostname.replace(/^www\./, "");
+      if (prozisHost(hostname)) return "prozis";
       if (hostname === "amazon.fr" || hostname.endsWith(".amazon.fr") || hostname === "amzn.to") {
         return "amazon";
       }
@@ -47,7 +49,7 @@ export default function ThirdPartyScripts() {
 
     function isKnownAffiliateUrl(url: URL): boolean {
       const hostname = url.hostname;
-      const knownHost = [
+      const knownHost = prozisHost(hostname) || [
         "amazon.fr",
         "amzn.to",
         "awin1.com",
@@ -76,6 +78,7 @@ export default function ThirdPartyScripts() {
 
     function trackClick(event: MouseEvent) {
       if (!measurementAllowed()) return;
+      if (location.pathname==='/administration/prozis'||(location.pathname==='/marque/prozis'&&['localhost','127.0.0.1'].includes(location.hostname))) return;
       const target = event.target;
       if (!(target instanceof Element)) return;
 
@@ -96,7 +99,7 @@ export default function ThirdPartyScripts() {
         page_path: window.location.pathname,
         link_text: anchor.textContent?.trim().slice(0, 100) || "",
         click_location: getClickLocation(anchor),
-        merchant: anchor.dataset.affiliateMerchant || articleMerchant,
+        merchant: prozisHost(url.hostname) ? "Prozis" : anchor.dataset.affiliateMerchant || articleMerchant,
         offer_name: anchor.dataset.affiliateOffer || "",
         ...(anchor.dataset.campaignId ? {campaign_id:anchor.dataset.campaignId} : {}),
         button_position:

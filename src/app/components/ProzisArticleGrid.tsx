@@ -1,8 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import {unit,compareUnit} from '@/lib/prozis';
+import {withoutAmount} from '@/lib/article-commerce';
+import styles from './prozis.module.css';
 import LoadMoreGrid from "@/app/components/LoadMoreGrid";
-import { extractPriceAmount, parsePrice } from "@/lib/price";
+import { parsePrice } from "@/lib/price";
 
 type ProzisCategory = "all" | "vetements" | "complements" | "alimentation" | "accessoires" | "autres";
 type ProzisSort = "recent" | "price-asc" | "price-desc" | "discount";
@@ -21,6 +24,7 @@ interface ProzisArticle {
   expired?: boolean;
   endDate?: string;
   price?: string;
+  until?:number;
   amazonAsin?: string;
   affiliateUrl?: string;
   tags?: string[];
@@ -52,6 +56,17 @@ export default function ProzisArticleGrid({ articles }: { articles: ProzisArticl
   const [category, setCategory] = useState<ProzisCategory>("all");
   const [sort, setSort] = useState<ProzisSort>("recent");
 
+  const [now,setNow]=useState(0);
+  useEffect(()=>{
+    function refresh(){setNow(Date.now())}
+    const frame=requestAnimationFrame(refresh);
+    const interval=setInterval(refresh,30000);
+    return ()=>{cancelAnimationFrame(frame);clearInterval(interval)};
+  },[]);
+  const products=useMemo(()=>articles.map(a=>now && a.until && a.until>now && a.until<=now+48*3600000 && !a.expired?a:{
+    ...a,price:undefined, title:withoutAmount(a.title).replace(/^(?:[-−]?\d+\s*%|\d+\s*€)\s*(?:sur|de remise sur)\s*/i,'').replace(/\bFREE\b.*$/i,'').replace(/(?:\s+(?:avec|et|code|les codes)|[,:+–-])\s*$/i,'').trim()||'Offre Prozis',
+    description: /€|%|offert|gratuit|remise|code|réduction|promo/i.test(a.description)?'':a.description,affiliateUrl:undefined
+  }),[articles,now]);
   const categoryCounts = useMemo(() => {
     const counts = new Map<Exclude<ProzisCategory, "all">, number>();
     for (const article of articles) {
@@ -63,35 +78,32 @@ export default function ProzisArticleGrid({ articles }: { articles: ProzisArticl
 
   const filteredArticles = useMemo(() => {
     const filtered = category === "all"
-      ? [...articles]
-      : articles.filter((article) => getProzisCategory(article) === category);
+      ? [...products]
+      : products.filter((article) => getProzisCategory(article) === category);
 
     return filtered.sort((a, b) => {
       const priceA = parsePrice(a.price);
       const priceB = parsePrice(b.price);
-      const amountA = priceA.nowAmount ?? extractPriceAmount(`${a.title} ${a.description}`);
-      const amountB = priceB.nowAmount ?? extractPriceAmount(`${b.title} ${b.description}`);
-      if (sort === "price-asc") return (amountA ?? Infinity) - (amountB ?? Infinity);
-      if (sort === "price-desc") return (amountB ?? -Infinity) - (amountA ?? -Infinity);
+      if (sort.startsWith("price-")) return compareUnit(unit(a.price),unit(b.price),sort==="price-desc");
       if (sort === "discount") return (priceB.discountPct ?? 0) - (priceA.discountPct ?? 0);
       return new Date(b.date).getTime() - new Date(a.date).getTime();
     });
-  }, [articles, category, sort]);
+  }, [products, category, sort]);
 
   const selectStyle: React.CSSProperties = {
-    minWidth: "210px",
+    minWidth: 0,
     padding: "10px 38px 10px 13px",
     border: "1px solid var(--border)",
     borderRadius: "10px",
     backgroundColor: "white",
     color: "#1f2937",
-    fontSize: "0.92rem",
+    fontSize: "1rem",
     fontWeight: 700,
     cursor: "pointer",
   };
 
   return (
-    <>
+    <div className={styles.filters} data-prozis="catalogue">
       <div
         aria-label="Filtres des bons plans Prozis"
         style={{
@@ -103,7 +115,7 @@ export default function ProzisArticleGrid({ articles }: { articles: ProzisArticl
           marginBottom: "24px",
           border: "1px solid var(--border)",
           borderRadius: "14px",
-          background: "#F8FAFC",
+          background: "#fff7ef",
         }}
       >
         <label style={{ display: "grid", gap: "5px", fontSize: "0.78rem", fontWeight: 700, color: "#64748B" }}>
@@ -136,12 +148,12 @@ export default function ProzisArticleGrid({ articles }: { articles: ProzisArticl
       </div>
 
       {filteredArticles.length > 0 ? (
-        <LoadMoreGrid key={`${category}-${sort}`} articles={filteredArticles} />
+        <LoadMoreGrid prozis key={`${category}-${sort}`} articles={filteredArticles} />
       ) : (
         <p style={{ textAlign: "center", color: "var(--muted-foreground)", padding: "48px 0" }}>
           Aucun bon plan dans cette catégorie pour le moment.
         </p>
       )}
-    </>
+    </div>
   );
 }

@@ -1,0 +1,10 @@
+.page{max-width:1150px;margin:32px auto;padding:16px;font:16px/1.5 Arial;color:#382123;overflow-wrap:anywhere}
+.page section{background:white;border:1px solid #e8dad3;border-radius:16px;margin:20px auto;padding:20px}
+.page :is(h1,h2,h3){font-family:Georgia,serif;color:#812940;margin:16px 0 10px}
+.page :is(button,input,select){max-width:100%;padding:10px;font-size:16px;border:1px solid #d5b9b1;border-radius:8px}
+.page input:not([type=checkbox]),.page select{width:100%;display:block}
+.page button{background:#812940;color:white;cursor:pointer}
+.page button:disabled{opacity:.55}
+.page label,.page p{display:block;margin:10px 0}
+.page a{color:#812940;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}

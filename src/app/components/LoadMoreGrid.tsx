@@ -52,7 +52,7 @@ const BADGE_BY_COLOR: Record<string, string> = {
   "code-promo": "Code",
 };
 
-export default function LoadMoreGrid({ articles }: { articles: ArticleListItem[] }) {
+export default function LoadMoreGrid({ articles, prozis=false }: { articles: ArticleListItem[]; prozis?:boolean }) {
   const [visible, setVisible] = useState(PER_PAGE);
   const shown = articles.slice(0, visible);
   const hasMore = visible < articles.length;
@@ -61,7 +61,7 @@ export default function LoadMoreGrid({ articles }: { articles: ArticleListItem[]
     <>
       <div className="bpm-card-h-grid">
         {shown.map((article, index) => {
-          const cta = CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
+          const cta = prozis ? "Voir les conditions" : CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
           const badge = BADGE_BY_COLOR[article.categoryColor];
           const { now, was, savings } = parsePrice(article.price);
           const isFree = !!now && /gratuit/i.test(now);
@@ -125,7 +125,7 @@ export default function LoadMoreGrid({ articles }: { articles: ArticleListItem[]
                         </>
                       )}
                     </div>
-                    {hasExternalAffiliate ? (
+                    {hasExternalAffiliate && !prozis ? (
                       <a
                         href={affiliateHref}
                         target="_blank"

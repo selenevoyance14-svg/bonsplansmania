@@ -1,3 +1,7 @@
+import ProzisOffer from '@/app/components/ProzisOffer';
+import { observed } from '@/lib/offer-observation';
+import { reviewDue } from '@/lib/gift-freshness';
+import { unit } from '@/lib/prozis';
 import { getAllArticles, getArticlesByTag, getArticlesByTagSlug } from "@/lib/articles";
 import Header from "@/app/components/Header";
 import LoadMoreGrid from "@/app/components/LoadMoreGrid";
@@ -174,8 +178,11 @@ export default async function BrandPage({ params }: PageProps) {
       expired: a.meta.expired,
       endDate: a.meta.endDate,
       price: a.meta.price,
+      ...(slug==='prozis'?{until: a.meta.category==='bon-plan'&&a.meta.merchant?.toLowerCase()==='prozis'&&!a.meta.expired&&!a.meta.archiveOnly && unit(a.meta.price) &&
+        !/avec (?:le )?code|après (?:le )?code|cadeau offert|dès .{0,7}€|avant remise|coupon obligatoire|prix après codes/i.test([a.meta.title,a.meta.description,a.content].join(' '))
+        ? reviewDue(observed(a.content),'Prozis',a.meta.endDate):0}:{}),
       amazonAsin: a.meta.amazonAsin,
-      affiliateUrl: a.meta.affiliateUrl,
+      affiliateUrl: slug==="prozis"?undefined:a.meta.affiliateUrl,
       tags: a.meta.tags,
     };
   });
@@ -216,7 +223,7 @@ export default async function BrandPage({ params }: PageProps) {
       />
       <Header />
       <main>
-        <section className="category-header">
+        <section className="category-header" style={slug==="prozis"?{paddingBlock:"16px"}:undefined}>
           <div className="container">
             <nav className="breadcrumbs">
               <a href="/">Accueil</a>
@@ -232,7 +239,8 @@ export default async function BrandPage({ params }: PageProps) {
           </div>
         </section>
 
-        {slug === "envie-de-plus" && <section className="section-sm"><div className="container" style={{ maxWidth: 900 }}>
+        {slug === 'prozis' && <ProzisOffer />}
+        {slug === "envie-de-plus"  && <section className="section-sm"><div className="container" style={{ maxWidth: 900 }}>
           <h2>Envie de Plus : coupons, échantillons et remboursements</h2>
           <p>Envie de Plus regroupe plusieurs mécanismes : réduction, échantillon, remboursement après achat et opération « satisfait ou remboursé ». Ils ne sont pas interchangeables. Pour un remboursement, vérifiez les références, les dates, les justificatifs et la procédure sur le site organisateur avant d’acheter.</p>
           <h3>Mon compte Envie de Plus : les étapes à contrôler</h3>
@@ -330,11 +338,10 @@ export default async function BrandPage({ params }: PageProps) {
           </section>
         )}
 
-        <section className="container" style={{ paddingTop: "0", paddingBottom: "0" }}>
+        {slug!=='prozis' && <section className="container" style={{ paddingTop: "0", paddingBottom: "0" }}>
           <AdBlock />
-        </section>
-
-        <section className="section">
+        </section>}
+        <section className="section" style={slug==="prozis"?{paddingTop:8}:undefined}>
           <div className="container">
             {articles.length === 0 ? (
               <p style={{ textAlign: "center", color: "var(--muted-foreground)", padding: "64px 0" }}>
@@ -349,6 +356,9 @@ export default async function BrandPage({ params }: PageProps) {
             )}
           </div>
         </section>
+        {slug==='prozis' && <section className="container" style={{ paddingTop: "0", paddingBottom: "0" }}>
+          <AdBlock />
+        </section>}
       </main>
 
       <footer className="footer">
