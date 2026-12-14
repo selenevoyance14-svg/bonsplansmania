@@ -1,0 +1,36 @@
+name: Relevé quotidien hors Amazon
+on:
+  schedule:
+    - cron: '30 8 * * *'
+      timezone: Europe/Paris
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/controle-marchands.yml']
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: releve-prix-hors-amazon
+  cancel-in-progress: false
+jobs:
+  prix:
+    if: github.ref == 'refs/heads/main' && github.repository == 'selenevoyance14-svg/bonsplansmania'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            content
+            functions
+            scripts
+            src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund --omit=dev
+      - run: node --import tsx scripts/daily-merchant.ts

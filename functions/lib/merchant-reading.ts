@@ -115,7 +115,7 @@ export async function inspectPage(mappedLink: string, fetcher: typeof fetch = fe
       }
       if (response.status !== 200 || !response.headers.get("content-type")?.includes("text/html")) {
         await response.body?.cancel();
-        return manual("Lecture impossible (HTTP " + response.status + "). Vérifie la page dans ton navigateur.");
+        return { ...manual("Lecture impossible (HTTP " + response.status + "). Vérifie la page dans ton navigateur."), inaccessible:true };
       }
       const html = await readHtml(response);
       if (!html) return manual("Page vide ou trop volumineuse. Vérifie-la directement.");
@@ -123,6 +123,6 @@ export async function inspectPage(mappedLink: string, fetcher: typeof fetch = fe
     }
     return manual("Redirection à vérifier. Contrôle le produit de destination.");
   } catch {
-    return manual("Le marchand ne répond pas ou refuse la lecture. Réessaie ou ouvre sa fiche.");
+    return { ...manual("Le marchand ne répond pas ou refuse la lecture. Réessaie ou ouvre sa fiche."), inaccessible:true };
   } finally { clearTimeout(timer); }
 }

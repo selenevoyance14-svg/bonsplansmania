@@ -1,5 +1,6 @@
 import { isAuthenticated, json, sameOrigin, type AdminEnv } from "./_auth";
 import mapping from "../../data/affiliate-mapping.json";
+import { dailyDestination } from "../../lib/daily-destination";
 import { inspectPage } from "../../lib/merchant-reading";
 
 const catalogue: Record<string, { url: string }> = mapping;
@@ -12,7 +13,7 @@ export async function handleMerchantCheck(request: Request, env: AdminEnv, fetch
   const slug = data?.slug;
   if (!data || Object.keys(data).length !== 1 || typeof slug !== "string" || !/^[a-z0-9-]{1,250}$/.test(slug)
     || !Object.prototype.hasOwnProperty.call(catalogue, slug)) return json({ error: "Fiche inconnue." }, 400);
-  const reading = await inspectPage(catalogue[slug].url, fetcher);
+  const reading = await inspectPage(dailyDestination(slug, catalogue[slug].url)?.href ?? catalogue[slug].url, fetcher);
   return json({ ...reading, checkedAt: new Date().toISOString() }, 200, { "Cache-Control": "private, no-store" });
 }
 

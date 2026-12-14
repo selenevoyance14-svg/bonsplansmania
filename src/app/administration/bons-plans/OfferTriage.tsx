@@ -4,11 +4,14 @@ import {CalendarClock, Check, ChevronDown, ClipboardList, Clock3, Copy, External
 import {offerHasEnded} from "@/lib/deal-archive";
 import {euros, priceCents, type MerchantReading} from "@/lib/merchant-check";
 import {readAdminResponse} from "@/lib/read-admin-response";
+import {dailyGroup,dailyLabels,freshRead,validReport,type DailyGroup,type DailyReport} from "@/lib/daily-merchant";
 import {DAY,LABELS,TYPES,bucket,canValidate,currentEntry,due,exportText,norm,scanLabel,
  type RecordEntry,type Entries,type Scan,type TriageOffer,type Decision} from "@/lib/offer-triage";
 import s from "./triage.module.css";
 const modes = {old:"Plus de 3 semaines",soon:"D’ici 3 jours",all:"Toutes les offres",done:"Mes relevés"};
-type Mode=keyof typeof modes;
+type Mode=keyof typeof modes | "daily";
+const reportGroups=Object.keys(dailyLabels) as DailyGroup[];
+const priority=(group:DailyGroup)=>["up","down","out","blocked"].includes(group);
 const fmt=(v:string)=>v.slice(0,10).split("-").reverse().join("/");
 const stamp=(time:number)=>new Date(time).toLocaleString("fr-FR",{timeZone:"Europe/Paris",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 const actions=Object.keys(LABELS) as Decision[];
@@ -18,7 +21,7 @@ type Props={
   offers:TriageOffer[]; asOf:number; offline?:boolean; authenticated?:boolean; onLogin?:()=>void;
   pending?:string[]; eligible?:string[]; onReview?:()=>void; onPrepare?:(slug:string,price:string)=>string;
 };
-type Row={item:TriageOffer;entry?:RecordEntry;scan?:Scan;late:boolean;band:string;todo:boolean};
+type Row={item:TriageOffer;entry?:RecordEntry;scan?:Scan;group:DailyGroup;late:boolean;band:string;todo:boolean};
 function useModal(){
   const ref=useRef<HTMLDialogElement>(null);
   useEffect(()=>{
@@ -53,7 +56,7 @@ function Note({row,now,close,save,forward,left}:{row:Row;left:number;now:number;
       {item.endDate&&<div>Fin annoncée<strong>{fmt(item.endDate)}</strong></div>}
     </div>
     {late&&<p className={s.warning}>Date de fin dépassée. Vérifie les conditions ou la nouvelle période avant toute correction.</p>}
-    {scan&&<p className={s.warning}>{scanLabel(item,scan)} · {stamp(Date.parse(scan.checkedAt))}. {scan.product} {scan.message}</p>}
+    {scan&&<p className={s.warning}>{row.group==="manual"?"À vérifier"+(scan.priceCents?" · "+euros(scan.priceCents):""):scanLabel(item,scan)} · {stamp(Date.parse(scan.checkedAt))}. {scan.product} {scan.message}</p>}
     <div className={s.tools}>
       {item.link&&<a href={domain+"/go/"+item.link} target="_blank" rel="noopener nofollow sponsored noreferrer" className={s.primary}>Voir chez le marchand <ExternalLink size={16}/></a>}
       <a href={domain+"/article/"+item.slug} target="_blank" rel="noopener noreferrer">Lire mon article <FileText size={17}/></a>
@@ -94,6 +97,9 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
   const key="bpm:hors-amazon:v1:"+(offline?"fichier":"admin");
   const [entries,put]=useState<Entries>({});
   const [scans,setScans]=useState<Record<string,Scan>>({});
+  const [daily,setDaily]=useState<DailyReport>();
+  const [problem,setProblem]=useState("");
+  const [retry,refresh]=useState(0);
   const [lost,setLost]=useState(false);
   const [clock,now]=useState(asOf);
   const [mode,tab]=useState<Mode>("old");
@@ -129,19 +135,51 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
     window.addEventListener("storage",sync);
     return ()=>{clearInterval(timer);window.removeEventListener("storage",sync);controller.current?.abort()};
   },[key]);
+  useEffect(()=>{
+    if(offline||!authenticated)return;
+    const abort=new AbortController();
+    async function load(){
+      try{
+        const res=await fetch("/api/admin/merchant-daily",{cache:"no-store",credentials:"same-origin",signal:abort.signal});
+        if(!res.ok)throw new Error(res.status===401?"Session expirée. Reconnecte-toi pour voir le bilan.":"Bilan indisponible. Tu peux toujours lire les prix en ligne.");
+        const {report:data}=await readAdminResponse<{report:DailyReport|null}>(res);
+        if(data!==null&&!validReport(data,Date.now()))throw new Error("Bilan incomplet. Relance la lecture.");
+        if(!abort.signal.aborted){
+          setDaily(data??undefined);
+          setProblem(data?"":"Premier relevé en attente. Tu peux déjà lire les prix en ligne.");
+          now(Date.now());
+        }
+      }catch(e){
+        if(!abort.signal.aborted){setDaily(undefined);setProblem(e instanceof Error?e.message:"Bilan indisponible.");}
+      }
+    }
+    void load();
+    const timer=setInterval(()=>{if(!document.hidden)void load()},5*60000);
+    return ()=>{clearInterval(timer);abort.abort()};
+  },[authenticated,offline,retry]);
+  const morning=authenticated&&!offline?daily:undefined;
   const all=useMemo(()=>offers.map(item=>{
     const entry=currentEntry(item,entries[item.slug],clock);
-    const raw=scans[item.slug];
-    const scan=raw?.version===item.version&&clock-Date.parse(raw.checkedAt)<DAY?raw:undefined;
-    return {item,entry,scan,late:offerHasEnded(item.endDate,new Date(clock)),band:bucket(item,clock),todo:due(item,entry,clock)};
-  }),[offers,entries,asOf,clock,scans]);
-  function inMode(r:Row,v:Mode){return v==="done"?!!r.entry:r.todo&&(v==="all"||r.band===v)}
+    const auto=freshRead(item,morning?.scans[item.slug],clock);
+    const local=freshRead(item,scans[item.slug],clock);
+    const scan=local&&(!auto||auto.deferred||local.checkedAt>=auto.checkedAt)?local:auto;
+    const group=dailyGroup(item,scan,clock);
+    const late=offerHasEnded(item.endDate,new Date(clock));
+    const newSignal=!!scan&&priority(group)&&Date.parse(scan.checkedAt)>(entry?.time??0);
+    return {item,entry,scan,group,late,band:bucket(item,clock),todo:newSignal||due(item,entry,clock)};
+  }),[offers,entries,clock,scans,morning]);
+  const groups=all.reduce((acc,r)=>{acc[r.group]=(acc[r.group]??0)+1;return acc},{} as Record<DailyGroup,number>);
+  const attention=all.filter(r=>r.todo&&(priority(r.group)||r.late)).length;
+  function inMode(r:Row,v:Mode){
+    if(v==="daily")return kind==="alerts"?r.todo&&(priority(r.group)||r.late):r.group===kind;
+    return v==="done"?!!r.entry:r.todo&&(v==="all"||r.band===v);
+  }
   const subset=all.filter(r=>inMode(r,mode));
   const stores=new Map<string,number>();
   for (const {item} of subset) stores.set(item.merchant,(stores.get(item.merchant)||0)+1);
   const query=norm(term.replace(/^https?:\/\/[^/]+\/article\//,"")).split(/\s+/).filter(Boolean);
   function typeMatch(r:Row) {
-    if(!kind)return true;
+    if(mode==="daily"||!kind)return true;
     if(mode==="done")return r.entry?.action===kind;
     if(kind==="late")return r.late;
     if(kind==="multi")return r.item.multi;
@@ -150,7 +188,7 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
     if(kind==="delta")return r.scan&&(r.scan.stock==="out"||!!r.scan.priceCents&&r.scan.priceCents!==priceCents(r.item.price));
     return r.item.category===kind;
   }
-  const rank=(r:Row)=>r.scan&&(r.scan.stock==="out"||r.scan.priceCents&&r.scan.priceCents!==priceCents(r.item.price))?0:r.late?1:r.item.endDate?2:3;
+  const rank=(r:Row)=>priority(r.group)?0:r.late?1:r.item.endDate?2:r.band==="soon"?3:4;
   const order=(a:Row,b:Row)=>mode==="done"?(b.entry?.time||0)-(a.entry?.time||0):
     rank(a)-rank(b)||(rank(a)===2?a.item.endDate!.localeCompare(b.item.endDate!):0)
     ||(mode==="soon"?1:-1)*a.item.updated.localeCompare(b.item.updated)||a.item.slug.localeCompare(b.item.slug);
@@ -162,8 +200,12 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
   const active=current?all.find(r=>r.item.slug===current):undefined;
   const ix=rows.findIndex(r=>r.item.slug===current);
   const next=left>1&&ix>=0&&rows.length>1 ? rows[(ix+1)%rows.length] : undefined;
-  const queue=rows.filter(r=>r.item.canScan&&!r.scan).slice(0,25);
-  function reset(v=mode){tab(v);filter("");store("");search("");go(0);tell("")}
+  const queue=rows.filter(r=>r.item.canScan&&!r.late&&!freshRead(r.item,scans[r.item.slug],clock)).slice(0,25);
+  function reset(v:Mode=mode==="daily"?"all":mode,group=""){tab(v);filter(group);store("");search("");go(0);tell("")}
+  function showDaily(group:string){
+    reset("daily",group);
+    start.current?.scrollIntoView({block:"start"});
+  }
   function navigate(n:number){go(n);start.current?.scrollIntoView({block:"start"})}
   function begin(slug:string){
     limit(Math.min(rows.length,pageSize));focus(slug);
@@ -216,17 +258,38 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
     finally{setLoading(false);controller.current=null}
   }
   const history=mode==="done";
+  const displayed=mode==="daily";
+  const reportTime=morning&&Date.parse(morning.finishedAt);
+  const isStale=!!reportTime&&clock-reportTime>=DAY;
+  const scanned=all.filter(r=>r.scan&&!r.scan.deferred).length;
   const late=subset.filter(r=>r.late&&(!merchant||r.item.merchant===merchant)
     &&query.every(t=>norm(r.item.merchant+" "+r.item.title+" "+r.item.slug).includes(t))).length;
   return <section className={s.root} aria-label="Suivi hors Amazon">
-    <div className={s.tabs}>{(Object.keys(modes) as Mode[]).map((v,i)=>{
+    {!offline&&authenticated&&<div className={s.daily} aria-label="Bilan hors Amazon">
+      <div className={s.dailyHead}>
+        <div><h2>Bilan du matin</h2>
+          <p role="status">{problem||(reportTime?
+            (isStale?"Relevé périmé du ":"Dernier passage le ")+stamp(reportTime)+" · "+scanned+" résultats récents sur "+all.length+" offres":
+            "Chargement du bilan…")}</p></div>
+        <button disabled={loading} onClick={()=>refresh(n=>n+1)}><RefreshCw size={16}/>Actualiser le bilan</button>
+      </div>
+      {morning&&<><div className={s.dailyGroups}>
+        {reportGroups.map(group=><button key={group} disabled={loading||!groups[group]} aria-pressed={displayed&&kind===group} onClick={()=>showDaily(group)}>
+          <strong>{groups[group]||0}</strong>{dailyLabels[group]}</button>)}
+      </div>
+      <div className={s.dailyBottom}>
+        <p>Chaque jour à 8 h 30, heure de Paris. Prix affichés hors codes et avantages carte, à confirmer. Les lectures lancées ici sont incluses. Aucune fiche modifiée.</p>
+        <button className={s.primary} disabled={loading||!attention} onClick={()=>showDaily("alerts")}>Voir les alertes ({attention})</button>
+      </div></>}
+    </div>}
+    <div className={s.tabs}>{(Object.keys(modes) as (keyof typeof modes)[]).map((v,i)=>{
       const Icon=[CalendarClock,Clock3,ShoppingBag,ClipboardList][i];
       return <button key={v} disabled={loading} aria-pressed={mode===v} onClick={()=>reset(v)}>
         <Icon size={20}/> {modes[v]} <b>{all.filter(r=>inMode(r,v)).length}</b></button>})}</div>
     <div className={s.panel} ref={start}>
       <div className={s.head}>
-        <div><h2>{history?"Mes contrôles":mode==="old"?"À vérifier en priorité":mode==="soon"?"Bientôt trois semaines":"Toutes mes offres hors Amazon"}</h2>
-          <p>{history?"Relevés de ce navigateur. Tu peux modifier ou annuler chaque contrôle.":mode==="soon"?"Fiches qui atteindront le seuil du bandeau dans les 72 heures.":mode==="old"?"Le bandeau dépend de la dernière génération du site. Vérifie la validité de l’offre.":"Les fiches permanentes et archivées sont écartées."}</p></div>
+        <div><h2>{displayed?(kind==="alerts"?"Alertes à examiner":dailyLabels[kind as DailyGroup]):history?"Mes contrôles":mode==="old"?"À vérifier en priorité":mode==="soon"?"Bientôt trois semaines":"Toutes mes offres hors Amazon"}</h2>
+          <p>{displayed?(kind==="alerts"?"Écarts, accès impossibles, ruptures possibles et dates dépassées à contrôler.":"Résultats pour toutes les fiches de ce groupe, même si tu les as déjà examinées. Vérifie le produit, le vendeur et les conditions."):history?"Relevés de ce navigateur. Tu peux modifier ou annuler chaque contrôle.":mode==="soon"?"Fiches qui atteindront le seuil du bandeau dans les 72 heures.":mode==="old"?"Le bandeau dépend de la dernière génération du site. Vérifie la validité de l’offre.":"Les fiches permanentes et archivées sont écartées."}</p></div>
         {history?<button className={s.primary} disabled={!rows.some(r=>r.entry?.action!=="later")} onClick={()=>setReport(exportText(rows))}><Copy size={18}/> Bilan pour Codex</button>:
           <button className={s.primary} disabled={!rows.length||loading} onClick={()=>begin(visible[0].item.slug)}><ClipboardList size={18}/>{rows.length>1?"Vérifier "+Math.min(rows.length,pageSize)+" fiches":"Vérifier la fiche"}</button>}
       </div>
@@ -237,28 +300,28 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
           {merchant&&!stores.has(merchant)&&<option value={merchant}>{merchant} (0)</option>}
           {[...stores.keys()].sort((a,b)=>a.localeCompare(b,"fr")).map(m=><option key={m} value={m}>{m} ({stores.get(m)})</option>)}
         </select><ChevronDown size={16}/></label>
-        <label><ListFilter size={20}/><select aria-label="Filtrer les offres" value={kind} onChange={e=>{filter(e.target.value);go(0)}}>
+        {!displayed?<label><ListFilter size={20}/><select aria-label="Filtrer les offres" value={kind} onChange={e=>{filter(e.target.value);go(0)}}>
           <option value="">{history?"Tous les résultats":"Tous les types"}</option>
           {history?actions.map(k=><option key={k} value={k}>{LABELS[k]}</option>):<>
           <option value="late">Date de fin dépassée</option><option value="multi">Sélections</option>
           {Object.entries(TYPES).map(([v,label])=><option key={v} value={v}>{label}</option>)}
           {!offline&&<><option value="scan">Lecture possible</option><option value="manual">Contrôle manuel</option><option value="delta">Écarts et ruptures possibles</option></>}
           </>}
-        </select><ChevronDown size={16}/></label>
+        </select><ChevronDown size={16}/></label>:<button onClick={()=>reset("all")}>Toutes les offres</button>}
       </div>
       <div className={s.quick}>{["Carrefour","Prozis","Greenweez"].map(m=>stores.has(m)&&<button key={m} aria-pressed={merchant===m} onClick={()=>{store(merchant===m?"":m);go(0)}}>{m} <b>{stores.get(m)}</b></button>)}
-        {!history&&(late>0||kind==="late")&&<button aria-pressed={kind==="late"} onClick={()=>{filter(kind==="late"?"":"late");go(0)}}>Date dépassée <b>{late}</b></button>}
-        {(term||merchant||kind)&&<button onClick={()=>reset()}><X size={15}/>Effacer les filtres</button>}
+        {!history&&!displayed&&(late>0||kind==="late")&&<button aria-pressed={kind==="late"} onClick={()=>{filter(kind==="late"?"":"late");go(0)}}>Date dépassée <b>{late}</b></button>}
+        {(term||merchant||(!displayed&&kind))&&<button onClick={()=>displayed?reset("daily",kind):reset()}><X size={15}/>Effacer les filtres</button>}
       </div>
-      <div className={s.strip}><strong>{rows.length} fiche{rows.length===1?"":"s"} {history?"dans le bilan":"à contrôler"}</strong>
+      <div className={s.strip}><strong>{rows.length} fiche{rows.length===1?"":"s"} {history?"dans le bilan":displayed?"dans ce groupe":"à contrôler"}</strong>
         {!offline&&!history&&<button disabled={!loading&&!queue.length} onClick={()=>loading?controller.current?.abort():scanBatch()}><RefreshCw size={17}/>{loading?"Arrêter":queue.length?"Lire "+queue.length+" prix en ligne":"Aucun prix à lire"}</button>}
         {pending.length>0&&<button onClick={onReview}>Mon lot ({pending.length})</button>}
-        <span>{history?"Relevés les plus récents":"Dates de fin dépassées en priorité"}</span>
+        <span>{history?"Relevés les plus récents":"Écarts et ruptures en priorité"}</span>
       </div>
       {lost&&<p className={s.warning} role="alert">Stockage indisponible. Copie tes relevés avant de quitter la page.</p>}
       <div role="status">{status&&<p className={s.info}>{status}</p>}</div>
       {!rows.length&&<p className={s.blank}>{history?"Aucun relevé dans cette vue.":"Aucune fiche restante dans cette vue."} <button onClick={()=>reset("all")}>Voir toutes les offres</button></p>}
-      {visible.map(({item,entry,late,scan})=><article key={item.slug} className={s.row}>
+      {visible.map(({item,entry,late,scan,group})=><article key={item.slug} className={s.row}>
         <Art item={item}/>
         <div className={s.main}>
           <div className={s.meta}><b>{item.merchant}</b><span>{item.multi?"Sélection":TYPES[item.category]}</span>
@@ -266,7 +329,8 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
           <h3><a href={domain+"/article/"+item.slug} target="_blank" rel="noopener noreferrer">{item.title}</a></h3>
           <div className={s.detail}>Fiche du {fmt(item.updated)}{item.endDate&&!late?" · Fin annoncée le "+fmt(item.endDate):""}
           {!history&&entry&&" · Dernier relevé le "+stamp(entry.time)}{pending.includes(item.slug)&&" · Déjà dans le lot"}</div>
-          {scan&&!history&&<b className={s.reading}>{scanLabel(item,scan)}</b>}
+          {scan&&!scan.deferred&&!history&&<b className={s.reading}>{dailyLabels[group]} · {scan.priceCents?euros(scan.priceCents)+" · ":""}{stamp(Date.parse(scan.checkedAt))}</b>}
+          {!history&&group==="manual"&&!late&&<div className={s.detail}>{scan?(scan.priceCents?"Référence, variante ou stock à confirmer.":scan.message):item.merchant==="Prozis"?"Lien court ou panier à vérifier avec le code.":item.multi?"Plusieurs produits à contrôler.":"Conditions à vérifier manuellement."}</div>}
           {history&&entry&&<p>{entry.cents?"Prix constaté "+euros(entry.cents)+" · ":""}{entry.note}</p>}
         </div>
         <div className={s.published}><span>Prix publié</span><strong>{item.price||"Non précisé"}</strong></div>

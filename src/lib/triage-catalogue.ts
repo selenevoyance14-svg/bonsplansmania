@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { getMerchantName } from "./merchant";
 import { classifyProductRecord } from "./admin-product-deals";
 import { isEffectivelyExpired, type ArticleMeta } from "./articles";
-import { merchantDestination } from "../../functions/lib/merchant-destination";
+import { dailyDestination } from "../../functions/lib/daily-destination";
 import { TYPES, isOutsideAmazon, noticeAfter, supportsScan, type TriageOffer } from "./offer-triage";
 
 export function triageItem(m:ArticleMeta, raw:Record<string,unknown>, body:string):TriageOffer|undefined {
@@ -15,7 +15,7 @@ export function triageItem(m:ArticleMeta, raw:Record<string,unknown>, body:strin
   const product = classifyProductRecord({...raw,category:m.category,merchant:merchant==="À identifier"?undefined:merchant,commercialDestinations:count}).product;
   const multi=!!m.affiliateLinks?.length || count>1 || ["guide","selection","comparatif"].includes(String(raw.contentType));
   const price = m.price||"";
-  const approved = !!link && !!merchantDestination(m.affiliateUrl||"") && !multi && (!m.affiliateAlias||m.affiliateAlias===m.slug);
+  const approved = !!link && !!dailyDestination(m.slug,m.affiliateUrl||"") && !multi && (!m.affiliateAlias||m.affiliateAlias===m.slug);
   return {slug:m.slug,title:m.title,merchant,category:m.category,price,updated:date,endDate:m.endDate,
     link, image:m.image?.startsWith("/images/")?m.image:undefined,multi,
     threshold:noticeAfter(m.category,date),canScan:supportsScan(m.title,m.category,price,product,approved),

@@ -24,7 +24,12 @@ export function merchantDestination(value: string): URL | undefined {
     let url = new URL(value);
     const key = networks.get(url.hostname);
     if (key) url = new URL(url.searchParams.get(key) || "");
-    if (url.protocol !== "https:" || url.port || url.username || url.password || !approved.has(url.hostname)) return;
+    if (url.protocol !== "https:" || url.port || url.username || url.password) return;
+    if (url.hostname === "www.prozis.com") {
+      if (!/^\/fr\/fr\/prozis\/[a-z0-9-]+\/?$/.test(url.pathname) || url.search || url.hash) return;
+      return url;
+    }
+    if (!approved.has(url.hostname)) return;
     if (url.pathname === "/" || /\/(login|cart|checkout|panier|account|search|recherche|redirect)(\/|$)/i.test(url.pathname)) return;
     // Keep seller, store, shade, size and other variant selectors.
     for (const name of Array.from(url.searchParams.keys())) {

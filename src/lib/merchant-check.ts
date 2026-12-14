@@ -8,6 +8,8 @@ export type MerchantReading = {
   message: string;
   product?: string;
   host?: string;
+  inaccessible?: boolean;
+  deferred?: boolean;
 };
 export type CheckableDeal = {
   slug: string; updated: string; merchant: string; price: string;

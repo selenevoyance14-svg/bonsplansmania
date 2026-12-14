@@ -1,6 +1,18 @@
 {
   "name": "bonsplansmania",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "compatibility_date": "2025-04-01",
-  "pages_build_output_dir": "out"
+  "pages_build_output_dir": "out",
+  "env": {
+    "production": {
+      "kv_namespaces": [
+        {
+          "binding": "MERCHANT_REPORTS",
+          "id": "d9ca09d2e3b843aa82ef5cb2f01046cc"
+        }
+      ]
+    }
+  }
 }
