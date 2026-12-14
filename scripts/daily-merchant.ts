@@ -47,7 +47,8 @@ async function transmit(report?:DailyReport){
         console.warn("Disponibilité du cockpit",label,local?"Contrôle local "+local:"");
         last=label;
       }
-      if(info&&response.status===401&&attempt>2)break;
+      const rollingOut=!report&&process.env.GITHUB_EVENT_NAME==="push"&&info==="keys";
+      if(info&&response.status===401&&attempt>2&&!rollingOut)break;
     } catch {console.warn("Dépôt momentanément indisponible.");}
     if(attempt+1<retries)await new Promise(resolve=>setTimeout(resolve,30000));
   }

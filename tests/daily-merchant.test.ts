@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {createSessionCookie} from "../functions/api/admin/_auth";
 import {handleDaily} from "../functions/api/admin/merchant-daily";
 import {dailyDestination} from "../functions/lib/daily-destination";
-import {allowedJob} from "../functions/lib/daily-identity";
+import {allowedJob,identityStatus} from "../functions/lib/daily-identity";
 import {collectDaily,planDaily} from "../scripts/daily-merchant-run";
 import {dailyGroup,freshRead,validReport} from "../src/lib/daily-merchant";
 import {DAY,type Scan,type TriageOffer} from "../src/lib/offer-triage";
@@ -95,13 +95,25 @@ test("Seul le lancement authentifié du workflow de production peut déposer le 
   const jwk=await crypto.subtle.exportKey("jwk",kp.publicKey);
   const fetcher=async()=>Response.json({keys:[{...jwk,kid:"local"}]});
   const encoded=(v:unknown)=>Buffer.from(JSON.stringify(v)).toString("base64url");
-  async function check(patch:Record<string,unknown>,corrupt=false){
+  async function check(patch:Record<string,unknown>,corrupt=false,mode="live",age=0){
     const body=encoded({alg:"RS256",kid:"local"})+"."+encoded({iss:"https://token.actions.githubusercontent.com",repository,repository_id:"1189310183",ref,
       workflow_ref:repository+"/.github/workflows/controle-marchands.yml@"+ref,aud,event_name:"schedule",iat:now/1000,exp:now/1000+300,...patch});
     const sig=await crypto.subtle.sign("RSASSA-PKCS1-v1_5",kp.privateKey,new TextEncoder().encode(body));
-    return allowedJob(new Request(aud,{headers:{authorization:"Bearer "+body+"."+(corrupt?"bad":Buffer.from(sig).toString("base64url"))}}),now,fetcher);
+    const req=new Request(aud,{headers:{authorization:"Bearer "+body+"."+(corrupt?"bad":Buffer.from(sig).toString("base64url"))}});
+    if(mode==="live")return allowedJob(req,now,fetcher);
+    const get=async()=>{
+      if(mode==="error")throw new Error();
+      return mode==="removed"?Response.json({keys:[]}):new Response("",{status:503});
+    };
+    return (await identityStatus(req,now,get,{fetchedAt:now-age,keys:[{...jwk,kid:"local"}]}))==="ok";
   }
   assert.ok(await check({}));
   for(const bad of [{aud:"elsewhere"},{ref:"refs/heads/temp"},{event_name:"pull_request"},{workflow_ref:"x"},{exp:now/1000},{repository_id:"1"}])assert.equal(await check(bad),false);
   assert.equal(await check({},true),false);
+  assert.ok(await check({},false,"error",DAY));
+  assert.ok(await check({},false,"503",DAY));
+  assert.equal(await check({},true,"error",DAY),false);
+  assert.equal(await check({},false,"removed",DAY),false);
+  assert.equal(await check({},false,"error",7*DAY),false);
+  assert.equal(await check({},false,"error",-1000),false);
 });

@@ -1,3 +1,5 @@
+import publicKeys from "./actions-jwks.json";
+
 // Only the scheduled job in the production repository may replace the private report.
 const issuer="https://token.actions.githubusercontent.com";
 const repo="selenevoyance14-svg/bonsplansmania";
@@ -8,7 +10,26 @@ function decode(data:string){
   return Uint8Array.from(atob(base64.padEnd(Math.ceil(base64.length/4)*4,"=")),c=>c.charCodeAt(0));
 }
 function unpack(data:string){return JSON.parse(new TextDecoder().decode(decode(data)))}
-export async function identityStatus(request:Request,now:number,fetcher:typeof fetch=fetch){
+type KeySet={keys:(JsonWebKey&{kid?:string})[]};
+type Snapshot=KeySet&{fetchedAt:number};
+
+async function signingKeys(now:number,fetcher:typeof fetch,cache:Snapshot){
+  try{
+    const response=await fetcher(issuer+"/.well-known/jwks",{
+      headers:{Accept:"application/json","User-Agent":"BonsPlansMania/1.0"},
+      redirect:"error",signal:AbortSignal.timeout(5000)
+    });
+    if(response.ok){
+      const live=await response.json() as KeySet;
+      // An authoritative answer is final, even when a key was removed.
+      return Array.isArray(live.keys)?live.keys:[];
+    }
+  }catch{ /* The issuer may be unreachable from this edge location. */ }
+  const age=now-cache.fetchedAt;
+  return age>=0&&age<7*86400000?cache.keys:undefined;
+}
+
+export async function identityStatus(request:Request,now:number,fetcher:typeof fetch=fetch,cache:Snapshot=publicKeys){
   const auth=request.headers.get("Authorization");
   if(!auth?.startsWith("Bearer ")||auth.length>12000)return "credential";
   let stage="format";
@@ -26,11 +47,10 @@ export async function identityStatus(request:Request,now:number,fetcher:typeof f
     const {exp,iat,nbf}=claims;
     if(!Number.isFinite(exp)||exp<=seconds||!Number.isFinite(iat)||iat>seconds+30||
       iat<seconds-900||nbf>seconds+30||exp>seconds+900)return "lifetime";
-    stage="keys";
-    const res=await fetcher(issuer+"/.well-known/jwks",{headers:{Accept:"application/json"},redirect:"error"});
-    if(!res.ok)return stage;
-    const {keys}=await res.json() as {keys:(JsonWebKey&{kid?:string})[]};
-    const jwk=keys.find(k=>k.kid===header.kid&&k.kty==="RSA"&&(!k.use||k.use==="sig"));
+    stage="keys-unavailable";
+    const keys=await signingKeys(now,fetcher,cache);
+    if(!keys)return stage;
+    const jwk=keys.find(k=>k.kid===header.kid&&k.kty==="RSA"&&(!k.alg||k.alg==="RS256")&&(!k.use||k.use==="sig"));
     if(!jwk?.n||!jwk.e)return "key-id";
     stage="key-import";
     const key=await crypto.subtle.importKey("jwk",{kty:"RSA",n:jwk.n,e:jwk.e,alg:"RS256",ext:true},{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
