@@ -8,7 +8,7 @@ import { coversCampaign, FEATURED_PARTNER } from "@/lib/featured-partner";
 import AmazonProductImage from "@/app/components/AmazonProductImage";
 import HomeOfferPrice from "./HomeOfferPrice";
 import { type Article } from "@/lib/articles";
-import { formatCardTitle } from "@/lib/display-title";
+
 import { GIFT_CAPS, GIFT_RECIPIENTS } from "@/lib/gift-shortcuts";
 import styles from "./refonte.module.css";
 
@@ -32,7 +32,11 @@ export function hasHomeDestination({ meta, content }: Article) {
 }
 
 function cardTitle(article: Article) {
-  return formatCardTitle(withoutAmount(article.meta.title));
+  const {meta} = article;
+  const asin = meta.slug === eaconnSellerOffer ? undefined : meta.amazonAsin;
+  if (!asin && meta.price && meta.title.includes("€")) return meta.title;
+  return <HomeOfferPrice mode="title" title={asin ? withoutAmount(meta.title) : meta.title}
+    asin={asin} price={meta.price} hideReferencePriceInTitle />;
 }
 function CardPrice({article}:{article:Article}) {
   const terms = purchaseTerms(article);

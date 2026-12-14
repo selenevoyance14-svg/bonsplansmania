@@ -63,6 +63,7 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
         <div className={styles.editorialGrid}>
           {deals.map((article, index) => {
             const { originalPrice, terms, datedPrice, liveOnly, directMerchantCta } = article;
+            const showPrice = datedPrice || !terms || (!!article.meta.amazonAsin && !liveOnly && !terms.includes("Prix à confirmer"));
             const link = offerLink(article.meta, directMerchantCta, "home_latest");
             const asin = !datedPrice && !article.meta.expired && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${article.meta.slug}`) ? article.meta.amazonAsin : undefined;
             return (
@@ -87,11 +88,18 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
                   updated={article.meta.updated}
                   variant="posted"
                 />
-                <h3><a {...link}>{terms || liveOnly ? withoutAmount(article.meta.title) : BON_PLAN_CATEGORIES.has(article.meta.category) ? <HomeOfferPrice mode="title" hideReferencePriceInTitle={article.meta.hideReferencePriceInTitle} title={article.meta.title} originalPrice={originalPrice} price={article.meta.price} asin={asin} /> : formatCardTitle(article.meta.title)}</a></h3>
+                <h3><a {...link}>{(BON_PLAN_CATEGORIES.has(article.meta.category) || article.meta.category === "box-beaute")
+                  ? !asin && article.meta.title.includes("€") && showPrice && !liveOnly
+                    ? article.meta.title
+                    : <HomeOfferPrice mode="title"
+                        title={liveOnly || !showPrice ? withoutAmount(article.meta.title) : article.meta.title}
+                        price={liveOnly || !showPrice ? undefined : article.meta.price}
+                        hideReferencePriceInTitle asin={asin} />
+                  : formatCardTitle(article.meta.title)}</a></h3>
                 <p>{terms ? <small>{terms}</small> : article.meta.description}</p>
                 <div className={styles.cardFooter}>
                   <div className={styles.priceGroup}>
-                    {(datedPrice || !terms) && (article.meta.price || asin) && (
+                    {showPrice && (article.meta.price || asin) && (
                       <HomeOfferPrice mode="price" price={liveOnly ? undefined : article.meta.price}
                         originalPrice={liveOnly ? undefined : originalPrice} asin={asin} />
                     )}

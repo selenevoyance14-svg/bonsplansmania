@@ -1,6 +1,7 @@
 "use client";
 
 import { useAmazonOffer } from "@/lib/amazon-offer-client";
+import { withoutAmount } from "@/lib/article-commerce";
 import { updateAmazonTitle } from "@/lib/amazon-title";
 import { extractPriceAmount, formatPriceLabel, parsePrice } from "@/lib/price";
 import { formatCardTitle } from "@/lib/display-title";
@@ -10,7 +11,7 @@ export default function HomeOfferPrice({ asin, price, originalPrice, title, mode
   asin?: string; price?: string; originalPrice?: string; title?: string; mode: "title" | "price"; hideReferencePriceInTitle?: boolean;
 }) {
   const live = useAmazonOffer(asin);
-  if (live?.inStock === false) return mode === "price" ? <small>Indisponible sur Amazon</small> : <>{formatCardTitle(title || "")}</>;
+  if (live?.inStock === false) return mode === "price" ? <small>Indisponible sur Amazon</small> : <>{withoutAmount(title || "")}</>;
   const now = parsePrice(live?.price || price).now;
   const before = formatPriceLabel(live?.price ? live.oldPrice || undefined : originalPrice || parsePrice(price).was);
   const amount = extractPriceAmount(now);

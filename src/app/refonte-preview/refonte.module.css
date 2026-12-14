@@ -640,3 +640,11 @@
   font-size:14px;
 }
 .priceComparison del { color:#65554d; }
+
+/* Le prix en fin de titre reste visible, y compris sur mobile. */
+.cardCopy h3, .highlightCopy h2, .merchantOfferTitle {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}

@@ -1,3 +1,5 @@
+import { isListingInStock } from "../../_shared/amazon-stock";
+
 type Env = {
   AMAZON_CREATOR_CREDENTIAL_ID: string;
   AMAZON_CREATOR_CREDENTIAL_SECRET: string;
@@ -15,13 +17,6 @@ type Listing = {
     savings?: { money?: Money; percentage?: number };
   };
 };
-
-function isListingInStock(listing: Listing | undefined): boolean {
-  if (listing?.availability?.type === "IN_STOCK") return true;
-  const message = listing?.availability?.message || "";
-  if (/indisponible|rupture|pas en stock/i.test(message)) return false;
-  return Boolean(listing?.price?.money?.amount) && /en stock|reste plus|disponible/i.test(message);
-}
 
 let accessToken: { value: string; expiresAt: number } | null = null;
 

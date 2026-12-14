@@ -20,7 +20,7 @@ export function loadAmazonOffer(asin: string): Promise<LiveAmazonOffer | null> {
   const key = asin.toUpperCase();
   const cached = requests.get(key);
   if (cached && cached.expires > Date.now()) return cached.promise;
-  const promise = fetch(`/api/amazon/${encodeURIComponent(key)}`, { signal: AbortSignal.timeout(10_000) })
+  const promise = fetch(`/api/amazon/${encodeURIComponent(key)}?v=2`, { signal: AbortSignal.timeout(10_000) })
     .then(response => response.ok ? response.json() as Promise<LiveAmazonOffer> : null)
     .catch(() => null);
   requests.set(key, { expires: Date.now() + 5 * 60_000, promise });
