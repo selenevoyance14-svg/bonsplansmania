@@ -28,7 +28,7 @@ interface ProzisArticle {
   priceDay?: string;
   priceNote?: string;
   amazonAsin?: string;
-  affiliateUrl?: string;
+  prozisProduct?: boolean;
   tags?: string[];
 }
 
@@ -74,7 +74,6 @@ export default function ProzisArticleGrid({ articles }: { articles: ProzisArticl
       priceNote: priced ? a.priceNote : undefined,
       title: withoutAmount(a.title).replace(/(?:\s+(?:avec|et|code|les codes)|[,:+–-])\s*$/i,"").trim() || "Offre Prozis",
       description: /€|%|offert|gratuit|remise|code|réduction|promo/i.test(a.description) ? "" : a.description,
-      affiliateUrl: undefined,
     };
   }), [articles, now]);
   const categoryCounts = useMemo(() => {

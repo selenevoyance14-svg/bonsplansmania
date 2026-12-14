@@ -32,6 +32,7 @@ interface ArticleListItem extends CardOfferData {
   priceNote?: string;
   /** Optional affiliate URL — when set, the CTA points directly to the merchant */
   affiliateUrl?: string;
+  prozisProduct?: boolean;
 }
 
 const PER_PAGE = 24;
@@ -63,11 +64,12 @@ export default function LoadMoreGrid({ articles, prozis=false }: { articles: Art
     <>
       <div className="bpm-card-h-grid">
         {shown.map((article, index) => {
-          const cta = prozis ? "Voir les conditions" : CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
+          const directProzis = prozis && article.prozisProduct && !article.expired;
+          const cta = directProzis ? "Voir le produit" : prozis ? "Voir les conditions" : CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
           const badge = BADGE_BY_COLOR[article.categoryColor];
           const savings = article.amazonAsin ? undefined : cardOffer(article).savings;
           const articleHref = `/article/${article.slug}`;
-          const hasExternalAffiliate = hasDirectMerchantCta({
+          const hasExternalAffiliate = prozis ? directProzis : hasDirectMerchantCta({
             category: article.category,
             affiliateUrl: article.affiliateUrl,
             expired: article.expired,
@@ -80,7 +82,9 @@ export default function LoadMoreGrid({ articles, prozis=false }: { articles: Art
                 className={`bpm-card-h bpm-card-h-${article.categoryColor} ${article.expired ? "bpm-card-h-expired" : ""}`}
               >
                 <a
-                  href={articleHref}
+                  href={directProzis ? affiliateHref : articleHref}
+                  target={directProzis ? "_blank" : undefined}
+                  rel={directProzis ? "nofollow sponsored noopener" : undefined}
                   className="bpm-card-h-main-link"
                   aria-label={article.title}
                 />
@@ -118,7 +122,7 @@ export default function LoadMoreGrid({ articles, prozis=false }: { articles: Art
 
                   <div className="bpm-card-h-footer">
                     <CardOffer article={article} mode="price" />
-                    {hasExternalAffiliate && !prozis ? (
+                    {hasExternalAffiliate ? (
                       <a
                         href={affiliateHref}
                         target="_blank"

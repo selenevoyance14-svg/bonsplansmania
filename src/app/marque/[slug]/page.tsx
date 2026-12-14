@@ -185,7 +185,10 @@ export default async function BrandPage({ params }: PageProps) {
       expired: a.meta.expired,
       endDate: a.meta.endDate,
       ...(slug === "prozis" ? prozisPrice(a) : {price: a.meta.price, ...cardFields(a)}),
-      affiliateUrl: slug==="prozis"?undefined:a.meta.affiliateUrl,
+      ...(slug === "prozis"
+        ? { prozisProduct: a.meta.category === "bon-plan" && Boolean(a.meta.price) &&
+            /^https:\/\/(?:www\.)?prozis\.com\/[^/?#]/i.test(a.meta.affiliateUrl ?? "") }
+        : { affiliateUrl: a.meta.affiliateUrl }),
       tags: a.meta.tags,
     };
   });
