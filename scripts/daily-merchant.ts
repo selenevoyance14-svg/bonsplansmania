@@ -1,3 +1,4 @@
+import {identityStatus} from "../functions/lib/daily-identity";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -18,33 +19,48 @@ function inventory(){
   }
   return targets;
 }
-async function publish(report:DailyReport){
+async function transmit(report?:DailyReport){
   const tokenUrl=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL!);
   tokenUrl.searchParams.set("audience",endpoint);
-  // New deployments may take longer than the first collection. Never print data or tokens.
-  for(let attempt=0;attempt<18;attempt++){
-    try {
+  // A Pages deployment may take longer than the scan. Verify readiness before any merchant requests.
+  const retries=report?12:process.env.GITHUB_EVENT_NAME==="push"?50:6;
+  let last="";
+  for(let attempt=0;attempt<retries;attempt++){
+    try{
       const auth=await fetch(tokenUrl,{redirect:"error",signal:AbortSignal.timeout(10000),
         headers:{Authorization:"Bearer "+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}});
       if(!auth.ok)throw new Error();
       const {value}=await auth.json() as {value:string};
+      const headers=new Headers({"Content-Type":"application/json",Authorization:"Bearer "+value});
+      if(!report)headers.set("X-BPM-Probe","ready");
       const response=await fetch(endpoint,{method:"POST",redirect:"error",signal:AbortSignal.timeout(15000),
-        headers:{"Content-Type":"application/json",Authorization:"Bearer "+value},body:JSON.stringify(report)});
-      if(response.ok&&response.headers.get("content-type")?.includes("application/json")&&
-        (await response.json() as {saved?:boolean}).saved===true)return;
-      console.warn("Dépôt du bilan en attente (HTTP %d).",response.status);
+        headers,body:JSON.stringify(report??{})});
+      if(response.ok&&response.headers.get("content-type")?.includes("application/json")){
+        const data=await response.json() as {saved?:boolean;ready?:boolean};
+        if(report?data.saved===true:data.ready===true)return;
+      }
+      const code=response.headers.get("X-BPM-Job");
+      const info=code&&/^[a-z-]{1,20}$/.test(code)?code:"";
+      const label="HTTP "+response.status+" "+info;
+      if(last!==label){
+        const local=response.status===401?await identityStatus(new Request(endpoint,{headers}),Date.now()):"";
+        console.warn("Disponibilité du cockpit",label,local?"Contrôle local "+local:"");
+        last=label;
+      }
+      if(info&&response.status===401&&attempt>2)break;
     } catch {console.warn("Dépôt momentanément indisponible.");}
-    if(attempt<17)await new Promise(resolve=>setTimeout(resolve,30000));
+    if(attempt+1<retries)await new Promise(resolve=>setTimeout(resolve,30000));
   }
-  throw new Error("Dépôt du bilan impossible.");
+  throw new Error(report?"Dépôt du bilan impossible.":"Contrôle préalable indisponible.");
 }
 async function main(){
   const targets=inventory();
   if(process.argv.includes("--inventory")){console.log("%d fiches compatibles",targets.length);return}
   if(!process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN||!process.env.ACTIONS_ID_TOKEN_REQUEST_URL)throw new Error("Exécution planifiée requise");
+  await transmit();
   const report=await collectDaily(targets);
   if(!validReport(report,Date.now())||!Object.keys(report.scans).length)throw new Error("Bilan incomplet.");
-  await publish(report);
+  await transmit(report);
   console.log("Bilan transmis au cockpit.");
 }
 main().catch(error=>{console.error(error instanceof Error ? error.message : "Échec de la collecte");process.exitCode=1;});

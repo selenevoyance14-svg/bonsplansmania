@@ -72,7 +72,12 @@ test("Le bilan se lit en session privée. L’API refuse les modifications depui
   const post=(data:unknown)=>new Request(endpoint,{method:"POST",headers:{cookie,"Content-Type":"application/json"},body:JSON.stringify(data)});
   assert.equal((await handleDaily(new Request(endpoint),env)).status,401);
   assert.equal((await handleDaily(post(report),env)).status,401);
-  const allow=async()=>true;
+  const allow=async()=>"ok";
+  const probe=post({});
+  probe.headers.set("X-BPM-Probe","ready");
+  assert.equal((await handleDaily(probe,env)).status,401);
+  assert.deepEqual(await (await handleDaily(probe,env,allow,now)).json(),{ready:true});
+  assert.equal(entries.size,0);
   assert.equal((await handleDaily(post({}),env,allow,now)).status,400);
   assert.equal((await handleDaily(post(report),env,allow,now)).status,200);
   assert.equal((await handleDaily(post(report),env,allow,now)).status,200);
