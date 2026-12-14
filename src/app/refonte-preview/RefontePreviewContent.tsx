@@ -145,7 +145,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
     const stamp = observed(article.content, true) || meta.updated || meta.date;
     const age = now.getTime() - Date.parse(stamp);
     // Keep an older amount explicitly tied to its article, never refresh its timestamp.
-    const datedPrice = sellerOffer || !meta.amazonAsin && !!meta.price && age >= -86400000 && age < 7 * 86400000
+    const datedPrice = sellerOffer || !!meta.price && !meta.amazonAsin && (!stale || (age >= -86400000 && age < 7 * 86400000))
       && (BON_PLAN_CATEGORIES.has(meta.category) || meta.category === "box-beaute");
     const dateLabel = datedPrice && stale && meta.slug !== prescriptionLabChristmas && meta.slug !== glowriaRoutines
       ? "Prix de la fiche du " + new Date(stamp).toLocaleDateString("fr-FR", {timeZone:"Europe/Paris"})
