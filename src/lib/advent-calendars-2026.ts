@@ -258,10 +258,10 @@ export const ADVENT_CALENDARS_2026: AdventCalendar2026[] = [
   {
     brand: "Cottage",
     name: "Calendrier de l’Avent Corps et Cheveux 2026",
-    price: "Dès 29,99 € selon le vendeur Amazon",
+    price: "25,90 € au lieu de 36,90 €",
     contents: "24 soins de 50 ml · douche, corps et cheveux",
-    status: "Offres vendeurs affichées ; livraison et vendeur à vérifier avant paiement",
-    checkedAt: "24 novembre 2026",
+    status: "Disponible · Amazon indique une expédition habituelle sous 2 à 3 jours",
+    checkedAt: "14 décembre 2026",
     image: "/images/articles/calendrier-avent-cottage-2026.webp",
     imageAlt: "Calendrier de l’Avent Cottage 2026 avec 24 soins corps et cheveux",
     articleHref: "/article/calendrier-avent-cottage-2026-24-soins-corps-cheveux",

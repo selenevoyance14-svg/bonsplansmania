@@ -23,7 +23,7 @@ const labels: Record<string, string> = {
   comparatif: "Le guide",
 };
 
-const BON_PLAN_CATEGORIES = new Set(["bon-plan", "bon-plan-beaute"]);
+const BON_PLAN_CATEGORIES = new Set(["bon-plan", "bon-plan-beaute", "calendrier-avent", "calendrier"]);
 
 
 const filters = ["Beauté", "Jouets", "Box beauté", "Maison", "Bébé", "Coin Tech", "Mode", "Prozis", "Ninja", "Jardin & animaux"];
