@@ -232,6 +232,7 @@ export interface ArticleMeta {
   price?: string;
   /** Prix habituel affiché barré à côté du prix promotionnel. */
   prix_origine?: string;
+  referenceLabel?: string;
   /** Frais de livraison affichés à côté du prix (ex. "Gratuit" ou "4,99 €"). */
   seller?: string;
   variant?: string;
@@ -356,6 +357,7 @@ export function getArticleBySlug(slug: string): Article | null {
           ? configuredPrice
           : undefined
         : configuredPrice,
+      referenceLabel: typeof data.referenceLabel === "string" ? data.referenceLabel.trim() : undefined,
       prix_origine: [data.prix_origine, data.oldPrice, data.originalPrice]
         .find((value): value is string => typeof value === "string" && Boolean(value.trim()))
         ?.trim(),

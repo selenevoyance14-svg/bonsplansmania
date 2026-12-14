@@ -73,7 +73,9 @@ export function purchaseTerms({meta,content}: {meta:{slug:string;title:string;de
   if (meta.slug === biotyfullChristmas) return "Réservé aux abonnés · Achat à l’unité sans reconduction";
   if (meta.slug === prescriptionLabChristmas) return "Tarif du 13 décembre · Abonnement à 24,90 € par box dès le deuxième mois";
   if (meta.slug === wheyExample) return "Exemple de panier après deux codes";
-  const text = [meta.title,meta.description,meta.price,content].join(" ");
+  const text = [meta.title,meta.description,meta.price,content].join(" ")
+    // Neutraliser la négation localement pour conserver un éventuel autre code.
+    .replace(/\b(?:sans|aucun)\s+(?:code(?:\s+promo(?:tionnel)?)?|coupon)\b(?:\s+ni\s+(?:coupon|code(?:\s+promo)?))?/gi, " ");
   const conditions = [
     [/cagnotte|sur (?:la |votre )?carte|fidélité|avantage carte/i,"Avantage carte à vérifier"],
     [/rembours(?:és?|ement)|\bodr\b/i,"Remboursement à confirmer"],

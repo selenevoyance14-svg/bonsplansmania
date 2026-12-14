@@ -152,7 +152,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
       : "";
     const terms = sellerOffer ? "Inter-Stellar · Prix relevé le 14 décembre 2026" : [conditions, dateLabel || (stale && !liveOnly && !datedPrice ? "Prix à confirmer chez le marchand" : "")].filter(Boolean).join(" · ");
     const directMerchantCta = hasHomeDestination(article);
-    const {slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,expired} = article.meta;
+    const {slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,referenceLabel,expired} = article.meta;
     const filters: string[] = [];
     if (category === "box-beaute") filters.push("Box beauté");
     else if (category === "bon-plan-beaute" || isBeauteArticle(article.meta)) filters.push("Beauté");
@@ -165,7 +165,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
     if (/\bprozis\b/i.test(brands)) filters.push("Prozis");
     if (/\bninja\b/i.test(brands)) filters.push("Ninja");
     if (isJardinArticle(article.meta)) filters.push("Jardin & animaux");
-    return { meta:{slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,expired},
+    return { meta:{slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,referenceLabel,expired},
       filters,originalPrice,terms,datedPrice,liveOnly,directMerchantCta };
   });
 

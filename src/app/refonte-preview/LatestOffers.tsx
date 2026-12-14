@@ -28,7 +28,7 @@ const BON_PLAN_CATEGORIES = new Set(["bon-plan", "bon-plan-beaute", "calendrier-
 
 const filters = ["Beauté", "Jouets", "Box beauté", "Maison", "Bébé", "Coin Tech", "Mode", "Prozis", "Ninja", "Jardin & animaux"];
 type Item = {
-  meta: Pick<Article["meta"], "slug"|"category"|"title"|"description"|"image"|"imageAlt"|"date"|"updated"|"amazonAsin"|"merchant"|"price"|"deliveryPrice"|"affiliateAlias"|"hideReferencePriceInTitle"|"expired">;
+  meta: Pick<Article["meta"], "slug"|"category"|"title"|"description"|"image"|"imageAlt"|"date"|"updated"|"amazonAsin"|"merchant"|"price"|"deliveryPrice"|"affiliateAlias"|"hideReferencePriceInTitle"|"referenceLabel"|"expired">;
   filters:string[];
   originalPrice?:string;
   terms:string;
@@ -89,7 +89,7 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
                   variant="posted"
                 />
                 <h3><a {...link}>{(BON_PLAN_CATEGORIES.has(article.meta.category) || article.meta.category === "box-beaute")
-                  ? <HomeOfferPrice mode="title"
+                  ? <HomeOfferPrice referenceLabel={article.meta.referenceLabel} mode="title"
                         title={liveOnly || !showPrice ? withoutAmount(article.meta.title) : article.meta.title}
                         price={liveOnly || !showPrice ? undefined : article.meta.price}
                         originalPrice={liveOnly || !showPrice ? undefined : originalPrice}
@@ -99,7 +99,7 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
                 <div className={styles.cardFooter}>
                   <div className={styles.priceGroup}>
                     {showPrice && (article.meta.price || asin) && (
-                      <HomeOfferPrice mode="price" price={liveOnly ? undefined : article.meta.price}
+                      <HomeOfferPrice referenceLabel={article.meta.referenceLabel} mode="price" price={liveOnly ? undefined : article.meta.price}
                         originalPrice={liveOnly ? undefined : originalPrice} asin={asin} />
                     )}
                     {article.meta.deliveryPrice ? (

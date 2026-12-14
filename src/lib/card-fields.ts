@@ -3,6 +3,7 @@ import {multipleChoices} from "./article-commerce";
 
 export function cardFields({meta, content}: Article) {
   return {
+    referenceLabel: meta.referenceLabel,
     amazonAsin: meta.amazonAsin,
     prix_origine: /^\|[^|]*référence[^|]*\|.*(?:boutique officielle LEGO|autre marchand|moyenne sur 90 jours)/im.test(content)
       ? undefined : meta.prix_origine,

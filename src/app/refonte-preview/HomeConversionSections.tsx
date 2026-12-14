@@ -35,7 +35,7 @@ function cardTitle(article: Article) {
   const {meta} = article;
   const asin = meta.slug === eaconnSellerOffer ? undefined : meta.amazonAsin;
   return <HomeOfferPrice mode="title" title={meta.title}
-    asin={asin} price={meta.price} originalPrice={meta.prix_origine} hideReferencePriceInTitle={meta.hideReferencePriceInTitle} />;
+    asin={asin} price={meta.price} originalPrice={meta.prix_origine} referenceLabel={meta.referenceLabel} hideReferencePriceInTitle={meta.hideReferencePriceInTitle} />;
 }
 function CardPrice({article}:{article:Article}) {
   const terms = purchaseTerms(article);
@@ -49,7 +49,7 @@ function CardPrice({article}:{article:Article}) {
     kenwood ? "Prix payé · remboursement éventuel en plus" : terms].filter(Boolean).join(" · ");
   return <>
     {(displayPrice || (!terms && meta.amazonAsin)) &&
-      <HomeOfferPrice mode="price" asin={meta.slug === eaconnSellerOffer ? undefined : meta.amazonAsin} price={meta.price} originalPrice={meta.prix_origine} />}
+      <HomeOfferPrice mode="price" asin={meta.slug === eaconnSellerOffer ? undefined : meta.amazonAsin} price={meta.price} originalPrice={meta.prix_origine} referenceLabel={meta.referenceLabel} />}
     {details && <small>{details}</small>}
   </>;
 }

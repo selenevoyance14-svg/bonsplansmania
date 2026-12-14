@@ -13,6 +13,7 @@ export interface CardOfferData {
   amazonAsin?: string;
   price?: string;
   prix_origine?: string;
+  referenceLabel?: string;
   priceNote?: string;
   hideReferencePriceInTitle?: boolean;
   multipleOffers?: boolean;
@@ -39,7 +40,10 @@ export function cardOffer(a: CardOfferData, live?: LiveAmazonOffer | null) {
     && !/après (?:cagnotte|remboursement)|revient à|bon d.achat/i.test(a.title);
   const previous = comparable ? parsePrice(before).nowAmount : undefined;
   const amount = parsed.nowAmount;
-  const was = previous && amount && previous > amount ? before : undefined;
+  const reference = previous && amount && previous > amount ? before : undefined;
+  const labelledReference = !live?.price && reference && a.referenceLabel
+    ? a.referenceLabel + " : " + reference : undefined;
+  const was = labelledReference ? undefined : reference;
   const percent = was && previous && amount ? Math.round((1 - amount / previous) * 100) : undefined;
   let title = a.title.trim();
   if (product && now && /^dès\s/i.test(now) && !title.includes("€")) title += " " + now;
@@ -51,5 +55,5 @@ export function cardOffer(a: CardOfferData, live?: LiveAmazonOffer | null) {
       title = title.replace(/\d+(?:[.,]\d{1,2})?\s*€/, "$& au lieu de " + was);
     }
   }
-  return {title, now, was, savings: percent && percent < 100 ? "−" + percent + "%" : undefined};
+  return {title, now, was, labelledReference, savings: percent && percent < 100 ? "−" + percent + "%" : undefined};
 }

@@ -648,3 +648,4 @@
   overflow: visible;
   overflow-wrap: anywhere;
 }
+.referenceLabel { flex-basis: 100%; font-size: 13px; font-weight: 500; line-height: 1.4; white-space: normal; color: #65554d; }
