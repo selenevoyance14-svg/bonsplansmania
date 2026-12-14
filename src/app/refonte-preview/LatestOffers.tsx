@@ -1,4 +1,5 @@
 "use client";
+import { offerLink } from "./offerLink";
 import {useState} from "react";
 import type {Article} from "@/lib/articles";
 import {withoutAmount} from "@/lib/article-commerce";
@@ -32,6 +33,7 @@ type Item = {
   originalPrice?:string;
   terms:string;
   datedPrice:boolean;
+  liveOnly:boolean;
   directMerchantCta:boolean;
 };
 
@@ -60,11 +62,13 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
         {!deals.length && <p>Aucune offre dans cette catégorie pour le moment.</p>}
         <div className={styles.editorialGrid}>
           {deals.map((article, index) => {
-            const { originalPrice, terms, datedPrice, directMerchantCta } = article;
+            const { originalPrice, terms, datedPrice, liveOnly, directMerchantCta } = article;
+            const link = offerLink(article.meta, directMerchantCta, "home_latest");
+            const asin = !datedPrice && !article.meta.expired && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${article.meta.slug}`) ? article.meta.amazonAsin : undefined;
             return (
             <Fragment key={article.meta.slug}>
             <article className={index === 0 ? styles.featuredCard : styles.card}>
-              <Link href={`/article/${article.meta.slug}`} className={styles.imageWrap}>
+              <a {...link} className={styles.imageWrap}>
                 <AmazonProductImage
                   asin={article.meta.amazonAsin}
                   fallbackSrc={article.meta.image}
@@ -75,7 +79,7 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
                   padding="12px"
                 />
                 <span>{labels[article.meta.category] ?? "Nouveau"}</span>
-              </Link>
+              </a>
               <div className={styles.cardCopy}>
                 <ArticleDateLabel
                   className={styles.postedBadge}
@@ -83,11 +87,14 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
                   updated={article.meta.updated}
                   variant="posted"
                 />
-                <h3><Link href={`/article/${article.meta.slug}`}>{terms ? withoutAmount(article.meta.title) : BON_PLAN_CATEGORIES.has(article.meta.category) ? <HomeOfferPrice mode="title" hideReferencePriceInTitle={article.meta.hideReferencePriceInTitle} title={article.meta.title} originalPrice={originalPrice} price={article.meta.price} asin={!article.meta.expired && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${article.meta.slug}`) ? article.meta.amazonAsin : undefined} /> : formatCardTitle(article.meta.title)}</Link></h3>
+                <h3><a {...link}>{terms || liveOnly ? withoutAmount(article.meta.title) : BON_PLAN_CATEGORIES.has(article.meta.category) ? <HomeOfferPrice mode="title" hideReferencePriceInTitle={article.meta.hideReferencePriceInTitle} title={article.meta.title} originalPrice={originalPrice} price={article.meta.price} asin={asin} /> : formatCardTitle(article.meta.title)}</a></h3>
                 <p>{terms ? <small>{terms}</small> : article.meta.description}</p>
                 <div className={styles.cardFooter}>
                   <div className={styles.priceGroup}>
-                    {datedPrice ? <strong>{article.meta.price}</strong> : !terms && <HomeOfferPrice mode="price" price={article.meta.price} originalPrice={originalPrice} asin={!article.meta.expired && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${article.meta.slug}`) ? article.meta.amazonAsin : undefined} />}
+                    {(datedPrice || !terms) && (article.meta.price || asin) && (
+                      <HomeOfferPrice mode="price" price={liveOnly ? undefined : article.meta.price}
+                        originalPrice={liveOnly ? undefined : originalPrice} asin={asin} />
+                    )}
                     {article.meta.deliveryPrice ? (
                       <span className={styles.deliveryPrice} aria-label={`Livraison : ${article.meta.deliveryPrice}`} title="Prix de livraison">
                         <Truck size={17} aria-hidden />

@@ -635,3 +635,8 @@
 }
 .moreOffers button { margin:24px auto 0; }
 .offerSelect:focus-visible, .moreOffers button:focus-visible { outline:3px solid var(--wine); outline-offset:3px; }
+
+.priceGroup .priceComparison, .highlightPrice .priceComparison, .merchantOfferPrice .priceComparison {
+  font-size:14px;
+}
+.priceComparison del { color:#65554d; }

@@ -6,16 +6,16 @@ import LatestOffers from "./LatestOffers";
 import { isBeauteArticle } from "@/lib/beaute-article";
 import { isMaisonArticle } from "@/lib/maison-article";
 import { isJouetsArticle } from "@/lib/jouets-article";
-import {recentObservation} from "@/lib/offer-observation";
-import {purchaseTerms} from "@/lib/article-commerce";
+import {observed, recentObservation} from "@/lib/offer-observation";
+import {eaconnSellerOffer, purchaseTerms, prescriptionLabChristmas, glowriaRoutines} from "@/lib/article-commerce";
 import {priorityEligible} from "@/lib/deal-archive";
 import { homeSelections } from "@/lib/home-selections";
 import Link from "next/link";
 import { getAllArticles, isEffectivelyExpired, type Article } from "@/lib/articles";
 import Header from "@/app/components/Header";
-import HomeConversionSections from "./HomeConversionSections";
+import HomeConversionSections, { hasHomeDestination } from "./HomeConversionSections";
 import EditorialNewsletter from "./EditorialNewsletter";
-import { hasDirectMerchantCta } from "@/lib/article-commerce";
+
 import { formatCardTitle } from "@/lib/display-title";
 import { extractPriceAmount, parsePrice } from "@/lib/price";
 import styles from "./refonte.module.css";
@@ -119,7 +119,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
   const visualRank = (a: Article) => Number(!a.meta.image.startsWith("/") && !a.meta.amazonAsin);
   const highlights = [...conversionOffers].sort((a,b)=>visualRank(a)-visualRank(b)).filter(article => {
     // En attente de nouvelles échéances de résiliation confirmées.
-    if (article.meta.slug === "glowria-4-routines-12-euros-sans-engagement-juin-2026") return false;
+    if (article.meta.slug === glowriaRoutines) return false;
     if (/carrefour/i.test(article.meta.merchant || "")) return false;
     const merchant = article.meta.merchant || getBrandKey(article.meta.title);
     const count = merchantCounts.get(merchant) || 0;
@@ -137,15 +137,21 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
   const homepageDeals = selectDiverse(homepageEligible, 120, featuredSlugs);
   const items = homepageDeals.map(article => {
     const { originalPrice } = getHomepagePriceDetails(article);
-    const terms = purchaseTerms(article) || (article.meta.price && !recentObservation(article.content,article.meta.merchant || "",now) ? "Prix à confirmer chez le marchand" : "");
-    const datedPrice = ["kenwood-chef-xl-kvl4110s-cdiscount-2026","prozis-whey-opportunity-free-bonsmania-decembre-2026"].includes(article.meta.slug) && recentObservation(article.content,article.meta.merchant || "",now);
-    const directMerchantCta = !terms && hasDirectMerchantCta({
-      category: article.meta.category,
-      affiliateUrl: article.meta.affiliateUrl,
-      expired: false,
-      endDate: article.meta.endDate,
-    });
-
+    const conditions = purchaseTerms(article);
+    const {meta} = article;
+    const stale = !!meta.price && !recentObservation(article.content, meta.merchant || "", now);
+    const sellerOffer = meta.slug === eaconnSellerOffer;
+    const liveOnly = !sellerOffer && !!meta.amazonAsin && stale && !conditions;
+    const stamp = observed(article.content, true) || meta.updated || meta.date;
+    const age = now.getTime() - Date.parse(stamp);
+    // Keep an older amount explicitly tied to its article, never refresh its timestamp.
+    const datedPrice = sellerOffer || !meta.amazonAsin && !!meta.price && age >= -86400000 && age < 7 * 86400000
+      && (BON_PLAN_CATEGORIES.has(meta.category) || meta.category === "box-beaute");
+    const dateLabel = datedPrice && stale && meta.slug !== prescriptionLabChristmas && meta.slug !== glowriaRoutines
+      ? "Prix de la fiche du " + new Date(stamp).toLocaleDateString("fr-FR", {timeZone:"Europe/Paris"})
+      : "";
+    const terms = sellerOffer ? "Inter-Stellar · Prix relevé le 14 décembre 2026" : [conditions, dateLabel || (stale && !liveOnly && !datedPrice ? "Prix à confirmer chez le marchand" : "")].filter(Boolean).join(" · ");
+    const directMerchantCta = hasHomeDestination(article);
     const {slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,expired} = article.meta;
     const filters: string[] = [];
     if (category === "box-beaute") filters.push("Box beauté");
@@ -160,7 +166,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
     if (/\bninja\b/i.test(brands)) filters.push("Ninja");
     if (isJardinArticle(article.meta)) filters.push("Jardin & animaux");
     return { meta:{slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,expired},
-      filters,originalPrice,terms,datedPrice,directMerchantCta };
+      filters,originalPrice,terms,datedPrice,liveOnly,directMerchantCta };
   });
 
   const websiteJsonLd = {

@@ -19,22 +19,34 @@ const merchants = [
 ];
 
 import { recentObservation } from "@/lib/offer-observation";
-import { purchaseTerms, withoutAmount, wheyExample } from "@/lib/article-commerce";
+import { offerLink } from "./offerLink";
+import { eaconnSellerOffer, hasDirectMerchantCta, multipleChoices, purchaseTerms, withoutAmount, wheyExample, prescriptionLabChristmas } from "@/lib/article-commerce";
+export function hasHomeDestination({ meta, content }: Article) {
+  if (!hasDirectMerchantCta(meta) || (meta.slug !== wheyExample && multipleChoices(content))) return false;
+  const alias = meta.affiliateAlias || meta.slug;
+  const entry: string | { url: string; startsAt?: string; endsAt?: string } | undefined =
+    manual[alias as keyof typeof manual] ?? generated[alias as keyof typeof generated];
+  if (typeof entry === "string" || !entry?.url || !/^https?:\/\//i.test(entry.url) || /^(?:www\.)?bonsplansmania\.fr$/i.test(new URL(entry.url).hostname)) return false;
+  const now = Date.now();
+  return (!entry.startsAt || Date.parse(entry.startsAt) <= now) && (!entry.endsAt || Date.parse(entry.endsAt) > now);
+}
+
 function cardTitle(article: Article) {
-  return formatCardTitle(purchaseTerms(article) ? withoutAmount(article.meta.title) : article.meta.title);
+  return formatCardTitle(withoutAmount(article.meta.title));
 }
 function CardPrice({article}:{article:Article}) {
   const terms = purchaseTerms(article);
   const {meta} = article;
   const example = meta.slug === wheyExample;
   const kenwood = meta.slug === "kenwood-chef-xl-kvl4110s-cdiscount-2026";
-  const details = [meta.seller,meta.variant,meta.deliveryPrice ? "Livraison "+meta.deliveryPrice : meta.slug==="valise-vertical-studio-silkstrom-24-verte-sport-outlet-2026" ? "Livraison 8 € · offerte dès 100 €" : "",
+  const displayPrice = meta.price && (!terms || example || kenwood || meta.slug === prescriptionLabChristmas ||
+    (!meta.amazonAsin && recentObservation(article.content, meta.merchant || "")));
+  const details = [meta.slug === eaconnSellerOffer ? "Relevé du 14 décembre" : "", meta.seller,meta.variant,meta.deliveryPrice ? "Livraison "+meta.deliveryPrice : meta.slug==="valise-vertical-studio-silkstrom-24-verte-sport-outlet-2026" ? "Livraison 8 € · offerte dès 100 €" : "",
     example ? "Exemple du 13 déc. hors port · FREE puis BONSMANIA" :
     kenwood ? "Prix payé · remboursement éventuel en plus" : terms].filter(Boolean).join(" · ");
   return <>
-    {example || kenwood ? <strong>{meta.price}</strong> :
-      terms ? <span>Voir les conditions</span> :
-      <HomeOfferPrice mode="price" asin={meta.amazonAsin} price={meta.price} originalPrice={meta.prix_origine} />}
+    {(displayPrice || (!terms && meta.amazonAsin)) &&
+      <HomeOfferPrice mode="price" asin={meta.slug === eaconnSellerOffer ? undefined : meta.amazonAsin} price={meta.price} originalPrice={meta.prix_origine} />}
     {details && <small>{details}</small>}
   </>;
 }
@@ -87,18 +99,19 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
     {groups.length>0 && <section className={styles.conversionSection} aria-labelledby="merchant-title">
       <div className={styles.conversionHeading}><h2 id="merchant-title">Chez nos marchands</h2></div>
       <div className={styles.merchantGrid}>{groups.map(({merchant,items}) => {
-        return <article className={styles.merchantBlock} key={merchant.name}><h3>{merchant.name}</h3><ul>{items.map(a => <li key={a.meta.slug}>{merchant.match==="prozis" && !recentObservation(a.content,"Prozis") ?
-          <Link className={styles.merchantOfferLink} href={`/article/${a.meta.slug}`}>
-            <Image src={a.meta.image} alt="" width={64} height={64} loading="lazy" />
-            <span className={styles.merchantOfferCopy}><span className={styles.merchantOfferTitle}>{withoutAmount(a.meta.title)}</span>
-              <span className={styles.merchantOfferPrice}>Voir le produit →</span></span>
-          </Link> : <a
-          className={styles.merchantOfferLink}
-          data-affiliate-merchant={merchant.name} data-affiliate-position="home_merchant" href={!purchaseTerms(a) && /^https?:\/\//i.test(a.meta.affiliateUrl || "") ? `/go/${a.meta.affiliateAlias || a.meta.slug}` : `/article/${a.meta.slug}`}
-          target="_blank"
-          rel="nofollow sponsored noopener"
-          aria-label={`Voir l’offre : ${cardTitle(a)} chez ${merchant.name}`}
-        ><Image src={a.meta.image} alt="" width={64} height={64} loading="lazy" /><span className={styles.merchantOfferCopy}><span className={styles.merchantOfferTitle}>{cardTitle(a)}</span><span className={styles.merchantOfferPrice}><CardPrice article={a} /></span></span></a>}</li>)}</ul><Link className={styles.merchantAll} href={merchant.href}>Voir toutes les offres {merchant.name} →</Link></article>;
+        return <article className={styles.merchantBlock} key={merchant.name}><h3>{merchant.name}</h3><ul>{items.map(a => (
+          <li key={a.meta.slug}>
+            <a className={styles.merchantOfferLink} {...offerLink(a.meta, hasHomeDestination(a), "home_merchant")}>
+              <Image src={a.meta.image} alt="" width={64} height={64} loading="lazy" />
+              <span className={styles.merchantOfferCopy}>
+                <span className={styles.merchantOfferTitle}>{cardTitle(a)}</span>
+                <span className={styles.merchantOfferPrice}>
+                  {merchant.match === "prozis" && !recentObservation(a.content, "Prozis") ? "Voir le produit →" : <CardPrice article={a} />}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}</ul><Link className={styles.merchantAll} href={merchant.href}>Voir toutes les offres {merchant.name} →</Link></article>;
       })}</div>
     </section>}
   </>;
@@ -106,12 +119,16 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
 
 function OfferCards({ articles, emptyMessage }: { articles: Article[]; emptyMessage?: string }) {
   if (!articles.length) return <p className={styles.emptyOfferPanel}>{emptyMessage} <Link href="/bons-plans-en-cours">Voir les bons plans en cours →</Link></p>;
-  return (<div className={styles.highlightGrid}>{articles.map((article, index) => <article className={styles.highlightCard} key={article.meta.slug}>
-        <Link href={`/article/${article.meta.slug}`} className={styles.highlightImage}><AmazonProductImage asin={article.meta.amazonAsin} fallbackSrc={article.meta.image} alt={article.meta.imageAlt} priority={index === 0} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw" objectFit="contain" padding="8px" /></Link>
-        <div className={styles.highlightCopy}><span className={styles.offerMerchant}>{article.meta.merchant || "Bon plan"}</span><h2><Link href={`/article/${article.meta.slug}`}>{cardTitle(article)}</Link></h2>
+  return (<div className={styles.highlightGrid}>{articles.map((article, index) => {
+    const direct = hasHomeDestination(article);
+    const link = offerLink(article.meta, direct, "home_highlight");
+    return <article className={styles.highlightCard} key={article.meta.slug}>
+        <a {...link} className={styles.highlightImage}><AmazonProductImage asin={article.meta.amazonAsin} fallbackSrc={article.meta.image} alt={article.meta.imageAlt} priority={index === 0} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw" objectFit="contain" padding="8px" /></a>
+        <div className={styles.highlightCopy}><span className={styles.offerMerchant}>{article.meta.merchant || "Bon plan"}</span><h2><a {...link}>{cardTitle(article)}</a></h2>
           <div className={styles.highlightPrice}><CardPrice article={article} /></div>
-          {purchaseTerms(article) ? <Link className={styles.conversionOfferButton} href={`/article/${article.meta.slug}`}>Voir les conditions</Link> : <><a data-affiliate-merchant={article.meta.merchant} data-affiliate-position="home_highlight" className={styles.conversionOfferButton} href={`/go/${article.meta.affiliateAlias || article.meta.slug}`} target="_blank" rel="nofollow sponsored noopener">Voir l’offre <span aria-hidden>↗</span></a>
-          <Link className={styles.offerDetails} href={`/article/${article.meta.slug}`}>Détails et conditions</Link></>}
+          <a {...link} className={styles.conversionOfferButton}>{direct ? "Voir l’offre ↗" : "Lire l’article"}</a>
+          {direct && <Link className={styles.offerDetails} href={`/article/${article.meta.slug}`}>Détails et conditions</Link>}
         </div>
-      </article>)}</div>);
+      </article>;
+  })}</div>);
 }

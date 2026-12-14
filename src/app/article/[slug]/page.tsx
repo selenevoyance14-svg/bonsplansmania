@@ -1,5 +1,5 @@
 import OfferCodes from "@/app/components/OfferCodes";
-import {multipleChoices,purchaseTerms,wheyExample} from "@/lib/article-commerce";
+import {multipleChoices,purchaseTerms,wheyExample,pricedBoxOffers} from "@/lib/article-commerce";
 import LiveRelatedArticles from "@/app/components/LiveRelatedArticles";
 import RicaudNightGuide from "@/app/components/RicaudNightGuide";
 import AdoptMiniGuide from "@/app/components/AdoptMiniGuide";
@@ -461,7 +461,7 @@ export default async function ArticlePage({ params }: PageProps) {
                       <strong>{article.meta.rating}/5</strong>
                     </div>
                   )}
-                  {!terms && article.meta.price && (
+                  {(!terms || pricedBoxOffers.has(slug)) && article.meta.price && (
                     <span className="article-price-group">
                       <span className="article-price-current"><AmazonOfferText mode="price" asin={!isExpired && !shouldHideAmazonPrice(slug) && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${slug}`) ? article.meta.amazonAsin : undefined} price={article.meta.price} oldPrice={article.meta.prix_origine} /></span>
                     </span>

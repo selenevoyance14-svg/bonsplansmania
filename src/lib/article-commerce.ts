@@ -10,7 +10,10 @@ export const DIRECT_DEAL_CATEGORIES = new Set([
 /** Libellé commun utilisé lorsqu'un article ne définit pas son propre CTA. */
 export const DEFAULT_OFFER_CTA = "Profiter de l’offre";
 
+// Le flux par ASIN ne distingue pas l’offre du vendeur Inter-Stellar.
+export const eaconnSellerOffer = "telescope-eaconn-70-400-mm-amazon-2026";
 const AMAZON_PRICE_HIDDEN_SLUGS = new Set([
+  eaconnSellerOffer,
   "aowoka-seche-cheveux-professionnel-ionique-160000-rpm-59-99-euros-amazon-moins-54-pourcent",
   "bon-plan-amazon-bioderma-crealine-huile-micellaire-2026",
   "bon-plan-vivirofex-masque-collagene-hydrogel-hydratation-promo-amazon-2026",
@@ -57,11 +60,18 @@ export function hasDirectMerchantCta({
   );
 }
 
+export const glowriaRoutines = "glowria-4-routines-12-euros-sans-engagement-juin-2026";
+export const biotyfullChristmas = "biotyfull-box-jour-de-chance-noel-vip-calendrier-2026";
+export const prescriptionLabChristmas = "prescription-lab-jour-de-chance-3-box-noel-decembre-2026";
+export const pricedBoxOffers = new Set([glowriaRoutines, biotyfullChristmas, prescriptionLabChristmas]);
 export const wheyExample = "prozis-whey-opportunity-free-bonsmania-decembre-2026";
 export function multipleChoices(content: string) {
   return new Set(Array.from(content.matchAll(/(?:\(|href=["'])\/go\/([\w.-]+)/gi), m => m[1])).size > 1;
 }
 export function purchaseTerms({meta,content}: {meta:{slug:string;title:string;description:string;price?:string},content:string}) {
+  if (meta.slug === glowriaRoutines) return "Tarif du 13 décembre · 15,90 € livré le premier mois, puis 24,90 € par box en France";
+  if (meta.slug === biotyfullChristmas) return "Réservé aux abonnés · Achat à l’unité sans reconduction";
+  if (meta.slug === prescriptionLabChristmas) return "Tarif du 13 décembre · Abonnement à 24,90 € par box dès le deuxième mois";
   if (meta.slug === wheyExample) return "Exemple de panier après deux codes";
   const text = [meta.title,meta.description,meta.price,content].join(" ");
   const conditions = [
@@ -74,5 +84,5 @@ export function purchaseTerms({meta,content}: {meta:{slug:string;title:string;de
   return conditions.filter(([pattern]) => pattern.test(text)).map(([,label]) => label).join(" · ");
 }
 export function withoutAmount(title:string) {
-  return title.replace(/\s+(?:(?:à partir de|dès|à|pour|de|au lieu de|passe à)\s+)?\d[\d .,  ]*[€%].*$/i,"").trim() || "Détails de l’offre";
+  return title.replace(/\s+(?:(?:à partir de|dès|à|pour|de|au lieu de|passe à)\s+)?(?:environ\s+)?\d[\d .,  ]*[€%].*$/i,"").trim() || "Détails de l’offre";
 }

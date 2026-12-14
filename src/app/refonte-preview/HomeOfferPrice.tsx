@@ -10,6 +10,7 @@ export default function HomeOfferPrice({ asin, price, originalPrice, title, mode
   asin?: string; price?: string; originalPrice?: string; title?: string; mode: "title" | "price"; hideReferencePriceInTitle?: boolean;
 }) {
   const live = useAmazonOffer(asin);
+  if (live?.inStock === false) return mode === "price" ? <small>Indisponible sur Amazon</small> : <>{formatCardTitle(title || "")}</>;
   const now = parsePrice(live?.price || price).now;
   const before = formatPriceLabel(live?.price ? live.oldPrice || undefined : originalPrice || parsePrice(price).was);
   const amount = extractPriceAmount(now);
@@ -28,7 +29,7 @@ export default function HomeOfferPrice({ asin, price, originalPrice, title, mode
     return <>{display}{validBefore && !hideReferencePriceInTitle ? ` au lieu de ${before}` : ""}</>;
   }
   return <>
-    <strong>{now || price || "Voir le bon plan"}</strong>
+    <strong>{now || price || (asin ? "Voir le prix sur Amazon" : "Voir le bon plan")}</strong>
     {validBefore && <span className={styles.priceComparison}><del>{before}</del><span>−{Math.round((oldAmount - amount) / oldAmount * 100)}%</span></span>}
   </>;
 }

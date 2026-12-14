@@ -57,6 +57,7 @@ export default async function BonsPlansMaisonPage() {
       endDate: a.meta.endDate,
       tags: a.meta.tags,
       price: a.meta.price,
+      prix_origine: a.meta.prix_origine,
       amazonAsin: a.meta.amazonAsin,
       affiliateUrl: a.meta.affiliateUrl,
     };
