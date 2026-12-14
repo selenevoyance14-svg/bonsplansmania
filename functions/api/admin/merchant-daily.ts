@@ -1,5 +1,5 @@
 import {isAuthenticated,json,sameOrigin,type AdminEnv} from "./_auth";
-import {allowedJob} from "../../lib/daily-identity";
+import {identityStatus} from "../../lib/daily-identity";
 import {validReport} from "../../../src/lib/daily-merchant";
 
 type Store={get(key:string):Promise<string|null>;put(key:string,text:string,opts:{expirationTtl:number}):Promise<void>};
@@ -7,16 +7,20 @@ type Env=AdminEnv&{MERCHANT_REPORTS?:Store};
 // Single fixed, isolated key. No access to other keys, merchant URLs, or editorial actions.
 const key="cockpit:merchant-daily:v1";
 const unavailable=()=>json({error:"Bilan indisponible. Le contrôle manuel reste disponible."},503);
-export async function handleDaily(request:Request,env:Env,authorize=allowedJob,now=Date.now()){
+export async function handleDaily(request:Request,env:Env,authorize=identityStatus,now=Date.now()){
   const post=request.method==="POST";
   if(!post&&request.method!=="GET")return json({error:"Méthode refusée"},405);
-  if(!sameOrigin(request)||!(post?await authorize(request,now):await isAuthenticated(request,env)))
-    return json({error:"Connexion requise"},401);
+  if(!sameOrigin(request)||(!post&&!await isAuthenticated(request,env)))return json({error:"Connexion requise"},401);
+  if(post){
+    const status=await authorize(request,now);
+    if(status!=="ok")return json({error:"Connexion requise"},401,{"X-BPM-Job":status});
+  }
   const db=env.MERCHANT_REPORTS;
   if(!db)return unavailable();
   try{
     const raw=await db.get(key);
     const previous=raw?JSON.parse(raw):null;
+    if(post&&request.headers.get("X-BPM-Probe")==="ready")return json({ready:true});
     if(!post)return json({report:validReport(previous,now)?previous:null},200,{"Cache-Control":"private, no-store"});
     if(!request.headers.get("Content-Type")?.startsWith("application/json")||Number(request.headers.get("Content-Length"))>2000000)
       return json({error:"Format refusé"},400);
