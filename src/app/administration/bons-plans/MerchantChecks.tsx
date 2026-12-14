@@ -1,5 +1,6 @@
 "use client";
 
+import {OfferButtons} from "./OfferActions";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, ClipboardList, Copy, ExternalLink, RefreshCw, Search, Store } from "lucide-react";
 import { formatOfferEnd, offerHasEnded, parisDay, type LinkHealth } from "@/lib/deal-archive";
@@ -215,6 +216,7 @@ export default function MerchantChecks({ deals, authenticated, onLogin, links, r
             <a className={css.primary} href={"/go/" + (focus.deal.affiliateAlias || focus.deal.slug)} target="_blank" rel="nofollow sponsored noopener">Ouvrir chez {focus.deal.merchant} <ExternalLink size={16}/></a>
             <a target="_blank" rel="noopener" href={"/article/" + focus.deal.slug}>Voir l’article <ExternalLink size={15}/></a>
           </div>
+          <OfferButtons slug={focus.deal.slug} disabled={!!running}/>
           <Review key={focus.deal.slug + (focus.check?.checkedAt || "")} {...focus}
             lastRecord={records[focus.deal.slug]} busy={!!running || !now} link={links[focus.deal.slug]} reminder={reminders[focus.deal.slug]}
             pending={pending.some(item => item.slug === focus.deal.slug)}

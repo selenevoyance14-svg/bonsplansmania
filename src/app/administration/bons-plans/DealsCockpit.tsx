@@ -2,8 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { AlertTriangle, Archive, ArrowDown, ArrowUp, CalendarClock, Check, ChevronDown, ExternalLink, ImageOff, Link2Off, LoaderCircle, RefreshCw, Search, ShoppingBag, Tag } from "lucide-react";
-import { reviewDeal, formatOfferEnd, type OfferEndEvidence } from "@/lib/deal-archive";
+import { Flag, Ticket, AlertTriangle, Archive, ArrowDown, ArrowUp, CalendarClock, Check, ChevronDown, ExternalLink, ImageOff, Link2Off, LoaderCircle, RefreshCw, Search, ShoppingBag, Tag } from "lucide-react";
+import { ActionContext, AttentionList, OfferButtons, OfferDialog, useReports } from "./OfferActions";
+import { endReasons, isParticipation } from "@/lib/offer-closure";
+import { offerHasEnded, reviewDeal, formatOfferEnd, type OfferEndEvidence } from "@/lib/deal-archive";
 import styles from "./cockpit.module.css";
 import { activeProductDeals, productMerchantOptions, merchantKey } from "@/lib/admin-product-deals";
 import OfferTriage from "./OfferTriage";
@@ -13,7 +15,7 @@ import { outsideAmazon } from "@/lib/merchant-check";
 import { readAdminResponse } from "@/lib/read-admin-response";
 
 export type DealStatus = "ok" | "scheduled" | "due" | "unchecked" | "unavailable" | "missing-image" | "missing-price" | "price-check" | "missing-link" | "expiring";
-export type CockpitDeal = OfferEndEvidence & { slug: string; title: string; merchant: string; productRecord?: boolean; metadataIssue?: string; publishedAt?: string; activeRecord?: boolean; category: string; price: string; updated: string; image: string; status: DealStatus; onHomepage?: boolean; amazonAsin?: string; affiliateAlias?: string; hasLink?: boolean; canRead?: boolean; destinationId?: string; endDate?: string };
+export type CockpitDeal = OfferEndEvidence & { endVersion?: string; archiveReason?: string; slug: string; title: string; merchant: string; productRecord?: boolean; metadataIssue?: string; publishedAt?: string; activeRecord?: boolean; category: string; price: string; updated: string; image: string; status: DealStatus; onHomepage?: boolean; amazonAsin?: string; affiliateAlias?: string; hasLink?: boolean; canRead?: boolean; destinationId?: string; endDate?: string };
 export type CockpitSummary = { totalActive: number; totalCodes: number; totalArchived: number; displayed: number };
 type AmazonOffer = { title?: string | null; image?: string | null; price?: string | null; oldPrice?: string | null; savingsPercent?: number | null; availability?: string | null; inStock?: boolean; checkedAt?: string; error?: string };
 type LinkMonitor = { slug?: string; ok?: boolean; status?: number; checkedAt?: string | null; error?: string };
@@ -21,10 +23,10 @@ type PriceDrop = { slug: string; asin: string; title?: string; price: number; di
 type PendingChange = { slug: string; title: string; action: "update" | "raise" | "archive" | "restore"; price: string };
 
 const normalizeSearch = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-type Section = "triage" | "merchant-checks" | "archive" | "review" | "archived" | "deals" | "codes" | "homepage" | "price-drops" | "products";
+type Section = "events" | "reports" | "triage" | "merchant-checks" | "archive" | "review" | "archived" | "deals" | "codes" | "homepage" | "price-drops" | "products";
 const actionLabels = { update: "Mettre à jour", raise: "Mettre à jour et remonter", archive: "Archiver", restore: "Restaurer" };
 const PAGE_SIZE = 50;
-const categoryLabels: Record<string, string> = { "bon-plan": "Bons plans", "bon-plan-beaute": "Bons plans beauté", "box-beaute": "Box beauté", "code-promo": "Codes promo" };
+const categoryLabels: Record<string, string> = { "bon-plan": "Bons plans", "bon-plan-beaute": "Bons plans beauté", "box-beaute": "Box beauté", "code-promo": "Codes promo", "concours": "Concours", "test-gratuit": "Tests produits", "calendrier-avent": "Calendriers" };
 
 const REMINDERS_KEY = "bonsplansmania:deal-reminders";
 const PENDING_CHANGES_KEY = "bonsplansmania:pending-changes";
@@ -52,6 +54,9 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   const [actionPending, setActionPending] = useState<"publish" | null>(null);
   const [now, setNow] = useState(initialNow);
   const [archiveOverrides, setArchiveOverrides] = useState<Record<string, boolean>>({});
+  const [endRequest,openEnd] = useState<{slug:string;view:"end"|"codex"}>();
+  const [reasons,remember] = useState<Record<string,string>>({});
+  const {reports,save:saveReport,error:reportError}=useReports();
   const [checked, setChecked] = useState<string[]>([]);
   const dialogRef = useRef<HTMLElement>(null);
   const [confirmation, setConfirmation] = useState<PendingChange[] | null>(null);
@@ -70,7 +75,10 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
     document.addEventListener("keydown", onKey);
     return () => { document.removeEventListener("keydown", onKey); previous?.focus(); };
   }, [confirmation, actionPending]);
-  const effectiveDeals = useMemo(() => initialDeals.map((deal) => ({ ...deal, expired: archiveOverrides[deal.slug] ?? deal.expired })), [initialDeals, archiveOverrides]);
+  const effectiveDeals = useMemo(() => initialDeals.map((deal) => ({ ...deal, archiveReason:reasons[deal.slug] || deal.archiveReason, expired: archiveOverrides[deal.slug] ?? deal.expired })), [initialDeals, archiveOverrides, reasons]);
+  const endItem = endRequest && effectiveDeals.find(d=>d.slug===endRequest.slug);
+  const eventItems=effectiveDeals.filter(d=>isParticipation(d.category)&&!d.expired&&!offerHasEnded(d.endDate,new Date(now)));
+  const reportedItems=effectiveDeals.filter(d=>!d.expired&&Object.hasOwn(reports,d.slug));
   const tracked = useMemo(() => triage?.filter(offer => !archiveOverrides[offer.slug]) || [], [triage,archiveOverrides]);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"all" | "issues" | DealStatus>("all");
@@ -130,7 +138,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const visibleDeals = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
-  const active = section === "merchant-checks" || section === "triage" ? undefined : visibleDeals.find((deal) => deal.slug === selected) || visibleDeals[0];
+  const active = section === "events" || section === "reports" || section === "merchant-checks" || section === "triage" ? undefined : visibleDeals.find((deal) => deal.slug === selected) || visibleDeals[0];
   const liveStatuses = effectiveDeals.filter((deal) => !deal.expired).map(statusFor);
   const issueCount = liveStatuses.filter((dealStatus) => !["ok", "scheduled"].includes(dealStatus)).length;
   const amazonOffer = active?.amazonAsin && amazonState.asin === active.amazonAsin ? amazonState.offer || null : null;
@@ -351,7 +359,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
 
   useEffect(() => {
     if (preview) return;
-    const slugs = initialDeals.filter(deal => !deal.expired && outsideAmazon(deal) && deal.status !== "missing-link").map(deal => deal.slug);
+    const slugs = initialDeals.filter(deal => !deal.expired && !isParticipation(deal.category) && outsideAmazon(deal) && deal.status !== "missing-link").map(deal => deal.slug);
     if (!slugs.length) return;
     const controller = new AbortController();
     const batches = Array.from({ length: Math.ceil(slugs.length / 100) }, (_, index) => slugs.slice(index * 100, index * 100 + 100));
@@ -399,17 +407,24 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
     }
     setMenuOpen(false);
     setSection(nextSection);
+    setCategory("all");
     setQuery("");
     setStatus("all");
     setMerchant("all");
     setSelected(null);
   }
-  return <main className={styles.shell}>
+  const loginForm = <>
+        {showLogin ? <form className={styles.loginBox} onSubmit={login}><label>Mot de passe administrateur<input type="password" autoFocus value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password"/></label><div><button type="button" onClick={() => { setShowLogin(false); setActionError(""); }}>Annuler</button><button type="submit">Se connecter</button></div></form> : null}
+        {showLogin && actionError ? <p role="alert">{actionError}</p> : null}
+  </>;
+  return <ActionContext.Provider value={{reports,open:(slug,view)=>openEnd({slug,view})}}><main className={styles.shell}>
     <aside className={styles.sidebar}>
       <a className={styles.logo} href="/">Bons Plans <span>Mania</span></a><p className={styles.sideLabel}>Administration</p>
       <button type="button" className={styles.mobileMenu} aria-controls="rubriques" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>Menu <ChevronDown size={16}/></button>
       <nav id="rubriques" className={menuOpen ? undefined : styles.collapsed} aria-label="Rubriques des offres">
         {triage && <button className={section === "triage" ? styles.navActive : ""} onClick={() => showSection("triage")}><CalendarClock size={18}/> Suivi hors Amazon</button>}
+        <button className={section === "events" ? styles.navActive : ""} onClick={()=>showSection("events")}><Ticket size={18}/> Concours et tests <b>{eventItems.length}</b></button>
+        <button className={section === "reports" ? styles.navActive : ""} onClick={()=>showSection("reports")}><Flag size={18}/> Mes signalements <b>{reportedItems.length}</b></button>
         <button className={section === "products" ? styles.navActive : ""} onClick={() => showSection("products")}><ShoppingBag size={18}/> Fiches produit actives <b>{products.length}</b></button>
         <button className={section === "merchant-checks" ? styles.navActive : ""} onClick={() => showSection("merchant-checks")}><RefreshCw size={18}/> Prix des produits <b>{merchantDeals.length}</b></button>
         <button className={section === "archive" ? styles.navActive : ""} onClick={() => showSection("archive")}><Archive size={18}/> À archiver <b>{archiveCount}</b></button>
@@ -440,13 +455,14 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
           {!authenticated ? <button type="button" className={styles.checkButton} onClick={() => { setActionError(""); setShowLogin(true); }}>Se connecter</button> : null}
           <button type="button" className={styles.checkButton} disabled={affilaePending} onClick={testAffilae}>{affilaePending ? "Test en cours…" : "Tester Affilae"}</button>
         </div>
-        {showLogin ? <form className={styles.loginBox} onSubmit={login}><label>Mot de passe administrateur<input type="password" autoFocus value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password"/></label><div><button type="button" onClick={() => { setShowLogin(false); setActionError(""); }}>Annuler</button><button type="submit">Se connecter</button></div></form> : null}
-        {showLogin && actionError ? <p role="alert">{actionError}</p> : null}
+        {!endRequest&&loginForm}
         {affilaeMessage ? <p role="status">{affilaeMessage}</p> : null}
       </section>
 
       {monitorError && <p role="status">Une partie des tests de liens est indisponible. Les fiches concernées restent à contrôler.</p>}
-      {section === "triage" ? <OfferTriage offers={tracked} asOf={Date.parse(now)} authenticated={authenticated}
+      {reportError&&<p role="alert">{reportError}</p>}
+      {section==="events"||section==="reports"?<AttentionList key={section} events={section==="events"} items={section==="events"?eventItems:reportedItems}/>
+      : section === "triage" ? <OfferTriage offers={tracked} asOf={Date.parse(now)} authenticated={authenticated}
         onLogin={() => {setAuthenticated(false);setShowLogin(true);setActionError("");window.scrollTo(0,0);}}
         pending={pendingChanges.map(c=>c.slug)} onReview={reviewPending} onPrepare={(slug,price) => {
           const deal = effectiveDeals.find(d=>d.slug===slug && d.productRecord && !d.expired && outsideAmazon(d));
@@ -512,11 +528,13 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
           {!active.amazonAsin && linkResult?.checkedAt ? <div className={`${styles.audit} ${linkResult.ok ? "" : styles.auditWarning}`}>{linkResult.ok ? <Check size={17}/> : <AlertTriangle size={17}/>}<div><b>{linkResult.ok ? `Lien marchand accessible (${linkResult.status})` : `Lien à vérifier (${linkResult.status || "réseau"})`}</b><small>Contrôlé automatiquement le {new Date(linkResult.checkedAt).toLocaleString("fr-FR")}</small></div></div> : null}
           {amazonOffer?.oldPrice ? <p className={styles.amazonSaving}>Prix précédent affiché : <b>{amazonOffer.oldPrice}</b>{amazonOffer.savingsPercent ? ` · -${amazonOffer.savingsPercent}%` : ""}</p> : null}
           {activePriceDrop ? <div className={styles.priceDropCard}><ArrowDown size={18}/><div><b>Vraie baisse constatée : {activePriceDrop.changePercent}%</b><small>{activePriceDrop.previousPrice?.toLocaleString("fr-FR", { style: "currency", currency: "EUR" })} → {activePriceDrop.displayPrice} · relevé le {new Date(activePriceDrop.checkedAt).toLocaleString("fr-FR")}</small></div></div> : null}
+          {active.expired&&active.archiveReason&&<p>Motif d’archivage · {active.archiveReason}</p>}
+          <OfferButtons slug={active.slug} archived={active.expired} disabled={!!actionPending}/>
           <div className={styles.actionDock}>
             <div className={styles.actionInfo}><b>Actions {authenticated ? <span className={styles.connected}>Connectée</span> : null}</b><p>Ajoute la correction au lot.</p></div>
 
             {actionError ? <p className={styles.actionError}><AlertTriangle size={15}/> {actionError}</p> : null}
-            <div className={styles.actionButtons}><button className={styles.updateOnly} disabled={Boolean(actionPending) || active.expired} onClick={() => queueAction("update")}><Check size={16}/> Mettre à jour</button><button className={styles.updateAndRaise} disabled={Boolean(actionPending) || active.expired} onClick={() => queueAction("raise")}><ArrowUp size={16}/> Mettre à jour et remonter</button><button className={styles.archiveButton} onClick={() => queueAction(active.expired ? "restore" : "archive")} disabled={Boolean(actionPending) || (!active.expired && reviewFor(active).group !== "archive")}><Archive size={16}/> {active.expired ? "Restaurer" : "Ajouter au lot d’archivage"}</button></div>
+            <div className={styles.actionButtons}>{!isParticipation(active.category)&&<><button className={styles.updateOnly} disabled={Boolean(actionPending) || active.expired} onClick={() => queueAction("update")}><Check size={16}/> Mettre à jour</button><button className={styles.updateAndRaise} disabled={Boolean(actionPending) || active.expired} onClick={() => queueAction("raise")}><ArrowUp size={16}/> Mettre à jour et remonter</button></>}<button className={styles.archiveButton} onClick={() => queueAction(active.expired ? "restore" : "archive")} disabled={Boolean(actionPending) || (active.expired && isParticipation(active.category) && offerHasEnded(active.endDate)) || (!active.expired && reviewFor(active).group !== "archive")}><Archive size={16}/> {active.expired ? "Restaurer" : "Ajouter au lot d’archivage"}</button></div>
           </div>
           <div className={styles.reminderBox}><b><CalendarClock size={16}/> Programmer le prochain contrôle</b><div className={styles.reminderPresets}><button onClick={() => scheduleIn(active.slug, 1)}>Demain</button><button onClick={() => scheduleIn(active.slug, 3)}>Dans 3 jours</button><button onClick={() => scheduleIn(active.slug, 7)}>Dans 7 jours</button></div><label>Date précise<input type="date" min={new Date().toLocaleDateString("sv-SE")} value={reminders[active.slug] || ""} onChange={(event) => saveReminder(active.slug, event.target.value || undefined)}/></label>{reminders[active.slug] ? <p>Prochain contrôle le <strong>{new Date(`${reminders[active.slug]}T12:00:00`).toLocaleDateString("fr-FR")}</strong> <button onClick={() => saveReminder(active.slug)}>Annuler</button></p> : null}</div>
           {pendingChanges.length ? <div className={styles.pendingBox}><b>{pendingChanges.length} modification{pendingChanges.length > 1 ? "s" : ""} en attente</b><div>{pendingChanges.map((change) => <p key={change.slug}><span><b>{actionLabels[change.action]}</b> · {change.title}</span><button onClick={() => removePending(change.slug)} aria-label={`Retirer ${change.title}`}>×</button></p>)}</div><button disabled={Boolean(actionPending)} onClick={reviewPending}>{actionPending === "publish" ? <LoaderCircle className={styles.spin} size={16}/> : <Check size={16}/>} Vérifier le lot avant confirmation</button></div> : null}
@@ -526,6 +544,20 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
       </>}
     </section>
     {confirmation ? <div className={styles.modalBackdrop}><section ref={dialogRef} className={styles.confirmDialog} role="dialog" aria-modal="true" aria-labelledby="confirm-title"><h2 id="confirm-title">Confirmer ce lot exact</h2><p>{confirmation.length} modification(s). Les articles archivés restent consultables à leur adresse avec le bandeau « Offre terminée » et peuvent être restaurés.</p><ul>{confirmation.map((change) => { const deal = effectiveDeals.find((item) => item.slug === change.slug); return <li key={change.slug}><strong>{actionLabels[change.action]} : {change.title}</strong><br/><a href={`/article/${change.slug}`} target="_blank" rel="noopener">/article/{change.slug}</a>{change.action === "archive" && deal ? <p>{formatOfferEnd(deal.endDate)} — {deal.offerEndReason}<br/><a href={deal.offerEndSource} target="_blank" rel="noopener">Vérifier la source</a></p> : ["update", "raise"].includes(change.action) && change.price ? <p>Prix demandé : {change.price}</p> : null}</li>; })}</ul>{actionError ? <p role="alert">{actionError}</p> : null}<div className={styles.confirmActions}><button autoFocus disabled={Boolean(actionPending)} onClick={() => setConfirmation(null)}>Annuler</button><button disabled={Boolean(actionPending)} onClick={publishPending}>{actionPending ? "Validation en cours…" : "Confirmer et publier ce lot"}</button></div></section></div> : null}
+    {endRequest && endItem && <OfferDialog key={endItem.slug} deal={endItem} start={endRequest.view}
+      pending={pendingChanges.some(change=>change.slug===endItem.slug)} saved={reports[endItem.slug]} store={saveReport}
+      broken={!!(linkResults[endItem.slug]?.error || linkResults[endItem.slug]?.ok===false || (linkResults[endItem.slug]?.status??0)>=400)}
+      authenticated={authenticated} close={()=>{openEnd(undefined);setShowLogin(false);setPassword("");}}
+      loginForm={showLogin?loginForm:null} login={()=>{setShowLogin(true);setAuthenticated(false);setActionError("");}}
+      inOtherLot={()=>JSON.parse(localStorage.getItem(PENDING_CHANGES_KEY)||"[]").some((c:PendingChange)=>c.slug===endItem.slug)}
+      done={(message,reason)=>{
+        if(reason){
+          setArchiveOverrides(current=>({...current,[endItem.slug]:true}));
+          remember(current=>({...current,[endItem.slug]:endReasons[reason]}));
+          setChecked(current=>current.filter(slug=>slug!==endItem.slug));
+        }
+        openEnd(undefined);setShowLogin(false);setPassword("");setToast(message);window.setTimeout(()=>setToast(""),6000);
+      }}/>}
     {toast ? <div className={styles.toast} role="status">{toast}</div> : null}
-  </main>;
+  </main></ActionContext.Provider>;
 }

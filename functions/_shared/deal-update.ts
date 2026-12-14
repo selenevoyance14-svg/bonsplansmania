@@ -1,3 +1,4 @@
+import {endReasons, type EndAction} from "../../src/lib/offer-closure";
 import { parisDay } from "../../src/lib/deal-archive";
 export type DealAction = "update" | "raise" | "archive" | "restore";
 function escapeRegExp(value: string): string {
@@ -23,7 +24,7 @@ function setFrontmatterValue(source: string, key: string, value: string | boolea
   return `${source.slice(0, separator)}\n${key}: ${rendered}${source.slice(separator)}`;
 }
 
-export function updateArticle(source: string, action: DealAction, requestedPrice?: string): string {
+export function updateArticle(source: string, action: DealAction, requestedPrice?: string, closure?: EndAction): string {
   let next = source;
   const price = requestedPrice?.trim();
   if (action !== "archive" && action !== "restore" && price) {
@@ -36,6 +37,11 @@ export function updateArticle(source: string, action: DealAction, requestedPrice
     next = setFrontmatterValue(next, "price", price);
   }
   if (action === "archive") {
+    if (closure) {
+      next = setFrontmatterValue(next, "archiveReason", endReasons[closure.reason]);
+      next = setFrontmatterValue(next, "archiveCheckedAt", closure.verifiedAt);
+      next = setFrontmatterValue(next, "archiveEvidenceField", closure.source === "document" ? "offerEndSource" : "affiliateUrl");
+    }
     next = setFrontmatterValue(next, "archivePreviousFeatured", readFrontmatterValue(next, "featured") === "true");
     next = setFrontmatterValue(next, "expired", true);
     next = setFrontmatterValue(next, "remount", false);
