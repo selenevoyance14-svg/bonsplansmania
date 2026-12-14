@@ -89,12 +89,11 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
                   variant="posted"
                 />
                 <h3><a {...link}>{(BON_PLAN_CATEGORIES.has(article.meta.category) || article.meta.category === "box-beaute")
-                  ? !asin && article.meta.title.includes("€") && showPrice && !liveOnly
-                    ? article.meta.title
-                    : <HomeOfferPrice mode="title"
+                  ? <HomeOfferPrice mode="title"
                         title={liveOnly || !showPrice ? withoutAmount(article.meta.title) : article.meta.title}
                         price={liveOnly || !showPrice ? undefined : article.meta.price}
-                        hideReferencePriceInTitle asin={asin} />
+                        originalPrice={liveOnly || !showPrice ? undefined : originalPrice}
+                        hideReferencePriceInTitle={article.meta.hideReferencePriceInTitle} asin={asin} />
                   : formatCardTitle(article.meta.title)}</a></h3>
                 <p>{terms ? <small>{terms}</small> : article.meta.description}</p>
                 <div className={styles.cardFooter}>

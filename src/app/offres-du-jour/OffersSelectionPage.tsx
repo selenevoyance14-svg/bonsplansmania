@@ -1,3 +1,4 @@
+import {cardFields} from "@/lib/card-fields";
 import CarrefourOffer from "./CarrefourOffer";
 import styles from "./carrefour.module.css";
 import { offerHasEnded } from "@/lib/deal-archive";
@@ -132,7 +133,7 @@ export function OffersSelectionPage({ selection }: { selection: Selection }) {
     featured: article.meta.featured,
     tags: article.meta.tags,
     price: article.meta.price,
-    amazonAsin: article.meta.amazonAsin,
+    ...cardFields(article),
     affiliateUrl: carrefour ? undefined : article.meta.affiliateUrl,
   }));
 

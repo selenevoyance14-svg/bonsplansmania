@@ -1,0 +1,12 @@
+import type {Article} from "./articles";
+import {multipleChoices} from "./article-commerce";
+
+export function cardFields({meta, content}: Article) {
+  return {
+    amazonAsin: meta.amazonAsin,
+    prix_origine: /^\|[^|]*référence[^|]*\|.*(?:boutique officielle LEGO|autre marchand|moyenne sur 90 jours)/im.test(content)
+      ? undefined : meta.prix_origine,
+    hideReferencePriceInTitle: meta.hideReferencePriceInTitle,
+    multipleOffers: !!meta.amazonAsin && multipleChoices(content),
+  };
+}

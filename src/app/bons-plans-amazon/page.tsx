@@ -1,3 +1,4 @@
+import {cardFields} from "@/lib/card-fields";
 import type { Metadata } from "next";
 import { ChevronRight, ShoppingCart } from "lucide-react";
 import Header from "@/app/components/Header";
@@ -109,10 +110,9 @@ export default function BonsPlansAmazonPage() {
       featured: article.meta.featured,
       tags: article.meta.tags,
       price: article.meta.price,
-      prix_origine: article.meta.prix_origine,
       deliveryPrice: article.meta.deliveryPrice,
       merchant: article.meta.merchant,
-      amazonAsin: article.meta.amazonAsin,
+      ...cardFields(article),
       affiliateUrl: article.meta.affiliateUrl,
     };
   });

@@ -20,7 +20,7 @@ const merchants = [
 
 import { recentObservation } from "@/lib/offer-observation";
 import { offerLink } from "./offerLink";
-import { eaconnSellerOffer, hasDirectMerchantCta, multipleChoices, purchaseTerms, withoutAmount, wheyExample, prescriptionLabChristmas } from "@/lib/article-commerce";
+import { eaconnSellerOffer, hasDirectMerchantCta, multipleChoices, purchaseTerms, wheyExample, prescriptionLabChristmas } from "@/lib/article-commerce";
 export function hasHomeDestination({ meta, content }: Article) {
   if (!hasDirectMerchantCta(meta) || (meta.slug !== wheyExample && multipleChoices(content))) return false;
   const alias = meta.affiliateAlias || meta.slug;
@@ -34,9 +34,8 @@ export function hasHomeDestination({ meta, content }: Article) {
 function cardTitle(article: Article) {
   const {meta} = article;
   const asin = meta.slug === eaconnSellerOffer ? undefined : meta.amazonAsin;
-  if (!asin && meta.price && meta.title.includes("€")) return meta.title;
-  return <HomeOfferPrice mode="title" title={asin ? withoutAmount(meta.title) : meta.title}
-    asin={asin} price={meta.price} hideReferencePriceInTitle />;
+  return <HomeOfferPrice mode="title" title={meta.title}
+    asin={asin} price={meta.price} originalPrice={meta.prix_origine} hideReferencePriceInTitle={meta.hideReferencePriceInTitle} />;
 }
 function CardPrice({article}:{article:Article}) {
   const terms = purchaseTerms(article);

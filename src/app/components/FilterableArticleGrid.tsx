@@ -5,12 +5,12 @@ import { ArrowRight, Filter, X } from "lucide-react";
 import ListAd from "@/app/components/ListAd";
 import AmazonProductImage from "@/app/components/AmazonProductImage";
 import { extractPriceAmount, parsePrice } from "@/lib/price";
-import { DEFAULT_OFFER_CTA, hasDirectMerchantCta, shouldHideAmazonPrice } from "@/lib/article-commerce";
-import AmazonOfferText from "@/app/components/AmazonOfferText";
-import { canUseLiveAmazonTitle } from "@/lib/amazon-title";
-import { formatCardTitle } from "@/lib/display-title";
+import { DEFAULT_OFFER_CTA, hasDirectMerchantCta } from "@/lib/article-commerce";
 
-interface ArticleListItem {
+import CardOffer from "./CardOffer";
+import { cardOffer, type CardOfferData } from "@/lib/card-offer";
+
+interface ArticleListItem extends CardOfferData {
   slug: string;
   title: string;
   description: string;
@@ -590,13 +590,10 @@ export default function FilterableArticleGrid({ articles, category, brandsOnly }
             {shown.map((article, index) => {
               const cta = CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
               const badge = BADGE_BY_COLOR[article.categoryColor];
-              const { now, was, savings } = parsePrice(article.price);
+              const savings = article.amazonAsin ? undefined : cardOffer(article).savings;
               const amazonAsin = article.amazonAsin
                 || article.affiliateUrl?.match(/amazon\.fr\/[^\s]*\/dp\/([A-Z0-9]{10})/i)?.[1]
                 || article.affiliateUrl?.match(/amazon\.fr\/dp\/([A-Z0-9]{10})/i)?.[1];
-              const isAmazonOffer = !!amazonAsin || /(?:amazon\.fr|amzn\.(?:to|eu)|link\.amazon)/i.test(article.affiliateUrl || "");
-              const hideAmazonPrice = shouldHideAmazonPrice(article.slug);
-              const isFree = !!now && /gratuit/i.test(now);
               const articleHref = `/article/${article.slug}`;
               const hasExternalAffiliate = hasDirectMerchantCta({
                 category: article.category,
@@ -644,17 +641,11 @@ export default function FilterableArticleGrid({ articles, category, brandsOnly }
                         </time>
                       </div>
 
-                      <h2 className="bpm-card-h-title"><AmazonOfferText asin={hasExternalAffiliate && !hideAmazonPrice && canUseLiveAmazonTitle(article.category, `${article.title} ${article.description} ${article.slug}`) ? amazonAsin : undefined} title={formatCardTitle(article.title)} /></h2>
+                      <h2 className="bpm-card-h-title"><CardOffer article={article} mode="title" /></h2>
                       <p className="bpm-card-h-excerpt">{article.description}</p>
 
                       <div className="bpm-card-h-footer">
-                        {(now || (isAmazonOffer && hasExternalAffiliate && !hideAmazonPrice)) && (
-                          <div className="bpm-card-h-price">
-                            <span className={`bpm-card-h-price-now ${isFree ? "bpm-card-h-price-free" : ""}`}>
-                              <AmazonOfferText mode="price" asin={hasExternalAffiliate && !hideAmazonPrice && canUseLiveAmazonTitle(article.category, `${article.title} ${article.description} ${article.slug}`) ? amazonAsin : undefined} price={now} oldPrice={was} />
-                            </span>
-                          </div>
-                        )}
+                        <CardOffer article={article} mode="price" />
                         {hasExternalAffiliate ? (
                           <a
                             href={affiliateHref}

@@ -4200,3 +4200,16 @@ h1, h2, h3,
   :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: .75rem; font-weight: 800; color: var(--muted-foreground); }
   :is(.aspirateurs-laveurs-comparison, .airfryers-comparison, .ingenio-gammes-comparison, .robots-laveurs-comparison) tr:hover td { background: transparent; }
 }
+
+/* Le montant en fin de titre reste lisible sur les cartes étroites. */
+.bpm-card-h-title, .bpm-card-title {
+  display: block;
+  line-clamp: unset;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  max-height: none;
+  white-space: normal;
+}
+.bpm-card-h-price { flex-wrap: wrap; min-width: 0; overflow-wrap: anywhere; }
+.bpm-card-h-price .card-price-note { flex-basis: 100%; font-size: 0.85rem; }

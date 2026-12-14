@@ -222,7 +222,12 @@ export default function CarrefourBrand({
                         updated={r.updated}
                       />
                     </div>
-                    <h2 className="bpm-card-h-title">{r.title}</h2>
+                    <h2 className="bpm-card-h-title">{r.title}
+                      {!r.selection && amount != null && !r.title.includes("€") && <>
+                        {" à "}{money.format(amount / 100)}
+                        {r.before != null && r.before > amount && " au lieu de " + money.format(r.before / 100)}
+                      </>}
+                    </h2>
                     {old && (
                       <small>
                         Article de plus de 3 semaines · Offre à vérifier

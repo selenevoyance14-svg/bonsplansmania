@@ -1,3 +1,4 @@
+import {cardFields} from "@/lib/card-fields";
 import { getAllArticles } from "@/lib/articles";
 import Header from "@/app/components/Header";
 import LoadMoreGrid from "@/app/components/LoadMoreGrid";
@@ -49,7 +50,7 @@ export default function BlogPage() {
       expired: a.meta.expired,
       endDate: a.meta.endDate,
       price: a.meta.price,
-      amazonAsin: a.meta.amazonAsin,
+      ...cardFields(a),
     };
   });
 

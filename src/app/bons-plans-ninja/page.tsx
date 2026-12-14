@@ -1,3 +1,4 @@
+import {cardFields} from "@/lib/card-fields";
 import { getAllArticles } from "@/lib/articles";
 import Header from "@/app/components/Header";
 import BrandFilter from "@/app/components/BrandFilter";
@@ -72,8 +73,7 @@ export default async function BonsPlansNinjaPage() {
       endDate: a.meta.endDate,
       tags: a.meta.tags,
       price: a.meta.price,
-      prix_origine: a.meta.prix_origine,
-      amazonAsin: a.meta.amazonAsin,
+      ...cardFields(a),
       affiliateUrl: a.meta.affiliateUrl,
     };
   });

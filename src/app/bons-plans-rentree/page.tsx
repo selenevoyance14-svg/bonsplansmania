@@ -1,3 +1,4 @@
+import {cardFields} from "@/lib/card-fields";
 import { getAllArticles } from "@/lib/articles";
 import Header from "@/app/components/Header";
 import BrandFilter from "@/app/components/BrandFilter";
@@ -213,7 +214,7 @@ export default async function BonsPlansRentreePage() {
       endDate: a.meta.endDate,
       tags: a.meta.tags,
       price: a.meta.price,
-      amazonAsin: a.meta.amazonAsin,
+      ...cardFields(a),
       affiliateUrl: a.meta.affiliateUrl,
     };
   });

@@ -4,12 +4,13 @@ import { Fragment, useState } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import ListAd from "@/app/components/ListAd";
-import { parsePrice } from "@/lib/price";
 import { DEFAULT_OFFER_CTA, hasDirectMerchantCta } from "@/lib/article-commerce";
-import { formatCardTitle } from "@/lib/display-title";
 import ArticleDateLabel from "@/app/components/ArticleDateLabel";
 
-interface ArticleListItem {
+import CardOffer from "./CardOffer";
+import { cardOffer, type CardOfferData } from "@/lib/card-offer";
+
+interface ArticleListItem extends CardOfferData {
   slug: string;
   title: string;
   description: string;
@@ -64,8 +65,7 @@ export default function LoadMoreGrid({ articles, prozis=false }: { articles: Art
         {shown.map((article, index) => {
           const cta = prozis ? "Voir les conditions" : CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
           const badge = BADGE_BY_COLOR[article.categoryColor];
-          const { now, was, savings } = parsePrice(article.price);
-          const isFree = !!now && /gratuit/i.test(now);
+          const savings = article.amazonAsin ? undefined : cardOffer(article).savings;
           const articleHref = `/article/${article.slug}`;
           const hasExternalAffiliate = hasDirectMerchantCta({
             category: article.category,
@@ -113,20 +113,11 @@ export default function LoadMoreGrid({ articles, prozis=false }: { articles: Art
                     <ArticleDateLabel className="bpm-card-h-date" date={article.date} />
                   </div>
 
-                  <h2 className="bpm-card-h-title">{formatCardTitle(article.title)}</h2>
+                  <h2 className="bpm-card-h-title"><CardOffer article={article} mode="title" /></h2>
                   <p className="bpm-card-h-excerpt">{article.description}</p>
 
-                  {article.priceNote && <small>{article.priceNote}</small>}
                   <div className="bpm-card-h-footer">
-                    <div className="bpm-card-h-price">
-                      {now && (
-                        <>
-                          <span className={`bpm-card-h-price-now ${isFree ? "bpm-card-h-price-free" : ""}`}>{now}</span>
-                          {was && <span className="bpm-card-h-price-was">{was}</span>}
-                          {savings && <span className="bpm-card-h-chip">{savings}</span>}
-                        </>
-                      )}
-                    </div>
+                    <CardOffer article={article} mode="price" />
                     {hasExternalAffiliate && !prozis ? (
                       <a
                         href={affiliateHref}

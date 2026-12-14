@@ -1,3 +1,4 @@
+import {cardFields} from "@/lib/card-fields";
 import { getArticlesByCategory, isEffectivelyExpired, expiresSoon } from "@/lib/articles";
 import Header from "@/app/components/Header";
 import LoadMoreGrid from "@/app/components/LoadMoreGrid";
@@ -187,7 +188,7 @@ export default async function CategoryPage({ params }: PageProps) {
       featured: a.meta.featured,
       tags: a.meta.tags,
       price: a.meta.price,
-      amazonAsin: a.meta.amazonAsin,
+      ...cardFields(a),
       affiliateUrl: a.meta.affiliateUrl,
       productTypes: slug === "concours"
         ? getContestMechanics({

@@ -1,3 +1,4 @@
+import {cardFields} from "@/lib/card-fields";
 import { isBeauteArticle } from "@/lib/beaute-article";
 import { getAllArticles, isEffectivelyExpired } from "@/lib/articles";
 import Header from "@/app/components/Header";
@@ -105,7 +106,7 @@ export default async function BonsPlansBeautePage() {
       endDate: a.meta.endDate,
       tags: a.meta.tags,
       price: a.meta.price,
-      amazonAsin: a.meta.amazonAsin,
+      ...cardFields(a),
       affiliateUrl: a.meta.affiliateUrl,
     };
   });

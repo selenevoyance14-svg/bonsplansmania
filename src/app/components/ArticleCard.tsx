@@ -2,11 +2,11 @@ import {
     Tag, Gift, Trophy, ShoppingBag, Sparkles, Calendar, TreePine,
     FlaskConical, Percent, ArrowRight, Truck, type LucideIcon,
 } from "lucide-react";
-import { formatPriceLabel, parsePrice } from "@/lib/price";
+import { cardOffer } from "@/lib/card-offer";
 import { DEFAULT_OFFER_CTA, DIRECT_DEAL_CATEGORIES, hasDirectMerchantCta, isOfferExpired } from "@/lib/article-commerce";
-import AmazonCardPrice from "@/app/components/AmazonCardPrice";
+import CardOffer from "./CardOffer";
 import AmazonProductImage from "@/app/components/AmazonProductImage";
-import { formatCardTitle } from "@/lib/display-title";
+
 import ArticleDateLabel from "@/app/components/ArticleDateLabel";
 
 export type CardCategoryConfig = {
@@ -72,8 +72,8 @@ export default function ArticleCard({
 }) {
     const cat = CATEGORY_CONFIG[article.meta.category] ?? CATEGORY_CONFIG["bon-plan"];
     const isExpired = isOfferExpired(article.meta);
-    const { now, was, savings } = parsePrice(article.meta.price);
-    const originalPrice = formatPriceLabel(article.meta.prix_origine || was);
+    const { now, savings } = cardOffer(article.meta);
+    const {affiliateUrl: _url, ...offer} = article.meta;
     const articleHref = `/article/${article.meta.slug}`;
     const rawAffiliate = article.meta.affiliateUrl;
     // "content-first" (test-avis, comparatif, beaute…) : le footer reste sur l'article même si affiliateUrl existe.
@@ -123,7 +123,7 @@ export default function ArticleCard({
                     <span className={`bpm-card-pill bpm-pill-${cat.color}`}>
                         <cat.Icon size={12} aria-hidden /> {cat.label}
                     </span>
-                    {savings ? (
+                    {!article.meta.amazonAsin && savings ? (
                         <span className="bpm-card-discount">{savings}</span>
                     ) : cat.badge ? (
                         <span className={`bpm-card-badge bpm-badge-${cat.color}`}>{cat.badge}</span>
@@ -132,7 +132,7 @@ export default function ArticleCard({
                 </div>
 
                 <div className="bpm-card-body">
-                    <h3 className="bpm-card-title">{formatCardTitle(article.meta.title)}</h3>
+                    <h3 className="bpm-card-title"><CardOffer article={offer} mode="title" /></h3>
                     <p className="bpm-card-excerpt">{article.meta.description}</p>
                 </div>
             </a>
@@ -140,10 +140,7 @@ export default function ArticleCard({
             {(now || article.meta.amazonAsin) && (
                 <div className="bpm-card-commerce">
                     <div className="bpm-card-price">
-                        <span className="bpm-card-price-now">
-                            {now || <AmazonCardPrice asin={article.meta.amazonAsin!} fallback="" />}
-                        </span>
-                        {now && originalPrice && <del className="bpm-card-price-was">{originalPrice}</del>}
+                        <CardOffer article={offer} mode="price" />
                         {article.meta.deliveryPrice && (
                             <span className="bpm-card-delivery" aria-label={`Livraison : ${article.meta.deliveryPrice}`} title="Prix de livraison">
                                 <Truck size={17} aria-hidden />

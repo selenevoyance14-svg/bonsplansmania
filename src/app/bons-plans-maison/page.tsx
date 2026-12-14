@@ -1,3 +1,4 @@
+import {cardFields} from "@/lib/card-fields";
 import { isMaisonArticle } from "@/lib/maison-article";
 import { getAllArticles, isEffectivelyExpired } from "@/lib/articles";
 import Header from "@/app/components/Header";
@@ -57,8 +58,7 @@ export default async function BonsPlansMaisonPage() {
       endDate: a.meta.endDate,
       tags: a.meta.tags,
       price: a.meta.price,
-      prix_origine: a.meta.prix_origine,
-      amazonAsin: a.meta.amazonAsin,
+      ...cardFields(a),
       affiliateUrl: a.meta.affiliateUrl,
     };
   });

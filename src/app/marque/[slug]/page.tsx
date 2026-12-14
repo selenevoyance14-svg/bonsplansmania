@@ -1,3 +1,4 @@
+import {cardFields} from "@/lib/card-fields";
 import CarrefourBrand from '@/app/components/CarrefourBrand';
 import { campaign, card } from '@/lib/carrefour-brand-data';
 import { priorityEligible } from '@/lib/deal-archive';
@@ -183,8 +184,7 @@ export default async function BrandPage({ params }: PageProps) {
       readingTime: a.meta.readingTime,
       expired: a.meta.expired,
       endDate: a.meta.endDate,
-      ...(slug === "prozis" ? prozisPrice(a) : {price: a.meta.price}),
-      amazonAsin: a.meta.amazonAsin,
+      ...(slug === "prozis" ? prozisPrice(a) : {price: a.meta.price, ...cardFields(a)}),
       affiliateUrl: slug==="prozis"?undefined:a.meta.affiliateUrl,
       tags: a.meta.tags,
     };

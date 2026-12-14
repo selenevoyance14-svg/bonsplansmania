@@ -1,3 +1,4 @@
+import {cardFields} from "@/lib/card-fields";
 import type { Metadata } from "next";
 import { ChevronRight, Flame, Calendar } from "lucide-react";
 import Header from "@/app/components/Header";
@@ -62,8 +63,7 @@ export default function BonsPlansEnCoursPage() {
       featured: a.meta.featured,
       tags: a.meta.tags,
       price: a.meta.price,
-      prix_origine: a.meta.prix_origine,
-      amazonAsin: a.meta.amazonAsin,
+      ...cardFields(a),
       affiliateUrl: a.meta.affiliateUrl,
     };
   });
