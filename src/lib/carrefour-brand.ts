@@ -46,6 +46,8 @@ export interface Row {
   checked: string | null;
   until: number;
   paid?: number;
+  recorded?: number;
+  before?: number;
   rate?: number;
   extras: string[];
 }
@@ -66,9 +68,11 @@ export function selectRows(
         (!perk || r.perks.includes(perk)),
     )
     .map((r) => {
-      const fresh = r.checked && r.checked <= day && now < r.until;
+      const dated = r.checked && r.checked <= day;
+      const fresh = dated && now < r.until;
       return {
         ...r,
+        ...(!fresh && dated ? {recorded: r.paid} : {}),
         paid: fresh ? r.paid : undefined,
         rate: fresh ? r.rate : undefined,
         extras: fresh ? r.extras : [],
@@ -77,8 +81,10 @@ export function selectRows(
     .sort((a, b) => {
       if (sort === "discount") return (b.rate ?? 0) - (a.rate ?? 0);
       if (!sort) return 0;
-      if (a.paid === undefined) return b.paid === undefined ? 0 : 1;
-      if (b.paid === undefined) return -1;
-      return (a.paid - b.paid) * (sort === "asc" ? 1 : -1);
+      const left = a.paid ?? a.recorded;
+      const right = b.paid ?? b.recorded;
+      if (left === undefined) return right === undefined ? 0 : 1;
+      if (right === undefined) return -1;
+      return (left - right) * (sort === "asc" ? 1 : -1);
     });
 }

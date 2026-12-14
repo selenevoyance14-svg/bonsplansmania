@@ -2,9 +2,7 @@ import CarrefourBrand from '@/app/components/CarrefourBrand';
 import { campaign, card } from '@/lib/carrefour-brand-data';
 import { priorityEligible } from '@/lib/deal-archive';
 import ProzisOffer from '@/app/components/ProzisOffer';
-import { observed } from '@/lib/offer-observation';
-import { reviewDue } from '@/lib/gift-freshness';
-import { unit } from '@/lib/prozis';
+import { prozisPrice } from '@/lib/brand-price';
 import { getAllArticles, getArticlesByTag, getArticlesByTagSlug } from "@/lib/articles";
 import Header from "@/app/components/Header";
 import LoadMoreGrid from "@/app/components/LoadMoreGrid";
@@ -113,7 +111,7 @@ interface PageProps { params: Promise<{ slug: string }>; }
 /** Regroupe les variantes de tags déclarées pour chaque marque du répertoire. */
 function getBrandArticles(slug: string, rawTag: string) {
   const articles = groupedArticles(slug, rawTag);
-  return slug === "carrefour" ? articles.filter(a => priorityEligible(a.meta)) : articles;
+  return (slug === "carrefour" || slug === "prozis") ? articles.filter(a => priorityEligible(a.meta)) : articles;
 }
 
 function groupedArticles(slug: string, rawTag: string) {
@@ -185,10 +183,7 @@ export default async function BrandPage({ params }: PageProps) {
       readingTime: a.meta.readingTime,
       expired: a.meta.expired,
       endDate: a.meta.endDate,
-      price: a.meta.price,
-      ...(slug==='prozis'?{until: a.meta.category==='bon-plan'&&a.meta.merchant?.toLowerCase()==='prozis'&&!a.meta.expired&&!a.meta.archiveOnly && unit(a.meta.price) &&
-        !/avec (?:le )?code|après (?:le )?code|cadeau offert|dès .{0,7}€|avant remise|coupon obligatoire|prix après codes/i.test([a.meta.title,a.meta.description,a.content].join(' '))
-        ? reviewDue(observed(a.content),'Prozis',a.meta.endDate):0}:{}),
+      ...(slug === "prozis" ? prozisPrice(a) : {price: a.meta.price}),
       amazonAsin: a.meta.amazonAsin,
       affiliateUrl: slug==="prozis"?undefined:a.meta.affiliateUrl,
       tags: a.meta.tags,

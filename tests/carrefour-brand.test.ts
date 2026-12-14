@@ -67,3 +67,15 @@ test("Montant en caisse, avantages différés et filtres sur toute la liste", ()
     undefined,
   );
 });
+
+test("Le prix relevé reste lisible après 48 h sans reconduire une remise active", () => {
+  const row = card({
+    meta: {slug:"moulinex-uno-design-mk111ef1-cuiseur-riz-carrefour-2026", title:"Cuiseur à riz Moulinex", image:"/fixture.jpg", imageAlt:"Cuiseur à riz Moulinex", date:"2026-12-11", category:"bon-plan", merchant:"Carrefour", tags:["maison"], price:"29,99 €"},
+    content: "| Relevé du 14 décembre 2026 | Carrefour |\n| Prix à payer affiché | **29,99 €**, dont écoparticipation |\n| Prix de référence | 49,99 €, prix barré affiché par Carrefour |\n| Remise immédiate | 20 €, soit 40 % |",
+  } as Article);
+  const [past] = selectRows([row], Date.parse("2026-12-17T10:00Z"));
+  assert.equal(past.paid, undefined);
+  assert.equal(past.recorded, 2999);
+  assert.equal(past.before, 4999);
+  assert.equal(past.checked, "2026-12-14");
+});

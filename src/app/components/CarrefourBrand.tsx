@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import {priceDate} from "@/lib/brand-price";
 import Image from "next/image";
 import PartnerCode from "./PartnerCode";
 import ArticleDateLabel from "./ArticleDateLabel";
@@ -187,6 +188,7 @@ export default function CarrefourBrand({
           <div className="bpm-card-h-grid">
             {list.slice(0, limit).map((r) => {
               const url = "/article/" + r.slug;
+              const amount = r.paid ?? r.recorded;
               const old =
                 !r.evergreen &&
                 now - Date.parse(r.updated || r.date) > 21 * 86400000;
@@ -227,12 +229,19 @@ export default function CarrefourBrand({
                       </small>
                     )}
                     {r.perks.length > 0 && <small>{r.perks.join(" · ")}</small>}
+                    {amount != null && r.checked && <small>Prix relevé le {priceDate(r.checked)}</small>}
                     <div className="bpm-card-h-footer">
                       <div>
-                        {r.paid != null && (
-                          <strong className="bpm-card-h-price-now">
-                            {money.format(r.paid / 100)} à payer
-                          </strong>
+                        {amount != null && (
+                          <div className="bpm-card-h-price">
+                            <strong className="bpm-card-h-price-now">
+                              {money.format(amount / 100)}{r.paid != null ? " à payer" : ""}
+                            </strong>
+                            {r.before && r.before > amount && <>
+                              <del className="bpm-card-h-price-was">{money.format(r.before / 100)}</del>
+                              <span className="bpm-card-h-chip">−{Math.round(100 * (1 - amount / r.before))} %</span>
+                            </>}
+                          </div>
                         )}
                         {r.extras.map((x) => (
                           <div key={x}>{x}</div>

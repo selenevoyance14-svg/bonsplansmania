@@ -28,6 +28,7 @@ interface ArticleListItem {
   endDate?: string;
   /** Optional price, e.g. "149,99€" or "13€ au lieu de 987€" */
   price?: string;
+  priceNote?: string;
   /** Optional affiliate URL — when set, the CTA points directly to the merchant */
   affiliateUrl?: string;
 }
@@ -115,6 +116,7 @@ export default function LoadMoreGrid({ articles, prozis=false }: { articles: Art
                   <h2 className="bpm-card-h-title">{formatCardTitle(article.title)}</h2>
                   <p className="bpm-card-h-excerpt">{article.description}</p>
 
+                  {article.priceNote && <small>{article.priceNote}</small>}
                   <div className="bpm-card-h-footer">
                     <div className="bpm-card-h-price">
                       {now && (

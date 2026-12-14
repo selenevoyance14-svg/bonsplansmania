@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {unit,compareUnit} from '@/lib/prozis';
+import {offerHasEnded} from "@/lib/deal-archive";
 import {withoutAmount} from '@/lib/article-commerce';
 import styles from './prozis.module.css';
 import LoadMoreGrid from "@/app/components/LoadMoreGrid";
@@ -24,7 +25,8 @@ interface ProzisArticle {
   expired?: boolean;
   endDate?: string;
   price?: string;
-  until?:number;
+  priceDay?: string;
+  priceNote?: string;
   amazonAsin?: string;
   affiliateUrl?: string;
   tags?: string[];
@@ -63,18 +65,26 @@ export default function ProzisArticleGrid({ articles }: { articles: ProzisArticl
     const interval=setInterval(refresh,30000);
     return ()=>{cancelAnimationFrame(frame);clearInterval(interval)};
   },[]);
-  const products=useMemo(()=>articles.map(a=>now && a.until && a.until>now && a.until<=now+48*3600000 && !a.expired?a:{
-    ...a,price:undefined, title:withoutAmount(a.title).replace(/^(?:[-−]?\d+\s*%|\d+\s*€)\s*(?:sur|de remise sur)\s*/i,'').replace(/\bFREE\b.*$/i,'').replace(/(?:\s+(?:avec|et|code|les codes)|[,:+–-])\s*$/i,'').trim()||'Offre Prozis',
-    description: /€|%|offert|gratuit|remise|code|réduction|promo/i.test(a.description)?'':a.description,affiliateUrl:undefined
-  }),[articles,now]);
+  const products = useMemo(() => articles.filter(a => !a.expired &&
+    (!now || !offerHasEnded(a.endDate, new Date(now)))).map(a => {
+    const priced = a.priceDay && (!now || Date.parse(a.priceDay) <= now);
+    return {
+      ...a,
+      price: priced ? a.price : undefined,
+      priceNote: priced ? a.priceNote : undefined,
+      title: withoutAmount(a.title).replace(/(?:\s+(?:avec|et|code|les codes)|[,:+–-])\s*$/i,"").trim() || "Offre Prozis",
+      description: /€|%|offert|gratuit|remise|code|réduction|promo/i.test(a.description) ? "" : a.description,
+      affiliateUrl: undefined,
+    };
+  }), [articles, now]);
   const categoryCounts = useMemo(() => {
     const counts = new Map<Exclude<ProzisCategory, "all">, number>();
-    for (const article of articles) {
+    for (const article of products) {
       const value = getProzisCategory(article);
       counts.set(value, (counts.get(value) || 0) + 1);
     }
     return counts;
-  }, [articles]);
+  }, [products]);
 
   const filteredArticles = useMemo(() => {
     const filtered = category === "all"

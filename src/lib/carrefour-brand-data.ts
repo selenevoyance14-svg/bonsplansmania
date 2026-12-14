@@ -127,27 +127,29 @@ export function card({ meta: m, content }: Article): Row {
   const field = (re: RegExp) => table.find(([k]) => re.test(k))?.[1] || "";
   const pay = (
     field(
-      /^prix (à payer|payé en caisse|en caisse|après remise immédiate)$/i,
+      /^prix (à payer(?: affiché)?|payé en caisse|en caisse|après remise immédiate|affiché(?: Carrefour| au .*?)?|Carrefour|actuel)$/i,
     ) ||
     table.find(([k]) => k.endsWith("](/go/" + m.slug + ")"))?.[1] ||
     ""
-  ).split(/,\s/)[0];
+  ).split(/,\s|\s+dans l’option/)[0];
   const product =
     kind === "product" &&
     m.category === "bon-plan" &&
     m.merchant?.toLowerCase() === "carrefour";
   const paid =
     product && euros(pay) === euros(m.price) ? euros(pay) : undefined;
-  const before = euros(field(/^prix barré affiché par carrefour$/i));
+  const ref = field(/^prix de référence$/i);
+  const before = euros(field(/^prix barré affiché par carrefour$/i) ||
+    (/prix barré affiché par Carrefour/i.test(ref) ? ref.split(", ")[0] : ""));
   const saving = euros(
-    field(/^économie (immédiate|pour une enceinte)$/i).split(/ \(|, /)[0],
+    field(/^(?:économie (immédiate|pour une enceinte)|remise immédiate)$/i).split(/ \(|, /)[0],
   );
   const rate =
     paid && before && saving && before - paid === saving
       ? (100 * saving) / before
       : undefined;
   const checked =
-    observed(content) || (paid && !m.updated ? m.date.slice(0, 10) : null);
+    observed(content, true) || (paid && !m.updated ? m.date.slice(0, 10) : null);
   const perks: string[] = [],
     extras: string[] = [];
   if (
@@ -166,6 +168,7 @@ export function card({ meta: m, content }: Article): Row {
     [4, /^remboursement/i, "remboursés plus tard"],
   ] as const) {
     const value = field(re);
+    if (/aucun|non confirmé|non communiqué|non cumulable sans confirmation/i.test(value)) continue;
     if (
       value ||
       (i === 1 &&
@@ -208,6 +211,7 @@ export function card({ meta: m, content }: Article): Row {
     checked,
     until: reviewDue(checked, "Carrefour"),
     paid,
+    before: rate ? before : undefined,
     rate,
     extras,
   };
