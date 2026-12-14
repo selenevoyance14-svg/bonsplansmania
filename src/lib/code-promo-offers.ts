@@ -29,6 +29,31 @@ export interface CodePromoOffer {
 }
 
 export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
+  // Conditions de chaque code relevées sur https://www.atida.fr/promotions le 14 décembre.
+  {
+    id: "atida-flocon3-decembre-2026", brandSlug: "atida", type: "code", code: "FLOCON3",
+    value: "3 €", valueLabel: "DE REMISE", title: "Atida : 3 € de remise dès 39 € d’achat",
+    starts: "2026-12-13", expires: "2026-12-14", featured: true,
+    conditions: "Saisissez FLOCON3 dès 39 € d’achats éligibles. Vérifiez la déduction de 3 € au panier. Hors lait 1er âge et sélection Prix Mini. Une utilisation par client.",
+  },
+  {
+    id: "atida-money7-decembre-2026", brandSlug: "atida", type: "code", code: "MONEY7",
+    value: "7 €", valueLabel: "ATIDA CASH", title: "Atida : 7 € d’Atida Cash dès 59 € d’achat",
+    starts: "2026-12-13", expires: "2026-12-14", featured: true,
+    conditions: "Saisissez MONEY7 dès 59 € d’achats éligibles. Atida crédite votre cagnotte sous 24 h après confirmation de la commande. Le montant à payer aujourd’hui reste inchangé. Hors lait 1er âge et sélection Prix Mini. Une utilisation par client.",
+  },
+  {
+    id: "atida-big12-decembre-2026", brandSlug: "atida", type: "code", code: "BIG12",
+    value: "12 €", valueLabel: "ATIDA CASH", title: "Atida : 12 € d’Atida Cash dès 85 € d’achat",
+    starts: "2026-12-13", expires: "2026-12-14", featured: true,
+    conditions: "Saisissez BIG12 dès 85 € d’achats éligibles. Atida crédite votre cagnotte sous 24 h après confirmation de la commande. Le montant à payer aujourd’hui reste inchangé. Hors lait 1er âge et sélection Prix Mini. Une utilisation par client.",
+  },
+  {
+    id: "atida-wow20-decembre-2026", brandSlug: "atida", type: "code", code: "WOW20",
+    value: "20 €", valueLabel: "ATIDA CASH", title: "Atida : 20 € d’Atida Cash dès 120 € d’achat",
+    starts: "2026-12-13", expires: "2026-12-14", featured: true,
+    conditions: "Saisissez WOW20 dès 120 € d’achats éligibles. Atida crédite votre cagnotte sous 24 h après confirmation de la commande. Le montant à payer aujourd’hui reste inchangé. Hors lait 1er âge et sélection Prix Mini. Une utilisation par client.",
+  },
   {"id":"francoise-saget-deux-articles-40-decembre-2026","brandSlug":"francoise-saget","type":"offre","value":"-40 %","valueLabel":"SUR 2 ARTICLES","title":"Françoise Saget : 40 % sur deux articles non remisés de la sélection","starts":"2026-12-01","expires":"2026-12-27","featured":true,"affiliateUrl":"https://aye.francoisesaget.com/?P51279357CD2D191&redir=https%3A%2F%2Fwww.francoisesaget.com%2Ffr-fr%2Fc%2Fselection-non-remisee","conditions":"Du 1er au 27 décembre 2026 inclus, uniquement en ligne : 40 % sur deux articles non remisés éligibles. Si le panier en contient davantage, la remise porte sur les deux articles éligibles les plus chers, pas sur tout le panier. Offre à activer directement dans le panier. Hors articles déjà remisés et collections exclues par les conditions officielles : vérifier chaque référence dans la sélection. Cumulable avec les autres codes avantages en cours selon la marque. Frais de livraison éventuels en supplément. Sources : sélection officielle et https://www.francoisesaget.com/fr-fr/conditions-offre, consultées le 8 décembre 2026. Offre annoncée officiellement, sans essai en panier."},
   // Codes annoncés officiellement le 7 décembre 2026, sans essai en panier.
   {"id": "lea-nature-magie20-hiver-decembre-2026", "brandSlug": "lea-nature", "type": "code", "value": "-20 %", "title": "Léa Nature : 20 % sur la sélection d’hiver avec MAGIE20", "code": "MAGIE20", "starts": "2026-12-07", "expires": "2026-12-26", "featured": true, "affiliateUrl": "https://ryt.leanature.com/?P5127D757CD2D2131&redir=https%3A%2F%2Fwww.leanature.com%2Ffr_fr%2Fselections%2Fselection-de-l-hiver.html", "conditions": "Du 7 au 26 décembre 2026 inclus, 20 % de remise avec MAGIE20 uniquement sur la sélection d’hiver. Aucun minimum annoncé. Hors produits Direct Usine, kits et routines ; non cumulable avec les promotions en cours, selon les conditions communiquées. Frais de livraison éventuels en supplément. Code et période annoncés sur la sélection officielle Léa Nature, consultée le 7 décembre 2026. Aucun essai en panier effectué."},
