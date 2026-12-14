@@ -29,6 +29,14 @@ export interface CodePromoOffer {
 }
 
 export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
+  {
+    id: "xmas-trio-mains-2026", brandSlug: "loccitane", type: "code", code: "XMAS",
+    value: "3 crèmes", valueLabel: "OFFERTES", featured: true,
+    title: "L’Occitane : une pochette de trois crèmes mains offerte dès 40 € pour un premier achat",
+    starts: "2026-10-14", expires: "2026-12-31",
+    affiliateUrl: "https://fr.loccitane.com/offres?eaf-publisher=affilae&eaf-name=affilae-fil_rouge&eaf-creative=all&eaf-creativetype=all&utm_source=affilae&utm_medium=roiAffiliate&utm_campaign=affilae-fil_rouge&utm_term=bonsplansmania&eseg-name=bonsplansmania&eseg-item=474&ae=474",
+    conditions: "Réservé aux nouveaux clients sans achat enregistré. Saisissez XMAS au panier en ligne. En boutique participante, le cadeau est ajouté dès 40 € d’achat. La pochette contient trois tubes de 10 ml (Amande, Fleurs de Cerisier et Karité). Une fois par personne, sans cumul avec les offres en cours sauf les soldes. Dans la limite des stocks, avec un cadeau équivalent en cas de rupture.",
+  },
   // Conditions de chaque code relevées sur https://www.atida.fr/promotions le 14 décembre.
   {
     id: "atida-flocon3-decembre-2026", brandSlug: "atida", type: "code", code: "FLOCON3",
