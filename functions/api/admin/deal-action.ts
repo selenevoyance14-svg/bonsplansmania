@@ -4,7 +4,8 @@ import { isAuthenticated, json, sameOrigin, type AdminEnv } from "./_auth";
 
 import { updateArticle, readFrontmatterValue, type DealAction } from "../../_shared/deal-update";
 import { reviewDeal } from "../../../src/lib/deal-archive";
-type DealChange = { slug?: string; action?: DealAction; price?: string };
+import { validEndAction, type EndAction } from "../../../src/lib/offer-closure";
+type DealChange = { closure?: EndAction; slug?: string; action?: DealAction; price?: string };
 type ActionBody = DealChange & { changes?: DealChange[]; confirmed?: boolean };
 type GitHubFile = { sha?: string; content?: string; encoding?: string; message?: string };
 
@@ -108,6 +109,7 @@ export const onRequestPost: PagesFunction<AdminEnv> = async ({ request, env }) =
   const normalized = requestedChanges.map((change) => ({
     slug: change.slug?.trim() || "",
     action: change.action,
+    closure: change.closure,
     price: change.price?.trim() || "",
   }));
   if (normalized.some((change) => !/^[a-z0-9-]{3,180}$/.test(change.slug) || !change.action || !["update", "raise", "archive", "restore"].includes(change.action))) {
@@ -116,6 +118,9 @@ export const onRequestPost: PagesFunction<AdminEnv> = async ({ request, env }) =
   if (new Set(normalized.map((change) => change.slug)).size !== normalized.length) return json({ error: "Un article apparaît plusieurs fois dans le lot." }, 400);
   if (normalized.some((change) => change.price.length > 80)) return json({ error: "Un prix saisi est trop long." }, 400);
 
+  if (normalized.some(c => c.closure !== undefined && (normalized.length !== 1 || c.action !== "archive" || c.price))) {
+    return json({error:"Confirme cette fin séparément, sans autre modification."}, 400);
+  }
   const reviewSlugs: string[] = [];
   try {
     const headResponse = await githubRequest(`/git/ref/heads/${BRANCH}`, env.GITHUB_TOKEN);
@@ -132,15 +137,29 @@ export const onRequestPost: PagesFunction<AdminEnv> = async ({ request, env }) =
           offerEndSource: readFrontmatterValue(article.source, "offerEndSource"),
           offerEndReason: readFrontmatterValue(article.source, "offerEndReason"),
         };
-        if (reviewDeal(evidence).group !== "archive") { reviewSlugs.push(change.slug); throw new Error(`Fin non confirmée ou période encore valide : ${change.slug}. À vérifier.`); }
-        try {
-          const sourceResponse = await fetch(evidence.offerEndSource!, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(10000) });
-          if (!sourceResponse.ok) throw new Error("Source inaccessible");
-        } catch { reviewSlugs.push(change.slug); throw new Error(`Source inaccessible : ${change.slug}. À vérifier, aucun archivage effectué.`); }
+        if (change.closure !== undefined) {
+          const field = (name:string) => readFrontmatterValue(article.source,name);
+          const hash = await crypto.subtle.digest("SHA-256",new TextEncoder().encode(article.source));
+          const endVersion = Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,24);
+          const item = {...evidence, slug:change.slug,title:field("title") || "",category:field("category") || "",endVersion,
+            hasLink:/^https?:\/\//i.test(field("affiliateUrl") || "")};
+          if (field("published") === "false" || field("archiveOnly") === "true" || !validEndAction(item,change.closure,new Date())) {
+            throw new Error("Fiche modifiée ou fin non confirmée. Recharge la fiche et vérifie la source.");
+          }
+        }
+        // A personal attestation refers to the destination already stored in the article.
+        // Never fetch a submitted URL or follow an affiliate link on behalf of the editor.
+        if (change.closure?.source !== "destination") {
+          if (reviewDeal(evidence).group !== "archive") { reviewSlugs.push(change.slug); throw new Error(`Fin non confirmée ou période encore valide : ${change.slug}. À vérifier.`); }
+          try {
+            const sourceResponse = await fetch(evidence.offerEndSource!, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(10000) });
+            if (!sourceResponse.ok) throw new Error("Source inaccessible");
+          } catch { reviewSlugs.push(change.slug); throw new Error(`Source inaccessible : ${change.slug}. À vérifier, aucun archivage effectué.`); }
+        }
       }
       if (change.action === "raise" && readFrontmatterValue(article.source, "expired") === "true") throw new Error("Utilisez Restaurer pour une fiche archivée.");
       if (change.action === "restore" && readFrontmatterValue(article.source, "expired") !== "true") throw new Error(`Article non archivé : ${change.slug}`);
-      return { path: article.path, content: updateArticle(article.source, change.action!, change.price) };
+      return { path: article.path, content: updateArticle(article.source, change.action!, change.price, change.closure) };
     }));
     const relatedCatalog = await readRelatedCatalog(env.GITHUB_TOKEN, snapshot);
     const catalogContent = JSON.stringify(updateRelatedCatalog(relatedCatalog, files));

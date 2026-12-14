@@ -1,3 +1,4 @@
+import { isParticipation } from "@/lib/offer-closure";
 import { triageItem } from "@/lib/triage-catalogue";
 import type { TriageOffer } from "@/lib/offer-triage";
 import { createHash } from "node:crypto";
@@ -7,7 +8,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { classifyProductRecord } from "@/lib/admin-product-deals";
 import type { Metadata } from "next";
-import { expiresSoon, getAllArticles, getAllPublishedArticles } from "@/lib/articles";
+import { expiresSoon, getAllArticles, getAllPublishedArticles, isEffectivelyExpired } from "@/lib/articles";
 import DealsCockpit, { type CockpitDeal, type CockpitSummary } from "./DealsCockpit";
 
 export const metadata: Metadata = {
@@ -23,18 +24,15 @@ export default function DealsAdministrationPage() {
     return <DealsCockpit initialDeals={fixture.deals} summary={{ totalActive: fixture.deals.filter((deal) => !deal.expired).length, totalCodes: 0, totalArchived: fixture.deals.filter((deal) => deal.expired).length, displayed: fixture.deals.length }} initialNow={fixture.now} preview />;
   }
   const activeArticles = getAllArticles().filter((article) => DEAL_CATEGORIES.has(article.meta.category));
-  const publishedArticles = getAllPublishedArticles().filter((article) => DEAL_CATEGORIES.has(article.meta.category));
+  const publishedArticles = getAllPublishedArticles().filter(({meta}) =>
+    DEAL_CATEGORIES.has(meta.category) || ((isParticipation(meta.category) || meta.category === "calendrier-avent")
+      && !meta.archiveOnly && (!isEffectivelyExpired(meta) || meta.expired)));
   const homepageSlugs = new Set(activeArticles.slice(0, 15).map(({ meta }) => meta.slug));
 
   const triage: TriageOffer[] = [];
-  for (const {meta} of getAllPublishedArticles().filter(article => article.meta.category === "calendrier-avent")) {
-    const source = matter(fs.readFileSync(path.join(process.cwd(),"content",meta.slug+".mdx"),"utf8"));
-    const offer = triageItem(meta,source.data,source.content);
-    if (offer) triage.push(offer);
-  }
-
   const deals: CockpitDeal[] = publishedArticles.map(({ meta }) => {
-    const source = matter(fs.readFileSync(path.join(process.cwd(), "content", `${meta.slug}.mdx`), "utf8"));
+    const original = fs.readFileSync(path.join(process.cwd(), "content", `${meta.slug}.mdx`), "utf8");
+    const source = matter(original);
     const raw = source.data;
     const offer = triageItem(meta, raw, source.content);
     if (offer) triage.push(offer);
@@ -42,7 +40,7 @@ export default function DealsAdministrationPage() {
     const classification = classifyProductRecord({ ...raw, category: meta.category, merchant: raw.merchant, commercialDestinations });
     const missingLink = !meta.affiliateUrl || meta.affiliateUrl === "#";
     const missingImage = (!meta.image || meta.image.includes("placeholder")) && !meta.amazonAsin;
-    const missingPrice = !meta.price && !meta.amazonAsin && meta.category !== "code-promo";
+    const missingPrice = !isParticipation(meta.category) && !meta.price && !meta.amazonAsin && meta.category !== "code-promo";
     const amazonPriceToCheck = Boolean(meta.amazonAsin && !meta.price);
     const status: CockpitDeal["status"] = missingLink
       ? "missing-link"
@@ -58,6 +56,8 @@ export default function DealsAdministrationPage() {
 
     return {
       slug: meta.slug,
+      endVersion: createHash("sha256").update(original).digest("hex").slice(0,24),
+      archiveReason: typeof raw.archiveReason === "string" ? raw.archiveReason : undefined,
       title: meta.title,
       merchant: typeof raw.merchant === "string" && raw.merchant.trim() ? raw.merchant.trim() : "Marchand à renseigner",
       productRecord: classification.product,
@@ -72,7 +72,7 @@ export default function DealsAdministrationPage() {
       onHomepage: homepageSlugs.has(meta.slug),
       amazonAsin: meta.amazonAsin,
       affiliateAlias: meta.affiliateAlias,
-      hasLink: !missingLink,
+      hasLink: !missingLink && /^https?:\/\//i.test(meta.affiliateUrl || ""),
       ...(classification.product && !meta.amazonAsin && typeof raw.affiliateUrl === "string" ? {
         destinationId: createHash("sha256").update(raw.affiliateUrl).digest("hex").slice(0, 16),
         canRead: Boolean(merchantDestination(raw.affiliateUrl)),
@@ -86,9 +86,9 @@ export default function DealsAdministrationPage() {
   });
 
   const summary: CockpitSummary = {
-    totalActive: activeArticles.length,
+    totalActive: deals.filter(d=>!d.expired).length,
     totalCodes: activeArticles.filter(({ meta }) => meta.category === "code-promo").length,
-    totalArchived: Math.max(0, publishedArticles.length - activeArticles.length),
+    totalArchived: deals.filter(d=>d.expired).length,
     displayed: deals.length,
   };
 

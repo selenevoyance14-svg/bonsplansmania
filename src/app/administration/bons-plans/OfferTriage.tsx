@@ -1,4 +1,6 @@
 "use client";
+import {codexLink} from "@/lib/offer-closure";
+import {OfferButtons} from "./OfferActions";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {CalendarClock, Check, ChevronDown, ClipboardList, Clock3, Copy, ExternalLink, FileText, ListFilter, Pencil, RefreshCw, Search, ShoppingBag, X} from "lucide-react";
 import {offerHasEnded} from "@/lib/deal-archive";
@@ -61,6 +63,7 @@ function Note({row,now,close,save,forward,left}:{row:Row;left:number;now:number;
       {item.link&&<a href={domain+"/go/"+item.link} target="_blank" rel="noopener nofollow sponsored noreferrer" className={s.primary}>Voir chez le marchand <ExternalLink size={16}/></a>}
       <a href={domain+"/article/"+item.slug} target="_blank" rel="noopener noreferrer">Lire mon article <FileText size={17}/></a>
     </div>
+    <OfferButtons slug={item.slug}/>
     {item.link&&<small>Lien affilié. Bons Plans Mania peut percevoir une commission sur les achats effectués via ce lien.</small>}
     <p>{item.multi?"Vérifie chaque produit dans l’article. Un lien ne couvre pas toute la sélection.":item.merchant==="Prozis"||item.category==="code-promo"?"Vérifie le code au panier, les cadeaux, le seuil d’achat et les exclusions.":item.merchant==="Carrefour"?"Vérifie le magasin, le vendeur, la variante, le stock et le prix payé. Distingue la remise immédiate du montant crédité sur la carte.":"Vérifie le produit, le vendeur, le stock, le prix final et les conditions."}</p>
     <form onSubmit={e=>{e.preventDefault();if(!action||invalid)return;save({action,version:item.version,note:note.trim(),cents:action==="changed"?cents:undefined,time:Date.now()});}}>
@@ -81,11 +84,16 @@ function Report({body,close}:{body:string;close:()=>void}){
   const dialog=useModal();
   const field=useRef<HTMLTextAreaElement>(null);
   const [message,set]=useState("");
+  const [draft,write]=useState(body);
+  const link=codexLink(draft);
   return <dialog ref={dialog} className={s.modal} onCancel={close} aria-labelledby="trReport">
     <div className={s.line}><h2 id="trReport">Mon bilan pour Codex</h2><button aria-label="Fermer la fenêtre" onClick={close}><X size={20}/></button></div>
-    <p>Relis les observations filtrées avant de les copier. Les fiches « À revoir » restent à part. Aucun envoi automatique.</p>
-    <textarea aria-label="Bilan à copier" ref={field} rows={12} defaultValue={body}/>
-    <div className={s.tools}><button className={s.primary} onClick={async()=>{
+    <p>Relis les observations filtrées avant de les transmettre. Les fiches « À revoir » restent à part. Aucun envoi automatique.</p>
+    <textarea aria-label="Bilan à copier" ref={field} rows={12} value={draft} onChange={e=>{write(e.target.value);set("")}}/>
+    {link.length>=7500&&<p>Pour ce bilan long, copie le texte ou filtre tes relevés par marchand.</p>}
+    <div className={s.tools}>
+      {draft.trim()&&link.length<7500&&<a className={s.primary} href={link} rel="noreferrer" onClick={()=>set("Vérifie le projet dans l’application et clique sur Envoyer. Si rien ne s’ouvre, utilise Copier le bilan.")}>Ouvrir dans Codex <ExternalLink size={16}/></a>}
+      <button onClick={async()=>{
       try{await navigator.clipboard.writeText(field.current!.value);set("Bilan copié.");}
       catch{field.current?.focus();field.current?.select();set("Texte sélectionné. Copie-le avec ⌘ C ou Ctrl C.");}
     }}><Copy size={17}/>Copier le bilan</button><button onClick={close}>Fermer</button></div>
@@ -336,6 +344,7 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
         <div className={s.published}><span>Prix publié</span><strong>{item.price||"Non précisé"}</strong></div>
         <div className={s.column}>
           <button aria-label={(history?"Revoir ":"Contrôler ")+item.title} onClick={()=>begin(item.slug)} disabled={loading}>{history?<Pencil size={16}/>:<Search size={16}/>}{history?"Revoir":"Contrôler"}</button>
+          <OfferButtons slug={item.slug} disabled={loading}/>
           {history&&entry?.action==="changed"&&entry.cents&&entry.cents!==priceCents(item.price)&&canValidate(item,clock)&&item.canScan&&eligible.includes(item.slug)&&!pending.includes(item.slug)&&onPrepare&&
             <button onClick={()=>{tell(onPrepare(item.slug,euros(entry.cents!)));start.current?.scrollIntoView()}}>Ajouter au lot</button>}
         </div>

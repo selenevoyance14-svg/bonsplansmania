@@ -1,0 +1,49 @@
+.dialog,.list,.triggers{--wine:#802b43;--line:#e4dad7;--ink:#33272b;--muted:#665b5f;color:var(--ink);font:16px/1.45 "DM Sans",Arial,sans-serif;overflow-wrap:anywhere}
+.dialog *,.list *,.triggers *{box-sizing:border-box}
+.dialog,.list{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+.dialog{color-scheme:light;position:fixed;inset:0;width:min(600px,calc(100vw - 24px));max-width:100%;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;margin:auto;box-shadow:0 12px 55px #240c1740}
+.dialog::backdrop{background:rgba(23,21,28,.54)}
+.dialog h2,.list h2{color:var(--ink);font-size:24px;font-weight:750;margin:0;line-height:1.2}
+.dialog p,.list p{margin:10px 0;color:var(--muted);font:inherit}
+.dialog p[role=alert]{color:#a5162b;font-weight:700}
+.dialog .title,.list .title{display:block;color:var(--wine);font-weight:700;margin:10px 0;text-decoration:underline;text-underline-offset:3px}
+.title svg{display:inline;vertical-align:middle}
+.dialog button,.triggers.triggers button,.dialog .primary,.list>button{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;min-height:42px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:700;line-height:1.25;color:var(--wine);background:white;text-align:center;text-decoration:none}
+.triggers{display:grid;gap:6px;align-content:center}
+.triggers.triggers button{font-size:15px;min-width:0;padding:9px 11px;white-space:normal}
+.triggers.triggers button:first-of-type{background:#fff6f5;border-color:#e8cace}
+.triggers span{display:inline-flex;align-items:center;justify-content:center;gap:4px;color:#86511b;font-size:14px;font-weight:700}
+.triggers svg,.dialog svg,.list svg{flex-shrink:0}
+.dialog button:disabled,.triggers button:disabled{opacity:.55;cursor:default}
+.dialog .actions .primary{color:white;background:var(--wine);border-color:var(--wine)}
+.dialog button:hover:not(:disabled),.triggers.triggers button:hover:not(:disabled),.list>button:hover{background:#f9eded;color:var(--wine);border-color:var(--wine)}
+.dialog :focus-visible,.list :focus-visible,.triggers :focus-visible{outline:3px solid #16887e;outline-offset:3px}
+.top,.quick,.actions,.search,.list article{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.quick,.actions,.search{flex-wrap:wrap;margin-top:16px}
+.actions{justify-content:flex-end}
+.quick{gap:6px;justify-content:flex-start}
+.quick button{font-size:15px;padding:8px 10px}
+.dialog fieldset{border:none;margin:18px 0 8px;padding:0;min-width:0}
+.dialog legend,.field{display:block;font-weight:700;margin:12px 0}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choices label,.proof label{display:flex;align-items:center;gap:10px;cursor:pointer}
+.choices label{padding:10px;border:1px solid var(--line);border-radius:10px}
+.choices .selected{color:var(--wine);background:#fff2f4;border-color:var(--wine);font-weight:700}
+.choices input,.proof input{appearance:auto;width:18px;height:18px;flex-shrink:0;accent-color:var(--wine);margin:0}
+.proof label{align-items:flex-start;margin-top:12px}
+.proof input{margin-top:3px}
+.proof a{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--wine);text-decoration:underline}
+.dialog textarea,.search label,.search select{width:100%;display:block;font:400 16px/1.45 Arial,sans-serif;padding:10px 12px;border:1px solid #bcaeae;border-radius:9px;color:var(--ink);background:white;margin-top:6px;resize:vertical;min-width:0}
+.dialog summary{cursor:pointer;color:var(--wine);font-weight:700}
+.notice,.proof{padding:12px 14px;background:#faf5eb;border-radius:10px;margin-top:14px}
+.notice p,.proof p{margin:6px 0 0}.proof{background:#f7f4f4}
+.search label{display:flex;align-items:center;gap:8px;flex:2 1 270px}.search input{width:100%;min-width:0;border:none;background:none;color:inherit}
+.search select{flex:1 1 200px;min-height:46px}
+.list article{border-top:1px solid var(--line);padding:16px 0;gap:16px}
+.list article>div:first-child{min-width:0}
+.list article>.triggers{min-width:158px}
+@media(max-width:700px){
+ .dialog,.list{padding:16px}.actions>*{flex:1 1 170px}.choices{grid-template-columns:1fr}
+ .list article{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.list article>.triggers{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+ .triggers.triggers button{font-size:14px;padding:9px 7px}
+}

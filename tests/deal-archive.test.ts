@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import matter from "gray-matter";
@@ -36,7 +37,7 @@ assert.equal(matter(restored).content, matter(source).content);
 const originalFetch = globalThis.fetch;
 const env = { ADMIN_PASSWORD: "preview", ADMIN_SESSION_SECRET: "preview-only-secret", GITHUB_TOKEN: "preview-not-a-real-token" };
 const cookie = (await createSessionCookie(env)).split(";")[0];
-let files = new Map([["content/valid-one.mdx", source], ["content/valid-two.mdx", source], ["content/no-date.mdx", source.replace(/offerEndConfirmed: true/, "offerEndConfirmed: false")]]);
+const files = new Map([["content/valid-one.mdx", source], ["content/valid-two.mdx", source], ["content/no-date.mdx", source.replace(/offerEndConfirmed: true/, "offerEndConfirmed: false")]]);
 let writes = 0, headReads = 0, conflict = false, reachable = true;
 const blobs = new Map<string, string>(); let tree: Array<{path: string; sha: string}> = [];
 globalThis.fetch = async (input, init) => {
@@ -79,6 +80,37 @@ try {
  assert.equal(after.updated, before.updated);
  assert.equal(after.date, before.date);
  assert.equal(after.remount, before.remount);
+ // Test the one-article path without touching any live site, merchant, draft, or batch.
+ const original='---\ntitle: "Mon concours"\ncategory: "concours"\npublished: true\ndate: "2026-11-30"\naffiliateUrl: "https://example.org/concours"\nfeatured: true\n---\nCorps inchangé';
+ files.set("content/jeu-inconnu.mdx",original);
+ const closure={verifiedAt:new Date().toISOString(),reason:"contest",source:"destination",confirmedSource:true,
+   version:createHash("sha256").update(original).digest("hex").slice(0,24)};
+ const one={slug:"jeu-inconnu",action:"archive",closure};
+ const startWrites=writes;
+ assert.equal((await post([one],false)).status,400);
+ assert.equal((await post([one,{slug:"valid-one",action:"update"}])).status,400);
+ assert.equal((await post([{...one,action:"raise"}])).status,400);
+ assert.equal((await post([{...one,price:"1 €"}])).status,400);
+ for(const reason of ["stock","link","test","uncertain"]){
+   assert.equal((await post([{...one,closure:{...closure,reason}}])).status,502);
+ }
+ assert.equal((await post([{...one,closure:{...closure,confirmedSource:false}}])).status,502);
+ assert.equal((await post([{...one,closure:{...closure,version:"wrong"}}])).status,502);
+ assert.equal(writes,startWrites);
+ assert.equal((await post([one])).status,200);
+ assert.equal(writes,startWrites+1);
+ const ended=matter(files.get("content/jeu-inconnu.mdx")!);
+ assert.equal(ended.data.expired,true);
+ assert.equal(ended.data.archiveReason,"Concours terminé");
+ assert.equal(ended.data.archiveCheckedAt,closure.verifiedAt);
+ assert.equal(ended.data.endDate,undefined);
+ assert.equal(ended.data.affiliateUrl,"https://example.org/concours");
+ assert.equal(ended.data.date,"2026-11-30");
+ assert.equal(ended.content,matter(original).content);
+ assert.equal((await post([one])).status,502);
+ assert.equal(writes,startWrites+1);
+ assert.equal((await post([{slug:one.slug,action:"restore"}])).status,200);
+ assert.equal(matter(files.get("content/jeu-inconnu.mdx")!).data.expired,false);
  console.log('PASS : limite Paris hiver/été, dates inconnues, liens inaccessibles, confirmation, lot atomique, conflit Git, archivage, conservation et restauration.');
 } finally { globalThis.fetch=originalFetch; }
 }
