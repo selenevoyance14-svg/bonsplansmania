@@ -72,6 +72,9 @@
 
 ### Tableau récapitulatif
 
+- Pour chaque comparatif de produits, intégrer dès la rédaction une photo fidèle de chaque référence dans sa ligne, avec un texte alternatif descriptif. Rendre la photo et le nom du produit cliquables vers la même fiche via son lien /go/ vérifié. Préserver les identifiants affiliés.
+- Vérifier le tableau sur mobile et ordinateur, les images, les destinations, le titre SEO, la méta-description, le H1 et les liens internes pertinents avant livraison. Signaler toute photo ou destination manquante.
+
 - Pour chaque article consacré à une offre produit, placer après l'introduction un tableau compact comprenant, selon les informations disponibles : produit, prix promotionnel, prix de référence et nature de cette référence, économie en euros et en pourcentage, marchand, code promotionnel et conditions nécessaires.
 - Calculer l'économie uniquement à partir de prix vérifiés.
 - Si une information manque, écrire « Non communiqué » ou retirer le champ concerné au lieu de l'inventer.
