@@ -67,3 +67,14 @@ export function priorityEligible(meta:{slug:string;expired?:boolean;archiveOnly?
     return (!campaign || campaign===year) && day<=year+"-12-25";
   return true;
 }
+
+export function formatArchiveDate(value?: string): string {
+  if (!value || !validOfferEnd(value)) return "Date de fin non précisée";
+  const timed = value.length > 10;
+  const date = new Date(timed ? value : value + "T12:00:00Z");
+  const timeZone = "Europe/Paris";
+  const day = date.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone });
+  if (!timed) return day;
+  const time = date.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone });
+  return day + " à " + time.replace(":", " h ");
+}

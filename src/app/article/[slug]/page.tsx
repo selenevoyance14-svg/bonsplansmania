@@ -1,3 +1,4 @@
+import { formatArchiveDate } from "@/lib/deal-archive";
 import OfferCodes from "@/app/components/OfferCodes";
 import {multipleChoices,purchaseTerms,wheyExample,pricedBoxOffers} from "@/lib/article-commerce";
 import LiveRelatedArticles from "@/app/components/LiveRelatedArticles";
@@ -414,7 +415,7 @@ export default async function ArticlePage({ params }: PageProps) {
                 </p>
                 <p style={{ margin: "6px 0 0", fontSize: "0.88rem", color: "#DC2626" }}>
                   {article.meta.endDate && (
-                    <>Fin le {new Date(`${article.meta.endDate}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" })}. </>
+                    <>Fin le {formatArchiveDate(article.meta.endDate)}. </>
                   )}
                   Cette offre n'est plus disponible. Découvrez nos <a href={expiredMessage.cta.href} style={{ color: "#B91C1C", textDecoration: "underline", fontWeight: 600 }}>{expiredMessage.cta.label}</a>
                   {article.meta.category === "concours" && (

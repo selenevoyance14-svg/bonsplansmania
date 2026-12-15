@@ -1,3 +1,4 @@
+import { formatArchiveDate } from "@/lib/deal-archive";
 import Image from "next/image";
 import Link from "next/link";
 import { Archive, ChevronRight, Tags } from "lucide-react";
@@ -6,16 +7,6 @@ import type { Article } from "@/lib/articles";
 import styles from "./archive.module.css";
 
 export const ARCHIVE_PAGE_SIZE = 24;
-
-function formatDate(value?: string): string {
-  if (!value) return "Date de fin non précisée";
-  return new Date(`${value}T12:00:00`).toLocaleDateString("fr-FR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Europe/Paris",
-  });
-}
 
 function pageHref(page: number): string {
   return page === 1 ? "/archives" : `/archives/page/${page}`;
@@ -86,7 +77,7 @@ export default function ArchiveListing({
                   <span className={styles.content}>
                     <span className={styles.badge}>TERMINÉ</span>
                     <span className={styles.title}>{article.meta.title}</span>
-                    <span className={styles.date}>Fin : {formatDate(article.meta.endDate || article.meta.updated || article.meta.date)}</span>
+                    <span className={styles.date}>Fin : {formatArchiveDate(article.meta.endDate || article.meta.updated || article.meta.date)}</span>
                   </span>
                 </Link>
               ))}

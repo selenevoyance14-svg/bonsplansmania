@@ -69,11 +69,13 @@ export function multipleChoices(content: string) {
   return new Set(Array.from(content.matchAll(/(?:\(|href=["'])\/go\/([\w.-]+)/gi), m => m[1])).size > 1;
 }
 export function purchaseTerms({meta,content}: {meta:{slug:string;title:string;description:string;price?:string},content:string}) {
+  if (meta.slug === "cdiscount-noel26-leapmove-pat-patrouille") return "Code NOEL26 · 50 % de remise immédiate sur le moins cher des deux jouets éligibles";
   if (meta.slug === glowriaRoutines) return "Tarif du 13 décembre · 15,90 € livré le premier mois, puis 24,90 € par box en France";
   if (meta.slug === biotyfullChristmas) return "Réservé aux abonnés · Achat à l’unité sans reconduction";
   if (meta.slug === prescriptionLabChristmas) return "Tarif du 13 décembre · Abonnement à 24,90 € par box dès le deuxième mois";
   if (meta.slug === wheyExample) return "Exemple de panier après deux codes";
   const text = [meta.title,meta.description,meta.price,content].join(" ")
+    .replace(/https?:\/\/[^\s)]+/gi, " ")
     // Neutraliser la négation localement pour conserver un éventuel autre code.
     .replace(/\b(?:sans|aucun)\s+(?:code(?:\s+promo(?:tionnel)?)?|coupon)\b(?:\s+ni\s+(?:coupon|code(?:\s+promo)?))?/gi, " ");
   const conditions = [
