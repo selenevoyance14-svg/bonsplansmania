@@ -48,3 +48,12 @@ test("Bilan manuel sans publication ni rappel différé",()=>{
  const txt=exportText([{item,entry:{...entry,action:"changed",cents:2199}}]);
  assert.match(txt,/21,99 €/); assert.match(txt,/article\/bpm-test/);assert.match(txt,/Aucun push/);
 });
+
+test("Une fiche déjà archivée ailleurs ne revient pas en alerte et ne part pas dans la consigne Codex",()=>{
+ const record:RecordEntry={...entry,action:"archived",note:"Déjà fait"};
+ assert(!due(item,record,threshold+30*DAY));
+ assert.equal(currentEntry(item,record,threshold+30*DAY),record);
+ assert.equal(exportText([{item,entry:record}]),"");
+ assert.equal(currentEntry({...item,version:"2"},record,threshold+30*DAY),undefined);
+ assert(due(item,undefined,threshold+DAY));
+});

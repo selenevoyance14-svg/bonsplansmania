@@ -1,6 +1,7 @@
 import { offerHasEnded, reviewDeal, type OfferEndEvidence } from "./deal-archive";
 
 export const endReasons = {
+  editorial: "Retrait décidé par la rédaction",
   ended: "Promotion terminée",
   removed: "Produit retiré définitivement",
   code: "Code promo expiré",
@@ -12,12 +13,12 @@ export const endReasons = {
 };
 export type EndReason = keyof typeof endReasons;
 export type EndAction = {
-  reason: EndReason;
   verifiedAt: string;
-  source: "document" | "destination";
   version: string;
-  confirmedSource: true;
-};
+} & (
+  | { reason: Exclude<EndReason,"editorial">; source: "document" | "destination"; confirmedSource: true }
+  | { reason: "editorial"; source: "editorial"; confirmedWithdrawal: true }
+);
 export type EndItem = OfferEndEvidence & {
   category: string;
   slug: string;
@@ -35,21 +36,23 @@ export function reasonsFor(category: string): EndReason[] {
   switch (category) {
     case "concours": return ["contest", ...followUp];
     case "test-gratuit": return ["test", ...followUp];
-    case "code-promo": return ["code", ...followUp];
+    case "code-promo": return ["editorial", "code", ...followUp];
     case "bon-plan": case "bon-plan-beaute": case "box-beaute": case "calendrier-avent":
-      return ["ended", "removed", "stock", ...followUp];
+      return ["editorial", "ended", "removed", "stock", ...followUp];
     default: return followUp;
   }
 }
 export function finalReason(reason: EndReason) {
-  return ["ended", "removed", "code", "contest", "test"].includes(reason);
+  return ["editorial", "ended", "removed", "code", "contest", "test"].includes(reason);
 }
 
 // A manual observation is dated separately. It never rewrites the published end date.
 // Existing expiry evidence must still pass the original checks, including source reachability.
-export function endBlock(item: EndItem, now: Date, broken = false) {
+export function endBlock(item: EndItem, now: Date, broken = false, reason?:EndReason) {
   if (item.expired) return "Cette fiche est déjà archivée.";
   if (!item.endVersion) return "Recharge le cockpit pour vérifier la version de cette fiche.";
+  // An editorial withdrawal is not evidence that the merchant permanently ended the offer.
+  if (reason==="editorial" && reasonsFor(item.category).includes(reason)) return "";
   if (item.endDate && !offerHasEnded(item.endDate, now))
     return "La date de fin est à vérifier ou la période annoncée est encore en cours.";
   if (broken) return "Le lien est signalé comme inaccessible. Vérifie sa destination avant tout archivage.";
@@ -62,14 +65,14 @@ export function endBlock(item: EndItem, now: Date, broken = false) {
 }
 
 export function validEndAction(item: EndItem, action: unknown, now: Date): action is EndAction {
-  if (!action || typeof action !== "object" || endBlock(item, now)) return false;
+  if (!action || typeof action !== "object") return false;
   const a = action as EndAction;
+  if (a.version!==item.endVersion || !reasonsFor(item.category).includes(a.reason) || !finalReason(a.reason) ||
+      endBlock(item,now,false,a.reason) || typeof a.verifiedAt!=="string") return false;
   const age = now.getTime() - Date.parse(a.verifiedAt);
-  return a.confirmedSource === true && a.version === item.endVersion &&
-    a.source === (item.offerEndConfirmed ? "document" : "destination") &&
-    reasonsFor(item.category).includes(a.reason) && finalReason(a.reason) &&
-    typeof a.verifiedAt === "string" && Number.isFinite(age) && age >= -60000 && age < 30 * 60000 &&
-    new Date(a.verifiedAt).toISOString() === a.verifiedAt;
+  if (!Number.isFinite(age) || age < -60000 || age >= 30*60000 || new Date(a.verifiedAt).toISOString()!==a.verifiedAt) return false;
+  if (a.reason==="editorial") return a.source==="editorial" && a.confirmedWithdrawal===true && !("confirmedSource" in a);
+  return a.confirmedSource===true && a.source===(item.offerEndConfirmed ? "document" : "destination");
 }
 
 export function codexLink(prompt: string) {

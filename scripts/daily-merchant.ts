@@ -36,8 +36,10 @@ async function transmit(report?:DailyReport){
       const response=await fetch(endpoint,{method:"POST",redirect:"error",signal:AbortSignal.timeout(15000),
         headers,body:JSON.stringify(report??{})});
       if(response.ok&&response.headers.get("content-type")?.includes("application/json")){
-        const data=await response.json() as {saved?:boolean;ready?:boolean};
-        if(report?data.saved===true:data.ready===true)return;
+        const data=await response.json() as {saved?:boolean;ready?:boolean;coveredToday?:boolean};
+        // On deployment the previous API still answers "ready" until Pages switches versions.
+        if(report ? data.saved===true : data.ready===true && typeof data.coveredToday==="boolean")
+          return data.coveredToday===true;
       }
       const code=response.headers.get("X-BPM-Job");
       const info=code&&/^[a-z-]{1,20}$/.test(code)?code:"";
@@ -58,7 +60,10 @@ async function main(){
   const targets=inventory();
   if(process.argv.includes("--inventory")){console.log("%d fiches compatibles",targets.length);return}
   if(!process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN||!process.env.ACTIONS_ID_TOKEN_REQUEST_URL)throw new Error("Exécution planifiée requise");
-  await transmit();
+  if(await transmit() && process.env.GITHUB_EVENT_NAME!=="workflow_dispatch"){
+    console.log("Bilan du jour déjà disponible dans le cockpit.");
+    return;
+  }
   const report=await collectDaily(targets);
   if(!validReport(report,Date.now())||!Object.keys(report.scans).length)throw new Error("Bilan incomplet.");
   await transmit(report);

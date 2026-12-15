@@ -40,7 +40,7 @@ export function updateArticle(source: string, action: DealAction, requestedPrice
     if (closure) {
       next = setFrontmatterValue(next, "archiveReason", endReasons[closure.reason]);
       next = setFrontmatterValue(next, "archiveCheckedAt", closure.verifiedAt);
-      next = setFrontmatterValue(next, "archiveEvidenceField", closure.source === "document" ? "offerEndSource" : "affiliateUrl");
+      next = setFrontmatterValue(next, "archiveEvidenceField", closure.source === "editorial" ? "editorial" : closure.source === "document" ? "offerEndSource" : "affiliateUrl");
     }
     next = setFrontmatterValue(next, "archivePreviousFeatured", readFrontmatterValue(next, "featured") === "true");
     next = setFrontmatterValue(next, "expired", true);

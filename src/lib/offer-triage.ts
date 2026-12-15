@@ -11,11 +11,11 @@ export type TriageOffer = {
   endDate?:string; link?:string; image?:string; multi:boolean; canScan:boolean; version:string;
   threshold?:number;
 };
-export type Decision = "same"|"changed"|"out"|"later";
+export type Decision = "same"|"changed"|"out"|"later"|"archived";
 export type RecordEntry = { action:Decision; note:string; cents?:number; time:number; version:string };
 export type Scan = MerchantReading & { version:string };
 export type Entries = Record<string,RecordEntry>;
-export const LABELS = {same:"Toujours valable",changed:"À corriger",out:"Indisponible",later:"À revoir"};
+export const LABELS = {same:"Toujours valable",changed:"À corriger",out:"Indisponible",later:"À revoir",archived:"Déjà archivée"};
 export const norm = (v:string) => v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
 
 export function isOutsideAmazon(m:{amazonAsin?:string; merchant?:string; affiliateUrl?:string; affiliateLinks?:{url:string}[];slug:string;title:string}, inferred?:string) {
@@ -53,6 +53,7 @@ export function currentEntry(item:TriageOffer, r:RecordEntry|undefined, now:numb
 }
 export function due(item:TriageOffer,r:RecordEntry|undefined, now:number) {
   if(!r) return true;
+  if(r.action==="archived")return false;
   if(r.action==="same" && offerHasEnded(item.endDate,new Date(now))) return true;
   return now-r.time >= (r.action==="later"?DAY:7*DAY);
 }
@@ -65,7 +66,7 @@ export function scanLabel(item:TriageOffer,s?:Scan) {
   return s.stock==="in"?"Même prix lu · à confirmer":"Stock à vérifier";
 }
 export function exportText(items:{item:TriageOffer;entry?:RecordEntry}[]) {
-  const relevant=items.filter(x=>x.entry && x.entry.action!=="later");
+  const relevant=items.filter(x=>x.entry && x.entry.action!=="later" && x.entry.action!=="archived");
   if(!relevant.length) return "";
   return ["Bons Plans Mania • Contrôles hors Amazon",
     "Prépare des corrections pour ma relecture. Aucun push, aucune remontée ni mise en ligne. Conserve les liens affiliés et le lot en attente.",

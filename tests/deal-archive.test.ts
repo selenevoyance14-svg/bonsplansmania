@@ -1,6 +1,5 @@
 import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
-import fs from "node:fs";
 import matter from "gray-matter";
 import { reviewDeal, offerHasEnded, validOfferEnd } from "../src/lib/deal-archive";
 import { isEffectivelyExpired } from "../src/lib/articles";
@@ -9,7 +8,20 @@ import { onRequestPost } from "../functions/api/admin/deal-action";
 import { createSessionCookie } from "../functions/api/admin/_auth";
 
 async function main() {
-const litchiSource = fs.readFileSync("content/code-promo-carrefour-drive-litchi10-novembre-decembre-2026.mdx", "utf8");
+// Keep the initial state fixed even after the real LITCHI10 article has been archived.
+const litchiSource = `---
+title: "Code LITCHI10"
+category: "bon-plan"
+date: "2026-11-21"
+updated: "2026-11-25"
+endDate: "2026-12-06"
+offerEndConfirmed: true
+offerEndReason: "Fin de validité annoncée au 6 décembre 2026 inclus"
+offerEndSource: "https://example.org/litchi"
+published: true
+remount: false
+---
+Article de test`;
 const litchi = matter(litchiSource).data;
 for (const instant of ["2026-12-05T23:00:00Z", "2026-12-06T22:59:59.999Z"]) assert.equal(reviewDeal(litchi, undefined, new Date(instant)).group, "active");
 assert.equal(reviewDeal(litchi, undefined, new Date("2026-12-06T23:00:00Z")).group, "archive");
@@ -111,6 +123,31 @@ try {
  assert.equal(writes,startWrites+1);
  assert.equal((await post([{slug:one.slug,action:"restore"}])).status,200);
  assert.equal(matter(files.get("content/jeu-inconnu.mdx")!).data.expired,false);
+ // A single editorial withdrawal can precede a published deadline. Never invent merchant evidence.
+ const early=original.replace('category: "concours"','category: "bon-plan"\nendDate: "2099-12-18"\nprice: "34,32 €"');
+ files.set("content/diffuseur.mdx",early);
+ const withdrawal={slug:"diffuseur",action:"archive",closure:{reason:"editorial",source:"editorial",
+   verifiedAt:new Date().toISOString(),confirmedWithdrawal:true,version:createHash("sha256").update(early).digest("hex").slice(0,24)}};
+ const beforeWithdrawal=writes;
+ assert.equal((await post([withdrawal],false)).status,400);
+ assert.equal((await post([withdrawal,{slug:"valid-two",action:"restore"}])).status,400);
+ for(const override of [{confirmedWithdrawal:false},{version:"wrong"},{reason:"stock"},{reason:"removed"},{source:"destination"},{confirmedSource:true}]){
+   assert.equal((await post([{...withdrawal,closure:{...withdrawal.closure,...override}}])).status,502);
+ }
+ assert.equal(writes,beforeWithdrawal);
+ reachable=false;
+ assert.equal((await post([withdrawal])).status,200);
+ const archived=matter(files.get("content/diffuseur.mdx")!);
+ assert.equal(archived.data.expired,true);
+ assert.equal(archived.data.archiveReason,"Retrait décidé par la rédaction");
+ assert.equal(archived.data.archiveEvidenceField,"editorial");
+ assert.equal(archived.data.offerEndConfirmed,undefined);
+ for(const prop of ["endDate","price","affiliateUrl","date","updated"])assert.equal(archived.data[prop],matter(early).data[prop]);
+ assert.equal(archived.content,matter(early).content);
+ assert.equal((await post([withdrawal])).status,502);
+ assert.equal(writes,beforeWithdrawal+1);
+ assert.equal((await post([{slug:"diffuseur",action:"restore"}])).status,200);
+ assert.equal(matter(files.get("content/diffuseur.mdx")!).data.expired,false);
  console.log('PASS : limite Paris hiver/été, dates inconnues, liens inaccessibles, confirmation, lot atomique, conflit Git, archivage, conservation et restauration.');
 } finally { globalThis.fetch=originalFetch; }
 }

@@ -5,7 +5,7 @@ import {handleDaily} from "../functions/api/admin/merchant-daily";
 import {dailyDestination} from "../functions/lib/daily-destination";
 import {allowedJob,identityStatus} from "../functions/lib/daily-identity";
 import {collectDaily,planDaily} from "../scripts/daily-merchant-run";
-import {dailyGroup,freshRead,validReport} from "../src/lib/daily-merchant";
+import {dailyGroup,freshRead,isMorningReport,morningDue,validReport} from "../src/lib/daily-merchant";
 import {DAY,type Scan,type TriageOffer} from "../src/lib/offer-triage";
 
 const now=Date.parse("2026-12-14T07:30:00Z");
@@ -76,11 +76,13 @@ test("Le bilan se lit en session privée. L’API refuse les modifications depui
   const probe=post({});
   probe.headers.set("X-BPM-Probe","ready");
   assert.equal((await handleDaily(probe,env)).status,401);
-  assert.deepEqual(await (await handleDaily(probe,env,allow,now)).json(),{ready:true});
+  assert.deepEqual(await (await handleDaily(probe,env,allow,now)).json(),{ready:true,coveredToday:false});
   assert.equal(entries.size,0);
   assert.equal((await handleDaily(post({}),env,allow,now)).status,400);
   assert.equal((await handleDaily(post(report),env,allow,now)).status,200);
   assert.equal((await handleDaily(post(report),env,allow,now)).status,200);
+  assert.deepEqual(await (await handleDaily(probe,env,allow,now)).json(),{ready:true,coveredToday:true});
+  assert.deepEqual(await (await handleDaily(probe,env,allow,now+DAY)).json(),{ready:true,coveredToday:false});
   assert.deepEqual([...entries.keys()],["cockpit:merchant-daily:v1"]);
   const res=await handleDaily(new Request(endpoint,{headers:{cookie}}),env,allow,now);
   assert.equal(res.headers.get("Cache-Control"),"private, no-store");
@@ -116,4 +118,15 @@ test("Seul le lancement authentifié du workflow de production peut déposer le 
   assert.equal(await check({},false,"removed",DAY),false);
   assert.equal(await check({},false,"error",7*DAY),false);
   assert.equal(await check({},false,"error",-1000),false);
+});
+
+test("Le bilan de 8 h 30 se base sur le jour de Paris, en hiver comme en été",()=>{
+  for(const time of ["2026-12-15T07:30:00Z","2026-07-15T06:30:00Z"]){
+    const t=Date.parse(time);
+    assert(!morningDue(t-1));
+    assert(morningDue(t));
+    assert(isMorningReport({...report,finishedAt:new Date(t-4*3600000).toISOString()},t));
+    assert(!isMorningReport({...report,finishedAt:new Date(t-9*3600000).toISOString()},t));
+    assert(!isMorningReport({...report,finishedAt:time,scans:{}},t));
+  }
 });

@@ -28,6 +28,16 @@ const actionLabels = { update: "Mettre à jour", raise: "Mettre à jour et remon
 const PAGE_SIZE = 50;
 const categoryLabels: Record<string, string> = { "bon-plan": "Bons plans", "bon-plan-beaute": "Bons plans beauté", "box-beaute": "Box beauté", "code-promo": "Codes promo", "concours": "Concours", "test-gratuit": "Tests produits", "calendrier-avent": "Calendriers" };
 
+// Only successful server writes get a receipt. A new article revision supersedes it.
+const ARCHIVE_KEY="bonsplansmania:archives-confirmees:v1";
+type ArchiveReceipt={version:string;expired:boolean;time:number;reason?:string};
+function receipts():Record<string,ArchiveReceipt>{
+  const stored=JSON.parse(localStorage.getItem(ARCHIVE_KEY)||"{}");
+  return Object.fromEntries(Object.entries(stored as Record<string,ArchiveReceipt>).filter(([,r])=>
+    r && typeof r.expired==="boolean" && typeof r.version==="string" && Number.isFinite(r.time) &&
+    (!r.reason||typeof r.reason==="string") && r.time<=Date.now() && Date.now()-r.time<86400000));
+}
+
 const REMINDERS_KEY = "bonsplansmania:deal-reminders";
 const PENDING_CHANGES_KEY = "bonsplansmania:pending-changes";
 const statusLabel: Record<DealStatus, string> = { ok: "À jour", scheduled: "Contrôle programmé", due: "À contrôler aujourd’hui", unchecked: "Non contrôlé", unavailable: "Indisponible", "missing-image": "Image manquante", "missing-price": "Prix manquant", "price-check": "Prix à contrôler", "missing-link": "Lien inaccessible", expiring: "Expire bientôt" };
@@ -56,6 +66,41 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   const [archiveOverrides, setArchiveOverrides] = useState<Record<string, boolean>>({});
   const [endRequest,openEnd] = useState<{slug:string;view:"end"|"codex"}>();
   const [reasons,remember] = useState<Record<string,string>>({});
+  useEffect(()=>{
+    function sync(){
+      try{
+        const saved=receipts();
+        const overrides:Record<string,boolean>={}, labels:Record<string,string>={};
+        for(const {slug,endVersion} of initialDeals){
+          const record=saved[slug];
+          if(!endVersion||record?.version!==endVersion)continue;
+          overrides[slug]=record.expired;
+          if(record.reason)labels[slug]=record.reason;
+        }
+        setArchiveOverrides(overrides);
+        remember(labels);
+      }catch{ /* The deployed list remains authoritative if local storage is unavailable. */ }
+    }
+    function onStorage(e:StorageEvent){if(!e.key||e.key===ARCHIVE_KEY)sync()}
+    queueMicrotask(sync);
+    window.addEventListener("storage",onStorage);
+    return ()=>window.removeEventListener("storage",onStorage);
+  },[initialDeals]);
+  function recordArchives(changes:{slug:string;action:string;reason?:string}[]){
+    const updated:Record<string,boolean>={}, labels:Record<string,string>={}, saved:Record<string,ArchiveReceipt>={};
+    for(const {slug,action,reason} of changes){
+      if(action!=="archive"&&action!=="restore")continue;
+      const version=initialDeals.find(d=>d.slug===slug)?.endVersion;
+      updated[slug]=action==="archive";
+      if(reason)labels[slug]=reason;
+      if(version)saved[slug]={version,time:Date.now(),expired:updated[slug],reason};
+    }
+    if(!Object.keys(updated).length)return;
+    setArchiveOverrides(current=>({...current,...updated}));
+    remember(current=>({...current,...labels}));
+    try{localStorage.setItem(ARCHIVE_KEY,JSON.stringify({...receipts(),...saved}))}
+    catch{ /* A storage error does not invalidate a successful publication. */ }
+  }
   const {reports,save:saveReport,error:reportError}=useReports();
   const [checked, setChecked] = useState<string[]>([]);
   const dialogRef = useRef<HTMLElement>(null);
@@ -292,7 +337,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
       if (payload.reviewSlugs?.length) setLinkResults((current) => ({ ...current, ...Object.fromEntries(payload.reviewSlugs!.map((slug) => [slug, { ok: false, error: "Source à vérifier" }])) }));
       if (!response.ok) throw new Error(payload.error || "La publication a échoué.");
       setToast(`${payload.message || "Publication lancée."}${payload.commit ? ` Commit ${payload.commit}.` : ""}`);
-      setArchiveOverrides((current) => ({ ...current, ...Object.fromEntries(confirmedChanges.filter((change) => ["archive", "restore"].includes(change.action)).map((change) => [change.slug, change.action === "archive"])) }));
+      recordArchives(confirmedChanges);
       setChecked([]);
       setConfirmation(null);
       setPendingChanges([]);
@@ -462,7 +507,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
       {monitorError && <p role="status">Une partie des tests de liens est indisponible. Les fiches concernées restent à contrôler.</p>}
       {reportError&&<p role="alert">{reportError}</p>}
       {section==="events"||section==="reports"?<AttentionList key={section} events={section==="events"} items={section==="events"?eventItems:reportedItems}/>
-      : section === "triage" ? <OfferTriage offers={tracked} asOf={Date.parse(now)} authenticated={authenticated}
+      : section === "triage" ? <OfferTriage offers={tracked} asOf={Date.parse(now)} authenticated={authenticated} setSession={setAuthenticated}
         onLogin={() => {setAuthenticated(false);setShowLogin(true);setActionError("");window.scrollTo(0,0);}}
         pending={pendingChanges.map(c=>c.slug)} onReview={reviewPending} onPrepare={(slug,price) => {
           const deal = effectiveDeals.find(d=>d.slug===slug && d.productRecord && !d.expired && outsideAmazon(d));
@@ -552,8 +597,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
       inOtherLot={()=>JSON.parse(localStorage.getItem(PENDING_CHANGES_KEY)||"[]").some((c:PendingChange)=>c.slug===endItem.slug)}
       done={(message,reason)=>{
         if(reason){
-          setArchiveOverrides(current=>({...current,[endItem.slug]:true}));
-          remember(current=>({...current,[endItem.slug]:endReasons[reason]}));
+          recordArchives([{slug:endItem.slug,action:"archive",reason:endReasons[reason]}]);
           setChecked(current=>current.filter(slug=>slug!==endItem.slug));
         }
         openEnd(undefined);setShowLogin(false);setPassword("");setToast(message);window.setTimeout(()=>setToast(""),6000);

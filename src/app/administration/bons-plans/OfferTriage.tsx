@@ -3,11 +3,11 @@ import {codexLink} from "@/lib/offer-closure";
 import {OfferButtons} from "./OfferActions";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {CalendarClock, Check, ChevronDown, ClipboardList, Clock3, Copy, ExternalLink, FileText, ListFilter, Pencil, RefreshCw, Search, ShoppingBag, X} from "lucide-react";
-import {offerHasEnded} from "@/lib/deal-archive";
+import {offerHasEnded,parisDay} from "@/lib/deal-archive";
 import {euros, priceCents, type MerchantReading} from "@/lib/merchant-check";
 import {readAdminResponse} from "@/lib/read-admin-response";
-import {dailyGroup,dailyLabels,freshRead,validReport,type DailyGroup,type DailyReport} from "@/lib/daily-merchant";
-import {DAY,LABELS,TYPES,bucket,canValidate,currentEntry,due,exportText,norm,scanLabel,
+import {dailyGroup,dailyLabels,freshRead,isMorningReport,morningDue,validReport,type DailyGroup,type DailyReport} from "@/lib/daily-merchant";
+import {LABELS,TYPES,bucket,canValidate,currentEntry,due,exportText,norm,scanLabel,
  type RecordEntry,type Entries,type Scan,type TriageOffer,type Decision} from "@/lib/offer-triage";
 import s from "./triage.module.css";
 const modes = {old:"Plus de 3 semaines",soon:"D’ici 3 jours",all:"Toutes les offres",done:"Mes relevés"};
@@ -20,7 +20,7 @@ const actions=Object.keys(LABELS) as Decision[];
 const pageSize=10;
 const domain="https://bonsplansmania.fr";
 type Props={
-  offers:TriageOffer[]; asOf:number; offline?:boolean; authenticated?:boolean; onLogin?:()=>void;
+  offers:TriageOffer[]; asOf:number; offline?:boolean; authenticated?:boolean; onLogin?:()=>void; setSession?:(active:boolean)=>void;
   pending?:string[]; eligible?:string[]; onReview?:()=>void; onPrepare?:(slug:string,price:string)=>string;
 };
 type Row={item:TriageOffer;entry?:RecordEntry;scan?:Scan;group:DailyGroup;late:boolean;band:string;todo:boolean};
@@ -38,10 +38,11 @@ function Art({item}:{item:TriageOffer}) {
   return <div className={s.art}>{item.image&&!lost?
     <img alt="" src={item.image} onError={()=>setLost(true)} loading="lazy"/>:<ShoppingBag size={26}/>}</div>;
 }
-function Note({row,now,close,save,forward,left}:{row:Row;left:number;now:number;close:()=>void;save:(r?:RecordEntry)=>void;forward?:()=>void}){
+function Note({row,now,close,save,forward,left}:{row:Row;left:number;now:number;close:()=>void;save:(r?:RecordEntry)=>boolean;forward?:()=>void}){
   const dialog=useModal();
   const {item,entry,scan,late}=row;
   const [action,choose]=useState<Decision|undefined>(entry?.action);
+  const [failed,setFailed]=useState(false);
   const [note,setNote]=useState(entry?.note||"");
   const [amount,price]=useState(entry?.cents?euros(entry.cents):"");
   const cents=priceCents(amount);
@@ -66,17 +67,19 @@ function Note({row,now,close,save,forward,left}:{row:Row;left:number;now:number;
     <OfferButtons slug={item.slug}/>
     {item.link&&<small>Lien affilié. Bons Plans Mania peut percevoir une commission sur les achats effectués via ce lien.</small>}
     <p>{item.multi?"Vérifie chaque produit dans l’article. Un lien ne couvre pas toute la sélection.":item.merchant==="Prozis"||item.category==="code-promo"?"Vérifie le code au panier, les cadeaux, le seuil d’achat et les exclusions.":item.merchant==="Carrefour"?"Vérifie le magasin, le vendeur, la variante, le stock et le prix payé. Distingue la remise immédiate du montant crédité sur la carte.":"Vérifie le produit, le vendeur, le stock, le prix final et les conditions."}</p>
-    <form onSubmit={e=>{e.preventDefault();if(!action||invalid)return;save({action,version:item.version,note:note.trim(),cents:action==="changed"?cents:undefined,time:Date.now()});}}>
+    <form onSubmit={e=>{e.preventDefault();if(!action||invalid)return;setFailed(!save({action,version:item.version,note:note.trim(),cents:action==="changed"?cents:undefined,time:Date.now()}));}}>
       <div className={s.decisions}>{actions.map(a=><button type="button" key={a} aria-pressed={a===action} disabled={a==="same"&&!valid} onClick={()=>choose(a)}>{LABELS[a]}</button>)}</div>
+      {action==="archived"&&<p className={s.warning}>À utiliser si tu as déjà archivé l’article ailleurs. La fiche quittera tes contrôles sur ce navigateur.</p>}
+      {failed&&<p role="alert" className={s.warning}>Enregistrement impossible dans ce navigateur. Vérifie que le stockage est autorisé, puis réessaie.</p>}
       {action==="changed"&&!item.multi&&<label>Prix constaté en euros, si applicable<input inputMode="decimal" placeholder="Ex. 19,90" value={amount} onChange={e=>price(e.target.value)}/></label>}
       <label>{action==="out"?"Précise ce que tu as vu chez le marchand":action==="changed"?"Correction à apporter":"Note de contrôle"}
         <textarea value={note} rows={2} placeholder="Code testé, nouvelle condition, rupture de stock…" maxLength={520} onChange={e=>setNote(e.target.value)}/></label>
       {action&&invalid&&<small role="status">{action==="changed"&&amount.trim()&&!cents?"Saisis un montant en euros.":"Ajoute une précision sur ton contrôle ou choisis un autre résultat."}</small>}
       <div className={s.tools}><button className={s.primary} type="submit" disabled={!!invalid}><Check size={18}/>{forward?"Enregistrer et continuer":"Enregistrer"}</button>
         {forward&&<button type="button" onClick={forward}>Passer</button>}
-        {entry&&<button type="button" onClick={()=>save()}>Annuler ce relevé</button>}
+        {entry&&<button type="button" onClick={()=>setFailed(!save())}>Annuler ce relevé</button>}
       </div>
-      <small>Relevé privé dans ce navigateur. Aucune modification du site. « À revoir » revient dans 24 h, les autres dans 7 jours ou à la prochaine modification de la fiche.</small>
+      <small>Relevé privé dans ce navigateur. Aucune modification du site. « À revoir » revient dans 24 h, « Déjà archivée » reste à part jusqu’à une modification de la fiche ou l’annulation du relevé. Les autres reviennent dans 7 jours.</small>
     </form>
   </dialog>;
 }
@@ -88,7 +91,7 @@ function Report({body,close}:{body:string;close:()=>void}){
   const link=codexLink(draft);
   return <dialog ref={dialog} className={s.modal} onCancel={close} aria-labelledby="trReport">
     <div className={s.line}><h2 id="trReport">Mon bilan pour Codex</h2><button aria-label="Fermer la fenêtre" onClick={close}><X size={20}/></button></div>
-    <p>Relis les observations filtrées avant de les transmettre. Les fiches « À revoir » restent à part. Aucun envoi automatique.</p>
+    <p>Relis les observations filtrées avant de les transmettre. Les fiches « À revoir » et « Déjà archivée » restent à part. Aucun envoi automatique.</p>
     <textarea aria-label="Bilan à copier" ref={field} rows={12} value={draft} onChange={e=>{write(e.target.value);set("")}}/>
     {link.length>=7500&&<p>Pour ce bilan long, copie le texte ou filtre tes relevés par marchand.</p>}
     <div className={s.tools}>
@@ -101,7 +104,7 @@ function Report({body,close}:{body:string;close:()=>void}){
   </dialog>
 }
 
-export default function OfferTriage({offers,asOf,offline=false,authenticated,onLogin,pending=[],eligible=[],onReview,onPrepare}:Props){
+export default function OfferTriage({offers,asOf,offline=false,authenticated,onLogin,setSession,pending=[],eligible=[],onReview,onPrepare}:Props){
   const key="bpm:hors-amazon:v1:"+(offline?"fichier":"admin");
   const [entries,put]=useState<Entries>({});
   const [scans,setScans]=useState<Record<string,Scan>>({});
@@ -143,29 +146,41 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
     window.addEventListener("storage",sync);
     return ()=>{clearInterval(timer);window.removeEventListener("storage",sync);controller.current?.abort()};
   },[key]);
+  const parisDate=parisDay(new Date(clock));
+  const dueToday=morningDue(clock);
   useEffect(()=>{
     if(offline||!authenticated)return;
     const abort=new AbortController();
+    let busy=false;
     async function load(){
+      if(busy||document.hidden)return;
+      busy=true;
       try{
         const res=await fetch("/api/admin/merchant-daily",{cache:"no-store",credentials:"same-origin",signal:abort.signal});
+        if(res.status===401&&!abort.signal.aborted){
+          setSession?.(false);
+          setScans({});
+          tab(current=>current==="daily"?"old":current);
+          filter("");
+        }
         if(!res.ok)throw new Error(res.status===401?"Session expirée. Reconnecte-toi pour voir le bilan.":"Bilan indisponible. Tu peux toujours lire les prix en ligne.");
         const {report:data}=await readAdminResponse<{report:DailyReport|null}>(res);
         if(data!==null&&!validReport(data,Date.now()))throw new Error("Bilan incomplet. Relance la lecture.");
         if(!abort.signal.aborted){
           setDaily(data??undefined);
-          setProblem(data?"":"Premier relevé en attente. Tu peux déjà lire les prix en ligne.");
+          setProblem(data?"":dueToday?"Le bilan du jour n’est pas encore arrivé. Actualisation automatique.":"Le bilan du jour est prévu pour 8 h 30.");
           now(Date.now());
         }
       }catch(e){
         if(!abort.signal.aborted){setDaily(undefined);setProblem(e instanceof Error?e.message:"Bilan indisponible.");}
-      }
+      }finally{busy=false}
     }
     void load();
-    const timer=setInterval(()=>{if(!document.hidden)void load()},5*60000);
-    return ()=>{clearInterval(timer);abort.abort()};
-  },[authenticated,offline,retry]);
-  const morning=authenticated&&!offline?daily:undefined;
+    const timer=setInterval(load,5*60000);
+    document.addEventListener("visibilitychange",load);
+    return ()=>{clearInterval(timer);abort.abort();document.removeEventListener("visibilitychange",load)};
+  },[authenticated,offline,retry,parisDate,dueToday,setSession]);
+  const morning=authenticated&&!offline&&isMorningReport(daily,clock)?daily:undefined;
   const all=useMemo(()=>offers.map(item=>{
     const entry=currentEntry(item,entries[item.slug],clock);
     const auto=freshRead(item,morning?.scans[item.slug],clock);
@@ -173,12 +188,14 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
     const scan=local&&(!auto||auto.deferred||local.checkedAt>=auto.checkedAt)?local:auto;
     const group=dailyGroup(item,scan,clock);
     const late=offerHasEnded(item.endDate,new Date(clock));
-    const newSignal=!!scan&&priority(group)&&Date.parse(scan.checkedAt)>(entry?.time??0);
+    const newSignal=entry?.action!=="archived"&&!!scan&&priority(group)&&Date.parse(scan.checkedAt)>(entry?.time??0);
     return {item,entry,scan,group,late,band:bucket(item,clock),todo:newSignal||due(item,entry,clock)};
   }),[offers,entries,clock,scans,morning]);
-  const groups=all.reduce((acc,r)=>{acc[r.group]=(acc[r.group]??0)+1;return acc},{} as Record<DailyGroup,number>);
+  const visibleOffers=all.filter(r=>r.entry?.action!=="archived");
+  const groups=visibleOffers.reduce((acc,r)=>{acc[r.group]=(acc[r.group]??0)+1;return acc},{} as Record<DailyGroup,number>);
   const attention=all.filter(r=>r.todo&&(priority(r.group)||r.late)).length;
   function inMode(r:Row,v:Mode){
+    if(v!=="done"&&r.entry?.action==="archived")return false;
     if(v==="daily")return kind==="alerts"?r.todo&&(priority(r.group)||r.late):r.group===kind;
     return v==="done"?!!r.entry:r.todo&&(v==="all"||r.band===v);
   }
@@ -208,7 +225,7 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
   const active=current?all.find(r=>r.item.slug===current):undefined;
   const ix=rows.findIndex(r=>r.item.slug===current);
   const next=left>1&&ix>=0&&rows.length>1 ? rows[(ix+1)%rows.length] : undefined;
-  const queue=rows.filter(r=>r.item.canScan&&!r.late&&!freshRead(r.item,scans[r.item.slug],clock)).slice(0,25);
+  const queue=rows.filter(r=>r.entry?.action!=="archived"&&r.item.canScan&&!r.late&&!freshRead(r.item,scans[r.item.slug],clock)).slice(0,25);
   function reset(v:Mode=mode==="daily"?"all":mode,group=""){tab(v);filter(group);store("");search("");go(0);tell("")}
   function showDaily(group:string){
     reset("daily",group);
@@ -219,26 +236,28 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
     limit(Math.min(rows.length,pageSize));focus(slug);
   }
   function save(r?:RecordEntry) {
-    if(!active)return;
+    if(!active)return false;
     if(r?.action==="same"&&!canValidate(active.item,Date.now())){
-      now(Date.now());return;
+      now(Date.now());return false;
     }
     const updated={...entries};
     if(r)updated[current]=r;else delete updated[current];
     try{
       const latest=JSON.parse(localStorage.getItem(key)||"{}");
       if(JSON.stringify(latest[current])!==opened.current){
-        put(latest);tell("Ce relevé a changé dans un autre onglet. Relis-le avant de le remplacer.");focus("");return;
+        put(latest);tell("Ce relevé a changé dans un autre onglet. Relis-le avant de le remplacer.");focus("");return false;
       }
+      if(!latest||typeof latest!=="object"||Array.isArray(latest))throw new Error();
       Object.assign(updated,latest);
       for(const id of Object.keys(updated))if(id!==current&&!latest[id])delete updated[id];
       if(r)updated[current]=r;else delete updated[current];
       localStorage.setItem(key,JSON.stringify(updated));setLost(false);
-    }catch{setLost(true)}
+    }catch{setLost(true);return false}
     now(Date.now());put(updated);
-    tell(r?"Relevé enregistré dans Mes relevés.":"Fiche remise dans la liste.");
-    if(r&&mode!=="done"&&!next)tell("Série terminée. Retrouve tes contrôles dans Mes relevés.");
+    tell(active.item.title+" — "+(!r?"Fiche remise dans la liste.":r.action==="archived"?
+      "Marquée « Déjà archivée » dans Mes relevés. Site inchangé.":"Relevé « "+LABELS[r.action]+" » enregistré dans Mes relevés. Site inchangé."));
     limit(n=>n-1);focus(r&&mode!=="done"&&next?next.item.slug:"");
+    return true;
   }
   async function scanBatch(){
     if(offline||!queue.length||controller.current)return;
@@ -268,25 +287,28 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
   const history=mode==="done";
   const displayed=mode==="daily";
   const reportTime=morning&&Date.parse(morning.finishedAt);
-  const isStale=!!reportTime&&clock-reportTime>=DAY;
-  const scanned=all.filter(r=>r.scan&&!r.scan.deferred).length;
+
+  const scanned=visibleOffers.filter(r=>r.scan&&!r.scan.deferred).length;
   const late=subset.filter(r=>r.late&&(!merchant||r.item.merchant===merchant)
     &&query.every(t=>norm(r.item.merchant+" "+r.item.title+" "+r.item.slug).includes(t))).length;
   return <section className={s.root} aria-label="Suivi hors Amazon">
-    {!offline&&authenticated&&<div className={s.daily} aria-label="Bilan hors Amazon">
+    {!offline&&<div className={s.daily} aria-label="Bilan hors Amazon" id="bilan-du-matin">
       <div className={s.dailyHead}>
-        <div><h2>Bilan du matin</h2>
-          <p role="status">{problem||(reportTime?
-            (isStale?"Relevé périmé du ":"Dernier passage le ")+stamp(reportTime)+" · "+scanned+" résultats récents sur "+all.length+" offres":
-            "Chargement du bilan…")}</p></div>
-        <button disabled={loading} onClick={()=>refresh(n=>n+1)}><RefreshCw size={16}/>Actualiser le bilan</button>
+        <div><h2>Bilan du matin · 8 h 30</h2>
+          <p role="status">{!authenticated?"Connecte-toi pour voir les prix et les alertes hors Amazon. Le bilan reste privé.":
+            problem||(reportTime?
+              "Relevé du "+stamp(reportTime)+" (Paris) · "+scanned+" résultats récents sur "+visibleOffers.length+" offres":
+              daily?(dueToday?"Bilan du jour en retard. ":"En attente du bilan du jour. ")+"Dernier passage le "+stamp(Date.parse(daily.finishedAt))+" (Paris).":
+              "Chargement du bilan…")}</p></div>
+        {authenticated?<button disabled={loading} onClick={()=>refresh(n=>n+1)}><RefreshCw size={16}/>Actualiser le bilan</button>:
+          <button type="button" className={s.primary} onClick={onLogin}>Se connecter pour voir le bilan</button>}
       </div>
       {morning&&<><div className={s.dailyGroups}>
         {reportGroups.map(group=><button key={group} disabled={loading||!groups[group]} aria-pressed={displayed&&kind===group} onClick={()=>showDaily(group)}>
           <strong>{groups[group]||0}</strong>{dailyLabels[group]}</button>)}
       </div>
       <div className={s.dailyBottom}>
-        <p>Chaque jour à 8 h 30, heure de Paris. Prix affichés hors codes et avantages carte, à confirmer. Les lectures lancées ici sont incluses. Aucune fiche modifiée.</p>
+        <p>Bilan prévu à 8 h 30, heure de Paris. Prix affichés hors codes et avantages carte, à confirmer. Les lectures lancées ici sont incluses. Aucune fiche modifiée.</p>
         <button className={s.primary} disabled={loading||!attention} onClick={()=>showDaily("alerts")}>Voir les alertes ({attention})</button>
       </div></>}
     </div>}
@@ -326,7 +348,7 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
         {pending.length>0&&<button onClick={onReview}>Mon lot ({pending.length})</button>}
         <span>{history?"Relevés les plus récents":"Écarts et ruptures en priorité"}</span>
       </div>
-      {lost&&<p className={s.warning} role="alert">Stockage indisponible. Copie tes relevés avant de quitter la page.</p>}
+      {lost&&<p className={s.warning} role="alert">Stockage indisponible. Aucun nouveau relevé ne peut être enregistré.</p>}
       <div role="status">{status&&<p className={s.info}>{status}</p>}</div>
       {!rows.length&&<p className={s.blank}>{history?"Aucun relevé dans cette vue.":"Aucune fiche restante dans cette vue."} <button onClick={()=>reset("all")}>Voir toutes les offres</button></p>}
       {visible.map(({item,entry,late,scan,group})=><article key={item.slug} className={s.row}>

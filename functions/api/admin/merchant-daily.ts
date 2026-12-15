@@ -1,6 +1,6 @@
 import {isAuthenticated,json,sameOrigin,type AdminEnv} from "./_auth";
 import {identityStatus} from "../../lib/daily-identity";
-import {validReport} from "../../../src/lib/daily-merchant";
+import {isMorningReport,validReport} from "../../../src/lib/daily-merchant";
 
 type Store={get(key:string):Promise<string|null>;put(key:string,text:string,opts:{expirationTtl:number}):Promise<void>};
 type Env=AdminEnv&{MERCHANT_REPORTS?:Store};
@@ -20,7 +20,9 @@ export async function handleDaily(request:Request,env:Env,authorize=identityStat
   try{
     const raw=await db.get(key);
     const previous=raw?JSON.parse(raw):null;
-    if(post&&request.headers.get("X-BPM-Probe")==="ready")return json({ready:true});
+    if(post&&request.headers.get("X-BPM-Probe")==="ready")return json({
+      ready:true, coveredToday:validReport(previous,now)&&isMorningReport(previous,now)
+    });
     if(!post)return json({report:validReport(previous,now)?previous:null},200,{"Cache-Control":"private, no-store"});
     if(!request.headers.get("Content-Type")?.startsWith("application/json")||Number(request.headers.get("Content-Length"))>2000000)
       return json({error:"Format refusé"},400);

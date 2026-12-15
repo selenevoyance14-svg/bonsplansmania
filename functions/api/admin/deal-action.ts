@@ -149,7 +149,7 @@ export const onRequestPost: PagesFunction<AdminEnv> = async ({ request, env }) =
         }
         // A personal attestation refers to the destination already stored in the article.
         // Never fetch a submitted URL or follow an affiliate link on behalf of the editor.
-        if (change.closure?.source !== "destination") {
+        if (!change.closure || change.closure.source === "document") {
           if (reviewDeal(evidence).group !== "archive") { reviewSlugs.push(change.slug); throw new Error(`Fin non confirmée ou période encore valide : ${change.slug}. À vérifier.`); }
           try {
             const sourceResponse = await fetch(evidence.offerEndSource!, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(10000) });

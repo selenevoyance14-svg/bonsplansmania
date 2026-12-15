@@ -1,8 +1,17 @@
-import {offerHasEnded} from "./deal-archive";
+import {offerHasEnded,parisDay} from "./deal-archive";
 import {priceCents} from "./merchant-check";
 import {DAY, norm, type Scan, type TriageOffer} from "./offer-triage";
 
 export type DailyReport = {startedAt:string; finishedAt:string; scans:Record<string, Scan>};
+// The report is prepared ahead of 08:30 in Paris. Do not mix yesterday’s scan into today’s recap.
+export function isMorningReport(report:DailyReport|null|undefined,now:number) {
+  return !!report && Object.keys(report.scans).length>0 &&
+    parisDay(new Date(report.finishedAt))===parisDay(new Date(now));
+}
+const parisClock=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+export function morningDue(now:number) {
+  return parisClock.format(now)>="08:30";
+}
 export const dailyLabels = {
   up:"Prix en hausse", down:"Prix en baisse", out:"Rupture possible", blocked:"Accès impossible",
   same:"Prix identique", manual:"À vérifier", pending:"Sans relevé"
