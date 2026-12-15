@@ -55,6 +55,12 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   },
   // Conditions de chaque code relevées sur https://www.atida.fr/promotions le 14 décembre.
   {
+    id: "atida-sapin4-decembre-2026", brandSlug: "atida", type: "code", code: "SAPIN4",
+    value: "4 €", valueLabel: "DE REMISE", title: "Atida – 4 € de remise dès 49 € d’achat",
+    starts: "2026-12-15", expires: "2026-12-16", featured: true,
+    conditions: "Saisissez SAPIN4 dès 49 € d’achats éligibles. Hors laits 1er âge et sélection Prix Mini. Une utilisation par client.",
+  },
+  {
     id: "atida-flocon3-decembre-2026", brandSlug: "atida", type: "code", code: "FLOCON3",
     value: "3 €", valueLabel: "DE REMISE", title: "Atida : 3 € de remise dès 39 € d’achat",
     starts: "2026-12-13", expires: "2026-12-14", featured: true,
