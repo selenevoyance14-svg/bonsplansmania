@@ -30,6 +30,22 @@ export interface CodePromoOffer {
 
 export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   {
+    id: "medicube-decembre-2026", brandSlug: "amazon", type: "code", code: "FRMEDICUBE15",
+    value: "-15 %", valueLabel: "MEDICUBE", featured: true,
+    title: "Amazon – 15 % sur une sélection Medicube, dont la crème Deep Vita C Capsule Cream",
+    expires: "2026-12-20",
+    affiliateUrl: "https://www.amazon.fr/s?k=Medicube+Deep+Vita+C+Capsule+Cream&tag=lebrunnathali-21",
+    conditions: "Jusqu’au 20 décembre 2026 à 23 h 59 (heure de Paris) sur les articles Medicube éligibles. Le lien ouvre une recherche Amazon pour la crème Deep Vita C Capsule Cream. Saisissez FRMEDICUBE15 lors du paiement et vérifiez que les 15 % sont déduits avant de valider la commande.",
+  },
+  {
+    id: "anker-decembre-2026", brandSlug: "amazon", type: "code", code: "ANKER10",
+    value: "-10 %", valueLabel: "ANKER", featured: true,
+    title: "Amazon – 10 % sur une sélection Anker, dont les écouteurs Soundcore Liberty 5 Pro",
+    expires: "2026-12-20",
+    affiliateUrl: "https://www.amazon.fr/s?k=Anker+Soundcore+Liberty+5+Pro&tag=lebrunnathali-21",
+    conditions: "Jusqu’au 20 décembre 2026 à 23 h 59 (heure de Paris) sur les articles Anker éligibles. Le lien ouvre une recherche Amazon pour les écouteurs Soundcore Liberty 5 Pro. Saisissez ANKER10 lors du paiement et vérifiez que les 10 % sont déduits avant de valider la commande.",
+  },
+  {
     id: "xmas-trio-mains-2026", brandSlug: "loccitane", type: "code", code: "XMAS",
     value: "3 crèmes", valueLabel: "OFFERTES", featured: true,
     title: "L’Occitane : une pochette de trois crèmes mains offerte dès 40 € pour un premier achat",
