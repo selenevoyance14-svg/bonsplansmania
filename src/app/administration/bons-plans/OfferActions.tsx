@@ -112,7 +112,10 @@ export function OfferDialog({deal,start,saved,pending,broken,authenticated,close
   const [opened,visit]=useState(false);
   const [verified,verify]=useState(false);
   const [review,confirm]=useState(false);
-  const [busy,wait]=useState(false);
+  const [operation,wait]=useState<"publish"|"check"|null>(null);
+  const [uncertain,setUncertain]=useState(false);
+  const busy=!!operation;
+  const sending=useRef(false);
   useEffect(()=>{
     const el=dialog.current!;
     el.showModal();
@@ -128,24 +131,54 @@ export function OfferDialog({deal,start,saved,pending,broken,authenticated,close
       done(clear?"Signalement retiré. La fiche reste inchangée.":"Enregistré dans Mes signalements. L’article reste en ligne.");
     }catch(e){warn(e instanceof Error&&e.message.startsWith("Signalement")?e.message:"Enregistrement impossible dans ce navigateur.");}
   }
-  async function archive(){
-    if(!review||!verified||(!opened&&!editorial)||!final||!reason||blocker||busy||!authenticated)return;
-    wait(true);warn("");
+  function finish(message:string) {
+    if(previous){try{store(deal.slug,undefined,previous);}catch{ /* The publication has succeeded independently. */ }}
+    done(message,reason);
+  }
+  function reconnect(){confirm(false);verify(false);login()}
+  async function checkStatus(message=""){
+    wait("check");warn("");
     try{
-      if(inOtherLot())throw new Error("Cette fiche a été ajoutée au lot dans un autre onglet. Recharge le cockpit.");
+      const response=await fetch("/api/admin/deal-action?slug="+encodeURIComponent(deal.slug),{
+        credentials:"same-origin",cache:"no-store",signal:AbortSignal.timeout(10000)
+      });
+      if(response.status===401){setUncertain(true);reconnect();return}
+      const data=await readAdminResponse<{slug:string;archived:boolean;version:string}>(response);
+      if(!response.ok||data.slug!==deal.slug||typeof data.archived!=="boolean")throw new Error();
+      if(data.archived){finish("Archivage confirmé sur GitHub. La page publique peut prendre quelques minutes à se mettre à jour. Ton lot est inchangé.");return}
+      const changed=data.version!==deal.endVersion;
+      setUncertain(changed);
+      warn(changed?"Cette fiche a été modifiée. Recharge le cockpit avant de continuer.":
+        (message?message+" ":"")+"La fiche est encore active sur GitHub. Aucun nouvel envoi automatique.");
+    }catch{
+      setUncertain(true);
+      warn("Statut inconnu. Tu peux fermer cette fenêtre ou vérifier à nouveau sans renvoyer l’archivage.");
+    }finally{wait(null)}
+  }
+  async function archive(){
+    if(!review||!verified||(!opened&&!editorial)||!final||!reason||blocker||busy||sending.current||uncertain||!authenticated)return;
+    try{
+      if(inOtherLot()){warn("Cette fiche a été ajoutée au lot dans un autre onglet. Recharge le cockpit.");return}
+    }catch{warn("Vérification du lot impossible. Archivage suspendu.");return}
+    sending.current=true;
+    wait("publish");warn("");
+    try{
       const proof={version:deal.endVersion!,verifiedAt:new Date().toISOString()};
       const closure:EndAction=reason==="editorial"
         ? {...proof,reason,source:"editorial",confirmedWithdrawal:true}
         : {...proof,reason,source:deal.offerEndConfirmed?"document":"destination",confirmedSource:true};
       const response=await fetch("/api/admin/deal-action",{method:"POST",credentials:"same-origin",cache:"no-store",
-        headers:{"Content-Type":"application/json"},body:JSON.stringify({confirmed:true,changes:[{slug:deal.slug,action:"archive",closure}]})});
-      if(response.status===401){confirm(false);verify(false);login();return;}
-      const data=await readAdminResponse<{ok?:boolean;error?:string;count?:number}>(response);
-      if(!response.ok||data.ok!==true||data.count!==1)throw new Error(data.error||"Archivage non confirmé. Vérifie la fiche avant de réessayer.");
-      if(previous){try{store(deal.slug,undefined,previous);}catch{ /* The publication has succeeded independently. */ }}
-      done("Archivage confirmé. La mise en ligne de cette fiche est lancée. Ton lot est inchangé.",reason);
-    }catch(e){warn(e instanceof Error?e.message:"Archivage non confirmé. Vérifie la fiche.");}
-    finally{wait(false);}
+        signal:AbortSignal.timeout(26000),headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({confirmed:true,changes:[{slug:deal.slug,action:"archive",closure}]})});
+      if(response.status===401){reconnect();return;}
+      const data=await readAdminResponse<{ok?:boolean;error?:string;count?:number;commit?:string}>(response);
+      if(!response.ok||data.ok!==true||data.count!==1||!data.commit){
+        await checkStatus(data.error||"Envoi non confirmé.");return;
+      }
+      finish("Archivage confirmé sur GitHub ("+data.commit+"). Mise en ligne en cours. Ton lot est inchangé.");
+    }catch{
+      await checkStatus("Le serveur n’a pas confirmé l’envoi.");
+    }finally{sending.current=false;wait(null)}
   }
   return <dialog ref={dialog} className={s.dialog} aria-labelledby="offer-action-title" onCancel={e=>{e.preventDefault();if(!busy)close();}}>
     <div className={s.top}>
@@ -160,8 +193,10 @@ export function OfferDialog({deal,start,saved,pending,broken,authenticated,close
         <p>Le motif et la date de contrôle seront enregistrés avec l’article. Ta note privée restera en dehors du site.</p>
         <div className={s.actions}>
           <button type="button" disabled={busy} onClick={()=>{confirm(false);warn("");}}>Retour</button>
-          <button type="button" className={s.primary} disabled={busy||!!blocker} onClick={archive}>{busy?"Enregistrement…":"Confirmer l’archivage"}</button>
+          <button type="button" disabled={busy} onClick={()=>checkStatus()}>Vérifier le statut</button>
+          <button type="button" className={s.primary} disabled={busy||!!blocker||uncertain} onClick={archive}>{operation==="publish"?"Envoi…":"Confirmer l’archivage"}</button>
         </div>
+        {busy&&<p role="status">{operation==="publish"?"Envoi à GitHub. Sans réponse sous 26 secondes, le cockpit vérifiera automatiquement la fiche.":"Vérification du statut sur GitHub. Aucun nouvel envoi."}</p>}
         {blocker&&<p role="alert">{blocker}</p>}
       </>:<>
       {previous&&<p>Signalement du {date(previous.time)}{previous.version!==deal.endVersion?" · La fiche a changé depuis. Vérifie-la à nouveau.":""}</p>}

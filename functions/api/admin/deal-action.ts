@@ -1,5 +1,5 @@
-import { readRelatedCatalog, RELATED_CATALOG_PATH } from "../../_shared/related-catalog";
-import { updateRelatedCatalog } from "../../_shared/related-catalog-update";
+import { readStatus } from "../../_shared/related-catalog";
+import { amendStatus, STATUS_PATH } from "../../_shared/related-status";
 import { isAuthenticated, json, sameOrigin, type AdminEnv } from "./_auth";
 
 import { updateArticle, readFrontmatterValue, type DealAction } from "../../_shared/deal-update";
@@ -23,6 +23,7 @@ function decodeBase64(value: string): string {
 async function githubRequest(path: string, token: string, init?: RequestInit): Promise<Response> {
   return fetch(`https://api.github.com/repos/${OWNER}/${REPOSITORY}${path}`, {
     ...init,
+    cache: "no-store",
     headers: {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${token}`,
@@ -33,9 +34,9 @@ async function githubRequest(path: string, token: string, init?: RequestInit): P
   });
 }
 
-async function readArticle(slug: string, token: string, ref: string): Promise<{ source: string; path: string }> {
+async function readArticle(slug: string, token: string, ref: string, signal: AbortSignal): Promise<{ source: string; path: string }> {
   const path = `content/${slug}.mdx`;
-  const response = await githubRequest(`/contents/${encodeURIComponent(path)}?ref=${ref}`, token);
+  const response = await githubRequest(`/contents/${path}?ref=${ref}`, token, {signal});
   const file = await response.json<GitHubFile>();
   if (!response.ok || !file.content) {
     throw new Error(response.status === 404 ? `Article introuvable : ${slug}` : `Lecture impossible : ${slug}`);
@@ -43,39 +44,55 @@ async function readArticle(slug: string, token: string, ref: string): Promise<{ 
   return { source: decodeBase64(file.content), path };
 }
 
-async function commitChanges(changes: Array<{ path: string; content: string }>, token: string, expectedParent: string): Promise<string | undefined> {
-  const refResponse = await githubRequest(`/git/ref/heads/${BRANCH}`, token);
-  const ref = await refResponse.json<{ object?: { sha?: string } }>();
-  const parentSha = ref.object?.sha;
-  if (!refResponse.ok || !parentSha) throw new Error("Impossible de lire la branche principale.");
+async function readHead(token:string,signal:AbortSignal){
+  const res=await githubRequest(`/git/ref/heads/${BRANCH}`,token,{signal});
+  const data=await res.json<{object?:{sha?:string}}>();
+  if(!res.ok||!data.object?.sha)throw new Error("Branche principale inaccessible.");
+  return data.object.sha;
+}
+async function articleVersion(source:string) {
+  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(source));
+  return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,24);
+}
 
-  if (parentSha !== expectedParent) throw new Error("Le site vient d’être modifié. Rechargez les fiches avant confirmation.");
-  const commitResponse = await githubRequest(`/git/commits/${parentSha}`, token);
+// A read-only recovery path after an ambiguous response. Do not retry a write here.
+export const onRequestGet:PagesFunction<AdminEnv>=async ({request,env})=>{
+  if(!sameOrigin(request)||!await isAuthenticated(request,env))return json({error:"Connexion requise."},401);
+  const slug=new URL(request.url).searchParams.get("slug")||"";
+  if(!/^[a-z0-9-]{3,180}$/.test(slug))return json({error:"Fiche invalide."},400);
+  if(!env.GITHUB_TOKEN)return json({error:"GitHub indisponible."},503);
+  try{
+    const signal=AbortSignal.timeout(8000);
+    const ref=await readHead(env.GITHUB_TOKEN,signal);
+    const {source}=await readArticle(slug,env.GITHUB_TOKEN,ref,signal);
+    return json({slug,archived:readFrontmatterValue(source,"expired")==="true"||readFrontmatterValue(source,"archiveOnly")==="true",
+      version:await articleVersion(source),revision:ref.slice(0,7)});
+  }catch{return json({error:"Vérification indisponible."},503);}
+};
+
+async function commitChanges(changes: Array<{ path: string; content: string }>, token: string, parentSha: string, signal:AbortSignal) {
+  const [head,commitResponse]=await Promise.all([
+    readHead(token,signal), githubRequest(`/git/commits/${parentSha}`,token,{signal})
+  ]);
+  if (head !== parentSha) throw new Error("Le site vient d’être modifié. Rechargez les fiches avant confirmation.");
   const parentCommit = await commitResponse.json<{ tree?: { sha?: string } }>();
   const baseTree = parentCommit.tree?.sha;
   if (!commitResponse.ok || !baseTree) throw new Error("Impossible de préparer la publication.");
 
-  const tree = await Promise.all(changes.map(async (change) => {
-    const blobResponse = await githubRequest("/git/blobs", token, {
-      method: "POST",
-      body: JSON.stringify({ content: change.content, encoding: "utf-8" }),
-    });
-    const blob = await blobResponse.json<{ sha?: string }>();
-    if (!blobResponse.ok || !blob.sha) throw new Error(`Impossible de préparer ${change.path}.`);
-    return { path: change.path, mode: "100644", type: "blob", sha: blob.sha };
-  }));
-
+  // Inline text blobs in a single tree. The final non-forced ref update keeps the
+  // article(s) and the related-card status atomic, including on concurrent edits.
+  const tree = changes.map(({path,content})=>({path,mode:"100644",type:"blob",content}));
   const treeResponse = await githubRequest("/git/trees", token, {
-    method: "POST",
+    signal, method: "POST",
     body: JSON.stringify({ base_tree: baseTree, tree }),
   });
   const newTree = await treeResponse.json<{ sha?: string }>();
   if (!treeResponse.ok || !newTree.sha) throw new Error("Impossible de créer le lot de modifications.");
 
   const newCommitResponse = await githubRequest("/git/commits", token, {
-    method: "POST",
+    signal, method: "POST",
     body: JSON.stringify({
-      message: `Publie ${changes.length} modification${changes.length > 1 ? "s" : ""} depuis l’administration`,
+      message: `Publie ${changes.length - 1} modification${changes.length > 2 ? "s" : ""} depuis l’administration`,
       tree: newTree.sha,
       parents: [parentSha],
       committer: { name: "Bons Plans Mania", email: "contact@bonsplansmania.fr" },
@@ -85,7 +102,7 @@ async function commitChanges(changes: Array<{ path: string; content: string }>, 
   if (!newCommitResponse.ok || !newCommit.sha) throw new Error("Impossible de créer le commit de publication.");
 
   const updateRefResponse = await githubRequest(`/git/refs/heads/${BRANCH}`, token, {
-    method: "PATCH",
+    signal, method: "PATCH",
     body: JSON.stringify({ sha: newCommit.sha, force: false }),
   });
   if (!updateRefResponse.ok) throw new Error("Le site vient d’être modifié ailleurs. Recharge la page et republie le lot.");
@@ -122,13 +139,13 @@ export const onRequestPost: PagesFunction<AdminEnv> = async ({ request, env }) =
     return json({error:"Confirme cette fin séparément, sans autre modification."}, 400);
   }
   const reviewSlugs: string[] = [];
+  const signal=AbortSignal.timeout(22000);
   try {
-    const headResponse = await githubRequest(`/git/ref/heads/${BRANCH}`, env.GITHUB_TOKEN);
-    const head = await headResponse.json<{ object?: { sha?: string } }>();
-    if (!headResponse.ok || !head.object?.sha) throw new Error("Branche principale inaccessible.");
-    const snapshot = head.object.sha;
-    const files = await Promise.all(normalized.map(async (change) => {
-      const article = await readArticle(change.slug, env.GITHUB_TOKEN, snapshot);
+    const snapshot=await readHead(env.GITHUB_TOKEN,signal);
+    const [status,files]=await Promise.all([
+      readStatus(env.GITHUB_TOKEN,snapshot,fetch,signal),
+      Promise.all(normalized.map(async (change) => {
+      const article = await readArticle(change.slug, env.GITHUB_TOKEN, snapshot,signal);
       if (change.action === "archive") {
         const evidence = {
           expired: readFrontmatterValue(article.source, "expired") === "true",
@@ -139,8 +156,7 @@ export const onRequestPost: PagesFunction<AdminEnv> = async ({ request, env }) =
         };
         if (change.closure !== undefined) {
           const field = (name:string) => readFrontmatterValue(article.source,name);
-          const hash = await crypto.subtle.digest("SHA-256",new TextEncoder().encode(article.source));
-          const endVersion = Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,24);
+          const endVersion = await articleVersion(article.source);
           const item = {...evidence, slug:change.slug,title:field("title") || "",category:field("category") || "",endVersion,
             hasLink:/^https?:\/\//i.test(field("affiliateUrl") || "")};
           if (field("published") === "false" || field("archiveOnly") === "true" || !validEndAction(item,change.closure,new Date())) {
@@ -160,10 +176,9 @@ export const onRequestPost: PagesFunction<AdminEnv> = async ({ request, env }) =
       if (change.action === "raise" && readFrontmatterValue(article.source, "expired") === "true") throw new Error("Utilisez Restaurer pour une fiche archivée.");
       if (change.action === "restore" && readFrontmatterValue(article.source, "expired") !== "true") throw new Error(`Article non archivé : ${change.slug}`);
       return { path: article.path, content: updateArticle(article.source, change.action!, change.price, change.closure) };
-    }));
-    const relatedCatalog = await readRelatedCatalog(env.GITHUB_TOKEN, snapshot);
-    const catalogContent = JSON.stringify(updateRelatedCatalog(relatedCatalog, files));
-    const commit = await commitChanges([...files, { path: RELATED_CATALOG_PATH, content: catalogContent }], env.GITHUB_TOKEN, snapshot);
+    }))]);
+    const catalogContent = JSON.stringify(amendStatus(status, files));
+    const commit = await commitChanges([...files, { path: STATUS_PATH, content: catalogContent }], env.GITHUB_TOKEN, snapshot,signal);
     return json({
       ok: true,
       count: files.length,
@@ -171,6 +186,7 @@ export const onRequestPost: PagesFunction<AdminEnv> = async ({ request, env }) =
       message: `${files.length} modification${files.length > 1 ? "s" : ""} publiée${files.length > 1 ? "s" : ""} en un seul envoi. La mise en ligne est lancée.`,
     });
   } catch (error) {
+    if(signal.aborted)return json({error:"Délai de publication dépassé. Vérifie le statut avant tout nouvel envoi."},504);
     return json({ error: error instanceof Error ? error.message : "La publication GitHub a échoué.", reviewSlugs }, 502);
   }
 };

@@ -1,3 +1,4 @@
+import {applyStatus,parseStatus,STATUS_PATH} from "./related-status";
 import type { RelatedCatalog } from "../../src/lib/related-articles";
 const repository = "https://api.github.com/repos/selenevoyance14-svg/bonsplansmania";
 export const RELATED_CATALOG_PATH = "public/related-articles.json";
@@ -5,6 +6,13 @@ const snapshots = new Map<string, Promise<RelatedCatalog>>();
 function headers(token: string, raw = false): Record<string, string> {
   return { Accept: raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", Authorization: `Bearer ${token}`,
     "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "BonsPlansMania-RelatedArticles", "Cache-Control": "no-cache" };
+}
+export async function readStatus(token: string, ref: string, request: typeof fetch = fetch, signal = AbortSignal.timeout(8000)) {
+  const response = await request(`${repository}/contents/${STATUS_PATH}?ref=${encodeURIComponent(ref)}`, {
+    headers: headers(token,true), cache:"no-store", signal
+  });
+  if(!response.ok)throw new Error("État des articles associés inaccessible.");
+  return parseStatus(await response.json());
 }
 export async function readRelatedCatalog(token: string, ref: string, request: typeof fetch = fetch): Promise<RelatedCatalog> {
   const response = await request(`${repository}/contents/${RELATED_CATALOG_PATH}?ref=${encodeURIComponent(ref)}`, {
@@ -25,7 +33,9 @@ export async function readCurrentRelatedCatalog(token: string, request: typeof f
   if (!sha || !/^[a-f0-9]{40}$/.test(sha)) throw new Error("État courant invalide");
   if (!snapshots.has(sha)) {
     snapshots.clear();
-    const pending = readRelatedCatalog(token, sha, request).catch(error => { snapshots.delete(sha); throw error; });
+    const pending = Promise.all([readRelatedCatalog(token,sha,request),readStatus(token,sha,request)])
+      .then(([catalog,status])=>applyStatus(catalog,status))
+      .catch(error => { snapshots.delete(sha); throw error; });
     snapshots.set(sha, pending);
   }
   return snapshots.get(sha)!;
