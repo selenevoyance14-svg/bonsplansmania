@@ -323,19 +323,20 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
     setActionError("");
     try {
       const response = await fetch("/api/admin/deal-action", {
-        method: "POST",
+        method: "POST", signal: AbortSignal.timeout(30000),
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ confirmed: true, changes: confirmedChanges.map(({ slug, action, price }) => ({ slug, action, price })) }),
       });
-      const payload = await response.json() as { message?: string; error?: string; commit?: string; reviewSlugs?: string[] };
+      const payload = await readAdminResponse<{ ok?:boolean; count?:number; message?: string; error?: string; commit?: string; reviewSlugs?: string[] }>(response);
       if (response.status === 401) {
         setAuthenticated(false);
         setShowLogin(true);
         throw new Error("Ta session a expiré. Reconnecte-toi.");
       }
       if (payload.reviewSlugs?.length) setLinkResults((current) => ({ ...current, ...Object.fromEntries(payload.reviewSlugs!.map((slug) => [slug, { ok: false, error: "Source à vérifier" }])) }));
-      if (!response.ok) throw new Error(payload.error || "La publication a échoué.");
+      if (!response.ok || !payload.ok || !payload.commit || payload.count!==confirmedChanges.length)
+        throw new Error(payload.error || "Publication non confirmée. Ton lot est conservé.");
       setToast(`${payload.message || "Publication lancée."}${payload.commit ? ` Commit ${payload.commit}.` : ""}`);
       recordArchives(confirmedChanges);
       setChecked([]);
@@ -344,7 +345,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
       localStorage.removeItem(PENDING_CHANGES_KEY);
       window.setTimeout(() => setToast(""), 7000);
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : "La publication a échoué.");
+      setActionError(error instanceof Error && error.name!=="TimeoutError" ? error.message : "Publication non confirmée. Ton lot est conservé. Vérifie le site avant de réessayer.");
     } finally {
       setActionPending(null);
     }

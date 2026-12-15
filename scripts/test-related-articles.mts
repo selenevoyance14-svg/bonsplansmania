@@ -40,7 +40,10 @@ const upstream: typeof fetch = async (input) => {
   const url = String(input);
   if (url.endsWith('/git/ref/heads/main')) return Response.json({ object: { sha: revision } });
   assert.ok(url.includes(`ref=${revision}`));
-  return Response.json(snapshot);
+  if(url.includes("/data/cockpit-related-status.json"))return Response.json({version:1,changes:snapshot===catalog?{}:{
+    [original.slug]:{published:true,expired:true,archiveOnly:false}
+  }});
+  return Response.json(catalog);
 };
 const request = new Request(`https://bonsplansmania.fr/api/related-articles?slug=${source.slug}&slots=${slots.join(',')}`);
 let response = await getRelatedResponse(request, 'test-token', upstream);
@@ -49,7 +52,7 @@ snapshot = archived; revision = 'b'.repeat(40);
 response = await getRelatedResponse(request, 'test-token', upstream);
 assert.equal(response.headers.get('Cache-Control'), 'no-store, max-age=0');
 assert.deepEqual((await response.json()).articles.map((a: RelatedArticle) => a.slug), [replacement.slug, second.slug]);
-assert.equal(requests, 4, 'Current main checked and fresh catalogue read after archive');
+assert.equal(requests, 6, 'Current main checked and fresh catalogue read after archive');
 assert.equal(snapshot.articles[0], source, 'Recommending article unchanged');
 assert.equal(archivedMdx.split('\n---\n')[1], originalMdx.split('\n---\n')[1], 'Body links unchanged');
 response = await getRelatedResponse(request, '', upstream);
