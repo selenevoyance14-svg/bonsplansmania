@@ -54,6 +54,14 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     conditions: "Jusqu’au 20 décembre 2026 à 23 h 59 (heure de Paris) sur les articles Anker éligibles. Le lien ouvre une recherche Amazon pour les écouteurs Soundcore Liberty 5 Pro. Saisissez ANKER10 lors du paiement et vérifiez que les 10 % sont déduits avant de valider la commande.",
   },
   {
+    id: "festive-trousse-2026", brandSlug: "loccitane", type: "code", code: "FESTIVE",
+    value: "Trousse", valueLabel: "OFFERTE", featured: false,
+    title: "L’Occitane – Quatre soins et un foulard en trousse dès 90 €",
+    starts: "2026-10-14", expires: "2026-12-31",
+    affiliateUrl: "https://fr.loccitane.com/offres?eaf-publisher=affilae&eaf-name=affilae-fil_rouge&eaf-creative=all&eaf-creativetype=all&utm_source=affilae&utm_medium=roiAffiliate&utm_campaign=affilae-fil_rouge&utm_term=bonsplansmania&eseg-name=bonsplansmania&eseg-item=474&ae=474",
+    conditions: "Compte avec commande antérieure obligatoire. Saisissez FESTIVE en ligne ou présentez-vous en boutique participante. Une fois par personne, sans cumul hors soldes, dans la limite des stocks. Cadeau équivalent possible.",
+  },
+  {
     id: "xmas-trio-mains-2026", brandSlug: "loccitane", type: "code", code: "XMAS",
     value: "3 crèmes", valueLabel: "OFFERTES", featured: true,
     title: "L’Occitane : une pochette de trois crèmes mains offerte dès 40 € pour un premier achat",
