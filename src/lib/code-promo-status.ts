@@ -6,6 +6,7 @@ export function parisDate(now: Date): string {
 
 /** Une date sans heure reste valable jusqu'à la fin du jour, à Paris. */
 export function isCodePromoOfferActive(offer: CodePromoOffer, now: Date): boolean {
+  if (offer.archived) return false;
   const day = parisDate(now);
   if (offer.starts && (offer.starts.includes("T")
     ? new Date(offer.starts).getTime() > now.getTime()

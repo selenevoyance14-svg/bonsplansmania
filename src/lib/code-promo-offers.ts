@@ -23,12 +23,20 @@ export interface CodePromoOffer {
   affiliateUrl?: string;         // override du brand affiliateUrl
   starts?: string;               // ISO YYYY-MM-DD ; masque l'offre avant cette date
   expires?: string;              // ISO YYYY-MM-DD ; absent = permanent
+  archived?: boolean;            // campagne retirée, lien conservé sans inventer de date de fin
   permanent?: boolean;           // affiche badge "♾️ Permanent" (à utiliser pour /codes-promo-permanents)
   conditions?: string;           // texte accordion
   featured?: boolean;            // remonte en tête de liste
 }
 
 export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
+  {
+    id: "xmas15-decembre-2026", brandSlug: "beaba", type: "code", code: "XMAS15",
+    value: "-15 %", valueLabel: "DÈS 90 €", featured: true,
+    title: "Béaba – 15 % de remise dès 90 € d’achat pour Noël",
+    expires: "2026-12-25",
+    conditions: "Jusqu’au 25 décembre 2026 inclus sur le site Béaba, hors Top Ventes et Nouveautés. Non cumulable avec le Prix Club. Pour 90 € d’articles éligibles, économisez 13,50 € et payez 76,50 € hors livraison.",
+  },
   {
     id: "medicube-decembre-2026", brandSlug: "amazon", type: "code", code: "FRMEDICUBE15",
     value: "-15 %", valueLabel: "MEDICUBE", featured: true,
@@ -163,9 +171,9 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
 
   { id: "erborian-black-friday-week-2026", brandSlug: "erborian", brandName: "Erborian", type: "offre", value: "-25 %", title: "Black Friday Week Erborian, 25 % sur les produits éligibles", starts: "2026-11-16", expires: "2026-11-24", affiliateUrl: "https://fr.erborian.com/black-friday", conditions: "Remise automatique jusqu’au 24 novembre à 17 h sur le site français. Kits, coffrets et bundles exclus. Compatible avec ROUTINE26." },
   { id: "erborian-routine26-novembre-2026", brandSlug: "erborian", brandName: "Erborian", type: "code", value: "Routine offerte", valueLabel: "DÈS 69 €", title: "Routine beauté et livraison offertes chez Erborian", code: "ROUTINE26", starts: "2026-11-16", expires: "2026-12-02", affiliateUrl: "https://fr.erborian.com/black-friday", conditions: "Dès 69 € d’achat. Un Matte Moisturizer 20 ml et un BB Shot Mask sont inclus au palier de 99 €. Valable jusqu’au 2 décembre à 9 h, une fois par commande et selon les stocks." },
-  {"id": "prozis-bnovember-whey-novembre-2026", "brandSlug": "prozis", "type": "offre", "value": "-30 %", "valueLabel": "JUSQU’À SUR LA WHEY", "title": "Prozis BNOVEMBER, jusqu’à 30 % sur la sélection Whey", "starts": "2026-11-13", "affiliateUrl": "https://prozis.com/2047t", "conditions": "Offre relevée le 13 novembre 2026 sur une sélection de protéines Whey. Le code BONSMANIA donne 10 % de réduction selon les conditions du panier. Vérifiez le cumul, le prix final et la disponibilité avant de commander."},
+  {"id": "prozis-bnovember-whey-novembre-2026", archived: true, "brandSlug": "prozis", "type": "offre", "value": "-30 %", "valueLabel": "JUSQU’À SUR LA WHEY", "title": "Prozis BNOVEMBER, jusqu’à 30 % sur la sélection Whey", "starts": "2026-11-13", "affiliateUrl": "https://prozis.com/2047t", "conditions": "Offre relevée le 13 novembre 2026 sur une sélection de protéines Whey. Le code BONSMANIA donne 10 % de réduction selon les conditions du panier. Vérifiez le cumul, le prix final et la disponibilité avant de commander."},
   // Cdiscount — opérations communiquées en novembre 2026
-  {"id": "cdiscount-black-month-novembre-2026", "brandSlug": "cdiscount", "type": "offre", "value": "-40 %", "title": "Black Month : jusqu’à 40 % sur une sélection", "starts": "2026-11-12", "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=6948&awinaffid=990397&ued=https%3A%2F%2Fwww.cdiscount.com%2F", "conditions": "Offre sur les références éligibles tant qu’elle reste affichée par Cdiscount. Vérifiez les conditions et la remise au panier."},
+  {"id": "cdiscount-black-month-novembre-2026", archived: true, "brandSlug": "cdiscount", "type": "offre", "value": "-40 %", "title": "Black Month : jusqu’à 40 % sur une sélection", "starts": "2026-11-12", "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=6948&awinaffid=990397&ued=https%3A%2F%2Fwww.cdiscount.com%2F", "conditions": "Offre sur les références éligibles tant qu’elle reste affichée par Cdiscount. Vérifiez les conditions et la remise au panier."},
   {"id": "cdiscount-15jouet60-novembre-2026", "brandSlug": "cdiscount", "type": "code", "value": "-15 €", "title": "15 € de remise dès 60 € sur une sélection de jouets", "starts": "2026-11-12", "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=6948&awinaffid=990397&ued=https%3A%2F%2Fwww.cdiscount.com%2F", "code": "15JOUET60", "conditions": "Offre sur les références éligibles tant qu’elle reste affichée par Cdiscount. Vérifiez les conditions et la remise au panier."},
   {"id": "cdiscount-2jeux50-novembre-2026", "brandSlug": "cdiscount", "type": "code", "value": "-50 %", "title": "Le deuxième jeu de société à moitié prix", "starts": "2026-11-12", "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=6948&awinaffid=990397&ued=https%3A%2F%2Fwww.cdiscount.com%2F", "code": "2JEUX50", "expires": "2026-11-16", "conditions": "Offre sur les références éligibles jusqu’au 16 novembre 2026 inclus. Vérifiez les conditions et la remise au panier."},
   {"id": "cdiscount-playmobil-novembre-2026", "brandSlug": "cdiscount", "type": "offre", "value": "3e OFFERT", "title": "Deux jouets Playmobil achetés, le troisième offert", "starts": "2026-11-12", "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=6948&awinaffid=990397&ued=https%3A%2F%2Fwww.cdiscount.com%2F", "expires": "2026-11-23", "conditions": "Offre sur les références éligibles jusqu’au 23 novembre 2026 inclus. Vérifiez les conditions et la remise au panier."},
@@ -205,7 +213,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   {"id": "lookfantastic-kiehls-2-8-novembre-2026", "brandSlug": "lookfantastic", "type": "offre", "value": "-25 %", "valueLabel": "AU MOINS", "title": "Au moins 25 % de réduction sur la sélection Kiehl’s", "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=7496&awinaffid=990397&ued=https%3A%2F%2Fwww.lookfantastic.fr%2Fc%2Fbrands%2Fkiehls%2Fshop-all-kiehls%2F", "starts": "2026-11-02", "expires": "2026-11-08", "conditions": "Du 2 au 8 novembre 2026 : au moins 25 % de réduction annoncés sur la sélection Kiehl’s liée. Aucun code communiqué pour cette opération. Vérifier les références participantes, les exclusions et les prix affichés ; aucun cumul avec un autre code n’est confirmé.", "featured": true},
   {"id": "yesstyle-bfri15-nathalie83-novembre-2026", "brandSlug": "yesstyle", "type": "code", "value": "-20 %", "valueLabel": "JUSQU’À", "title": "YesStyle : jusqu’à 20 % sur tout le site avec BFRI15 + NATHALIE83", "code": "BFRI15 + NATHALIE83", "affiliateUrl": "/go/permanent-yesstyle", "starts": "2026-11-03", "expires": "2026-11-11T00:59:59+01:00", "conditions": "Offre communiquée : jusqu’à 20 % de réduction sur tout le site YesStyle avec BFRI15 + NATHALIE83, du 3 au 10 novembre 2026 (GMT). Fin le 10 novembre à 23h59 GMT, soit le 11 novembre à 00h59 à Paris. Les seuils, exclusions et modalités de saisie des deux codes ne sont pas précisés dans le communiqué : vérifiez le taux et le montant final dans le panier. La réduction maximale de 20 % ne correspond pas à 20 % supplémentaires par code.", "featured": true},
   {"id": "prozis-creapure-professional-150g-novembre-2026", "brandSlug": "prozis", "type": "code", "value": "-35 %", "valueLabel": "CREAPURE 150 G", "title": "Créatine Creapure Professional 150 g à 28,59 € au lieu de 43,99 €", "code": "BONSMANIA", "affiliateUrl": "https://prozis.com/1YlNV", "starts": "2026-11-01", "expires": "2026-11-03", "conditions": "Offre partenaire du 1er au 3 novembre 2026, jusqu’à épuisement des stocks. Créatine Creapure Professional 150 g à 28,59 € au lieu de 43,99 € avec BONSMANIA. Frais de livraison éventuels en supplément. Vérifiez le format et le prix final dans le panier. Aucun cumul supplémentaire avec les 10 % habituels ou un autre code n’est confirmé.", "featured": true},
-  {"id": "prozis-halloween-jusqua-50-cadeaux-octobre-2026", "brandSlug": "prozis", "type": "offre", "value": "-50 %", "valueLabel": "JUSQU’À + CADEAUX", "title": "Halloween Prozis : jusqu’à 50 % et des cadeaux selon votre commande", "affiliateUrl": "https://prozis.com/1YlNV", "starts": "2026-10-31", "conditions": "Offre Halloween annoncée : économisez jusqu’à 50 % sur le site, selon les produits. Pour une commande strictement supérieure à 60 €, 80 € ou 150 €, choisissez un produit gratuit parmi la sélection correspondant au montant de votre panier. En complément : 2 unités de Real Protein Bar offertes pour une commande supérieure à 80 € ; 2 unités de Protein Lemonade de 250 ml offertes pour une commande supérieure à 150 €. Les sélections de cadeaux varient selon le palier. Date de fin non communiquée. Vérifiez les cadeaux proposés, leur disponibilité et les conditions de cumul dans le panier avant paiement. Aucun cumul avec le code BONSMANIA n’est confirmé pour cette opération.", "featured": true},
+  {"id": "prozis-halloween-jusqua-50-cadeaux-octobre-2026", archived: true, "brandSlug": "prozis", "type": "offre", "value": "-50 %", "valueLabel": "JUSQU’À + CADEAUX", "title": "Halloween Prozis : jusqu’à 50 % et des cadeaux selon votre commande", "affiliateUrl": "https://prozis.com/1YlNV", "starts": "2026-10-31", "conditions": "Offre Halloween annoncée : économisez jusqu’à 50 % sur le site, selon les produits. Pour une commande strictement supérieure à 60 €, 80 € ou 150 €, choisissez un produit gratuit parmi la sélection correspondant au montant de votre panier. En complément : 2 unités de Real Protein Bar offertes pour une commande supérieure à 80 € ; 2 unités de Protein Lemonade de 250 ml offertes pour une commande supérieure à 150 €. Les sélections de cadeaux varient selon le palier. Date de fin non communiquée. Vérifiez les cadeaux proposés, leur disponibilité et les conditions de cumul dans le panier avant paiement. Aucun cumul avec le code BONSMANIA n’est confirmé pour cette opération.", "featured": true},
   {"id": "zooplus-purina-purina25-novembre-2026", "brandSlug": "zooplus", "type": "code", "value": "-25 %", "valueLabel": "NOUVEAUX CLIENTS", "title": "25 % sur Purina : Felix, Gourmet et Purina ONE", "code": "PURINA25", "affiliateUrl": "https://www.zooplus.fr/search/results?q=purina", "starts": "2026-11-01", "expires": "2026-11-30", "conditions": "25 % de réduction sur tous les produits Purina : Felix, Gourmet et Purina ONE. Offre valable jusqu’au 30 novembre 2026, exclusivement réservée aux nouveaux clients Zooplus. Saisir PURINA25 dans le panier. Aucun cumul avec un autre code n’est annoncé.", "featured": true},
   {"id": "zooplus-dreamies-welcomemars-novembre-2026", "brandSlug": "zooplus", "type": "code", "value": "-20 %", "valueLabel": "TOUS CLIENTS", "title": "20 % sur Mars Dreamies pour tous les clients", "code": "WELCOMEMARS", "affiliateUrl": "https://www.zooplus.fr/search/results?q=dreamies", "starts": "2026-11-01", "expires": "2026-11-30", "conditions": "Offre de novembre 2026 : 20 % sur les produits Mars Dreamies éligibles. Accessible à tous les clients Zooplus, nouveaux et existants. Vérifier la sélection, les éventuelles exclusions et l’application du code dans le panier. Aucun cumul avec un autre code n’est annoncé.", "featured": true},
   {"id": "zooplus-hills-newhills20-novembre-2026", "brandSlug": "zooplus", "type": "code", "value": "-20 %", "valueLabel": "NOUVEAUX CLIENTS", "title": "20 % sur Hill’s Science Plan pour les nouveaux clients", "code": "NEWHILLS20", "affiliateUrl": "https://www.zooplus.fr/search/results?q=hills%20science%20plan", "starts": "2026-11-01", "expires": "2026-11-30", "conditions": "Offre de novembre 2026 : 20 % sur les produits Hill’s Science Plan éligibles. Exclusivement réservée aux nouveaux clients Zooplus. Vérifier la sélection, les éventuelles exclusions et l’application du code dans le panier. Aucun cumul avec un autre code n’est annoncé.", "featured": true},
@@ -240,7 +248,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   {"id": "dpr-lifting-cou-fin-annee-2026", "brandSlug": "dr-pierre-ricaud", "type": "offre", "value": "COLLECTOR", "title": "Lifting cou et décolleté Collector : prix non communiqué", "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=6977&awinaffid=990397&ued=https%3A%2F%2Fwww.ricaud.com%2Ffr-fr%2Flifting-cou-decollete.htm", "starts": "2026-11-09", "expires": "2027-01-06", "conditions": "Opération annoncée du 09/11/2026 au 06/01/2027 inclus par Dr Pierre Ricaud et Awin. Sélection et stocks variables ; exclusions et éventuel cumul à vérifier au panier.", "featured": true},
 
   {"id": "clarins-golden-journees-privileges-novembre-2026", "brandSlug": "clarins", "type": "code", "value": "-30 %", "valueLabel": "JOURNÉES PRIVILÈGES", "title": "Journées Privilèges : 30 % sur les achats éligibles", "code": "GOLDEN", "expires": "2026-11-03", "conditions": "Offre Journées Privilèges annoncée jusqu’au 3 novembre 2026 inclus sur Clarins.fr avec le code GOLDEN à saisir directement dans le panier. Hors calendriers de l’Avent, coffrets et autres exclusions signalées par un Point Rouge. Consulter les mentions légales et vérifier l’application de la remise avant paiement. Cumul avec d’autres codes non confirmé.", "featured": true},
-  {"id": "jho-happy9ans-15-des-29-2026", "brandSlug": "jho", "type": "code", "value": "-15 %", "valueLabel": "DÈS 29 €", "title": "9 ans de Jho : 15 % de remise dès 29 € d’achat", "code": "HAPPY9ANS", "conditions": "Code anniversaire affiché sur le site Jho le 28 octobre 2026 : 15 % de remise dès 29 € d’achat de produits Jho sur une nouvelle commande. Une seule utilisation par personne physique. Non cumulable avec une autre offre avec code promotionnel. À saisir dans « Code promo ou e-carte cadeau » au paiement. Fin annoncée : 2 décembre à 23 h 59 ; la mention « lundi » du marchand est incohérente avec 2026, échéance exacte à confirmer sur le site avant commande.", "featured": true},
+  {"id": "jho-happy9ans-15-des-29-2026", archived: true, "brandSlug": "jho", "type": "code", "value": "-15 %", "valueLabel": "DÈS 29 €", "title": "9 ans de Jho : 15 % de remise dès 29 € d’achat", "code": "HAPPY9ANS", "conditions": "Code anniversaire affiché sur le site Jho le 28 octobre 2026 : 15 % de remise dès 29 € d’achat de produits Jho sur une nouvelle commande. Une seule utilisation par personne physique. Non cumulable avec une autre offre avec code promotionnel. À saisir dans « Code promo ou e-carte cadeau » au paiement. Fin annoncée : 2 décembre à 23 h 59 ; la mention « lundi » du marchand est incohérente avec 2026, échéance exacte à confirmer sur le site avant commande.", "featured": true},
   // FRANÇOISE SAGET — sélections du 15 octobre, fins distinctes les 4 et 11 novembre 2026
   {"id": "fs-selection-deco-lingerie-enfant-4nov-2026", "brandSlug": "francoise-saget", "type": "offre", "value": "-30 %", "valueLabel": "SÉLECTION", "title": "30 % sur une sélection déco, lingerie et enfant", "starts": "2026-10-15", "expires": "2026-11-04", "conditions": "Offre transmise par le programme partenaire, du 15 octobre au 4 novembre 2026 sur les articles sélectionnés. Notamment Pat’Patrouille, Dino et compagnie, Cocon blush, Noël en fête et Berceuse des bois. Liste non exhaustive : seuls les articles signalés par la marque participent. Aucun code à saisir communiqué. Vérifier le prix final ; cumul non confirmé.", "featured": true},
   {"id": "fs-selection-deco-lingerie-enfant-11nov-2026", "brandSlug": "francoise-saget", "type": "offre", "value": "-30 %", "valueLabel": "SÉLECTION", "title": "30 % sur Mon petit monde, Ma licorne magique et Belle de nuit", "starts": "2026-10-15", "expires": "2026-11-11", "conditions": "Offre transmise par le programme partenaire, du 15 octobre au 11 novembre 2026 sur les articles sélectionnés. Sélection déco, lingerie et enfant : Mon petit monde, Ma licorne magique et Belle de nuit. Aucun code à saisir communiqué. Vérifier le prix final ; cumul non confirmé.", "featured": true},
@@ -280,8 +288,8 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   {"id": "aliexpress-11fr40-novembre-2026", "brandSlug": "aliexpress", "type": "code", "value": "-40 €", "valueLabel": "DÈS 229 €", "title": "40 € de remise dès 229 € d’achat sur une sélection AliExpress", "code": "11FR40", "starts": "2026-11-01", "expires": "2026-11-18", "conditions": "Offre communiquée par le programme partenaire : valable du 1er au 18 novembre 2026 à 23 h 59, heure de Paris. 40 € de remise dès 229 € d’achat sur les articles sélectionnés. Saisir 11FR40 au panier et vérifier son application avant le paiement.", "featured": true},
   {"id": "aliexpress-11fr60-novembre-2026", "brandSlug": "aliexpress", "type": "code", "value": "-60 €", "valueLabel": "DÈS 349 €", "title": "60 € de remise dès 349 € d’achat sur une sélection AliExpress", "code": "11FR60", "starts": "2026-11-01", "expires": "2026-11-18", "conditions": "Offre communiquée par le programme partenaire : valable du 1er au 18 novembre 2026 à 23 h 59, heure de Paris. 60 € de remise dès 349 € d’achat sur les articles sélectionnés. Saisir 11FR60 au panier et vérifier son application avant le paiement.", "featured": true},
   {"id": "aliexpress-11fr80-novembre-2026", "brandSlug": "aliexpress", "type": "code", "value": "-80 €", "valueLabel": "DÈS 469 €", "title": "80 € de remise dès 469 € d’achat sur une sélection AliExpress", "code": "11FR80", "starts": "2026-11-01", "expires": "2026-11-18", "conditions": "Offre communiquée par le programme partenaire : valable du 1er au 18 novembre 2026 à 23 h 59, heure de Paris. 80 € de remise dès 469 € d’achat sur les articles sélectionnés. Saisir 11FR80 au panier et vérifier son application avant le paiement.", "featured": true},
-  { id: "cdiscount-legokidulte-octobre-2026", brandSlug: "cdiscount", type: "code", value: "-50 %", valueLabel: "SUR LE 2E LEGO", title: "Un LEGO acheté, le deuxième à -50 % sur une sélection", code: "LEGOKIDULTE", affiliateUrl: "https://www.awin1.com/cread.php?awinmid=6948&awinaffid=990397&ued=https%3A%2F%2Fwww.cdiscount.com%2Fjuniors%2Fop%2Fha%2Flego-%2Flego-kidulte%2Fl-12005035025.html", starts: "2026-10-23", conditions: "Ajouter deux produits LEGO éligibles et saisir LEGOKIDULTE au panier. Offre limitée à la sélection signalée par Cdiscount. Vérifier les exclusions, l’article remisé, les frais de livraison et le montant final. Date de fin non confirmée.", featured: true },
-  { id: "bears-with-benefits-bearsautumn-octobre-2026", brandSlug: "bears-with-benefits", type: "code", value: "3 pour 2", valueLabel: "+ 15 %", title: "3 pour 2 + 15 % de remise supplémentaire", code: "BEARSAUTUMN", starts: "2026-10-23", conditions: "Offre spéciale transmise par le programme partenaire Bears with Benefits FR (109774) : 3 pour 2 et 15 % de remise supplémentaire avec BEARSAUTUMN. Ajouter trois produits éligibles puis saisir le code au panier. Date de fin, exclusions et minimum d’achat non communiqués ; vérifier le cumul et le montant final avant le paiement.", featured: true },
+  { id: "cdiscount-legokidulte-octobre-2026", archived: true, brandSlug: "cdiscount", type: "code", value: "-50 %", valueLabel: "SUR LE 2E LEGO", title: "Un LEGO acheté, le deuxième à -50 % sur une sélection", code: "LEGOKIDULTE", affiliateUrl: "https://www.awin1.com/cread.php?awinmid=6948&awinaffid=990397&ued=https%3A%2F%2Fwww.cdiscount.com%2Fjuniors%2Fop%2Fha%2Flego-%2Flego-kidulte%2Fl-12005035025.html", starts: "2026-10-23", conditions: "Ajouter deux produits LEGO éligibles et saisir LEGOKIDULTE au panier. Offre limitée à la sélection signalée par Cdiscount. Vérifier les exclusions, l’article remisé, les frais de livraison et le montant final. Date de fin non confirmée.", featured: true },
+  { id: "bears-with-benefits-bearsautumn-octobre-2026", archived: true, brandSlug: "bears-with-benefits", type: "code", value: "3 pour 2", valueLabel: "+ 15 %", title: "3 pour 2 + 15 % de remise supplémentaire", code: "BEARSAUTUMN", starts: "2026-10-23", conditions: "Offre spéciale transmise par le programme partenaire Bears with Benefits FR (109774) : 3 pour 2 et 15 % de remise supplémentaire avec BEARSAUTUMN. Ajouter trois produits éligibles puis saisir le code au panier. Date de fin, exclusions et minimum d’achat non communiqués ; vérifier le cumul et le montant final avant le paiement.", featured: true },
   {"id": "monsieur-tshirt-10-pourcent-commande-affilae", "brandSlug": "monsieur-tshirt", "type": "offre", "value": "-10 %", "valueLabel": "SUR LA COMMANDE", "title": "10 % de réduction sur votre commande", "affiliateUrl": "https://www.monsieurtshirt.com/?ae=619", "conditions": "Offre de 10 % via le lien partenaire. Vérifiez la réduction et le total avant paiement. Aucun code ni date de fin communiqué ; les exclusions et le cumul avec les autres promotions ne sont pas confirmés.", "featured": true},
   // MONSIEUR TSHIRT — bannière officielle vérifiée le 7 novembre 2026
   { id: "monsieur-tshirt-friday50-novembre-2026", brandSlug: "monsieur-tshirt", type: "code", value: "-50 %", valueLabel: "SUR LE 2E", title: "50 % de réduction sur le deuxième article", code: "FRIDAY50", expires: "2026-11-07", conditions: "Offre annoncée jusqu’à minuit lors du contrôle du 7 novembre 2026 sur le site officiel. Ajouter deux articles éligibles, saisir FRIDAY50 et vérifier la remise au panier. Sélection, exclusions et cumul avec les remises directes à confirmer avant paiement.", featured: true },
@@ -319,7 +327,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   },
   // ZOOPLUS — codes communiqués pour octobre 2026
   { id: "zooplus-nouveaux-clients-aff-new10-octobre-2026", brandSlug: "zooplus", type: "code", value: "-10 %", valueLabel: "DÈS 59 €", title: "10 % sur la première commande dès 59 €", code: "AFF-NEW10", affiliateUrl: "https://tidd.ly/4bvX2g9", conditions: "Coupon réservé aux nouveaux clients Zooplus, avec un minimum de commande de 59 €. Date de fin non communiquée ; vérifier l’application du code et les exclusions dans le panier.", featured: true },
-  { id: "zooplus-originals-15-octobre-2026", brandSlug: "zooplus", type: "code", value: "-15 %", valueLabel: "MARQUES ZOOPLUS", title: "15 % sur les produits de marque Zooplus", code: "ZP-ORIGNALS15", affiliateUrl: "https://tidd.ly/4bvX2g9", conditions: "Réduction annoncée sur les produits originaux et marques propres Zooplus. Date de fin non communiquée ; vérifier les références éligibles et l’application du code dans le panier.", featured: true },
+  { id: "zooplus-originals-15-octobre-2026", archived: true, brandSlug: "zooplus", type: "code", value: "-15 %", valueLabel: "MARQUES ZOOPLUS", title: "15 % sur les produits de marque Zooplus", code: "ZP-ORIGNALS15", affiliateUrl: "https://tidd.ly/4bvX2g9", conditions: "Réduction annoncée sur les produits originaux et marques propres Zooplus. Date de fin non communiquée ; vérifier les références éligibles et l’application du code dans le panier.", featured: true },
   { id: "zooplus-hills-newhills20-octobre-2026", brandSlug: "zooplus", type: "code", value: "-20 %", valueLabel: "NOUVEAUX CLIENTS", title: "20 % sur les produits Hill’s pour les nouveaux clients", code: "NEWHILLS20", affiliateUrl: "https://www.zooplus.fr/search/results?q=hills", starts: "2026-10-01", expires: "2026-10-31", conditions: "Offre valable pendant le mois d’octobre 2026 sur les produits Hill’s éligibles, réservée aux nouveaux clients Zooplus. Vérifier la sélection et l’application du code dans le panier.", featured: true },
   { id: "zooplus-pro-plan-welcomeproplan-octobre-2026", brandSlug: "zooplus", type: "code", value: "-15 %", valueLabel: "NOUVEAUX CLIENTS", title: "15 % sur les produits Pro Plan pour les nouveaux clients", code: "WELCOMEPROPLAN", affiliateUrl: "https://www.zooplus.fr/search/results?q=pro%20plan", starts: "2026-10-01", expires: "2026-10-31", conditions: "Offre valable pendant le mois d’octobre 2026 sur les produits Pro Plan éligibles, réservée aux nouveaux clients Zooplus. Vérifier la sélection et l’application du code dans le panier.", featured: true },
   { id: "zooplus-whiskas-20-octobre-2026", brandSlug: "zooplus", type: "code", value: "-20 %", valueLabel: "TOUS CLIENTS", title: "20 % sur les produits Whiskas", code: "WHISKAS-20", affiliateUrl: "https://www.zooplus.fr/search/results?q=Whiskas", starts: "2026-10-01", expires: "2026-10-31", conditions: "Offre valable pendant le mois d’octobre 2026 pour tous les clients sur les produits Whiskas éligibles. Vérifier la sélection et l’application du code dans le panier.", featured: true },
@@ -413,12 +421,12 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   { id: "clarins-welcome20", brandSlug: "clarins", type: "code", value: "-20 %", valueLabel: "+ CADEAUX", title: "20 % sur la première commande + une trousse et deux essentiels beauté dès 60 €", code: "WELCOME20", conditions: "Offre communiquée par Clarins le 13 août 2026. Réservée à la première commande. Une trousse et deux essentiels beauté sont annoncés dès 60 € d'achat, selon les conditions et stocks disponibles. Aucune date de fin précise n'a été communiquée ; vérifier l'application au panier.", featured: true },
   { id: "clarins-app30-octobre-2026", brandSlug: "clarins", type: "code", value: "-30 %", valueLabel: "DANS L’APPLICATION", title: "30 % de réduction sur toute commande dans l’application Clarins", code: "APP30", starts: "2026-10-15", expires: "2026-10-20", conditions: "Offre valable du 15 au 20 octobre 2026 inclus, uniquement pour les commandes passées dans l’application Clarins avec le code APP30. Vérifier les produits éligibles, les éventuelles exclusions et l’application de la remise avant le paiement.", featured: true },
   // ZIGBUY — codes vérifiés le 24 octobre 2026 sur la page purificateurs d’eau
-  { id: "zigbuy-zbfr2601-septembre-2026", brandSlug: "zigbuy", type: "code", value: "120 €", valueLabel: "DÈS 2 000 €", title: "120 € de réduction dès 2 000 € d’achat chez Zigbuy", code: "ZBFR2601", affiliateUrl: "https://ttanalytics.zigbuy.fr/c?c=40833&m=12&a=511692&r=&u=https%3A%2F%2Fwww.zigbuy.fr%2Fpromo%2Fpurificateurs-deau%2F", conditions: "120 € de remise dès 2 000 € d’achat avec le code ZBFR2601. Code affiché sur la page officielle Purificateurs d’eau le 24 octobre 2026. Date de fin non communiquée ; vérifier l’application du code, les produits éligibles et le montant final dans le panier.", featured: true },
-  { id: "zigbuy-zbfr2602-septembre-2026", brandSlug: "zigbuy", type: "code", value: "70 €", valueLabel: "DÈS 1 000 €", title: "70 € de réduction dès 1 000 € d’achat chez Zigbuy", code: "ZBFR2602", affiliateUrl: "https://ttanalytics.zigbuy.fr/c?c=40833&m=12&a=511692&r=&u=https%3A%2F%2Fwww.zigbuy.fr%2Fpromo%2Fpurificateurs-deau%2F", conditions: "70 € de remise dès 1 000 € d’achat avec le code ZBFR2602. Code affiché sur la page officielle Purificateurs d’eau le 24 octobre 2026. Date de fin non communiquée ; vérifier l’application du code, les produits éligibles et le montant final dans le panier.", featured: true },
-  { id: "zigbuy-zbfr2603-septembre-2026", brandSlug: "zigbuy", type: "code", value: "50 €", valueLabel: "DÈS 700 €", title: "50 € de réduction dès 700 € d’achat chez Zigbuy", code: "ZBFR2603", affiliateUrl: "https://ttanalytics.zigbuy.fr/c?c=40833&m=12&a=511692&r=&u=https%3A%2F%2Fwww.zigbuy.fr%2Fpromo%2Fpurificateurs-deau%2F", conditions: "50 € de remise dès 700 € d’achat avec le code ZBFR2603. Code affiché sur la page officielle Purificateurs d’eau le 24 octobre 2026. Date de fin non communiquée ; vérifier l’application du code, les produits éligibles et le montant final dans le panier.", featured: true },
-  { id: "zigbuy-zbfr2605-octobre-2026", brandSlug: "zigbuy", type: "code", value: "30 €", valueLabel: "DÈS 500 €", title: "30 € de réduction dès 500 € d’achat chez Zigbuy", code: "ZBFR2605", affiliateUrl: "https://ttanalytics.zigbuy.fr/c?c=40833&m=12&a=511692&r=&u=https%3A%2F%2Fwww.zigbuy.fr%2Fpromo%2Fpurificateurs-deau%2F", conditions: "30 € de remise dès 500 € d’achat avec le code ZBFR2605, affiché sur la page officielle Purificateurs d’eau le 24 octobre 2026. Date de fin et cumul non précisés ; vérifier les produits éligibles et le montant final dans le panier.", featured: true },
-  { id: "zigbuy-purificateurs-eau-octobre-2026", brandSlug: "zigbuy", type: "offre", value: "PURIFICATEURS", valueLabel: "JUSQU’À 120 € AVEC CODE", title: "Purificateurs d’eau Zigbuy : codes de réduction selon le montant d’achat", affiliateUrl: "https://ttanalytics.zigbuy.fr/c?c=40833&m=12&a=511692&r=&u=https%3A%2F%2Fwww.zigbuy.fr%2Fpromo%2Fpurificateurs-deau%2F", conditions: "Sélection Hydrofast et JIMMY. Codes proposés : 120 € dès 2 000 € (ZBFR2601), 70 € dès 1 000 € (ZBFR2602), 50 € dès 700 € (ZBFR2603), 30 € dès 500 € (ZBFR2605) ou 5 % plafonnés à 25 € (ZBFR2604). Vérifiés le 24 octobre 2026. Aucune date de fin ni cumul confirmé ; contrôler le panier.", featured: true },
-  { id: "zigbuy-zbfr2604-septembre-2026", brandSlug: "zigbuy", type: "code", value: "-5 %", valueLabel: "JUSQU’À 25 €", title: "5 % de réduction sur tous les produits Zigbuy, jusqu’à 25 €", code: "ZBFR2604", affiliateUrl: "https://ttanalytics.zigbuy.fr/c?c=40833&m=12&a=511692&r=&u=https%3A%2F%2Fwww.zigbuy.fr%2Fpromo%2Fpurificateurs-deau%2F", conditions: "Remise de 5 % sur tous les produits avec le code ZBFR2604, plafonnée à 25 €. Code affiché sur la page officielle Purificateurs d’eau le 24 octobre 2026. Date de fin non communiquée ; vérifier l’application du code et le montant final dans le panier.", featured: true },
+  { id: "zigbuy-zbfr2601-septembre-2026", archived: true, brandSlug: "zigbuy", type: "code", value: "120 €", valueLabel: "DÈS 2 000 €", title: "120 € de réduction dès 2 000 € d’achat chez Zigbuy", code: "ZBFR2601", affiliateUrl: "https://ttanalytics.zigbuy.fr/c?c=40833&m=12&a=511692&r=&u=https%3A%2F%2Fwww.zigbuy.fr%2Fpromo%2Fpurificateurs-deau%2F", conditions: "120 € de remise dès 2 000 € d’achat avec le code ZBFR2601. Code affiché sur la page officielle Purificateurs d’eau le 24 octobre 2026. Date de fin non communiquée ; vérifier l’application du code, les produits éligibles et le montant final dans le panier.", featured: true },
+  { id: "zigbuy-zbfr2602-septembre-2026", archived: true, brandSlug: "zigbuy", type: "code", value: "70 €", valueLabel: "DÈS 1 000 €", title: "70 € de réduction dès 1 000 € d’achat chez Zigbuy", code: "ZBFR2602", affiliateUrl: "https://ttanalytics.zigbuy.fr/c?c=40833&m=12&a=511692&r=&u=https%3A%2F%2Fwww.zigbuy.fr%2Fpromo%2Fpurificateurs-deau%2F", conditions: "70 € de remise dès 1 000 € d’achat avec le code ZBFR2602. Code affiché sur la page officielle Purificateurs d’eau le 24 octobre 2026. Date de fin non communiquée ; vérifier l’application du code, les produits éligibles et le montant final dans le panier.", featured: true },
+  { id: "zigbuy-zbfr2603-septembre-2026", archived: true, brandSlug: "zigbuy", type: "code", value: "50 €", valueLabel: "DÈS 700 €", title: "50 € de réduction dès 700 € d’achat chez Zigbuy", code: "ZBFR2603", affiliateUrl: "https://ttanalytics.zigbuy.fr/c?c=40833&m=12&a=511692&r=&u=https%3A%2F%2Fwww.zigbuy.fr%2Fpromo%2Fpurificateurs-deau%2F", conditions: "50 € de remise dès 700 € d’achat avec le code ZBFR2603. Code affiché sur la page officielle Purificateurs d’eau le 24 octobre 2026. Date de fin non communiquée ; vérifier l’application du code, les produits éligibles et le montant final dans le panier.", featured: true },
+  { id: "zigbuy-zbfr2605-octobre-2026", archived: true, brandSlug: "zigbuy", type: "code", value: "30 €", valueLabel: "DÈS 500 €", title: "30 € de réduction dès 500 € d’achat chez Zigbuy", code: "ZBFR2605", affiliateUrl: "https://ttanalytics.zigbuy.fr/c?c=40833&m=12&a=511692&r=&u=https%3A%2F%2Fwww.zigbuy.fr%2Fpromo%2Fpurificateurs-deau%2F", conditions: "30 € de remise dès 500 € d’achat avec le code ZBFR2605, affiché sur la page officielle Purificateurs d’eau le 24 octobre 2026. Date de fin et cumul non précisés ; vérifier les produits éligibles et le montant final dans le panier.", featured: true },
+  { id: "zigbuy-purificateurs-eau-octobre-2026", archived: true, brandSlug: "zigbuy", type: "offre", value: "PURIFICATEURS", valueLabel: "JUSQU’À 120 € AVEC CODE", title: "Purificateurs d’eau Zigbuy : codes de réduction selon le montant d’achat", affiliateUrl: "https://ttanalytics.zigbuy.fr/c?c=40833&m=12&a=511692&r=&u=https%3A%2F%2Fwww.zigbuy.fr%2Fpromo%2Fpurificateurs-deau%2F", conditions: "Sélection Hydrofast et JIMMY. Codes proposés : 120 € dès 2 000 € (ZBFR2601), 70 € dès 1 000 € (ZBFR2602), 50 € dès 700 € (ZBFR2603), 30 € dès 500 € (ZBFR2605) ou 5 % plafonnés à 25 € (ZBFR2604). Vérifiés le 24 octobre 2026. Aucune date de fin ni cumul confirmé ; contrôler le panier.", featured: true },
+  { id: "zigbuy-zbfr2604-septembre-2026", archived: true, brandSlug: "zigbuy", type: "code", value: "-5 %", valueLabel: "JUSQU’À 25 €", title: "5 % de réduction sur tous les produits Zigbuy, jusqu’à 25 €", code: "ZBFR2604", affiliateUrl: "https://ttanalytics.zigbuy.fr/c?c=40833&m=12&a=511692&r=&u=https%3A%2F%2Fwww.zigbuy.fr%2Fpromo%2Fpurificateurs-deau%2F", conditions: "Remise de 5 % sur tous les produits avec le code ZBFR2604, plafonnée à 25 €. Code affiché sur la page officielle Purificateurs d’eau le 24 octobre 2026. Date de fin non communiquée ; vérifier l’application du code et le montant final dans le panier.", featured: true },
   { id: "zigbuy-newsletter-2-pourcent", brandSlug: "zigbuy", type: "newsletter", value: "-2 %", valueLabel: "SANS MINIMUM", title: "2 % de réduction sur tout le site avec la newsletter Zigbuy", affiliateUrl: "https://ttanalytics.zigbuy.fr/c?c=40833&m=12&a=511692&r=&u=", permanent: true, conditions: "Inscrivez-vous à la newsletter Zigbuy pour recevoir 2 % de réduction sur une commande, sans minimum d’achat. Vérifiez dans l’e-mail reçu la durée de validité, les éventuelles exclusions et le cumul avec les autres codes ou promotions.", featured: true },
   { id: "zigbuy-bons-plans", brandSlug: "zigbuy", type: "offre", value: "BONS PLANS", valueLabel: "HIGH-TECH & MAISON", title: "Promotions Zigbuy sur le high-tech, la maison et la mobilité", permanent: true, conditions: "Produits, prix, stocks, livraison et facilités de paiement variables. Vérifier chaque fiche et le montant final avant de commander.", featured: true },
   { id: "belle-au-naturel-summer26", brandSlug: "belle-au-naturel", type: "code", value: "19,90 €", valueLabel: "1ʳᵉ BOX", title: "Première box bio Belle au Naturel à 19,90 €", code: "SUMMER26", expires: "2026-08-31", conditions: "Code annoncé jusqu'au 31 août 2026. Puis abonnement à 34,90 € par mois, sans engagement, livraison incluse. Vérifier les conditions avant validation.", featured: true },
@@ -430,10 +438,10 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   // ÉLECTRO DÉPÔT — bons plans variables
   { id: "electro-depot-bons-plans", brandSlug: "electro-depot", type: "offre", value: "BONS PLANS", valueLabel: "HIGH-TECH & MAISON", title: "Offres Électro Dépôt sur le high-tech et l'électroménager", permanent: true, conditions: "Produits, prix et stocks variables selon les magasins et le site. Vérifier le prix final, la disponibilité et le mode de retrait avant de commander.", featured: true },
   // FAMILLE MARY — offres communiquées le 1er septembre 2026, sans date de fin annoncée
-  { id: "famille-mary-gelee-royale-4-semaines-septembre-2026", brandSlug: "famille-mary", type: "offre", value: "20 €", valueLabel: "OFFERTS", title: "Deux boîtes d’ampoules de gelée royale 4 000 mg à 39,90 €", conditions: "Programme intensif de quatre semaines à 39,90 € au lieu de 59,90 €. Date de fin non communiquée ; vérifier le prix dans le panier et les précautions d’emploi.", featured: true },
-  { id: "famille-mary-abellie-visage-20-septembre-2026", brandSlug: "famille-mary", type: "offre", value: "-20 %", valueLabel: "SOINS VISAGE", title: "20 % de réduction sur les soins du visage Abellie", conditions: "Remise annoncée sur les soins du visage Abellie. Sélection et date de fin non communiquées ; vérifier les produits éligibles et le prix final.", featured: true },
-  { id: "famille-mary-gelee-royale-35-septembre-2026", brandSlug: "famille-mary", type: "offre", value: "-35 %", valueLabel: "JUSQU’À", title: "Jusqu’à 35 % sur les cures de gelée royale bio", conditions: "Remise maximale sur une sélection de cures de gelée royale bio. Le taux varie selon le produit. Date de fin non communiquée.", featured: true },
-  { id: "famille-mary-vitalite-14-jours-septembre-2026", brandSlug: "famille-mary", type: "offre", value: "10 €", valueLabel: "OFFERTS", title: "Programme vitalité de 14 jours à 19,90 € les deux boîtes", conditions: "Deux boîtes, soit quatorze jours de programme, à 19,90 € au lieu de 29,90 €. Date de fin non communiquée ; vérifier le prix dans le panier et les précautions d’emploi.", featured: true },
+  { id: "famille-mary-gelee-royale-4-semaines-septembre-2026", archived: true, brandSlug: "famille-mary", type: "offre", value: "20 €", valueLabel: "OFFERTS", title: "Deux boîtes d’ampoules de gelée royale 4 000 mg à 39,90 €", conditions: "Programme intensif de quatre semaines à 39,90 € au lieu de 59,90 €. Date de fin non communiquée ; vérifier le prix dans le panier et les précautions d’emploi.", featured: true },
+  { id: "famille-mary-abellie-visage-20-septembre-2026", archived: true, brandSlug: "famille-mary", type: "offre", value: "-20 %", valueLabel: "SOINS VISAGE", title: "20 % de réduction sur les soins du visage Abellie", conditions: "Remise annoncée sur les soins du visage Abellie. Sélection et date de fin non communiquées ; vérifier les produits éligibles et le prix final.", featured: true },
+  { id: "famille-mary-gelee-royale-35-septembre-2026", archived: true, brandSlug: "famille-mary", type: "offre", value: "-35 %", valueLabel: "JUSQU’À", title: "Jusqu’à 35 % sur les cures de gelée royale bio", conditions: "Remise maximale sur une sélection de cures de gelée royale bio. Le taux varie selon le produit. Date de fin non communiquée.", featured: true },
+  { id: "famille-mary-vitalite-14-jours-septembre-2026", archived: true, brandSlug: "famille-mary", type: "offre", value: "10 €", valueLabel: "OFFERTS", title: "Programme vitalité de 14 jours à 19,90 € les deux boîtes", conditions: "Deux boîtes, soit quatorze jours de programme, à 19,90 € au lieu de 29,90 €. Date de fin non communiquée ; vérifier le prix dans le panier et les précautions d’emploi.", featured: true },
   // LABORATOIRES DE BIARRITZ — offres variables
   { id: "laboratoires-biarritz-offres", brandSlug: "laboratoires-biarritz", type: "offre", value: "OFFRES", valueLabel: "SOINS BIO", title: "Offres Laboratoires de Biarritz sur les soins et solaires bio", permanent: true, conditions: "Produits, remises, cadeaux et seuils de livraison susceptibles d'évoluer. Vérifier les conditions affichées sur le site avant de commander.", featured: true },
   // COUPON NETWORK — service permanent, offres variables
@@ -533,54 +541,54 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   },
   // ATIDA — offres communiquées le 19 octobre 2026
   {
-    id: "atida-cool-baby-octobre-2026", brandSlug: "atida", type: "code",
+    id: "atida-cool-baby-octobre-2026", archived: true, brandSlug: "atida", type: "code",
     value: "BOX", valueLabel: "OFFERTE DÈS 59 €",
     title: "Une box offerte dès 59 € d’achat avec le code COOL-BABY", code: "COOL-BABY",
     conditions: "Ajouter au moins 59 € de produits éligibles au panier, puis saisir le code COOL-BABY. Offre soumise aux stocks disponibles et aux éventuelles exclusions indiquées par Atida ; vérifier l’ajout de la box avant le paiement.", featured: true,
   },
   {
-    id: "atida-cozy49-octobre-2026", brandSlug: "atida", type: "code",
+    id: "atida-cozy49-octobre-2026", archived: true, brandSlug: "atida", type: "code",
     value: "-5 %", valueLabel: "DÈS 49 €",
     title: "5 % de réduction dès 49 € d’achat avec le code COZY49", code: "COZY49",
     conditions: "Code valable dès 49 € d’achat sur les produits éligibles. Date de fin non communiquée ; vérifier les exclusions, le cumul éventuel et l’application de la remise dans le panier.", featured: true,
   },
   {
-    id: "atida-furterer-10-octobre-2026", brandSlug: "atida", type: "offre",
+    id: "atida-furterer-10-octobre-2026", archived: true, brandSlug: "atida", type: "offre",
     value: "-10 %", valueLabel: "RENÉ FURTERER",
     title: "10 % de réduction sur la sélection René Furterer",
     affiliateUrl: "https://nwq.atida.fr/?P512F8957CD2D1F1&redir=https%3A%2F%2Fwww.atida.fr%2Fpromotion%2F1673749-10-sur-la-marque-ren-furterer.html",
     conditions: "Remise affichée directement sur les produits René Furterer participants. Sélection et stocks susceptibles d’évoluer ; vérifier le prix final sur la fiche produit et dans le panier.", featured: true,
   },
   {
-    id: "atida-avene-15-octobre-2026", brandSlug: "atida", type: "offre",
+    id: "atida-avene-15-octobre-2026", archived: true, brandSlug: "atida", type: "offre",
     value: "-15 %", valueLabel: "AVÈNE",
     title: "15 % de réduction sur la sélection Avène",
     affiliateUrl: "https://nwq.atida.fr/?P512F8957CD2D1F1&redir=https%3A%2F%2Fwww.atida.fr%2Fpromotion%2F5277515-15-sur-la-marque-av-ne.html",
     conditions: "Remise affichée directement sur les produits Avène participants. Sélection et stocks susceptibles d’évoluer ; vérifier le prix final sur la fiche produit et dans le panier.", featured: true,
   },
   {
-    id: "atida-klorane-10-octobre-2026", brandSlug: "atida", type: "offre",
+    id: "atida-klorane-10-octobre-2026", archived: true, brandSlug: "atida", type: "offre",
     value: "-10 %", valueLabel: "KLORANE",
     title: "10 % de réduction sur la sélection Klorane",
     affiliateUrl: "https://nwq.atida.fr/?P512F8957CD2D1F1&redir=https%3A%2F%2Fwww.atida.fr%2Fpromotion%2F6636434-10-sur-la-marque-klorane.html",
     conditions: "Remise affichée directement sur les produits Klorane participants. Sélection et stocks susceptibles d’évoluer ; vérifier le prix final sur la fiche produit et dans le panier.", featured: true,
   },
   {
-    id: "atida-serelys-15-octobre-2026", brandSlug: "atida", type: "offre",
+    id: "atida-serelys-15-octobre-2026", archived: true, brandSlug: "atida", type: "offre",
     value: "-15 %", valueLabel: "SÉRÉLYS",
     title: "15 % de réduction sur la sélection Sérélys",
     affiliateUrl: "https://nwq.atida.fr/?P512F8957CD2D1F1&redir=https%3A%2F%2Fwww.atida.fr%2Fpromotion%2F7144483-10-sur-la-marque-serelys.html",
     conditions: "Remise annoncée sur la sélection Sérélys participante. Sélection et stocks susceptibles d’évoluer ; vérifier le pourcentage et le prix final sur la fiche produit et dans le panier.", featured: true,
   },
   {
-    id: "atida-vichy-15-octobre-2026", brandSlug: "atida", type: "offre",
+    id: "atida-vichy-15-octobre-2026", archived: true, brandSlug: "atida", type: "offre",
     value: "-15 %", valueLabel: "VICHY",
     title: "15 % de réduction sur la sélection Vichy",
     affiliateUrl: "https://nwq.atida.fr/?P512F8957CD2D1F1&redir=https%3A%2F%2Fwww.atida.fr%2Fselection-evenementielle%2Fsoins-dermo-cosmetiques.html%3Fbrand%3D29903",
     conditions: "Remise annoncée sur la sélection Vichy participante. Sélection et stocks susceptibles d’évoluer ; vérifier le pourcentage et le prix final sur la fiche produit et dans le panier.", featured: true,
   },
   {
-    id: "atida-avene-20-octobre-2026", brandSlug: "atida", type: "offre",
+    id: "atida-avene-20-octobre-2026", archived: true, brandSlug: "atida", type: "offre",
     value: "-20 %", valueLabel: "AVÈNE",
     title: "20 % de réduction sur une sélection de soins Avène",
     affiliateUrl: "https://nwq.atida.fr/?P512F8957CD2D1F1&redir=https%3A%2F%2Fwww.atida.fr%2Fselection-evenementielle%2Fsoins-dermo-cosmetiques.html%3Fbrand%3D27637",
@@ -696,7 +704,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     featured: true,
   },
   {
-    id: "prozis-selection-1-achete-1-gratuit-octobre-2026",
+    id: "prozis-selection-1-achete-1-gratuit-octobre-2026", archived: true,
     brandSlug: "prozis",
     type: "offre",
     value: "1 + 1",
@@ -745,43 +753,43 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   // ALIEXPRESS — codes FRLD communiqués le 30 septembre 2026
   // ============================================================
   {
-    id: "aliexpress-frld02-septembre-2026", brandSlug: "aliexpress", type: "code",
+    id: "aliexpress-frld02-septembre-2026", archived: true, brandSlug: "aliexpress", type: "code",
     value: "-2 €", title: "-2 € dès 18 € d'achat sur une sélection AliExpress",
     code: "FRLD02", starts: "2026-09-30",
     conditions: "2 € de remise dès 18 € d'achat sur les articles AliExpress sélectionnés. Date de fin non communiquée ; vérifier l'éligibilité des produits et l'application du code dans le panier.",
   },
   {
-    id: "aliexpress-frld06-septembre-2026", brandSlug: "aliexpress", type: "code",
+    id: "aliexpress-frld06-septembre-2026", archived: true, brandSlug: "aliexpress", type: "code",
     value: "-6 €", title: "-6 € dès 45 € d'achat sur une sélection AliExpress",
     code: "FRLD06", starts: "2026-09-30",
     conditions: "6 € de remise dès 45 € d'achat sur les articles AliExpress sélectionnés. Date de fin non communiquée ; vérifier l'éligibilité des produits et l'application du code dans le panier.",
   },
   {
-    id: "aliexpress-frld12-septembre-2026", brandSlug: "aliexpress", type: "code",
+    id: "aliexpress-frld12-septembre-2026", archived: true, brandSlug: "aliexpress", type: "code",
     value: "-12 €", title: "-12 € dès 89 € d'achat sur une sélection AliExpress",
     code: "FRLD12", starts: "2026-09-30", featured: true,
     conditions: "12 € de remise dès 89 € d'achat sur les articles AliExpress sélectionnés. Date de fin non communiquée ; vérifier l'éligibilité des produits et l'application du code dans le panier.",
   },
   {
-    id: "aliexpress-frld20-septembre-2026", brandSlug: "aliexpress", type: "code",
+    id: "aliexpress-frld20-septembre-2026", archived: true, brandSlug: "aliexpress", type: "code",
     value: "-20 €", title: "-20 € dès 159 € d'achat sur une sélection AliExpress",
     code: "FRLD20", starts: "2026-09-30",
     conditions: "20 € de remise dès 159 € d'achat sur les articles AliExpress sélectionnés. Date de fin non communiquée ; vérifier l'éligibilité des produits et l'application du code dans le panier.",
   },
   {
-    id: "aliexpress-frld30-septembre-2026", brandSlug: "aliexpress", type: "code",
+    id: "aliexpress-frld30-septembre-2026", archived: true, brandSlug: "aliexpress", type: "code",
     value: "-30 €", title: "-30 € dès 239 € d'achat sur une sélection AliExpress",
     code: "FRLD30", starts: "2026-09-30",
     conditions: "30 € de remise dès 239 € d'achat sur les articles AliExpress sélectionnés. Date de fin non communiquée ; vérifier l'éligibilité des produits et l'application du code dans le panier.",
   },
   {
-    id: "aliexpress-frld45-septembre-2026", brandSlug: "aliexpress", type: "code",
+    id: "aliexpress-frld45-septembre-2026", archived: true, brandSlug: "aliexpress", type: "code",
     value: "-45 €", title: "-45 € dès 355 € d'achat sur une sélection AliExpress",
     code: "FRLD45", starts: "2026-09-30",
     conditions: "45 € de remise dès 355 € d'achat sur les articles AliExpress sélectionnés. Date de fin non communiquée ; vérifier l'éligibilité des produits et l'application du code dans le panier.",
   },
   {
-    id: "aliexpress-frld60-septembre-2026", brandSlug: "aliexpress", type: "code",
+    id: "aliexpress-frld60-septembre-2026", archived: true, brandSlug: "aliexpress", type: "code",
     value: "-60 €", title: "-60 € dès 475 € d'achat sur une sélection AliExpress",
     code: "FRLD60", starts: "2026-09-30", featured: true,
     conditions: "60 € de remise dès 475 € d'achat sur les articles AliExpress sélectionnés. Date de fin non communiquée ; vérifier l'éligibilité des produits et l'application du code dans le panier.",
@@ -981,7 +989,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     conditions: "Sélection évolutive d'appareils et d'équipements remisés. Vérifier le vendeur, la disponibilité, le prix final et les conditions de livraison avant la commande.",
   },
   {
-    id: "carrefour-rentree-2026",
+    id: "carrefour-rentree-2026", archived: true,
     brandSlug: "carrefour",
     type: "offre",
     value: "RENTRÉE",
@@ -994,7 +1002,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   // HISTOIRE D'OR — avantages vérifiés le 13 août 2026
   // ============================================================
   {
-    id: "histoire-dor-black-friday-2026",
+    id: "histoire-dor-black-friday-2026", archived: true,
     brandSlug: "histoire-dor",
     type: "offre",
     value: "-50 %",
@@ -1254,7 +1262,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     featured: true,
   },
   {
-    id: "milan-jeunesse-offre-ete-475",
+    id: "milan-jeunesse-offre-ete-475", archived: true,
     brandSlug: "milan-jeunesse",
     type: "offre",
     value: "4,75 €",
@@ -1903,7 +1911,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     featured: true,
   },
   {
-    id: "mileade-duo-automne-2026",
+    id: "mileade-duo-automne-2026", archived: true,
     brandSlug: "mileade",
     type: "offre",
     value: "-20 %",
@@ -1947,7 +1955,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   // PIN UP SECRET — Black Friday vérifié le 19/11/2026
   // ============================================================
   {
-    id: "pin-up-secret-black-friday-50",
+    id: "pin-up-secret-black-friday-50", archived: true,
     brandSlug: "pin-up-secret",
     type: "offre",
     value: "-50 %",
@@ -2011,7 +2019,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   },
   // MAGNIFAÏK — offres communiquées le 29 septembre 2026
   {
-    id: "magnifaik-fd25-septembre-2026",
+    id: "magnifaik-fd25-septembre-2026", archived: true,
     brandSlug: "magnifaik",
     type: "code",
     value: "-25 %",
@@ -2048,18 +2056,6 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     featured: true,
   },
   {
-    id: "uriage-masque-nuit-offert-89",
-    brandSlug: "uriage",
-    type: "offre",
-    value: "OFFERT",
-    valueLabel: "DÈS 89 €",
-    title: "Un masque de nuit offert dès 89 € d'achat",
-    affiliateUrl: "https://lk.gt/aAAps",
-    expires: "2026-09-14",
-    conditions: "Masque de nuit offert dès 89 € d'achat, dans la limite des stocks. Vérifier son ajout automatique et le cumul avec FD25 dans le panier.",
-    featured: true,
-  },
-  {
     id: "uriage-bariesun-2026",
     brandSlug: "uriage",
     type: "code",
@@ -2085,7 +2081,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     featured: true,
   },
   {
-    id: "uriage-creme-offerte-aout-2026",
+    id: "uriage-creme-offerte-aout-2026", archived: true,
     brandSlug: "uriage",
     type: "code",
     value: "OFFERTE",
@@ -2096,7 +2092,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     featured: true,
   },
   {
-    id: "uriage-mousse-offerte-aout-2026",
+    id: "uriage-mousse-offerte-aout-2026", archived: true,
     brandSlug: "uriage",
     type: "code",
     value: "OFFERTE",
@@ -2201,7 +2197,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   // THALGO — offres vérifiées le 13/08/2026
   // ============================================================
   {
-    id: "thalgo-selection-moins-50-aout-2026",
+    id: "thalgo-selection-moins-50-aout-2026", archived: true,
     brandSlug: "thalgo",
     type: "offre",
     value: "-50 %",
@@ -2211,7 +2207,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     featured: true,
   },
   {
-    id: "thalgo-trousse-summer-79-aout-2026",
+    id: "thalgo-trousse-summer-79-aout-2026", archived: true,
     brandSlug: "thalgo",
     type: "cadeau",
     value: "OFFERTE",
@@ -2224,7 +2220,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   // BIOTYFULL BOX — offre exclusive vérifiée le 16 octobre 2026 + baseline
   // ============================================================
   {
-    id: "biotyfull-box-6-routines-12-octobre-2026",
+    id: "biotyfull-box-6-routines-12-octobre-2026", archived: true,
     brandSlug: "biotyfull-box",
     type: "offre",
     value: "12 €",
@@ -2297,7 +2293,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     featured: true,
   },
   {
-    id: "lookfantastic-box-nouvelle-saison-septembre-2026",
+    id: "lookfantastic-box-nouvelle-saison-septembre-2026", archived: true,
     brandSlug: "lookfantastic",
     type: "offre",
     value: "50 €",
@@ -2308,7 +2304,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     featured: true,
   },
   {
-    id: "lookfantastic-demoiselle-honneur-septembre-2026",
+    id: "lookfantastic-demoiselle-honneur-septembre-2026", archived: true,
     brandSlug: "lookfantastic",
     type: "offre",
     value: "Coffret",
@@ -2318,7 +2314,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     conditions: "Édition Demoiselle d’honneur présentée dans le communiqué partenaire de novembre 2026. Prix non précisé : consulter la fiche pour le tarif, le contenu et la disponibilité. Aucun cumul avec un code n’est confirmé.",
   },
   {
-    id: "lookfantastic-you-deserve-it-36-septembre-2026",
+    id: "lookfantastic-you-deserve-it-36-septembre-2026", archived: true,
     brandSlug: "lookfantastic",
     type: "offre",
     value: "45 €",
@@ -2329,7 +2325,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     featured: true,
   },
   {
-    id: "lookfantastic-vous-le-meritez-septembre-2026",
+    id: "lookfantastic-vous-le-meritez-septembre-2026", archived: true,
     brandSlug: "lookfantastic",
     type: "offre",
     value: "45 €",
@@ -2339,7 +2335,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     conditions: "Coffret vendu à l'unité à 45 €, pour une valeur annoncée supérieure à 140 €. Prix et disponibilité vérifiés le 23/09/2026.",
   },
   {
-    id: "lookfantastic-juste-comme-ca-septembre-2026",
+    id: "lookfantastic-juste-comme-ca-septembre-2026", archived: true,
     brandSlug: "lookfantastic",
     type: "offre",
     value: "45 €",
@@ -2419,7 +2415,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   // GLOWRIA — offre exclusive vérifiée le 21/08/2026 + baseline
   // ============================================================
   {
-    id: "glowria-6-routines-13-aout-2026",
+    id: "glowria-6-routines-13-aout-2026", archived: true,
     brandSlug: "glowria",
     type: "offre",
     value: "13 €",
@@ -2806,7 +2802,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   // GREENWEEZ — offres vérifiées le 04/09/2026
   // ============================================================
   {
-    id: "greenweez-anniversaire-18-ans-2026",
+    id: "greenweez-anniversaire-18-ans-2026", archived: true,
     brandSlug: "greenweez",
     type: "offre",
     value: "-15 %",
@@ -2891,7 +2887,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     featured: true,
   },
   {
-    id: "le-petit-ballon-mousse-biere-septembre-2026",
+    id: "le-petit-ballon-mousse-biere-septembre-2026", archived: true,
     brandSlug: "le-petit-ballon",
     type: "code",
     value: "-10 %",
@@ -3779,7 +3775,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   // CDISCOUNT — offres mises à jour le 13/10/2026
   // ============================================================
   {
-    id: "cdiscount-tel15d99-octobre-2026",
+    id: "cdiscount-tel15d99-octobre-2026", archived: true,
     brandSlug: "cdiscount",
     type: "code",
     value: "-15 €",
@@ -3834,7 +3830,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     affiliateUrl: "https://www.awin1.com/cread.php?awinmid=6948&awinaffid=990397&ued=https%3A%2F%2Fwww.cdiscount.com%2F",
   },
   {
-    id: "cdiscount-30chrome199-octobre-2026",
+    id: "cdiscount-30chrome199-octobre-2026", archived: true,
     brandSlug: "cdiscount",
     type: "code",
     value: "-30 €",
@@ -3847,7 +3843,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     affiliateUrl: "https://www.awin1.com/cread.php?awinmid=6948&awinaffid=990397&ued=https%3A%2F%2Fwww.cdiscount.com%2F",
   },
   {
-    id: "cdiscount-einhell20-octobre-2026",
+    id: "cdiscount-einhell20-octobre-2026", archived: true,
     brandSlug: "cdiscount",
     type: "code",
     value: "-20 €",
@@ -3860,7 +3856,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     affiliateUrl: "https://www.awin1.com/cread.php?awinmid=6948&awinaffid=990397&ued=https%3A%2F%2Fwww.cdiscount.com%2F",
   },
   {
-    id: "cdiscount-black-decker-bd59-octobre-2026",
+    id: "cdiscount-black-decker-bd59-octobre-2026", archived: true,
     brandSlug: "cdiscount",
     type: "code",
     value: "-20 %",
@@ -3886,7 +3882,7 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     affiliateUrl: "https://www.awin1.com/cread.php?awinmid=6948&awinaffid=990397&ued=https%3A%2F%2Fwww.cdiscount.com%2Fb-428747-alertes-cdiscount.html",
   },
   {
-    id: "cdiscount-imbattables-octobre-2026",
+    id: "cdiscount-imbattables-octobre-2026", archived: true,
     brandSlug: "cdiscount",
     type: "offre",
     value: "PRIX BAS",
