@@ -649,3 +649,51 @@
   overflow-wrap: anywhere;
 }
 .referenceLabel { flex-basis: 100%; font-size: 13px; font-weight: 500; line-height: 1.4; white-space: normal; color: #65554d; }
+
+/* Sélection de l'accueil */
+.todaySelection {background:#f7e9e9;color:#30241f}
+.todaySelection .conversionSection{padding-block:30px}
+.todaySelection h1 em,.todaySelection .conversionHeading>a,.todayTop span,.todayCard footer a{color:#802b42}
+.todayGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.todayCard{display:grid;grid-row:span 3;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;gap:0;min-width:0;background:white;border:1px solid #e4dad4;border-radius:18px;padding:16px;box-shadow:0 4px 12px #562b3010;overflow-wrap:anywhere}
+.todayTop{display:flex;align-items:center;gap:12px;padding-bottom:14px}
+.todayPhoto{position:relative;flex:0 0 43%;min-height:145px;align-self:stretch}
+.todayTop span{font-size:13px;font-weight:750}
+.todayTop h2{font: bold 21px/1.12 Georgia,serif;margin:6px 0}
+.todayTop p{font-size:14px;line-height:1.38;color:#594b45;margin:0}
+.todayBuy{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-top:1px solid #eee3dd}
+.todayBuy>div{display:grid;gap:4px;min-width:0}
+.todayBuy strong{color:#245844;font:bold 26px/1.1 Arial,sans-serif}
+.todayBuy .priceComparison{font-size:14px}
+.todayBuy .priceComparison>span{background:#e5f3eb;color:#245844}
+.todayBuy>a{background:#802b42;color:white;font-size:14px;font-weight:700;min-height:44px;padding:12px 16px;border-radius:26px;text-align:center}
+.todayBuy>a:hover{background:#601c31}
+.todayCard footer{font:14px/1.4 Arial,sans-serif;color:#594b45;display:flex;flex-wrap:wrap;align-content:start;gap:3px 8px}
+.todayCard footer a{text-decoration:underline}
+.todayNav,.todayDots{display:none}
+.todaySelection :focus-visible{outline:3px solid #802b42;outline-offset:2px}
+@media(max-width:1090px){.todayGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+.todaySelection .conversionHeading{display:grid;gap:0;margin-bottom:12px}
+.todayGrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:stretch}
+.todayCard{box-sizing:border-box;flex:0 0 100%;display:flex;flex-direction:column;padding:14px}
+.todayTop{display:block;flex:1}
+.todayPhoto{display:block;height:176px;margin-bottom:8px}
+.todayNav,.todayDots{display:flex;align-items:center;justify-content:center;gap:4px;color:#802b42;font-size:14px;font-weight:700}
+.todayNav{margin:8px 0}
+.todaySelection button{min-width:44px;min-height:44px;border:1px solid #dfc3c6;border-radius:28px;background:white;color:#802b42;font:inherit;cursor:pointer}
+.todayNav button:first-child{margin-right:auto;padding:6px 10px}
+.todayNav button:disabled{opacity:.5}
+.todayDots button{background:none;border:none;min-width:0;width:38px;display:grid;place-items:center}
+.todayDots button:after{content:"";width:9px;height:9px;border-radius:9px;background:#c59fa8}
+.todayDots button[aria-current=true]:after{background:#802b42;width:22px}
+.todayList .todayGrid{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible}
+.todayList .todayTop{display:flex}
+.todayList .todayPhoto{flex-basis:33%;height:auto;min-height:98px}
+.todayList h2{font-size:18px}
+.todaySelection .conversionSection{padding:20px 14px}
+.todayBuy>a{padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){.todayGrid{scroll-behavior:auto}}
+@media(max-width:680px){.todayCard{scroll-snap-align:start}}
+@media(scripting:none){.todayNav,.todayDots{display:none}}

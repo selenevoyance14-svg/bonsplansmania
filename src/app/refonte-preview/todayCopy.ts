@@ -1,0 +1,72 @@
+import {existsSync} from "node:fs";
+import type {Article} from "@/lib/articles";
+import {purchaseTerms,withoutAmount} from "@/lib/article-commerce";
+import {recentObservation} from "@/lib/offer-observation";
+import {cents,money} from "@/lib/deal-model";
+
+// Les montants restent issus de la fiche. Ne jamais associer le tarif
+// d'une ligne de tableau à la variante d'une autre ligne.
+export function todayCopy(article:Article){
+  const {meta:m,content}=article;
+  const text=content.replaceAll("*","");
+  const terms=purchaseTerms(article);
+  const merchant=m.merchant?.replace(/^fr\.loccitane\.com$/i,"L’Occitane") || (m.amazonAsin?"Amazon":"Bon plan");
+  const price=cents(m.price), ref=cents(m.prix_origine);
+  const fresh=recentObservation(content,m.merchant||"");
+  let title=withoutAmount(m.title).replace(/\s+chez [^,]+$/i,"");
+  if(title.toLowerCase().startsWith(merchant.toLowerCase())){
+    title=title.slice(merchant.length).replace(/^\s*[–:—-]\s*/,"")||merchant;
+  }
+  let photo=m.image;
+  let hint=m.description?.split(/(?<=[.!?])\s/)[0]||"";
+  if(hint.length>110 || /€|%|promo|offert/i.test(hint))hint="";
+  let note=[terms,m.variant,m.seller,m.deliveryPrice && "Port "+m.deliveryPrice].filter(Boolean).join(" · ");
+  let action="Voir les détails";
+  let show=!!m.amazonAsin || (!!price && fresh && !terms);
+  let internal=!!terms || !show;
+  let before:string|undefined;
+  const shipping=text.match(/Colissimo \| ([\d,]+ €), soit ([\d,]+ €) livré/);
+  const renewal=text.match(/Mois suivants \| ([\d,]+ €) par box/);
+  const products=m.title.match(/(\d+) produits .*trousse offerte dès ([\d,]+ €)/i);
+  const gifts=m.title.match(/(\d+) crackers .*soit ([\d,]+ €) par cadeau/);
+  const shade=text.match(/\[Correcteur (\d+) (\w+)\].*?\| ([\d,]+ €) \| ([\d,]+ €)/);
+  const foundation=text.match(/\[Fond de teint ([^,\]]+).*?\| [\d,]+ € \| ([\d,]+ €)/);
+  const low=text.match(/Prix le plus bas des 30 jours précédents selon [^|]+\| ([\d,]+ €)/i);
+  if(shipping && renewal && /abonnement/i.test(m.description) && price){
+    show=fresh && price+Number(cents(shipping[1]))===cents(shipping[2]);
+    title=m.title.match(/\d+ produits/)?.[0] || title;
+    if(/quatre routines/i.test(m.description) && /Noël/.test(m.title) && /duo Baïja/.test(m.title)){
+      const festive=m.image?.replace(/\.png$/,"-sapin.png");
+      if(festive?.startsWith("/images/") && existsSync("public"+festive))photo=festive;
+      hint=title+" réunis dans un colis, dont le duo Baïja.";
+      title="4 routines pour Noël";
+    }
+    note=show?`+ ${shipping[1]} de port · Premier colis à ${shipping[2]} livré. Puis abonnement à ${renewal[1]}/mois jusqu’à résiliation.`:"Consulter les conditions d’abonnement";
+    action="Voir l’abonnement";internal=true;
+  }else if(products && /salle de bains|shampoing/i.test(text) && ref && price && ref>price && text.includes(m.prix_origine+" au catalogue")){
+    title=products[1]+" essentiels de salle de bains";
+    hint="Un panier à composer en ajoutant chaque produit séparément.";
+    action="Voir les "+products[1]+" produits";internal=true;
+    note=show?`${money(ref-price)} de moins qu’au catalogue. Trousse dès ${products[2]} selon éligibilité.`:terms;
+  }else if(shade && /boho/i.test(m.title) && foundation && price && price===cents(shade[4])){
+    title="Correcteur "+shade[2]+" de Boho";
+    hint="Pour retrouver la bonne teinte, repère le numéro "+shade[1]+" sur le stick.";
+    show=fresh;internal=true;action="Voir les teintes";
+    if(ref===cents(shade[3]))before=m.prix_origine;
+    note=show?`Stick seul, hors port. Fond de teint ${foundation[1]} vendu séparément à ${foundation[2]}.`:"";
+  }else if(gifts && /Noël/i.test(text) && price && Number(gifts[1])*Number(cents(gifts[2]))===price){
+    title=gifts[1]+" crackers de Noël";action="Voir le coffret";internal=true;
+    hint=/deux mini-soins/.test(m.description)?"Deux mini-soins dans chaque papillote à partager entre proches.":hint;
+    note=show?`Prix du coffret · ${gifts[2]} par personne hors port en le partageant.`:terms;
+  }else if(/Hello Kitty/.test(title) && /88209/.test(text) && /dès 6 ans/.test(m.description)){
+    title="L’atelier bijoux Hello Kitty";
+    hint=m.description.split(" pour créer")[0]+" pour créer ses bijoux.";
+    note="Lansay 88209 · Dès 6 ans · Hors port";
+  }else if(low && price && ref && ref>price && ref===cents(low[1]) && show){
+    before=m.prix_origine;
+    note=money(ref-price)+" de moins que le prix le plus bas des 30 jours précédents. "+note;
+    const bowls=text.match(/([\d,]+) litre de capacité.*?préparer (trois bols de \d+ ml)/);
+    if(bowls)hint=`Sa cuve de ${bowls[1]} L permet de préparer ${bowls[2]}.`;
+  }
+  return {photo,merchant,title,hint,note,action,show,internal,before};
+}

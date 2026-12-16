@@ -6,6 +6,8 @@ import generated from "../../../functions/data/affiliate-mapping.json";
 import manual from "../../../functions/data/manual-affiliate-mapping.json";
 import { coversCampaign, FEATURED_PARTNER } from "@/lib/featured-partner";
 import AmazonProductImage from "@/app/components/AmazonProductImage";
+import TodayRail from "./TodayRail";
+import { todayCopy } from "./todayCopy";
 import HomeOfferPrice from "./HomeOfferPrice";
 import { type Article } from "@/lib/articles";
 
@@ -73,9 +75,9 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
         {GIFT_CAPS.map(cap => <Link key={cap} href={`/idees-cadeaux?moins=${cap}`} prefetch={false}>Moins de {cap} €</Link>)}
       </div>
     </nav>
-    <section className={styles.conversionSection} aria-labelledby="today-title">
-      <div className={styles.conversionHeading}><div><p className={styles.eyebrow}>La sélection Bons Plans Mania</p><h1 id="today-title">À ne pas manquer aujourd’hui</h1></div><Link href="/bons-plans-en-cours">Tous les bons plans →</Link></div>
-      <OfferCards articles={highlights} />
+    <section className={styles.todaySelection} aria-labelledby="today-title"><div className={styles.conversionSection}>
+      <div className={styles.conversionHeading}><div><p className={styles.eyebrow}>La sélection Bons Plans Mania</p><h1 id="today-title">À ne pas manquer <em>aujourd’hui</em></h1></div><Link href="/bons-plans-en-cours">Tous les bons plans →</Link></div>
+      <OfferCards articles={highlights} /></div>
     </section>
     <div className={styles.conversionPartner} id="partenaire-a-la-une">
       <FeaturedPartner partner={campaign} initiallyActive={false} />
@@ -122,16 +124,27 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
 
 function OfferCards({ articles, emptyMessage }: { articles: Article[]; emptyMessage?: string }) {
   if (!articles.length) return <p className={styles.emptyOfferPanel}>{emptyMessage} <Link href="/bons-plans-en-cours">Voir les bons plans en cours →</Link></p>;
-  return (<div className={styles.highlightGrid}>{articles.map((article, index) => {
-    const direct = hasHomeDestination(article);
-    const link = offerLink(article.meta, direct, "home_highlight");
-    return <article className={styles.highlightCard} key={article.meta.slug}>
-        <a {...link} className={styles.highlightImage}><AmazonProductImage asin={article.meta.amazonAsin} fallbackSrc={article.meta.image} alt={article.meta.imageAlt} priority={index === 0} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw" objectFit="contain" padding="8px" /></a>
-        <div className={styles.highlightCopy}><span className={styles.offerMerchant}>{article.meta.merchant || "Bon plan"}</span><h2><a {...link}>{cardTitle(article)}</a></h2>
-          <div className={styles.highlightPrice}><CardPrice article={article} /></div>
-          <a {...link} className={styles.conversionOfferButton}>{direct ? "Voir l’offre ↗" : "Lire l’article"}</a>
-          {direct && <Link className={styles.offerDetails} href={`/article/${article.meta.slug}`}>Détails et conditions</Link>}
+  return <TodayRail count={articles.length}>{articles.map((article,index)=>{
+    const {meta}=article;
+    const copy=todayCopy(article);
+    const direct=hasHomeDestination(article) && !copy.internal;
+    const link=offerLink(meta,direct,"home_highlight");
+    return <article className={styles.todayCard} key={meta.slug}>
+      <div className={styles.todayTop}>
+        {(meta.image || meta.amazonAsin) && <a {...link} className={styles.todayPhoto}>
+          <AmazonProductImage asin={meta.amazonAsin} fallbackSrc={copy.photo} alt={meta.imageAlt || copy.title} priority={index===0} sizes="(max-width:640px) 90vw, 180px" objectFit="contain" padding="4px" />
+        </a>}
+        <div><span>{copy.merchant}</span><h2><a {...link}>{copy.title}</a></h2>
+          {copy.hint && <p>{copy.hint}</p>}
         </div>
-      </article>;
-  })}</div>);
+      </div>
+      <div className={styles.todayBuy}>
+        <div>{copy.show && <HomeOfferPrice mode="price" asin={meta.amazonAsin} deal={meta.deal} price={meta.amazonAsin?undefined:meta.price} originalPrice={copy.before} referenceLabel={meta.referenceLabel} />}</div>
+        <a {...link}>{direct?"Voir l’offre ↗":copy.action}</a>
+      </div>
+      <footer>{copy.note && <span>{copy.note}</span>}
+        {direct && <Link href={`/article/${meta.slug}`}>Détails et conditions</Link>}
+      </footer>
+    </article>;
+  })}</TodayRail>;
 }
