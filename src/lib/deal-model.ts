@@ -1,5 +1,5 @@
 import type { LiveAmazonOffer } from "./amazon-offer-client";
-export type Deal = { kind: "single"; reference: string; tip: string; basis: string };
+export type Deal = { kind: "single"; digital?: boolean; reference: string; tip: string; basis: string };
 export const money = (n: number) =>
   (n / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 export const saving = (price?: number, before?: number) =>

@@ -139,7 +139,7 @@ export default function DealPilot({
                     {o?.price ? "Voir sur " + merchant : "Vérifier le prix"} ↗
                   </a>
                   <small>
-                    Port à vérifier selon votre adresse et votre compte.
+                    {deal.digital ? "Téléchargement numérique · Sans frais de port" : "Port à vérifier selon votre adresse et votre compte."}
                   </small>
                 </>
               )}
