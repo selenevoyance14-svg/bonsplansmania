@@ -1,82 +1,121 @@
-import { getAllArticles } from "@/lib/articles";
-import { BEAUTY_BOXES_2026, type BeautyBox2026 } from "@/lib/beauty-boxes-2026";
+import { getAllArticles } from "./articles";
+import { editions } from "./box-editions";
+import { guideMonth, type Offer, type Edition } from "./box-plans";
+import { readBox } from "./box-publication";
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
 
-const BRANDS: Array<[string, string[]]> = [
-  ["Belle au Naturel", ["belle-au-naturel", "belle au naturel"]],
-  ["Biotyfull Box", ["biotyfull-box", "biotyfull box", "biotyfull"]],
-  ["Blissim", ["blissim"]], ["Glowria", ["glowria"]],
-  ["L'Arôma Box", ["laromabox", "l'arôma box", "aroma box"]],
-  ["LOOKFANTASTIC", ["lookfantastic"]],
-  ["Mademoiselle Confettis", ["mademoiselle-confettis", "mademoiselle confettis"]],
-  ["Marie Claire", ["my-beauty-factory", "my beauty factory", "marie claire"]],
-  ["Prescription Lab", ["prescription-lab", "prescription lab"]],
-];
-
-const EDITORIAL_TERMS = [
-  "comparatif", "meilleures box", "bonnes raisons", "parrainage",
-  "récap", "recap", "comparateur", "codes promo",
-];
-
-const OUT_OF_SCOPE_TERMS = ["bébé", "bebe", "magicmaman", "loisirs créatifs"];
-
-function findBrand(searchable: string): string | undefined {
-  return BRANDS.find(([, aliases]) => aliases.some((alias) => searchable.includes(alias)))?.[0];
-}
-
-function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }).format(new Date(`${value}T12:00:00`));
-}
-
-function getFormulas(searchable: string): string[] {
-  const formulas: string[] = [];
-  if (/sans engagement/.test(searchable)) formulas.push("Sans engagement");
-  if (/abonnement|par mois|\/mois/.test(searchable)) formulas.push("Abonnement");
-  if (/bio|naturel/.test(searchable)) formulas.push("Bio et naturel");
-  if (/édition limitée|edition limitee|coffret/.test(searchable)) formulas.push("Édition limitée");
-  return formulas.length ? formulas : ["Achat ponctuel"];
-}
-
-function getCommitment(searchable: string): string {
-  if (/sans engagement/.test(searchable)) return "Sans engagement";
-  if (/engagement/.test(searchable)) return "Engagement à vérifier";
-  if (/abonnement|par mois|\/mois/.test(searchable)) return "Abonnement — conditions à vérifier";
-  return "Achat ponctuel";
-}
-
-export function getBeautyBoxCatalog(): BeautyBox2026[] {
-  const curated = new Map(BEAUTY_BOXES_2026.map((item) => [item.articleHref, item]));
-  const discovered = getAllArticles().flatMap((article): BeautyBox2026[] => {
-    const { meta } = article;
-    if (meta.category !== "box-beaute" || meta.expired || !meta.affiliateUrl) return [];
-    const searchable = `${meta.title} ${meta.description} ${meta.tags.join(" ")}`.toLowerCase();
-    if (EDITORIAL_TERMS.some((term) => searchable.includes(term))) return [];
-    if (OUT_OF_SCOPE_TERMS.some((term) => searchable.includes(term))) return [];
-    const brand = findBrand(searchable);
-    if (!brand) return [];
-    const articleHref = `/article/${meta.slug}`;
-    const selected = curated.get(articleHref);
-    if (selected) return [{
-      ...selected,
-      image: meta.image || selected.image,
-      imageAlt: meta.imageAlt || selected.imageAlt,
-      merchantHref: selected.merchantHref,
-    }];
-    return [{
-      brand,
-      name: meta.title.replace(/^bon plan\s+/i, "").trim(),
-      price: meta.price || "Voir le prix actuel",
-      contents: meta.description,
-      commitment: getCommitment(searchable),
-      formulas: getFormulas(searchable),
-      checkedAt: formatDate(meta.updated || meta.date),
-      image: meta.image,
-      imageAlt: meta.imageAlt,
-      articleHref,
-      merchantHref: `/go/${meta.affiliateAlias || meta.slug}`,
-    }];
+type Publication = {
+  published: boolean;
+  expired?: boolean;
+  archiveOnly?: boolean;
+  date: string;
+  endDate?: string;
+  affiliateAlias?: string;
+  affiliateUrl?: string;
+};
+type Links = Record<string, { url: string }>;
+export function expandEdition(
+  { plans, ...edition }: Edition,
+  meta: Publication | undefined,
+  date: string,
+  links: Links = {},
+  extra: unknown = [],
+): Offer[] {
+  if (
+    !meta?.published ||
+    meta.archiveOnly ||
+    meta.expired ||
+    meta.date.slice(0, 10) > date ||
+    (meta.endDate && meta.endDate < date) ||
+    edition.until < date ||
+    edition.status !== "verified" ||
+    edition.checked > date
+  )
+    return [];
+  const until =
+    meta.endDate && meta.endDate < edition.until ? meta.endDate : edition.until;
+  return plans.map((plan) => {
+    const alias = plan.alias ?? meta.affiliateAlias ?? edition.slug;
+    const target = plan.alias
+      ? Array.isArray(extra) && extra.find((x) => x?.alias === alias)?.url
+      : meta.affiliateUrl;
+    const direct =
+      plan.direct &&
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(alias) &&
+      typeof target === "string" &&
+      /^https?:\/\//.test(target) &&
+      links[alias]?.url === target;
+    return {
+      ...edition,
+      ...plan,
+      until,
+      key: edition.slug + "-" + plan.id,
+      href: direct ? "/go/" + alias : null,
+    };
   });
-
-  const byHref = new Map<string, BeautyBox2026>();
-  for (const item of [...BEAUTY_BOXES_2026, ...discovered]) byHref.set(item.articleHref, item);
-  return [...byHref.values()].sort((a, b) => Number(b.brand === "Biotyfull Box") - Number(a.brand === "Biotyfull Box") || Number(curated.has(b.articleHref)) - Number(curated.has(a.articleHref)) || a.brand.localeCompare(b.brand, "fr", { sensitivity: "base" }) || a.name.localeCompare(b.name, "fr", { sensitivity: "base" }));
+}
+// Frozen migration data, never used for a later month or to override a pending review.
+const legacy = new Map(editions.map((e) => [e.slug, e]));
+export function publishedBox(
+  meta: Publication & { slug: string; category: string },
+  data: Record<string, unknown>,
+  today: string,
+  links: Links,
+) {
+  if (meta.category !== "box-beaute") return [];
+  const edition =
+    "boxEdition" in data ? readBox(meta.slug, data) : legacy.get(meta.slug);
+  if (!edition) return [];
+  return expandEdition(edition, meta, today, links, data.affiliateLinks);
+}
+export function getBeautyBoxCatalog(today: string) {
+  const articles = getAllArticles()
+    .map((a) => a.meta)
+    .filter(
+      (m) =>
+        !m.archiveOnly &&
+        m.date.slice(0, 10) <= today &&
+        (!m.endDate || m.endDate >= today),
+    );
+  const links: Links = JSON.parse(
+    fs.readFileSync(
+      path.join(process.cwd(), "functions/data/affiliate-mapping.json"),
+      "utf8",
+    ),
+  );
+  const offers = articles.flatMap((m) => {
+    if (m.category !== "box-beaute") return [];
+    const file = path.join(process.cwd(), "content", m.slug + ".mdx");
+    if (!fs.existsSync(file)) return [];
+    const { data } = matter.read(file);
+    const old = legacy.get(m.slug);
+    if (old && !("boxEdition" in data) && data.updated > old.checked) return [];
+    const rows = publishedBox(m, data, today, links);
+    if (
+      data.boxEdition?.status === "verified" &&
+      !rows.length &&
+      data.boxEdition?.month >= today.slice(0, 7)
+    )
+      console.warn("Box ignorée, contrôler la fiche", m.slug);
+    return rows;
+  });
+  const order = new Map(editions.map((e, i) => [e.slug, i]));
+  offers.sort((a, b) => (order.get(a.slug) ?? -1) - (order.get(b.slug) ?? -1));
+  const guides = articles
+    .filter((m) => m.category === "box-beaute" && guideMonth(m.slug))
+    .map((m) => ({ slug: m.slug, month: guideMonth(m.slug), end: m.endDate }))
+    .sort((a, b) => b.month.localeCompare(a.month));
+  const tests = articles
+    .filter(
+      (m) =>
+        m.category === "test-gratuit" &&
+        m.endDate &&
+        m.tags.some((tag) => /^beaut[ée]$/i.test(tag)),
+    )
+    .sort((a, b) => a.endDate!.localeCompare(b.endDate!))
+    .slice(0, 5)
+    .map(({ slug, title, endDate }) => ({ slug, title, end: endDate! }));
+  return { offers, guides, tests };
 }
