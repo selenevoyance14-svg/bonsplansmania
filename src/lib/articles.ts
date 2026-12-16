@@ -227,6 +227,7 @@ export interface ArticleMeta {
   /** Si false, `updated` reste une date éditoriale mais ne modifie pas l'ordre des listes. */
   remount?: boolean;
   category: string;
+  adventYear?: number;
   tags: string[];
   image: string;
   imageAlt: string;
@@ -350,6 +351,7 @@ export function getArticleBySlug(slug: string): Article | null {
       updated: data.updated,
       remount: data.remount,
       category,
+      ...(category === "calendrier-avent" && data.advent?.year ? { adventYear: Number(data.advent.year) } : {}),
       tags: data.tags || [],
       image: amazonArticle && typeof data.image === "string" && data.image.startsWith("/images/amazon/")
           ? FALLBACK_ARTICLE_IMAGE

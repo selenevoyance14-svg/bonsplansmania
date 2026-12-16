@@ -56,6 +56,7 @@ export function sortAdventCalendarsForFeatured<T extends AdventCalendar2026>(ite
 export function getAdventCalendarCatalog(): AdventCalendar2026[] {
   const curatedHrefs = new Set(ADVENT_CALENDARS_2026.map((item) => item.articleHref));
   const discovered = getAllArticles().flatMap(({ meta }): AdventCalendar2026[] => {
+    if (meta.adventYear && meta.adventYear !== 2026) return [];
     if (meta.category !== "calendrier-avent" || meta.expired || !meta.affiliateUrl) return [];
     const searchable = `${meta.slug} ${meta.title} ${meta.description} ${meta.tags.join(" ")}`.toLocaleLowerCase("fr");
     if (EXCLUDED_TERMS.some((term) => searchable.includes(term)) || /calendrier (?:de l[’']|d[’']?)(?:après|apres|été|ete)/.test(searchable)) return [];

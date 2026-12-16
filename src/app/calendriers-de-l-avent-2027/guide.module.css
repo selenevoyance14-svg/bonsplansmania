@@ -1,0 +1,284 @@
+.main {
+  overflow-wrap: anywhere;
+  --rose: #f7e9e6;
+}
+.main button,
+.main .wine,
+.main strong,
+.line label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.main .wine,
+.main button[aria-pressed="true"] {
+  color: white;
+  background: #802b42;
+  border: 1px solid #802b42;
+  border-radius: 26px;
+  padding: 12px 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.main button:hover,
+.main .wine:hover {
+  background: #622136;
+  color: white;
+}
+.note {
+  text-align: center;
+  background: #f3dedc;
+  color: #76243c;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px;
+}
+.hero,
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hero {
+  padding: 30px 0;
+  gap: 26px;
+  flex-wrap: nowrap;
+}
+.hero > div:first-child {
+  max-width: 710px;
+}
+.hero p {
+  max-width: 600px;
+  color: #664f4b;
+}
+.actions,
+.main form {
+  display: grid;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.band {
+  background: var(--rose);
+  box-shadow: 0 0 0 100vmax var(--rose);
+  clip-path: inset(0 -100vmax);
+  padding: 21px 0 25px;
+}
+.band h2 {
+  margin-bottom: 16px;
+  font-size: 28px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.main article,
+.tile,
+.filters,
+.main dialog,
+.table {
+  background: white;
+  border: 1px solid #ebddd6;
+  border-radius: 19px;
+  padding: 19px;
+  box-shadow: 0 4px 14px #4e291808;
+}
+.main .tile {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  padding: 12px;
+  height: 100%;
+}
+.tile:hover {
+  border-color: var(--wine);
+}
+.tile img,
+.main article img,
+.secret {
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.tile strong,
+.offer strong:last-child {
+  font-size: 21px;
+  margin-top: 6px;
+}
+.main article img,
+.secret {
+  height: 205px;
+  margin-bottom: 12px;
+}
+.secret {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  color: #802b42;
+  background: #fcf1ec;
+}
+.main article p {
+  margin: 8px 0;
+}
+.main summary {
+  cursor: pointer;
+  color: var(--wine);
+  font-weight: 600;
+  padding: 10px 0;
+}
+.main details[open] summary span:first-child,
+.main details:not([open]) summary span + span {
+  display: none;
+}
+.offer {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 8px;
+  font-size: 15px;
+}
+.offer .line {
+  margin: 7px 0;
+}
+.filters > div,
+.filters details div {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.filters details div {
+  grid-template-columns: repeat(4, 1fr);
+}
+.filters {
+  padding-bottom: 8px;
+}
+.main label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.main input[type="checkbox"] {
+  width: 17px;
+  min-height: 17px;
+  margin: 0;
+  accent-color: var(--wine);
+}
+.main dialog {
+  margin: auto;
+  width: min(450px, 94%);
+  color: inherit;
+}
+.main dialog::backdrop {
+  background: #2a1519aa;
+}
+.table {
+  overflow: auto;
+}
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table :is(th, td) {
+  min-width: 145px;
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.table th {
+  background: #fff5ee;
+}
+.table button {
+  display: block;
+}
+.bar {
+  position: sticky;
+  bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+  z-index: 2;
+  background: #fffcf7f5;
+  border-radius: 18px;
+  color: #76243c;
+}
+@media (max-width: 980px) {
+  .grid,
+  .filters > div,
+  .filters details div {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .band .grid {
+    grid-template-columns: 1fr;
+  }
+  .tile img {
+    height: 100px;
+  }
+  .main .tile {
+    grid-template-columns: 110px 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .hero {
+    padding: 18px 0;
+  }
+  .main h1 {
+    font-size: 32px;
+  }
+  .actions,
+  .actions button {
+    width: 100%;
+  }
+  .main .wine {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .main .tile {
+    grid-template-columns: 31% 1fr;
+    gap: 10px;
+  }
+  .tile h3 {
+    font-size: 19px;
+  }
+  .band h2 {
+    font-size: 24px;
+  }
+  .note {
+    font-size: 12px;
+  }
+  .filters {
+    padding: 12px;
+  }
+  .main select {
+    padding: 6px;
+  }
+  .main .line {
+    gap: 7px;
+  }
+  .main form {
+    gap: 9px;
+  }
+  .main .actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}

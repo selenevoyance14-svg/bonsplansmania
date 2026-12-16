@@ -153,3 +153,6 @@ Cette règle prime sur toute reprise plus large des contenus déjà publiés. Di
 - Premier pilote privé limité à la Ninja ES601EU. Montrer à Nathalie le rendu mobile et ordinateur. Aucune généralisation avant validation explicite, puis lots de dix maximum contrôlés séparément. Une validation visuelle ne vaut jamais publication.
 
 Pour une fiche individuelle Amazon à prix automatique, suivre le modèle de amazon-ninja-luxe-cafe-premier-es601eu-2026 avec deal.kind = single, reference, basis et tip. Conserver amazonAsin et affiliateUrl. Ne pas forcer de prix manuel. Vérifier la concordance du lien, du modèle et du prix avant chaque publication.
+
+### Calendriers de l’Avent
+Pour toute nouvelle fiche produit de catégorie calendrier-avent, suivre docs/calendriers-avent.md et renseigner advent pour le bon millésime. Vérifier chaque variante, vendeur, échéance et alias /go, conserver les prix Amazon automatiques et protéger les surprises. Aucun report de prix ou de stock entre éditions. Conserver les pages historiques et faire valider les aperçus locaux avant publication.

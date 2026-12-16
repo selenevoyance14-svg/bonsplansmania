@@ -52,6 +52,7 @@ export default function MerchantChecks({ deals, authenticated, onLogin, links, r
   const [now, setNow] = useState(0);
   const [storageError, setStorageError] = useState(false);
   const [merchant, setMerchant] = useState("all");
+  const [advent, setAdvent] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [order, setOrder] = useState("priority");
@@ -79,7 +80,7 @@ export default function MerchantChecks({ deals, authenticated, onLogin, links, r
   const rows = useMemo(() => {
     const day = parisDay(new Date(now));
     const terms = merchantKey(query.replace(/^https?:\/\/[^/]+\/article\//, "")).split(/\s+/).filter(Boolean);
-    return deals.filter(d => (merchant === "all" || merchantKey(d.merchant) === merchant)
+    return deals.filter(d => (!advent || d.category === "calendrier-avent") && (merchant === "all" || merchantKey(d.merchant) === merchant)
       && terms.every(term => merchantKey(d.title + " " + d.merchant + " " + d.slug).includes(term))).map(deal => {
       const record = records[deal.slug];
       const check = recent(deal, record, now) ? record : undefined;
@@ -96,7 +97,7 @@ export default function MerchantChecks({ deals, authenticated, onLogin, links, r
       if (order === "latest") return b.last - a.last;
       return 0;
     });
-  }, [deals, query, merchant, links, reminders, records, now, order]);
+  }, [advent, deals, query, merchant, links, reminders, records, now, order]);
   const visible = rows.filter(r => filter === "all" || r.state === filter);
   const nextBatch = visible.filter(row => row.state === "todo" && row.deal.canRead).slice(0, 5);
   const focus = rows.find(row => row.deal.slug === selection) || visible[0];
@@ -168,6 +169,7 @@ export default function MerchantChecks({ deals, authenticated, onLogin, links, r
 
   return <section className={css.checks} aria-label="Vérification hors Amazon">
     <div className={css.controls}>
+      <label><input type="checkbox" checked={advent} onChange={e => { setAdvent(e.target.checked); reset(); }} /> Calendriers de l’Avent</label>
       <label>Marchand<select value={merchant} onChange={e => { setMerchant(e.target.value); reset(); }}>
         <option value="all">Tous les marchands ({deals.length})</option>
         {merchants.map(m => <option value={m.key} key={m.key}>{m.label} ({m.count})</option>)}

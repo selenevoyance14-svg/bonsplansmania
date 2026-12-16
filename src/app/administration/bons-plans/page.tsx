@@ -37,7 +37,8 @@ export default function DealsAdministrationPage() {
     const offer = triageItem(meta, raw, source.content);
     if (offer) triage.push(offer);
     const commercialDestinations = new Set([...source.content.matchAll(/\/go\/([a-z0-9-]+)/g)].map((match) => match[1])).size;
-    const classification = classifyProductRecord({ ...raw, category: meta.category, merchant: raw.merchant, commercialDestinations });
+    const calendarProduct = meta.category === "calendrier-avent" && raw.advent?.year >= 2027 && raw.advent?.offers?.length === 1;
+    const classification = classifyProductRecord({ ...raw, category: calendarProduct ? "bon-plan" : meta.category, merchant: raw.merchant, commercialDestinations });
     const missingLink = !meta.affiliateUrl || meta.affiliateUrl === "#";
     const missingImage = (!meta.image || meta.image.includes("placeholder")) && !meta.amazonAsin;
     const missingPrice = !isParticipation(meta.category) && !meta.price && !meta.amazonAsin && meta.category !== "code-promo";
