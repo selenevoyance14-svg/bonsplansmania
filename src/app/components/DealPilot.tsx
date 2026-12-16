@@ -1,0 +1,153 @@
+"use client";
+import { useState, useEffect } from "react";
+
+import {
+  type Deal,
+  money,
+  saving,
+
+
+  snapshot,
+} from "@/lib/deal-model";
+import { useAmazonOffer } from "@/lib/amazon-offer-client";
+import AmazonProductImage from "./AmazonProductImage";
+import s from "./offers.module.css";
+export const go = (alias: string) => ({
+  href: "/go/" + alias,
+  rel: "nofollow sponsored noopener",
+  target: "_blank",
+  "data-affiliate-position": "offer_card",
+});
+export function useClock() {
+  const [now, set] = useState(0);
+  useEffect(() => {
+    const tick = () => set(Date.now());
+    tick();
+    const id = setInterval(tick, 30000);
+    window.addEventListener("focus", tick);
+    return () => {
+      clearInterval(id);
+      window.removeEventListener("focus", tick);
+    };
+  }, []);
+  return now;
+}
+export function Price({
+  price,
+  before,
+  basis,
+}: {
+  price?: number;
+  before?: number;
+  basis: string;
+}) {
+  const delta = saving(price, before);
+  return (
+    <div className={s.price}>
+      {price ? money(price) : "Prix à vérifier"}
+      {delta && before ? (
+        <>
+          <em>
+            {money(delta.difference)} de moins · {delta.percent} %
+          </em>
+          <small>
+            {basis} · {money(before)}
+          </small>
+        </>
+      ) : null}
+    </div>
+  );
+}
+type Props = {
+  initial: number;
+  deal: Deal;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  asin?: string;
+  alias: string;
+  merchant: string;
+};
+const date = (v: string) =>
+  new Date(v).toLocaleString("fr-FR", {
+    timeZone: "Europe/Paris",
+    day: "numeric",
+    month: "long",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+export default function DealPilot({
+  initial,
+  deal,
+  title,
+  description,
+  image,
+  alt,
+  asin,
+  alias,
+  merchant,
+}: Props) {
+  const now = useClock() || initial;
+  const live = useAmazonOffer(asin);
+
+  const tip = (
+    <aside className={s.tip}>
+      <strong>Le conseil de Nathalie</strong> {deal.tip}
+    </aside>
+  );
+  if (deal.kind === "single") {
+    const o = snapshot(asin || "", live, now);
+    return (
+      <div className={s.wrap}>
+        <section className={s.hero}>
+          <div className={s.pic}>
+            {asin && (
+              <AmazonProductImage
+                asin={asin}
+                fallbackSrc={image}
+                alt={alt}
+                objectFit="contain"
+                padding="8px"
+                sizes="(max-width:760px) 90vw, 420px"
+                priority
+              />
+            )}
+          </div>
+          <div className={s.info}>
+            <b>
+              {merchant} · {deal.reference}
+            </b>
+            <h1>{title}</h1>
+            <p>{description}</p>
+            <div aria-live="polite">
+              {o?.available === false ? (
+                <strong>Indisponible chez {merchant}</strong>
+              ) : (
+                <>
+                  <Price
+                    price={o?.price}
+                    before={o?.before}
+                    basis={deal.basis}
+                  />
+                  <small>
+                    {o?.checked
+                      ? "Contrôlé le " + date(o.checked) + " · Paris"
+                      : "Contrôle en attente ou à revoir"}
+                  </small>
+                  <a {...go(alias)} className={s.cta}>
+                    {o?.price ? "Voir sur " + merchant : "Vérifier le prix"} ↗
+                  </a>
+                  <small>
+                    Port à vérifier selon votre adresse et votre compte.
+                  </small>
+                </>
+              )}
+            </div>
+          </div>
+        </section>
+        {tip}
+      </div>
+    );
+  }
+}

@@ -7,10 +7,14 @@ import { cardOffer } from "@/lib/card-offer";
 
 import styles from "./refonte.module.css";
 
-export default function HomeOfferPrice({ asin, price, originalPrice, referenceLabel, title, mode, hideReferencePriceInTitle }: {
-  asin?: string; price?: string; originalPrice?: string; referenceLabel?: string; title?: string; mode: "title" | "price"; hideReferencePriceInTitle?: boolean;
+export default function HomeOfferPrice({ deal,asin, price, originalPrice, referenceLabel, title, mode, hideReferencePriceInTitle }: {
+  deal?: import("@/lib/deal-model").Deal; asin?: string; price?: string; originalPrice?: string; referenceLabel?: string; title?: string; mode: "title" | "price"; hideReferencePriceInTitle?: boolean;
 }) {
   const live = useAmazonOffer(asin);
+  if(deal?.kind==="single"){
+    const o=cardOffer({amazonAsin:asin,deal,title:title||"",slug:"",category:"bon-plan"},live)
+    return mode==="title"?<>{title}</>:<><strong>{o.unavailable?"Indisponible":o.now||"Vérifier le prix"}</strong><small>{o.labelledReference}</small></>
+  }
   if (live?.inStock === false) return mode === "price" ? <small>Indisponible sur Amazon</small> : <>{withoutAmount(title || "")}</>;
   const offer = cardOffer({
     title: title || "", slug: "", category: "bon-plan", price,

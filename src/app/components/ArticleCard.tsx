@@ -59,6 +59,7 @@ type Article = {
         endDate?: string;
         affiliateUrl?: string;
         affiliateLabel?: string;
+        deal?: import("@/lib/deal-model").Deal;
         amazonAsin?: string;
     };
 };

@@ -1,3 +1,4 @@
+import DealPilot from "@/app/components/DealPilot";
 import { formatArchiveDate } from "@/lib/deal-archive";
 import OfferCodes from "@/app/components/OfferCodes";
 import {multipleChoices,purchaseTerms,wheyExample,pricedBoxOffers} from "@/lib/article-commerce";
@@ -197,7 +198,9 @@ export default async function ArticlePage({ params }: PageProps) {
   if (!article) notFound();
 
   const guide = article.meta.guide;
-  const hasCuratedGuide = !!guide || isSonicareGuide || isAdoptMiniGuide || isRicaudNightGuide;
+  const isExpired = isEffectivelyExpired(article.meta);
+  const deal = !isExpired ? article.meta.deal : undefined;
+  const hasCuratedGuide = !!deal || !!guide || isSonicareGuide || isAdoptMiniGuide || isRicaudNightGuide;
   const cat = categoryConfig[article.meta.category];
   const categoryHref =
     normalizeContentInternalUrl(`/categorie/${article.meta.category}`) || "/";
@@ -221,7 +224,7 @@ export default async function ArticlePage({ params }: PageProps) {
   const affiliateMerchant = getAffiliateMerchant(rawAffiliate);
   const affiliateLabel = article.meta.affiliateLabel || DEFAULT_OFFER_CTA;
   const multi = !!guide || multipleChoices(article.content);
-  const terms = guide ? undefined : purchaseTerms(article);
+  const terms = deal || guide ? undefined : purchaseTerms(article);
   const hideAutomaticCtas = article.meta.hideAutomaticCtas === true || multi;
   // Les programmes gratuits donnent priorité à la participation et aux conditions.
   const isFreebieCategory = article.meta.category === "concours" || article.meta.category === "test-gratuit";
@@ -263,7 +266,7 @@ export default async function ArticlePage({ params }: PageProps) {
     "box-beaute":   { title: "Offre terminée",      cta: { label: "box du moment",           href: "/categorie/box-beaute" } },
   };
   const expiredMessage = EXPIRED_MESSAGES[article.meta.category] ?? { title: "Offre terminée", cta: { label: "offres en cours", href: "/" } };
-  const isExpired = isEffectivelyExpired(article.meta);
+
   const STALE_DAYS = 21;
   const referenceDateStr = article.meta.updated || article.meta.date;
   const referenceMs = new Date(referenceDateStr + "T12:00:00").getTime();
@@ -396,7 +399,7 @@ export default async function ArticlePage({ params }: PageProps) {
           </nav>
 
           <article
-            className="article"
+            className="article" style={deal?{maxWidth:1136}:undefined}
             data-content-category={article.meta.category}
             data-content-kind={isFreebieCategory ? "audience" : "commercial"}
             data-content-title={article.meta.title}
@@ -432,7 +435,10 @@ export default async function ArticlePage({ params }: PageProps) {
                 </p>
               </div>
             )}
-            <div className="article-header">
+            {deal ? <>
+<DealPilot initial={Date.now()} deal={deal} title={article.meta.title} description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt} asin={article.meta.amazonAsin} alias={article.meta.affiliateAlias||slug} merchant={article.meta.merchant||""}/>
+<div className="article-content" dangerouslySetInnerHTML={{__html:renderMarkdown(article.content)}}/>
+</> : <><div className="article-header">
               <div className="article-meta-top">
                 <span className={`pill pill-${article.meta.category}`}>{cat?.emoji} {cat?.label}</span>
                 <ArticleDateLabel
@@ -535,6 +541,7 @@ export default async function ArticlePage({ params }: PageProps) {
               )}
               </>}
             </div>
+            </>}
             {/* CTA principal juste après la réponse éditoriale, avant les commentaires et les recommandations. */}
             {!hasCuratedGuide && !hideAutomaticCtas && affiliateUrl !== "#" && !isExpired && (
               <div className="article-final-cta">

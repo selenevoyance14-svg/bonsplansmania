@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 export type LiveAmazonOffer = {
+  currency?: string; priceAmount?: number;
   asin?: string;
   price?: string | null;
   oldPrice?: string | null;

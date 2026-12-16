@@ -1,9 +1,11 @@
+import {snapshot,money,saving} from "./deal-model";
 import { isOfferExpired, shouldHideAmazonPrice, withoutAmount } from "./article-commerce";
 import { canUseLiveAmazonTitle, updateAmazonTitle } from "./amazon-title";
 import { parsePrice, formatPriceLabel } from "./price";
 import type { LiveAmazonOffer } from "./amazon-offer-client";
 
 export interface CardOfferData {
+  deal?: import("./deal-model").Deal;
   title: string;
   slug: string;
   category: string;
@@ -30,8 +32,13 @@ export function liveCardAsin(a: CardOfferData) {
 // Le prix et sa référence doivent provenir du même relevé.
 export function cardOffer(a: CardOfferData, live?: LiveAmazonOffer | null) {
   const product = productCategories.has(a.category) && !a.multipleOffers;
-  if (isOfferExpired(a) || live?.inStock === false) {
+  if (isOfferExpired(a) || (a.deal?.kind==="single"?snapshot(a.amazonAsin||"",live)?.available===false:live?.inStock === false)) {
     return { title: product ? withoutAmount(a.title) : a.title, unavailable: live?.inStock === false };
+  }
+  if(a.deal?.kind==="single"){
+    const o=snapshot(a.amazonAsin||"",live)
+    const gap=saving(o?.price,o?.before)
+    return {title:a.title,now:o?.price?money(o.price):undefined,labelledReference:gap&&o?.before?a.deal.basis+" "+money(o.before)+" · "+money(gap.difference)+" de moins ("+gap.percent+" %)":undefined}
   }
   const parsed = parsePrice(live?.price || a.price);
   const now = parsed.now;
