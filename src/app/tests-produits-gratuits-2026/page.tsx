@@ -8,7 +8,7 @@ import styles from "../guide-solaires-2026/page.module.css";
 
 export const metadata: Metadata = {
   title: "Tests produits gratuits : programmes et candidatures",
-  description: "Comparez les programmes de tests produits gratuits : inscription, sélection, conditions et campagnes dont la clôture est renseignée.",
+  description: "Comparez les programmes de tests produits gratuits : inscription, sélection, conditions et dates de sélection ou de clôture.",
   alternates: { canonical: "https://bonsplansmania.fr/tests-produits-gratuits-2026" },
   openGraph: { title: "Tests produits gratuits : programmes et candidatures", description: "Les conditions pour candidater, sans promesse de sélection.", url: "https://bonsplansmania.fr/tests-produits-gratuits-2026", type: "website" },
 };
@@ -34,14 +34,14 @@ export default function ProductTestsHub() {
         <p className={styles.eyebrow}>Inscription, sélection et conditions</p>
         <h1>Tests produits gratuits : programmes et candidatures</h1>
         <p className={styles.intro}>Comparez les plateformes avant de candidater. Une inscription gratuite ne garantit pas de recevoir un produit ; certaines offres imposent un achat ou des missions après sélection.</p>
-        <p className={styles.updated}>Guide enrichi le <time dateTime="2026-12-08">8 décembre 2026</time>. Les campagnes à clôture dépassée sont retirées de cette sélection lors de la génération du site.</p>
+        <p className={styles.updated}>Guide enrichi le <time dateTime="2026-12-16">16 décembre 2026</time>. Les campagnes à clôture dépassée sont retirées de cette sélection lors de la génération du site.</p>
       </div></section>
       <section className={`container ${styles.guide}`}><h2>Quel programme de produits gratuits choisir ?</h2>
         <ul>{programs.map(([name, slug, description]) => <li key={slug}><Link href={`/article/${slug}`}>{name}</Link> : {description}</li>)}</ul>
         <p>Les programmes sont permanents, mais leurs campagnes et leurs stocks changent. Consultez la fiche et le site organisateur avant de vous inscrire.</p>
       </section>
       <section className={`container ${styles.section}`}><h2>Programmes et campagnes à consulter</h2>
-        <p>{entries.length} fiches : programmes permanents et campagnes dont la date de clôture est renseignée et non dépassée. Les inscriptions peuvent être fermées plus tôt par l’organisateur.</p>
+        <p>{entries.length} fiches : programmes permanents et campagnes avec une date de sélection ou de clôture. Les candidatures peuvent fermer avant la sélection.</p>
         <ProductTestFilters entries={entries} />
       </section>
       <section className={`container ${styles.guide}`}><h2>Comment participer à un test produit ?</h2>

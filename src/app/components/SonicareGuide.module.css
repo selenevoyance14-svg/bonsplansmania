@@ -43,3 +43,20 @@
 /* Keep the site's filled CTA treatment above its generic external-link rule. */
 .guide a.button[target="_blank"] { display: flex; color: #fff; background: var(--primary, #0d766e); border: 1px solid var(--primary, #0d766e); border-radius: 10px; padding: 12px; font-weight: 700; }
 .guide a.button[target="_blank"]:hover { background: var(--primary-hover, #0b625c); color: #fff; }
+.guide .choices { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+.guide .visual { display: block; text-align: center; }
+.guide .photo { width: 100%; height: 210px; object-fit: contain; }
+.guide .matrix { width: 100%; border-collapse: collapse; }
+.matrix th, .matrix td { padding: 10px 6px; text-align: left; border-bottom: 1px solid #e8dfdb; }
+.matrix thead { background: #f7f1ed; }
+.guide .disclosure { margin-top: 28px; }
+@media (min-width: 701px) {
+  .guide .choice { display: grid; grid-template-columns: 32% minmax(0, 1fr); align-items: center; column-gap: 22px; }
+  .choice .kicker { grid-column: 2; }
+  .choice .visual { grid-row: 1 / 3; grid-column: 1; }
+}
+@media (max-width: 600px) {
+  .guide .matrix { font-size: .82rem; }
+  .matrix th, .matrix td { padding: 8px 3px; white-space: normal; }
+
+}

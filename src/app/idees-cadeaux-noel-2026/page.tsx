@@ -82,9 +82,27 @@ export default function ChristmasGiftHub() {
         <p className={styles.eyebrow}>Guide préparé dès août · enrichi jusqu’à Noël</p>
         <h1>Idées cadeaux de Noël 2026</h1>
         <p className={styles.intro}>Des idées pour chaque personne et chaque budget, avec des prix à vérifier chez le marchand et uniquement des offres que nous pouvons réellement suivre.</p>
-        <div className={styles.heroLinks}><a href="#destinataires">Choisir un destinataire</a><a href="#offres">Voir les premières idées</a></div>
+        <div className={styles.heroLinks}><a href="#destinataires">Choisir un destinataire</a><a href="#offres">Voir les idées</a><a href="#cadeaux-email">Cadeaux par e-mail dès 10 €</a></div>
         <p className={styles.updated}>Catalogue relié aux articles du site · prix et disponibilités à confirmer</p>
       </div></section>
+
+      <section id="cadeaux-email" className={`container ${styles.mailGifts}`} aria-labelledby="titre-cadeaux-email">
+        <p className={styles.kicker}>Cadeaux de dernière minute</p>
+        <h2 id="titre-cadeaux-email">3 idées par e-mail dès 10 €</h2>
+        <div>
+          {[
+            { brand: "Greenweez", slug: "greenweez", price: "10 €", text: "La carte arrive par e-mail après la commande. Valable un an, elle se dépense en une seule fois sur les produits vendus par Greenweez, hors vendeurs partenaires." },
+            { brand: "Françoise Saget", slug: "francoise-saget", price: "Dès 15 €", text: "Choisissez « Par email » pour recevoir le PDF imprimable. L’enseigne annonce un envoi sous 15 minutes après validation. La carte est valable un an et utilisable en plusieurs fois." },
+            { brand: "Blissim", slug: "blissim", price: "55 € pour 3 mois", text: "Sélectionnez l’e-carte envoyée par e-mail après la commande. La personne qui la reçoit active elle-même ses trois mois de box beauté. L’abonnement s’arrête sans renouvellement automatique." },
+          ].map(({ brand, slug, price, text }) => (
+            <a key={slug} href={`/go/noel-carte-${slug}`} target="_blank" rel="nofollow sponsored noopener">
+              <h3>{brand}</h3><strong>{price}</strong><p>{text}</p>
+              <span>Voir l’e-carte {brand} →</span>
+            </a>
+          ))}
+        </div>
+        <small>Liens affiliés. Bons Plans Mania peut percevoir une commission sur les achats effectués via ces liens.</small>
+      </section>
 
       <GiftAssistant gifts={giftCatalog.gifts} latest={giftCatalog.latest} defaultOccasion="Noël" />
       <div className="container"><p>Un cadeau pour une autre occasion ? Découvrez <Link href="/idees-cadeaux">La Fabrique à Cadeaux toute l’année</Link>.</p></div>

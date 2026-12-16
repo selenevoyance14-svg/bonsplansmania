@@ -2,3 +2,14 @@
 
 .priceBlock{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 9px;min-height:25px}.priceBlock strong{font-size:1.2rem;color:#211d1c}.priceBlock del{color:#847a74;font-size:.84rem;font-weight:600;text-decoration-thickness:1px}.priceBlock span{color:#6e6661;font-size:.85rem}.childrenSpotlight{margin-top:34px;padding:34px 0;background:#fff0d7;border-top:1px solid #e6cfa8;border-bottom:1px solid #e6cfa8}.childrenSpotlight>div{display:flex;align-items:center;justify-content:space-between;gap:30px}.childrenCopy{display:flex;align-items:flex-start;gap:20px;max-width:820px}.childrenCopy>span{font-size:3rem;line-height:1}.childrenSpotlight h2{margin:4px 0 8px;font:clamp(2rem,4vw,3rem)/1.05 Georgia,serif}.childrenSpotlight p{margin:0;max-width:720px;color:#655c57;line-height:1.6}.childrenSpotlight .kicker{color:#9a4c32;font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em}.childrenSpotlight>a,.childrenSpotlight>div>a{flex:none;padding:14px 19px;background:#7f243e;color:#fff;text-decoration:none;font-weight:900}.childrenSpotlight>div>a:hover{background:#61192e}@media(max-width:760px){.childrenSpotlight>div{align-items:flex-start;flex-direction:column}.childrenSpotlight>div>a{width:100%;text-align:center}.childrenCopy>span{font-size:2.4rem}}@media(max-width:520px){.childrenCopy{gap:12px}.childrenCopy>span{font-size:2rem}.childrenSpotlight{padding:28px 0}}
 .priceBlock del{color:#999999}
+
+.mailGifts { padding-block: 34px; scroll-margin-top: 90px; }
+.mailGifts h2 { font: bold clamp(1.7rem, 4vw, 2.5rem)/1.15 Georgia, serif; margin: 6px 0 20px; }
+.mailGifts > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+.mailGifts a { display: flex; flex-direction: column; padding: 22px; background: #fff; color: inherit; border: 1px solid #e6d6c6; border-radius: 16px; text-decoration: none; }
+.mailGifts a:hover, .mailGifts a:focus-visible { border-color: #80233f; }
+.mailGifts h3 { font: bold 1.35rem Georgia, serif; margin: 0; }
+.mailGifts strong { color: #80233f; font-size: 1.33rem; margin-top: 5px; }
+.mailGifts a p { line-height: 1.55; margin: 12px 0 20px; }
+.mailGifts span { background: #80233f; color: white; margin-top: auto; padding: 12px; text-align: center; border-radius: 9px; font-weight: 700; }
+.mailGifts small { display: block; color: #675652; margin-top: 12px; }

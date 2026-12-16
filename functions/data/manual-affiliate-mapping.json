@@ -6379,6 +6379,42 @@
     "url": "https://www.leboncoin.fr/c/livres",
     "label": "Découvrir leboncoin"
   },
+  "guide-roomba-mini-amazon": {
+    "url": "https://www.amazon.fr/s?k=iRobot+Roomba+Mini+Combo+AutoEmpty&tag=lebrunnathali-21",
+    "label": "Rechercher le Roomba Mini Combo sur Amazon"
+  },
+  "guide-roomba-115-amazon": {
+    "url": "https://www.amazon.fr/s?k=iRobot+Roomba+115+Combo+AutoEmpty&tag=lebrunnathali-21",
+    "label": "Rechercher le Roomba 115 Combo sur Amazon"
+  },
+  "guide-roomba-515-amazon": {
+    "url": "https://www.amazon.fr/s?k=iRobot+Roomba+Plus+515+Combo+AutoWash&tag=lebrunnathali-21",
+    "label": "Rechercher le Roomba Plus 515 Combo sur Amazon"
+  },
+  "guide-roomba-575-amazon": {
+    "url": "https://www.amazon.fr/s?k=iRobot+Roomba+Plus+575+Combo+AutoWash&tag=lebrunnathali-21",
+    "label": "Rechercher le Roomba Plus 575 Combo sur Amazon"
+  },
+  "guide-roomba-675-amazon": {
+    "url": "https://www.amazon.fr/s?k=iRobot+Roomba+Plus+675+Combo+AutoWash&tag=lebrunnathali-21",
+    "label": "Rechercher le Roomba Plus 675 Combo sur Amazon"
+  },
+  "guide-roomba-875-amazon": {
+    "url": "https://www.amazon.fr/s?k=iRobot+Roomba+Max+875+Combo+AutoWash&tag=lebrunnathali-21",
+    "label": "Rechercher le Roomba Max 875 Combo sur Amazon"
+  },
+  "noel-carte-greenweez": {
+    "url": "https://www.greenweez.com/produit/cheque-cadeau-10-euros/1CADE0010?utm_source=affilae&utm_medium=affiliation&utm_campaign=bonsplansmania&ae=344",
+    "label": "Voir la carte cadeau Greenweez"
+  },
+  "noel-carte-francoise-saget": {
+    "url": "https://aye.francoisesaget.com/?P51279357CD2D191&redir=https%3A%2F%2Fwww.francoisesaget.com%2Ffr-fr%2Fp%2Fcarte-cadeau",
+    "label": "Voir la carte cadeau Françoise Saget"
+  },
+  "noel-carte-blissim": {
+    "url": "https://www.awin1.com/cread.php?awinmid=15574&awinaffid=990397&ued=https%3A%2F%2Fblissim.fr%2Foffrir",
+    "label": "Voir la carte cadeau Blissim"
+  },
   "guide-roomba-plus-amazon": {
     "url": "https://www.amazon.fr/s?k=iRobot+Roomba+Plus+Combo+AutoWash&tag=lebrunnathali-21",
     "label": "Comparer les Roomba Plus sur Amazon"
