@@ -4,7 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/refresh-actions-keys.mjs && npx tsx scripts/generate-missing-svg.ts && npx tsx scripts/generate-articles-json.ts && npx tsx scripts/generate-monitoring-catalog.ts && npx tsx scripts/build-affiliate-mapping.ts && npx tsx scripts/build-gift-coverage.ts",
+    "test:guides": "node --require tsx/cjs scripts/test-product-guides.cjs",
+    "guides:check": "node --require tsx/cjs scripts/guide-review.cjs",
+    "guides:inventory": "node --require tsx/cjs scripts/guide-review.cjs --inventory",
+    "prebuild": "npm run guides:check && node scripts/refresh-actions-keys.mjs && npx tsx scripts/generate-missing-svg.ts && npx tsx scripts/generate-articles-json.ts && npx tsx scripts/generate-monitoring-catalog.ts && npx tsx scripts/build-affiliate-mapping.ts && npx tsx scripts/build-gift-coverage.ts",
     "build": "next build && npx tsx scripts/clean-rsc-txt.ts",
     "start": "next start",
     "lint": "eslint",

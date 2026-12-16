@@ -21,7 +21,8 @@ function Product({ item, guide, withPort, expired }: {
   const { quantity, portion, budget } = guide;
   const total = delivered(price, offer?.shipping, quantity);
   const visible = withPort ? total : price;
-  const available = !expired && offer && (live?.inStock ?? offer.available) === true;
+  const stock = live?.inStock ?? offer?.available;
+  const available = !expired && offer && stock !== false;
   const image = item.photo && <Image src={item.photo} alt={item.alt || item.name} width={280} height={174} />;
   const reference = !amount && offer?.basis ? offer.reference : undefined;
   return <section className={css.card}>
@@ -37,17 +38,19 @@ function Product({ item, guide, withPort, expired }: {
       </div>}
       {available ? <>
         <div aria-live="polite">
-          {visible != null ? <><b>{euro(visible)}</b> <small>{withPort ? "Port compris" : "Hors livraison"}</small></> : "Prix à vérifier"}
+          {visible != null && stock === true ? <><b>{euro(visible)}</b> <small>{withPort ? "Port compris" : "Hors livraison"}</small></> : "Prix à vérifier"}
         </div>
-        <a className={css.cta} {...link(offer.alias)}>{price == null ? "Vérifier le prix" : "Voir"} chez {offer.merchant} ↗</a>
+        <a className={css.cta} {...link(offer.alias)}>{price == null || stock == null ? "Vérifier le prix" : "Voir"} chez {offer.merchant} ↗</a>
+        {offer.shipping == null && <small>Port à vérifier</small>}
         <details>
           <summary>{quantity > 1 ? "Pour " + quantity + " cadeaux" : "Le détail du budget"}</summary>
-          {reference != null && price != null && reference > price &&
+          {stock === true && reference != null && price != null && reference > price &&
           <small>{offer.basis} {euro(reference)} · économie de {euro(reference-price)} (−{Math.round(100*(reference-price)/reference)} %)</small>}
-          {total != null && price != null && offer.shipping != null && <p>{quantity} × {euro(price)} + {euro(offer.shipping)} de port = <strong>{euro(total)}</strong>{quantity > 1 && <> soit {euro(Math.round(total/quantity))} par cadeau</>}.</p>}
+          {stock == null && <small>Disponibilité à vérifier</small>}
+          {stock === true && total != null && price != null && offer.shipping != null && <p>{quantity} × {euro(price)} + {euro(offer.shipping)} de port = <strong>{euro(total)}</strong>{quantity > 1 && <> soit {euro(Math.round(total/quantity))} par cadeau</>}.</p>}
           {portion && portion.capacity > 0 && price != null && <p>{portion.label} · {euro(Math.round(price * portion.count / portion.capacity))} hors port.</p>}
-          {budget != null && total != null && <p>Budget de {euro(budget)} · {total > budget ? "dépassement de " : "reste "}{euro(Math.abs(budget-total))}.</p>}
-          {item.detail && <p>{item.detail}</p>}
+          {stock === true && budget != null && total != null && <p>Budget de {euro(budget)} · {total > budget ? "dépassement de " : "reste "}{euro(Math.abs(budget-total))}.</p>}
+          {stock === true && item.detail && <p>{item.detail}</p>}
           {offer.checked && <small>Relevé du {offer.checked.split("-").reverse().join("/")}</small>}
         </details>
       </> : <small>{expired || offer?.available === false || live?.inStock === false ? "Indisponible au relevé" : "Disponibilité non confirmée"}</small>}

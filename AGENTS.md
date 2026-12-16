@@ -127,3 +127,11 @@ Prévoir un titre commun, deux phrases d’introduction, une image de partage, d
 Pour chaque offre, vérifier la variante, le vendeur, le stock, le prix, sa référence éventuelle, le port, les conditions et la date. Conserver les liens affiliés réels, leurs alias /go/, le suivi et la mention d’affiliation. Calculer en centimes. Ne proposer le comparatif port compris que si le scénario est comparable. Compter le port une seule fois pour une commande groupée vérifiée. Masquer le bouton et le total en cas de rupture. Si le prix manque, proposer de le vérifier chez le marchand sans inventer de chiffre. Conserver les mises à jour Amazon par ASIN.
 
 Contrôler le rendu mobile et ordinateur, les photos, le clavier, les calculs, les liens et la destination depuis l’accueil. Garder les lectures associées pertinentes uniquement. Ne pas modifier rétroactivement les autres articles.
+
+### Contrôle des modèles et reprise de l’existant
+
+Respecter toute présentation explicitement demandée. Sinon, partir de la question du lecteur. Un tableau de prix peut accompagner une sélection. En cas d’ambiguïté réelle, indiquer le modèle conseillé et le point à trancher. Ne pas déduire le modèle à l’affichage à partir du nombre de liens.
+
+Lire `docs/modeles-guides.md` et exécuter `npm run guides:check -- content/nom-du-guide.mdx` avant livraison. Résoudre ou expliquer les alertes, y compris si un article individuel comporte plusieurs vendeurs. Les contrôles techniques ne remplacent pas la vérification des fiches marchandes et du panier. Garder les sources et les dates par offre. Ne jamais présenter un contrôle impossible comme une rupture. Demander validation avant tout changement de produit, de vendeur ou d’affiliation.
+
+Pour les articles existants, consulter l’inventaire et les présentations déjà appliquées. Après les trois pilotes, attendre la validation de Nathalie avant toute généralisation. Travailler ensuite par lots de dix maximum, sans doublons, avec URL, modifications et points à vérifier pour chaque lot. Préserver dates, catégories et archives. La validation visuelle ne vaut pas accord de publication.
