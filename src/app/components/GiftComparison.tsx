@@ -1,0 +1,76 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { useAmazonOffer } from "@/lib/amazon-offer-client";
+import { extractPriceAmount } from "@/lib/price";
+import { delivered, type GuideProduct, type ProductGuide } from "@/lib/product-guide";
+import css from "./GiftComparison.module.css";
+
+const euro = (n: number) => (n / 100).toFixed(2).replace(".", ",") + " €";
+const link = (alias: string) => ({ href: "/go/" + alias, target: "_blank", rel: "nofollow sponsored noopener" });
+
+function Product({ item, guide, withPort, expired }: {
+  item: GuideProduct; guide: ProductGuide; withPort: boolean; expired: boolean;
+}) {
+  const [index, select] = useState(0);
+  const offer = item.offers[index];
+  const live = useAmazonOffer(expired ? undefined : offer?.asin);
+  const amount = extractPriceAmount(live?.price ?? undefined);
+  const price = amount ? Math.round(amount * 100) : offer?.cents;
+  const { quantity, portion, budget } = guide;
+  const total = delivered(price, offer?.shipping, quantity);
+  const visible = withPort ? total : price;
+  const available = !expired && offer && (live?.inStock ?? offer.available) === true;
+  const image = item.photo && <Image src={item.photo} alt={item.alt || item.name} width={280} height={174} />;
+  const reference = !amount && offer?.basis ? offer.reference : undefined;
+  return <section className={css.card}>
+    {image && (available ? <a className={css.photo} {...link(offer.alias)}>{image}</a> : <div className={css.photo}>{image}</div>)}
+    <div>
+      <span className={css.label}>{item.brand} <em>{item.format}</em></span>
+      <h2>{item.name}</h2>
+      <p>{item.advice}</p>
+    </div>
+    <div className={css.buy}>
+      {item.offers.length > 1 && <div className={css.shops} role="group" aria-label={"Marchand pour " + item.name}>
+        {item.offers.map((o,i) => <button key={o.alias} type="button" aria-pressed={i===index} onClick={()=>select(i)}>{o.merchant}</button>)}
+      </div>}
+      {available ? <>
+        <div aria-live="polite">
+          {visible != null ? <><b>{euro(visible)}</b> <small>{withPort ? "Port compris" : "Hors livraison"}</small></> : "Prix à vérifier"}
+        </div>
+        <a className={css.cta} {...link(offer.alias)}>{price == null ? "Vérifier le prix" : "Voir"} chez {offer.merchant} ↗</a>
+        <details>
+          <summary>{quantity > 1 ? "Pour " + quantity + " cadeaux" : "Le détail du budget"}</summary>
+          {reference != null && price != null && reference > price &&
+          <small>{offer.basis} {euro(reference)} · économie de {euro(reference-price)} (−{Math.round(100*(reference-price)/reference)} %)</small>}
+          {total != null && price != null && offer.shipping != null && <p>{quantity} × {euro(price)} + {euro(offer.shipping)} de port = <strong>{euro(total)}</strong>{quantity > 1 && <> soit {euro(Math.round(total/quantity))} par cadeau</>}.</p>}
+          {portion && portion.capacity > 0 && price != null && <p>{portion.label} · {euro(Math.round(price * portion.count / portion.capacity))} hors port.</p>}
+          {budget != null && total != null && <p>Budget de {euro(budget)} · {total > budget ? "dépassement de " : "reste "}{euro(Math.abs(budget-total))}.</p>}
+          {item.detail && <p>{item.detail}</p>}
+          {offer.checked && <small>Relevé du {offer.checked.split("-").reverse().join("/")}</small>}
+        </details>
+      </> : <small>{expired || offer?.available === false || live?.inStock === false ? "Indisponible au relevé" : "Disponibilité non confirmée"}</small>}
+    </div>
+  </section>;
+}
+
+export default function GiftComparison({ guide, expired }: { guide: ProductGuide; expired: boolean }) {
+  const [withPort, toggle] = useState(false);
+  const compare = guide.presentation === "comparatif" && guide.quantity === 1 && !expired &&
+    guide.products.every(p => p.offers.length && p.offers.every(o => delivered(o.cents,o.shipping) != null));
+  return <div className={css.guide}>
+    <div className={css.bar}>
+      <span className={css.label}>{guide.label || (guide.products.length + " produits")}</span>
+      {compare ? <div role="group" aria-label="Prix affichés">
+        <button type="button" aria-pressed={!withPort} onClick={()=>toggle(false)}>{guide.unit} {guide.unit === "Boîte" ? "seule" : "seul"}</button>
+        <button type="button" aria-pressed={withPort} onClick={()=>toggle(true)}>Port compris</button>
+      </div> : <small>Prix à l’unité, hors livraison</small>}
+    </div>
+    <div className={css.grid}>
+      {guide.products.map(item => <Product key={item.id} item={item} guide={guide} withPort={compare && withPort} expired={expired} />)}
+    </div>
+    {guide.tip && <aside><strong>Le conseil de Nathalie</strong><span>{guide.tip}</span></aside>}
+    {guide.note && <small>{guide.note}</small>}
+  </div>;
+}

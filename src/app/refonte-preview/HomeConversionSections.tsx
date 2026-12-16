@@ -22,7 +22,7 @@ import { recentObservation } from "@/lib/offer-observation";
 import { offerLink } from "./offerLink";
 import { eaconnSellerOffer, hasDirectMerchantCta, multipleChoices, purchaseTerms, wheyExample, prescriptionLabChristmas } from "@/lib/article-commerce";
 export function hasHomeDestination({ meta, content }: Article) {
-  if (!hasDirectMerchantCta(meta) || (meta.slug !== wheyExample && multipleChoices(content))) return false;
+  if (meta.guide || !hasDirectMerchantCta(meta) || (meta.slug !== wheyExample && multipleChoices(content))) return false;
   const alias = meta.affiliateAlias || meta.slug;
   const entry: string | { url: string; startsAt?: string; endsAt?: string } | undefined =
     manual[alias as keyof typeof manual] ?? generated[alias as keyof typeof generated];

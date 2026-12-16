@@ -1,3 +1,4 @@
+import { readGuide, type ProductGuide } from "./product-guide";
 import { priorityEligible, MANUAL_DEAL_CATEGORIES, offerHasEnded } from "./deal-archive";
 import fs from "fs";
 import { productTopicMatcher } from "@/lib/seo-editorial";
@@ -214,6 +215,7 @@ let _allArticlesCache: Article[] | null = null;
 let _allPublishedArticlesCache: Article[] | null = null;
 
 export interface ArticleMeta {
+  guide?: ProductGuide;
   offerEndConfirmed?: boolean;
   offerEndSource?: string;
   offerEndReason?: string;
@@ -311,7 +313,8 @@ export function getArticleBySlug(slug: string): Article | null {
   if (!filePath || !fs.existsSync(filePath)) return null;
   const fileContent = fs.readFileSync(filePath, "utf-8");
   const { data, content } = matter(fileContent);
-  const amazonArticle = isAmazonArticle(data, content);
+  const guide = readGuide(data);
+  const amazonArticle = !guide && isAmazonArticle(data, content);
   const preserveManualAmazonPrices = amazonArticle && data.amazonPriceOverride === true;
   const configuredPrice = [data.price, data.prix]
     .find((value): value is string => typeof value === "string" && Boolean(value.trim()))
@@ -352,7 +355,8 @@ export function getArticleBySlug(slug: string): Article | null {
           : resolveArticleImage(data.image),
       imageAlt: (amazonArticle ? sanitizeAmazonMetadata(data.imageAlt || data.title) : data.imageAlt || data.title) || "",
       rating: amazonArticle ? undefined : data.rating,
-      price: amazonArticle
+      ...(guide ? { guide } : {}),
+      price: guide ? undefined : amazonArticle
         ? configuredPrice && (/^indisponible/i.test(configuredPrice) || data.amazonPriceOverride === true)
           ? configuredPrice
           : undefined
@@ -386,7 +390,7 @@ export function getArticleBySlug(slug: string): Article | null {
         : undefined,
       affiliateLabel: data.affiliateLabel,
       hideHeaderCta: data.hideHeaderCta === true,
-      hideAutomaticCtas: data.hideAutomaticCtas === true,
+      hideAutomaticCtas: !!guide || data.hideAutomaticCtas === true,
       amazonAsin: amazonArticle ? extractAmazonAsin(data, content) : undefined,
       readingTime: stats.text.replace("min read", "min"),
       published: data.published !== false,

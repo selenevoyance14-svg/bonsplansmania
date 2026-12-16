@@ -1,0 +1,39 @@
+.guide {--wine:#812940;--edge:#e6ded6;color:#2b2223;line-height:1.5}
+.guide small {font-size:13px;color:#665d5a;display:inline-block}
+.bar,.guide aside,.bar div,.shops {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar {justify-content:space-between;margin-bottom:14px}
+.bar div {border:1px solid var(--edge);background:white;padding:3px;border-radius:28px;gap:2px}
+.guide button,.guide summary {cursor:pointer;font-family:inherit;color:var(--wine)}
+.guide button {font-size:13px;font-weight:600;background:white;border:0;border-radius:22px;padding:8px 14px}
+.guide button[aria-pressed=true] {background:#f7edef}
+.guide :is(a,button,summary):focus-visible {outline:3px solid #1d5e75;outline-offset:3px}
+.label {text-transform:uppercase;letter-spacing:1.1px;font-size:11px;font-weight:700;color:var(--wine)}
+.label em {font:normal 13px sans-serif;text-transform:none;color:#665d5a;letter-spacing:0}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px}
+.card {display:flex;flex-direction:column;background:white;border:1px solid var(--edge);border-radius:14px;padding:16px;min-width:0;overflow-wrap:anywhere}
+.guide .card .photo {padding:0;border:0;background:white;display:block}
+.guide .photo img {display:block;width:100%;height:160px;object-fit:contain;margin:0 auto 12px}
+.guide .card h2 {font:normal 25px/1.15 Georgia,serif;margin:5px 0 8px;letter-spacing:-.6px}
+.guide .card p {font-size:15px;line-height:1.45;color:#564e4c;margin:0 0 14px}
+.buy {border-top:1px solid var(--edge);padding-top:10px;margin-top:auto}
+.shops {gap:3px;margin-bottom:6px}
+.shops button {padding:7px;font-size:12px}
+.buy b {font-size:22px;color:var(--wine)}
+.guide .buy a.cta {display:block;text-align:center;background:var(--wine);color:white;text-decoration:none;padding:12px 4px;font-size:14px;border:0;border-radius:8px;margin:9px 0}
+.guide .buy a.cta:hover {background:#591a2b}
+.guide summary {padding:4px 0;font-weight:600;font-size:14px}
+.guide details p {font-size:14px;margin:6px 0}
+.guide aside {background:#f2ede4;padding:17px 20px;gap:16px;border-radius:10px;margin:18px 0 10px;font-size:15px}
+.guide aside strong {font:italic 21px Georgia,serif;color:var(--wine)}
+.guide aside span {flex:1;border-left:1px solid #d3c4b4;padding-left:16px}
+@media(max-width:760px){
+.grid {grid-template-columns:1fr;gap:10px}
+.bar {justify-content:center}
+.card {display:grid;grid-template-columns:28% 1fr;gap:6px 13px;padding:14px}
+.guide .photo img {height:112px;margin:0}
+.guide .card h2 {font-size:23px}
+.guide .card p {font-size:14px;margin-bottom:6px}
+.buy {grid-column:1/-1}
+.guide aside {display:block}
+.guide aside span {display:block;border:0;padding:8px 0 0}
+}

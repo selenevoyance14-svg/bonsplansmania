@@ -111,3 +111,19 @@
 - Classer les offres de box beauté dans `category: "box-beaute"` ; un simple tag « box beauté » ne suffit pas à les afficher dans cette catégorie. Conserver les concours, tests, codes promo et calendriers dans leur catégorie spécifique.
 - Pour les offres générales, ajouter des tags de produit reconnus par la rubrique pertinente (Maison, Beauté, Bébé, Jouets, Mode, Tech, Jardin et animaux, Rentrée) et le tag du marchand réel. Vérifier les filtres des pages concernées plutôt que d’inventer un tag qui ne serait pas utilisé.
 - Avant livraison, vérifier que l’article apparaît dans les sélections attendues, sans le forcer dans un univers sans rapport. Une correction de classement ne modifie ni les prix, ni les dates, ni la remontée de l’article.
+
+## Choix automatique du modèle à chaque création
+
+Choisir soi-même la présentation dès la rédaction, sans demander à Nathalie de la préciser. Respecter la maquette Guide Bons Plans Mania intégrée au projet. La présentation est indépendante de la catégorie éditoriale.
+
+- **Comparatif** — pour départager plusieurs produits distincts par leurs caractéristiques, avantages, limites et prix, renseigner `presentation: comparatif`. Exemple : trois aspirateurs Dyson à comparer.
+- **Sélection** — pour une collection thématique, saisonnière, par budget ou des idées cadeaux, renseigner `presentation: selection`. Exemples : cinq parfums Adopt ou six cadeaux Carrefour à moins de 20 €.
+- **Bon plan classique** — pour une seule offre ou un seul produit, même vendu par plusieurs marchands, garder le modèle individuel sans champ `presentation`. Conserver les formats spécialisés des concours, tests et codes promo.
+
+Pour les deux premiers modèles, utiliser le composant commun et les données `products` du frontmatter. Prendre comme exemples les guides `noel-thes-noirs-agrumes-kusmi-palais-des-thes` et `cadeaux-maitresse-atsem-cremes-mains-fin-ecole`. Ne pas recopier leurs prix ni ajouter de condition par URL. Si la copie de travail ne contient pas encore ces modèles, retrouver la version du projet qui les intègre avant de préparer le rendu.
+
+Prévoir un titre commun, deux phrases d’introduction, une image de partage, des cartes crème et bordeaux équilibrées avec vraies photos cliquables, ALT descriptifs, marque, nom, format, critères distinctifs et conseil concret pour chaque public. Ajouter « Le conseil de Nathalie » sans inventer de test, de préférence personnelle ou de promotion. Réserver « Le choix de Nathalie » à une validation explicite. Aucun prix, bouton, titre automatisé ou bloc Amazon global ne doit privilégier la première référence.
+
+Pour chaque offre, vérifier la variante, le vendeur, le stock, le prix, sa référence éventuelle, le port, les conditions et la date. Conserver les liens affiliés réels, leurs alias /go/, le suivi et la mention d’affiliation. Calculer en centimes. Ne proposer le comparatif port compris que si le scénario est comparable. Compter le port une seule fois pour une commande groupée vérifiée. Masquer le bouton et le total en cas de rupture. Si le prix manque, proposer de le vérifier chez le marchand sans inventer de chiffre. Conserver les mises à jour Amazon par ASIN.
+
+Contrôler le rendu mobile et ordinateur, les photos, le clavier, les calculs, les liens et la destination depuis l’accueil. Garder les lectures associées pertinentes uniquement. Ne pas modifier rétroactivement les autres articles.

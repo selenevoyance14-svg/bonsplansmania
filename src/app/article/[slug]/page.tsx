@@ -4,6 +4,7 @@ import {multipleChoices,purchaseTerms,wheyExample,pricedBoxOffers} from "@/lib/a
 import LiveRelatedArticles from "@/app/components/LiveRelatedArticles";
 import RicaudNightGuide from "@/app/components/RicaudNightGuide";
 import AdoptMiniGuide from "@/app/components/AdoptMiniGuide";
+import GiftComparison from "@/app/components/GiftComparison";
 import SonicareGuide from "@/app/components/SonicareGuide";
 import { giftContext } from '@/lib/gift-context';
 import { replaceExactAffiliateUrl } from "@/lib/affiliate-content-links";
@@ -192,10 +193,11 @@ export default async function ArticlePage({ params }: PageProps) {
   const isSonicareGuide = slug === "bon-plan-amazon-philips-sonicare-ventes-flash-printemps-2026";
   const isAdoptMiniGuide = slug === "adopt-top-10-parfums-moins-10-euros-2026";
   const isRicaudNightGuide = slug === "routine-soir-dr-pierre-ricaud-soins-visage-promo-mai-2026";
-  const hasCuratedGuide = isSonicareGuide || isAdoptMiniGuide || isRicaudNightGuide;
   const article = getArticleBySlug(slug);
   if (!article) notFound();
 
+  const guide = article.meta.guide;
+  const hasCuratedGuide = !!guide || isSonicareGuide || isAdoptMiniGuide || isRicaudNightGuide;
   const cat = categoryConfig[article.meta.category];
   const categoryHref =
     normalizeContentInternalUrl(`/categorie/${article.meta.category}`) || "/";
@@ -218,8 +220,8 @@ export default async function ArticlePage({ params }: PageProps) {
   }
   const affiliateMerchant = getAffiliateMerchant(rawAffiliate);
   const affiliateLabel = article.meta.affiliateLabel || DEFAULT_OFFER_CTA;
-  const multi = multipleChoices(article.content);
-  const terms = purchaseTerms(article);
+  const multi = !!guide || multipleChoices(article.content);
+  const terms = guide ? undefined : purchaseTerms(article);
   const hideAutomaticCtas = article.meta.hideAutomaticCtas === true || multi;
   // Les programmes gratuits donnent priorité à la participation et aux conditions.
   const isFreebieCategory = article.meta.category === "concours" || article.meta.category === "test-gratuit";
@@ -510,7 +512,10 @@ export default async function ArticlePage({ params }: PageProps) {
 
 
             <div className="article-content" id={multi?"selection":undefined} style={{scrollMarginTop:120}}>
-              {isSonicareGuide ? <SonicareGuide /> : isAdoptMiniGuide ? <AdoptMiniGuide /> : isRicaudNightGuide ? <RicaudNightGuide /> : <>
+              {guide ? <>
+                <GiftComparison guide={guide} expired={isExpired} />
+                <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleContent) }} />
+              </> : isSonicareGuide ? <SonicareGuide /> : isAdoptMiniGuide ? <AdoptMiniGuide /> : isRicaudNightGuide ? <RicaudNightGuide /> : <>
               {articleIntroduction && (
                 <div dangerouslySetInnerHTML={{ __html: renderMarkdown(articleIntroduction, affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !hideAutomaticCtas ? affiliateUrl : undefined, affiliateUrl !== "#" && !isFreebieCategory && !isExpired && !hideAutomaticCtas ? affiliateLabel : undefined, article.meta.image) }} />
               )}
