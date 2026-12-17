@@ -1,4 +1,45 @@
 {
+  "comparatif-bijoux-montres-casio": {"url":"https://www.casio.com/fr/watches/casio/vintage/","label":"Découvrir Casio Vintage"},
+  "mode-femme-zalando": {
+    "url": "https://www.zalando.fr/",
+    "label": "Découvrir Zalando"
+  },
+  "mode-femme-la-redoute": {
+    "url": "https://www.laredoute.fr/",
+    "label": "Découvrir La Redoute"
+  },
+  "mode-femme-ulla-popken": {
+    "url": "https://www.ullapopken.fr/fr/",
+    "label": "Découvrir Ulla Popken"
+  },
+  "chaussures-zalando": {
+    "url": "https://www.zalando.fr/",
+    "label": "Découvrir Zalando"
+  },
+  "chaussures-la-halle": {
+    "url": "https://www.lahalle.com/",
+    "label": "Découvrir La Halle"
+  },
+  "chaussures-la-redoute": {
+    "url": "https://www.laredoute.fr/",
+    "label": "Découvrir La Redoute"
+  },
+  "chaussures-jd-sports": {
+    "url": "https://www.jdsports.fr/",
+    "label": "Découvrir JD Sports"
+  },
+  "lollipops-pochette-violette-tenessy": {
+    "url": "https://fou.lollipops.fr/?P51322957CD2D151&redir=https%3A%2F%2Flollipops.fr%2Fproducts%2Fpochette-violette-tenessy",
+    "label": "Pochette Tenessy en velours violet"
+  },
+  "lollipops-pochette-leopard-terry": {
+    "url": "https://fou.lollipops.fr/?P51322957CD2D151&redir=https%3A%2F%2Flollipops.fr%2Fproducts%2Fpochette-leopard-terry",
+    "label": "Pochette Terry à motif léopard"
+  },
+  "lollipops-pochette-m-noir-teya": {
+    "url": "https://fou.lollipops.fr/?P51322957CD2D151&redir=https%3A%2F%2Flollipops.fr%2Fproducts%2Fpochette-m-noir-teya",
+    "label": "Sac Teya M noir satiné"
+  },
   "kusmi-anastasia-boutique": {"url":"https://www.kusmitea.com/products/anastasia","label":"Anastasia chez Kusmi Tea"},
   "palais-blue-boite": {"url":"https://www.palaisdesthes.com/fr/blue-of-london-dv803x.html","label":"Blue of London chez Palais des Thés"},
   "palais-lords-boite": {"url":"https://www.palaisdesthes.com/fr/the-des-lords-100140.html?packaging=167","label":"Thé des Lords chez Palais des Thés"},
@@ -7350,5 +7391,65 @@
   "darty-philips-s3143-00-2026": {
     "url": "https://www.awin1.com/cread.php?awinmid=7735&awinaffid=990397&ued=https%3A%2F%2Fwww.darty.com%2Fnav%2Fachat%2Fpetit_electromenager%2Fbeaute_masculine%2Frasoir_electrique%2Fhu_s3143_00.html",
     "label": "Voir le rasoir Philips S3143/00 chez Darty"
+  },
+  "selection-montres-bijoux-b077xgfjqz": {
+    "url": "https://www.amazon.fr/dp/B077XGFJQZ?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=771dda6d43ba977b05175121ec92950a&ref_=as_li_ss_tl",
+    "label": "Voir Disney Boucles Minnie Mouse sur Amazon"
+  },
+  "selection-montres-bijoux-b0b7nw66gt": {
+    "url": "https://www.amazon.fr/dp/B0B7NW66GT?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=ccc09803e8c6c44dacf030e62df959c4&ref_=as_li_ss_tl",
+    "label": "Voir Lacoste 12.12 homme sur Amazon"
+  },
+  "selection-montres-bijoux-b09l18sfgn": {
+    "url": "https://www.amazon.fr/dp/B09L18SFGN?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=0944da7b2bf45dc1743f3d05e1e97172&ref_=as_li_ss_tl",
+    "label": "Voir Festina Boyfriend sur Amazon"
+  },
+  "selection-montres-bijoux-b07g4srqy6": {
+    "url": "https://www.amazon.fr/dp/B07G4SRQY6?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=3055ac4fbc7cb015737f1a64a6b56358&ref_=as_li_ss_tl",
+    "label": "Voir Tommy Hilfiger Montre femme 1781944 sur Amazon"
+  },
+  "selection-montres-bijoux-b09rf49sy3": {
+    "url": "https://www.amazon.fr/dp/B09RF49SY3?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=32d4d015cf6cae2b427c5af0333bd679&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "label": "Voir Tommy Hilfiger Montre femme 1782486 sur Amazon"
+  },
+  "selection-montres-bijoux-b07v474n7w": {
+    "url": "https://www.amazon.fr/dp/B07V474N7W?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=3b70eabc22c7f0585a3d994c5dfeb1d6&ref_=as_li_ss_tl",
+    "label": "Voir Tommy Hilfiger Montre homme 1791634 sur Amazon"
+  },
+  "selection-montres-bijoux-b08h2cv845": {
+    "url": "https://www.amazon.fr/dp/B08H2CV845?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=591a36969b3e5bfb7436961c046b70df&ref_=as_li_ss_tl",
+    "label": "Voir Lacoste Boston sur Amazon"
+  },
+  "selection-montres-bijoux-b01nbvqduf": {
+    "url": "https://www.amazon.fr/dp/B01NBVQDUF?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=527ea55ae5eb180445dba04dd01b9731&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "label": "Voir BOSS Grand Prix sur Amazon"
+  },
+  "selection-montres-bijoux-b06xs9gxlr": {
+    "url": "https://www.amazon.fr/dp/B06XS9GXLR?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=c993df9518cd187bb7969ef4dca455f5&ref_=as_li_ss_tl",
+    "label": "Voir BOSS Navigator sur Amazon"
+  },
+  "selection-montres-bijoux-b0dthyd13h": {
+    "url": "https://www.amazon.fr/dp/B0DTHYD13H?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=5001e8cce782d2372fb23fe86ad9911c&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "label": "Voir Lacoste Bracelet Crocodile sur Amazon"
+  },
+  "selection-montres-bijoux-b0c6r4qw1j": {
+    "url": "https://www.amazon.fr/dp/B0C6R4QW1J?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=b8f7b4703b59c0418c331975934ea8fd&ref_=as_li_ss_tl",
+    "label": "Voir Lacoste Bracelet Stencil sur Amazon"
+  },
+  "selection-montres-bijoux-b0b7mmybfr": {
+    "url": "https://www.amazon.fr/dp/B0B7MMYBFR?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=494558b3ebe9a0f6205a396fa5be4481&ref_=as_li_ss_tl",
+    "label": "Voir Lacoste 12.12 femme sur Amazon"
+  },
+  "selection-montres-bijoux-b084k7lsvd": {
+    "url": "https://www.amazon.fr/dp/B084K7LSVD?linkCode=ll2&tag=lebrunnathali-21&linkId=a001d32d994598ac44112f877942afdc&ref_=as_li_ss_tl",
+    "label": "Voir Lacoste Vienna sur Amazon"
+  },
+  "gemo-mode-50193891": {
+    "url": "https://ava.gemo.fr/?P4894B57CD2D191&redir=https%3A%2F%2Fwww.gemo.fr%2Fproduit%2Ftee-shirt-scintillant-col-v-femme%2FGEMO_50193891",
+    "label": "Voir chez Gémo – Tee-shirt scintillant noir"
+  },
+  "gemo-mode-50199269": {
+    "url": "https://ava.gemo.fr/?P4894B57CD2D191&redir=https%3A%2F%2Fwww.gemo.fr%2Fproduit%2Fjean-wide-leg-strass-femme%2FGEMO_50199269",
+    "label": "Voir chez Gémo – Jean gris à strass"
   }
 }
