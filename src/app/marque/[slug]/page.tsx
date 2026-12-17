@@ -184,7 +184,7 @@ export default async function BrandPage({ params }: PageProps) {
       readingTime: a.meta.readingTime,
       expired: a.meta.expired,
       endDate: a.meta.endDate,
-      ...(slug === "prozis" ? prozisPrice(a) : {price: a.meta.price, ...cardFields(a)}),
+      ...(slug === "prozis" ? {...prozisPrice(a), productHeading:a.meta.productHeading} : {price: a.meta.price, ...cardFields(a)}),
       ...(slug === "prozis"
         ? { prozisProduct: a.meta.category === "bon-plan" && Boolean(a.meta.price) &&
             /^https:\/\/(?:www\.)?prozis\.com\/[^/?#]/i.test(a.meta.affiliateUrl ?? "") }

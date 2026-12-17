@@ -60,7 +60,8 @@ type Article = {
         affiliateUrl?: string;
         affiliateLabel?: string;
         deal?: import("@/lib/deal-model").Deal;
-        amazonAsin?: string;
+        productHeading?: import("@/lib/product-heading").ProductHeading;
+    amazonAsin?: string;
     };
 };
 
@@ -134,7 +135,7 @@ export default function ArticleCard({
 
                 <div className="bpm-card-body">
                     <h3 className="bpm-card-title"><CardOffer article={offer} mode="title" /></h3>
-                    <p className="bpm-card-excerpt">{article.meta.description}</p>
+                    <p className="bpm-card-excerpt">{article.meta.productHeading?.intro ?? article.meta.description}</p>
                 </div>
             </a>
 

@@ -26,7 +26,8 @@ interface ArticleListItem extends CardOfferData {
   featured?: boolean;
   tags?: string[];
   price?: string;
-  amazonAsin?: string;
+  productHeading?: import("@/lib/product-heading").ProductHeading;
+    amazonAsin?: string;
   affiliateUrl?: string;
 }
 
@@ -642,7 +643,7 @@ export default function FilterableArticleGrid({ articles, category, brandsOnly }
                       </div>
 
                       <h2 className="bpm-card-h-title"><CardOffer article={article} mode="title" /></h2>
-                      <p className="bpm-card-h-excerpt">{article.description}</p>
+                      <p className="bpm-card-h-excerpt">{article.productHeading?.intro ?? article.description}</p>
 
                       <div className="bpm-card-h-footer">
                         <CardOffer article={article} mode="price" />

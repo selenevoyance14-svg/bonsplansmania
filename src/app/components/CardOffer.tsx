@@ -1,5 +1,6 @@
 "use client";
 
+import ProductCardTitle from "./ProductCardTitle";
 import {useAmazonOffer} from "@/lib/amazon-offer-client";
 import {cardOffer, liveCardAsin, type CardOfferData} from "@/lib/card-offer";
 
@@ -7,7 +8,7 @@ export default function CardOffer({article, mode}: {article: CardOfferData; mode
   const asin = liveCardAsin(article);
   const live = useAmazonOffer(asin);
   const {title, now, was, labelledReference, savings, unavailable} = cardOffer(article, live);
-  if (mode === "title") return <>{title}</>;
+  if (mode === "title") return article.productHeading ? <ProductCardTitle heading={article.productHeading} /> : <>{title}</>;
   if (unavailable) return <small>Indisponible sur Amazon</small>;
   if (!now) return asin ? <small>Voir le prix sur Amazon</small> : null;
   return <div className="bpm-card-h-price">

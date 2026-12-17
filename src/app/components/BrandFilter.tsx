@@ -29,7 +29,8 @@ interface ArticleListItem extends CardOfferData {
   tags?: string[];
   price?: string;
   prix_origine?: string;
-  amazonAsin?: string;
+  productHeading?: import("@/lib/product-heading").ProductHeading;
+    amazonAsin?: string;
   affiliateUrl?: string;
   /** Univers éditoriaux déjà déterminés côté serveur. */
   productTypes?: string[];
@@ -439,7 +440,7 @@ export default function BrandFilter({
                         </time>
                       </div>
                       <h2 className="bpm-card-h-title"><CardOffer article={article} mode="title" /></h2>
-                      <p className="bpm-card-h-excerpt">{article.description}</p>
+                      <p className="bpm-card-h-excerpt">{article.productHeading?.intro ?? article.description}</p>
                       <div className="bpm-card-h-footer">
                         <CardOffer article={article} mode="price" />
                         {hasExternalAffiliate ? (

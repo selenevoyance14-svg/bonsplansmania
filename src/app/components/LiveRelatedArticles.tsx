@@ -1,10 +1,11 @@
 "use client";
 
+import ProductCardTitle from "@/app/components/ProductCardTitle";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { RelatedArticle } from "@/lib/related-articles";
 
-type Card = Pick<RelatedArticle, "slug" | "title" | "category" | "image" | "imageAlt" | "price">;
+type Card = Pick<RelatedArticle, "slug" | "title" | "category" | "image" | "imageAlt" | "price" | "productHeading">;
 type Props = { sourceSlug: string; initialSlugs: string[]; excludedSlugs: string[]; categories: Record<string, { emoji: string; label: string }> };
 export default function LiveRelatedArticles({ sourceSlug, initialSlugs, excludedSlugs, categories }: Props) {
   const [articles, setArticles] = useState<Card[] | null>(null);
@@ -46,7 +47,7 @@ export default function LiveRelatedArticles({ sourceSlug, initialSlugs, excluded
         </div>
         <div className="card-body" style={{ padding: "12px" }}>
           <span style={{ fontSize: "0.7rem", fontWeight: 600, color: "var(--primary)", textTransform: "uppercase", letterSpacing: "0.5px" }}>{categories[article.category]?.emoji} {categories[article.category]?.label}</span>
-          <h3 className="card-title" style={{ fontSize: "0.92rem", lineHeight: 1.3, margin: "6px 0 0" }}>{article.title}</h3>
+          <h3 className="card-title" style={{ fontSize: "0.92rem", lineHeight: 1.3, margin: "6px 0 0" }}>{article.productHeading ? <ProductCardTitle heading={article.productHeading} /> : article.title}</h3>
           {article.price && <span style={{ display: "inline-block", marginTop: "8px", fontWeight: 800, fontSize: "0.86rem", color: "var(--foreground)" }}>{article.price}</span>}
         </div>
       </a>)}

@@ -12,7 +12,8 @@ export interface CardOfferData {
   description?: string;
   expired?: boolean;
   endDate?: string;
-  amazonAsin?: string;
+  productHeading?: import("@/lib/product-heading").ProductHeading;
+    amazonAsin?: string;
   price?: string;
   prix_origine?: string;
   referenceLabel?: string;

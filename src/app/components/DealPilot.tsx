@@ -10,6 +10,7 @@ import {
   snapshot,
 } from "@/lib/deal-model";
 import { useAmazonOffer } from "@/lib/amazon-offer-client";
+import Image from "next/image";
 import AmazonProductImage from "./AmazonProductImage";
 import s from "./offers.module.css";
 export const go = (alias: string) => ({
@@ -61,7 +62,12 @@ export function Price({
 type Props = {
   heading?: import("@/lib/amazon-heading").AmazonHeading;
   initial: number;
-  deal: Deal;
+  deal?: Deal;
+  merchantTip?: string;
+  terms?: string;
+  shipping?: string;
+  seller?: string;
+  children?: React.ReactNode;
   title: string;
   description: string;
   image: string;
@@ -80,6 +86,7 @@ const date = (v: string) =>
   });
 export default function DealPilot({
   heading,
+  merchantTip, terms, shipping, seller, children,
   initial,
   deal,
   title,
@@ -91,20 +98,20 @@ export default function DealPilot({
   merchant,
 }: Props) {
   const now = useClock() || initial;
-  const live = useAmazonOffer(asin);
+  const live = useAmazonOffer(children ? undefined : asin);
 
-  const tip = (
+  const tip = (deal?.tip || merchantTip) && (
     <aside className={s.tip}>
-      <strong>Le conseil de Nathalie</strong> {deal.tip}
+      <strong>Le conseil de Nathalie</strong> {deal?.tip || merchantTip}
     </aside>
   );
-  if (deal.kind === "single") {
-    const o = snapshot(asin || "", live, now, deal.showObservedPrice);
+  if (deal || heading) {
+    const o = snapshot(asin || "", live, Math.max(now, live?.receivedAt ?? 0), deal ? deal.showObservedPrice : true);
     return (
       <div className={heading ? s.wrap+" "+s.amazon : s.wrap}>
         <section className={s.hero}>
           <div className={s.pic}>
-            {asin && (
+            {asin ? (
               <AmazonProductImage
                 asin={asin}
                 fallbackSrc={image}
@@ -114,22 +121,24 @@ export default function DealPilot({
                 sizes="(max-width:760px) 90vw, 420px"
                 priority
               />
-            )}
+            ) : <Image src={image} alt={alt} fill style={{objectFit:"contain"}} sizes="(max-width:760px) 90vw, 420px" priority />}
           </div>
           <div className={s.info}>
             {heading ? <header className={s.heading}>
-              <b className={s.shop}>Amazon</b>
+              <b className={s.shop}>{merchant}</b>
               <h1>{heading.title}</h1>
               {heading.detail && <span className={s.detail}>{heading.detail}</span>}
             </header> : <>
             <b>
-              {merchant} · {deal.reference}
+              {merchant} · {deal?.reference}
             </b>
             <h1>{title}</h1>
             <p>{description}</p></>}
             {heading?.intro && <p>{heading.intro}</p>}
             <div aria-live="polite">
-              {o?.available === false ? (
+              {terms && <small>{terms}</small>}
+              {seller && <small>{seller}</small>}
+              {children ?? (o?.available === false ? (
                 <strong>Indisponible chez {merchant}</strong>
               ) : (
                 <>
@@ -137,9 +146,10 @@ export default function DealPilot({
                   <Price
                     price={o?.price}
                     before={o?.before}
-                    basis={deal.basis}
+                    basis={deal?.basis || "Prix de référence Amazon"}
                   />
                   <small>
+                    {o?.available && "En stock · "}
                     {o?.checked
                       ? "Contrôlé le " + date(o.checked) + " · Paris"
                       : "Contrôle en attente ou à revoir"}
@@ -147,11 +157,12 @@ export default function DealPilot({
                   <a {...go(alias)} className={s.cta}>
                     {o?.price ? "Voir sur " + merchant : "Vérifier le prix"} ↗
                   </a>
-                  <small>
-                    {deal.digital ? "Téléchargement numérique · Sans frais de port" : "Port à vérifier selon votre adresse et votre compte."}
-                  </small>
                 </>
-              )}
+              ))}
+              {o?.available !== false && <small>
+                {deal?.digital ? "Téléchargement numérique · Sans frais de port" :
+                  shipping || "Port à vérifier selon votre adresse et votre compte."}
+              </small>}
             </div>
           </div>
         </section>

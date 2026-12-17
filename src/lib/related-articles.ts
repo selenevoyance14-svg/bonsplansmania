@@ -2,6 +2,7 @@ import { hasKnownProductFamily, sharesProductTopic } from "./seo-editorial";
 import { priorityEligible, MANUAL_DEAL_CATEGORIES, offerHasEnded } from "./deal-archive";
 
 export type RelatedArticle = {
+  productHeading?: Pick<import("./product-heading").ProductHeading, "title" | "detail" | "merchant">;
   slug: string; title: string; category: string; tags: string[]; brands: string[]; themes: string[];
   image: string; imageAlt: string; date: string; updated?: string; price?: string;
   published: boolean; expired?: boolean; archiveOnly?: boolean; endDate?: string; evergreen?: boolean;

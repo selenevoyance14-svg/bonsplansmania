@@ -1,4 +1,4 @@
-import { amazonHeading } from "@/lib/amazon-heading";
+import { formatPriceLabel } from "@/lib/price";
 import offerStyles from "@/app/components/offers.module.css";
 import { Price } from "@/app/components/DealPilot";
 import { cents } from "@/lib/deal-model";
@@ -18,6 +18,7 @@ import AmazonOfferText from "@/app/components/AmazonOfferText";
 import { canUseLiveAmazonTitle } from "@/lib/amazon-title";
 import { notFound } from "next/navigation";
 import { getArticleBySlug, getRelatedArticles, getAffiliateRecommendations, getAllArticles, getAllPublishedArticles, getPrevNextArticle, isEffectivelyExpired, shouldNoIndexArchivedArticle } from "@/lib/articles";
+import ProductCardTitle from "@/app/components/ProductCardTitle";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { Clock, ExternalLink, ChevronRight, Star, Scale, Heart } from "lucide-react";
@@ -204,7 +205,7 @@ export default async function ArticlePage({ params }: PageProps) {
   const guide = article.meta.guide;
   const isExpired = isEffectivelyExpired(article.meta);
   const deal = !isExpired ? article.meta.deal : undefined;
-  const merchantTip = !isExpired && !guide && !deal ? article.meta.merchantTip : undefined;
+  const merchantTip = !isExpired && !guide && !deal && !article.meta.productHeading ? article.meta.merchantTip : undefined;
   const hasCuratedGuide = !!merchantTip || !!deal || !!guide || isSonicareGuide || isAdoptMiniGuide || isRicaudNightGuide;
   const archivedDeal = isExpired && article.meta.category === "bon-plan";
   const cat = archivedDeal ? { label: "Archives", emoji: "📁" } : categoryConfig[article.meta.category];
@@ -230,18 +231,18 @@ export default async function ArticlePage({ params }: PageProps) {
   const affiliateMerchant = getAffiliateMerchant(rawAffiliate);
   const affiliateLabel = article.meta.affiliateLabel || DEFAULT_OFFER_CTA;
   const multi = !!guide || multipleChoices(article.content);
-  const heading = !isExpired && article.meta.category === "bon-plan" && article.meta.amazonAsin &&
-    !guide && !merchantTip && (deal || (!multi && !article.meta.affiliateLinks?.length &&
-    /^https?:\/\/(?:www\.)?(?:amazon\.fr|amzn\.to)\//i.test(rawAffiliate)))
-    ? amazonHeading(article.meta.title, article.meta.description, article.meta.amazonAsin,
-      article.meta.amazonDisplay, article.meta.variant, deal?.reference) : undefined;
+  const heading = !isExpired ? article.meta.productHeading : undefined;
+  const displayPrice = formatPriceLabel(article.meta.price);
+  const liveHero = heading && article.meta.amazonHeading && article.meta.amazonAsin && !shouldHideAmazonPrice(slug) && affiliateUrl !== "#";
   if (heading && article.meta.amazonAsin) {
     // Older product tables also printed the technical ID in plain text.
     const id = article.meta.amazonAsin;
     articleContent = articleContent
       .replace(new RegExp("^\\|\\s*(?:Référence Amazon|ASIN)\\s*\\|\\s*"+id+"\\s*\\|[ \t]*$", "gmi"), "")
       .replaceAll(", référence " + id + " |", " |")
-      .replaceAll("La référence " + id + " ", "Cette offre ");
+      .replaceAll("La référence " + id + " ", "Cette offre ")
+      .replace(new RegExp("https?://[^\\s)]+|/go/[^\\s)]+|(?:,? ASIN *:? *)?"+id+"\\b", "gi"),
+        match => /^(?:https?:|\/go\/)/i.test(match) ? match : "");
   }
   const terms = deal || guide || article.meta.hideOfferSummary ? undefined : purchaseTerms(article);
   const hideAutomaticCtas = article.meta.hideAutomaticCtas === true || multi;
@@ -418,7 +419,7 @@ export default async function ArticlePage({ params }: PageProps) {
           </nav>
 
           <article
-            className={heading && !deal ? "article "+offerStyles.legacyAmazon : "article"} style={deal || merchantTip ?{maxWidth:1136}:undefined}
+            className="article" style={heading || deal || merchantTip ?{maxWidth:1136}:undefined}
             data-content-category={article.meta.category}
             data-content-kind={isFreebieCategory ? "audience" : "commercial"}
             data-content-title={article.meta.title}
@@ -482,7 +483,27 @@ export default async function ArticlePage({ params }: PageProps) {
             </> : deal ? <>
 <DealPilot heading={heading} initial={Date.now()} deal={deal} title={article.meta.title} description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt} asin={article.meta.amazonAsin} alias={article.meta.affiliateAlias||slug} merchant={article.meta.merchant||""}/>
 <div className="article-content" dangerouslySetInnerHTML={{__html:renderMarkdown(heading ? articleContent : article.content)}}/>
-</> : <><div className="article-header">
+</> : <>
+            {heading ? <DealPilot heading={heading} initial={Date.now()} title={article.meta.title}
+              description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt}
+              asin={article.meta.amazonAsin} alias={affiliateRedirectSlug} merchant={heading.merchant} merchantTip={article.meta.merchantTip}
+              terms={terms || undefined} seller={article.meta.seller} shipping={article.meta.deliveryPrice}>
+              {liveHero ? null : !article.meta.amazonHeading ? <>
+                {displayPrice && /^[\d\s,.]+€$/.test(displayPrice) && cents(displayPrice)
+                  ? <Price price={cents(displayPrice)} before={article.meta.referenceLabel ? cents(formatPriceLabel(article.meta.prix_origine)) : undefined}
+                      basis={article.meta.referenceLabel || ""} />
+                  : <div className={offerStyles.price}>{displayPrice || "Prix à vérifier"}</div>}
+                <small><ArticleDateLabel date={article.meta.date} updated={article.meta.updated} format="long" showUpdated /></small>
+                {affiliateUrl !== "#" && !hideAutomaticCtas && !article.meta.hideHeaderCta && !/indisponible|rupture/i.test(displayPrice || "") &&
+                  <a href={affiliateUrl} className={offerStyles.cta} target="_blank" rel="nofollow sponsored noopener"
+                    data-affiliate-position="article_header" data-affiliate-merchant={affiliateMerchant}
+                    data-affiliate-offer={article.meta.title}>{article.meta.affiliateLabel || "Voir chez " + heading.merchant} ↗</a>}
+              </> : <>
+                {article.meta.price && !terms && <div className={offerStyles.price}><AmazonOfferText mode="price" price={article.meta.price} oldPrice={article.meta.prix_origine} referenceLabel={article.meta.referenceLabel} /></div>}
+                {affiliateUrl !== "#" && !hideAutomaticCtas && !article.meta.hideHeaderCta &&
+                  <a href={affiliateUrl} className={offerStyles.cta} rel="nofollow sponsored noopener" target="_blank" data-affiliate-position="article_header">{affiliateLabel} ↗</a>}
+              </>}
+            </DealPilot> : <><div className="article-header">
               <div className="article-meta-top">
                 <span className={`pill pill-${archivedDeal ? "archives" : article.meta.category}`}>{cat?.emoji} {cat?.label}</span>
                 <ArticleDateLabel
@@ -496,10 +517,8 @@ export default async function ArticlePage({ params }: PageProps) {
                 </span>
               </div>
 
-              {heading && <b className={offerStyles.shop}>Amazon</b>}
-              <h1>{slug===wheyExample ? "Prozis Whey Prime Isolate + Creatine 907 g, exemple de panier du 13 décembre 2026" : <AmazonOfferText asin={!isExpired && !shouldHideAmazonPrice(slug) && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${slug}`) ? article.meta.amazonAsin : undefined} title={heading?.title || article.meta.title} />}</h1>
-              {heading?.detail && <span className={offerStyles.detail}>{heading.detail}</span>}
-              <p className="article-subtitle">{heading?.intro ?? article.meta.description}</p>
+              <h1>{slug===wheyExample ? "Prozis Whey Prime Isolate + Creatine 907 g, exemple de panier du 13 décembre 2026" : <AmazonOfferText asin={!isExpired && !shouldHideAmazonPrice(slug) && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${slug}`) ? article.meta.amazonAsin : undefined} title={article.meta.title} />}</h1>
+              <p className="article-subtitle">{article.meta.description}</p>
 
               {!isExpired && slug === wheyExample && <OfferCodes />}
               {!isExpired && terms && slug !== wheyExample && <p><strong>{terms}</strong> · Voir les conditions ci-dessous</p>}
@@ -563,6 +582,7 @@ export default async function ArticlePage({ params }: PageProps) {
             )}
 
 
+            </>}
             <div className="article-content" id={multi?"selection":undefined} style={{scrollMarginTop:120}}>
               {guide ? <>
                 <GiftComparison guide={guide} expired={isExpired} />
@@ -646,7 +666,7 @@ export default async function ArticlePage({ params }: PageProps) {
                         <Image src={recommended.meta.image.toLowerCase().endsWith(".svg") ? "/images/articles/_placeholder-bonsplansmania-beige.png" : recommended.meta.image} alt={recommended.meta.imageAlt} fill style={{ objectFit: "cover" }} sizes="25vw" />
                       </div>
                       <div className="card-body" style={{ padding: "12px" }}>
-                        <h3 className="card-title" style={{ fontSize: "0.92rem", lineHeight: 1.3, margin: 0 }}>{recommended.meta.title}</h3>
+                        <h3 className="card-title" style={{ fontSize: "0.92rem", lineHeight: 1.3, margin: 0 }}>{recommended.meta.productHeading ? <ProductCardTitle heading={recommended.meta.productHeading} /> : recommended.meta.title}</h3>
                         {recommended.meta.price && (
                           <strong style={{ display: "block", marginTop: "8px", fontSize: "0.9rem", color: "var(--foreground)" }}>
                             {recommended.meta.price}
@@ -765,7 +785,7 @@ export default async function ArticlePage({ params }: PageProps) {
             data-affiliate-position="mobile_sticky"
             data-affiliate-merchant={affiliateMerchant}
             data-affiliate-offer={article.meta.title}
-            style={{ width: "100%", justifyContent: "center", padding: "14px 24px", fontSize: "1rem" }}
+            style={{ width: "100%", justifyContent: "center", padding: "14px 24px", fontSize: "1rem", ...(heading ? {background:"#822c45",color:"white"} : {}) }}
           >
             {affiliateLabel} <ExternalLink size={15} />
           </a>

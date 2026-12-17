@@ -4,6 +4,7 @@ import {useState} from "react";
 import type {Article} from "@/lib/articles";
 import {withoutAmount} from "@/lib/article-commerce";
 import { canUseLiveAmazonTitle } from "@/lib/amazon-title";
+import ProductCardTitle from "../components/ProductCardTitle";
 import HomeOfferPrice from "./HomeOfferPrice";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -28,7 +29,7 @@ const BON_PLAN_CATEGORIES = new Set(["bon-plan", "bon-plan-beaute", "calendrier-
 
 const filters = ["Beauté", "Jouets", "Box beauté", "Maison", "Bébé", "Coin Tech", "Mode", "Prozis", "Ninja", "Jardin & animaux"];
 type Item = {
-  meta: Pick<Article["meta"], "deal"|"slug"|"category"|"title"|"description"|"image"|"imageAlt"|"date"|"updated"|"amazonAsin"|"merchant"|"price"|"deliveryPrice"|"affiliateAlias"|"hideReferencePriceInTitle"|"referenceLabel"|"expired">;
+  meta: Pick<Article["meta"], "productHeading"|"deal"|"slug"|"category"|"title"|"description"|"image"|"imageAlt"|"date"|"updated"|"amazonAsin"|"merchant"|"price"|"deliveryPrice"|"affiliateAlias"|"hideReferencePriceInTitle"|"referenceLabel"|"expired">;
   filters:string[];
   originalPrice?:string;
   terms:string;
@@ -88,7 +89,7 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
                   updated={article.meta.updated}
                   variant="posted"
                 />
-                <h3><a {...link}>{(BON_PLAN_CATEGORIES.has(article.meta.category) || article.meta.category === "box-beaute")
+                <h3><a {...link}>{article.meta.productHeading ? <ProductCardTitle heading={article.meta.productHeading} /> : (BON_PLAN_CATEGORIES.has(article.meta.category) || article.meta.category === "box-beaute")
                   ? <HomeOfferPrice deal={article.meta.deal} referenceLabel={article.meta.referenceLabel} mode="title"
                         title={liveOnly || !showPrice ? withoutAmount(article.meta.title) : article.meta.title}
                         price={liveOnly || !showPrice ? undefined : article.meta.price}

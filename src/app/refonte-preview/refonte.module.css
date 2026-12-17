@@ -697,3 +697,14 @@
 @media(prefers-reduced-motion:reduce){.todayGrid{scroll-behavior:auto}}
 @media(max-width:680px){.todayCard{scroll-snap-align:start}}
 @media(scripting:none){.todayNav,.todayDots{display:none}}
+.todayTop h2 :global(.amazon-product-heading) {
+  font:500 1.06rem/1.26 var(--font-lora),Georgia,serif;
+  color:inherit;
+  text-transform:none;
+  letter-spacing:normal;
+}
+.cardCopy:has(:global(.amazon-product-heading)) .priceGroup strong,
+.todayCard:has(:global(.amazon-product-heading)) .todayBuy strong {
+  color:#822c45;
+  font-size:1.45rem;
+}

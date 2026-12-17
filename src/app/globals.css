@@ -4213,3 +4213,32 @@ h1, h2, h3,
 }
 .bpm-card-h-price { flex-wrap: wrap; min-width: 0; overflow-wrap: anywhere; }
 .bpm-card-h-price .card-price-note { flex-basis: 100%; font-size: 0.85rem; }
+
+/* Only single Amazon product cards expose this marker. */
+:is(h2,h3,h4):has(.amazon-product-heading) {
+  display:block !important;
+  overflow:visible !important;
+  white-space:normal;
+  max-height:none !important;
+  line-clamp:unset;
+  -webkit-line-clamp:unset;
+}
+.amazon-product-heading {
+  display:block;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+  font-size:clamp(1rem, .82em, 1.65rem);
+  line-height:1.24;
+  font-weight:500;
+}
+.amazon-product-heading small {
+  display:block;
+  margin-top:.34rem;
+  font:400 .84rem/1.4 var(--font-dm-sans),sans-serif;
+  color:#675961;
+}
+:is(.bpm-card-content,.bpm-card-h-content,.bpm-card,.bpm-card-h):has(.amazon-product-heading) .bpm-card-h-price-now {
+  color:#822c45;
+  font-size:1.4rem;
+  font-weight:750;
+}

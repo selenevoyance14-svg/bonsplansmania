@@ -118,7 +118,7 @@ export default function LoadMoreGrid({ articles, prozis=false }: { articles: Art
                   </div>
 
                   <h2 className="bpm-card-h-title"><CardOffer article={article} mode="title" /></h2>
-                  <p className="bpm-card-h-excerpt">{article.description}</p>
+                  <p className="bpm-card-h-excerpt">{article.productHeading?.intro ?? article.description}</p>
 
                   <div className="bpm-card-h-footer">
                     <CardOffer article={article} mode="price" />

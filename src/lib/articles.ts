@@ -1,3 +1,6 @@
+import { merchantHeading } from "./product-heading";
+import { individualAmazon } from "./amazon-heading";
+import { multipleChoices } from "./article-commerce";
 import { readGuide, type ProductGuide } from "./product-guide";
 import { priorityEligible, MANUAL_DEAL_CATEGORIES, offerHasEnded } from "./deal-archive";
 import fs from "fs";
@@ -269,6 +272,8 @@ export interface ArticleMeta {
   evergreen?: boolean;
   /** Date de fin de l'offre/concours au format YYYY-MM-DD. Si dépassée, l'article est considéré comme expiré. */
   endDate?: string;
+  productHeading?: import("./product-heading").ProductHeading;
+  amazonHeading?: import("./amazon-heading").AmazonHeading;
   amazonDisplay?: Partial<import("./amazon-heading").AmazonHeading>;
   merchantTip?: string;
   deal?: import("./deal-model").Deal;
@@ -345,7 +350,7 @@ export function getArticleBySlug(slug: string): Article | null {
   const category = data.category || "bon-plan";
   const expired = data.expired === true;
   const endDate = data.endDate;
-  return {
+  const article: Article = {
     meta: {
       slug,
       title: sanitizedTitle || "",
@@ -422,6 +427,16 @@ export function getArticleBySlug(slug: string): Article | null {
     },
     content: safeContent,
   };
+  if (amazonArticle && article.meta.published && !isEffectivelyExpired(article.meta)
+      && !data.presentation && !multipleChoices(safeContent)) {
+    article.meta.amazonHeading = individualAmazon(article.meta, safeContent);
+  }
+  if (article.meta.published && !isEffectivelyExpired(article.meta)) {
+    article.meta.productHeading = article.meta.amazonHeading
+      ? {...article.meta.amazonHeading, merchant: "Amazon"}
+      : merchantHeading(article.meta, data, multipleChoices(safeContent));
+  }
+  return article;
 }
 
 const TEMPORARY_OFFER_LIFETIME_MS = 21 * 24 * 60 * 60 * 1000;

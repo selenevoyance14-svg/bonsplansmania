@@ -11,7 +11,7 @@ export async function getRelatedResponse(request: Request, token: string, upstre
   if (!validSlug(slug) || slots.length > 3 || excluded.length > 12 || [...slots, ...excluded].some(s => !validSlug(s))) return json({ articles: [] }, 400);
   try {
     const catalog = await readCurrentRelatedCatalog(token, upstream);
-    const articles = resolveRelatedArticles(catalog, slug, slots, excluded).map(({ slug, title, image, imageAlt, category, price }) => ({ slug, title, image, imageAlt, category, price }));
+    const articles = resolveRelatedArticles(catalog, slug, slots, excluded).map(({ slug, title, image, imageAlt, category, price, productHeading }) => ({ slug, title, image, imageAlt, category, price, productHeading }));
     return json({ articles });
   } catch {
     // Never reintroduce a stale card when its current status cannot be checked.

@@ -8,6 +8,7 @@ import { coversCampaign, FEATURED_PARTNER } from "@/lib/featured-partner";
 import AmazonProductImage from "@/app/components/AmazonProductImage";
 import TodayRail from "./TodayRail";
 import { todayCopy } from "./todayCopy";
+import ProductCardTitle from "../components/ProductCardTitle";
 import HomeOfferPrice from "./HomeOfferPrice";
 import { type Article } from "@/lib/articles";
 
@@ -36,6 +37,7 @@ export function hasHomeDestination({ meta, content }: Article) {
 function cardTitle(article: Article) {
   const {meta} = article;
   const asin = meta.slug === eaconnSellerOffer ? undefined : meta.amazonAsin;
+  if (meta.productHeading) return <ProductCardTitle heading={meta.productHeading} />;
   return <HomeOfferPrice deal={meta.deal} mode="title" title={meta.title}
     asin={asin} price={meta.price} originalPrice={meta.prix_origine} referenceLabel={meta.referenceLabel} hideReferencePriceInTitle={meta.hideReferencePriceInTitle} />;
 }
@@ -134,7 +136,7 @@ function OfferCards({ articles, emptyMessage }: { articles: Article[]; emptyMess
         {(meta.image || meta.amazonAsin) && <a {...link} className={styles.todayPhoto}>
           <AmazonProductImage asin={meta.amazonAsin} fallbackSrc={copy.photo} alt={meta.imageAlt || copy.title} priority={index===0} sizes="(max-width:640px) 90vw, 180px" objectFit="contain" padding="4px" />
         </a>}
-        <div><span>{copy.merchant}</span><h2><a {...link}>{copy.title}</a></h2>
+        <div><span>{copy.merchant}</span><h2><a {...link}>{meta.productHeading ? <ProductCardTitle heading={meta.productHeading} /> : copy.title}</a></h2>
           {copy.hint && <p>{copy.hint}</p>}
         </div>
       </div>
