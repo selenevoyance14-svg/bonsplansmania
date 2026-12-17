@@ -33,19 +33,34 @@ export function useClock() {
   }, []);
   return now;
 }
+function PricedTitle({title, price}: {title:string; price?:number}) {
+  const amount = price ? money(price) : undefined;
+  useEffect(() => {
+    if (!amount) return;
+    const previous = document.title;
+    const priced = title + " à " + amount;
+    document.title = priced;
+    return () => { if (document.title === priced) document.title = previous; };
+  }, [amount, title]);
+  return <h1>{title}{amount && <span className={s.titlePrice}> à {amount}</span>}</h1>;
+}
+
 export function Price({
+  comparisonOnly = false,
   price,
   before,
   basis,
 }: {
+  comparisonOnly?: boolean;
   price?: number;
   before?: number;
   basis: string;
 }) {
   const delta = saving(price, before);
+  if (comparisonOnly && !delta) return null;
   return (
     <div className={s.price}>
-      {price ? money(price) : "Prix à vérifier"}
+      {comparisonOnly ? null : price ? money(price) : "Prix à vérifier"}
       {delta && before ? (
         <>
           <em>
@@ -60,6 +75,8 @@ export function Price({
   );
 }
 type Props = {
+  priceInTitle?: boolean;
+  recordedPrice?: number;
   heading?: import("@/lib/amazon-heading").AmazonHeading;
   initial: number;
   deal?: Deal;
@@ -85,7 +102,7 @@ const date = (v: string) =>
     minute: "2-digit",
   });
 export default function DealPilot({
-  heading,
+  heading, priceInTitle, recordedPrice,
   merchantTip, terms, shipping, seller, children,
   initial,
   deal,
@@ -107,6 +124,7 @@ export default function DealPilot({
   );
   if (deal || heading) {
     const o = snapshot(asin || "", live, Math.max(now, live?.receivedAt ?? 0), deal ? deal.showObservedPrice : true);
+    const titlePrice = priceInTitle && !children && o?.available === true ? o.price : undefined;
     return (
       <div className={heading ? s.wrap+" "+s.amazon : s.wrap}>
         <section className={s.hero}>
@@ -126,7 +144,8 @@ export default function DealPilot({
           <div className={s.info}>
             {heading ? <header className={s.heading}>
               <b className={s.shop}>{merchant}</b>
-              <h1>{heading.title}</h1>
+              {priceInTitle && asin ? <PricedTitle title={heading.title} price={titlePrice} /> :
+                <h1>{heading.title}{recordedPrice && <span className={s.titlePrice}> à {money(recordedPrice)}</span>}</h1>}
               {heading.detail && <span className={s.detail}>{heading.detail}</span>}
             </header> : <>
             <b>
@@ -144,6 +163,7 @@ export default function DealPilot({
                 <>
                   {o?.price && o.available == null && <small>Prix relevé · {o.dispatch || "Disponibilité non confirmée"}</small>}
                   <Price
+                    comparisonOnly={!!titlePrice}
                     price={o?.price}
                     before={o?.before}
                     basis={deal?.basis || "Prix de référence Amazon"}

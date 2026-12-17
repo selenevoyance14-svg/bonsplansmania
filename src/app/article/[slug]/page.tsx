@@ -1,3 +1,4 @@
+import { isTechArticle } from "@/lib/tech-article";
 import { formatPriceLabel } from "@/lib/price";
 import offerStyles from "@/app/components/offers.module.css";
 import { Price } from "@/app/components/DealPilot";
@@ -231,8 +232,14 @@ export default async function ArticlePage({ params }: PageProps) {
   const affiliateMerchant = getAffiliateMerchant(rawAffiliate);
   const affiliateLabel = article.meta.affiliateLabel || DEFAULT_OFFER_CTA;
   const multi = !!guide || multipleChoices(article.content);
-  const heading = !isExpired ? article.meta.productHeading : undefined;
+  const techProduct = !isExpired && !guide && isTechArticle(article.meta) && !!(deal || article.meta.merchantTip && article.meta.price);
+  // A single Amazon deal may also link to a comparison model in its body.
+  const heading = !isExpired ? article.meta.productHeading ?? (techProduct && deal
+    ? { title: article.meta.title, detail: "", intro: article.meta.description, merchant: "Amazon" }
+    : undefined) : undefined;
   const displayPrice = formatPriceLabel(article.meta.price);
+  const recordedPrice = techProduct && !deal && heading && !heading.title.includes("€")
+    ? cents(displayPrice) : undefined;
   const liveHero = heading && article.meta.amazonHeading && article.meta.amazonAsin && !shouldHideAmazonPrice(slug) && affiliateUrl !== "#";
   if (heading && article.meta.amazonAsin) {
     // Older product tables also printed the technical ID in plain text.
@@ -481,16 +488,16 @@ export default async function ArticlePage({ params }: PageProps) {
               </div>
               <div className="article-content" id="selection" dangerouslySetInnerHTML={{__html:renderMarkdown(articleContent)}} />
             </> : deal ? <>
-<DealPilot heading={heading} initial={Date.now()} deal={deal} title={article.meta.title} description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt} asin={article.meta.amazonAsin} alias={article.meta.affiliateAlias||slug} merchant={article.meta.merchant||""}/>
+<DealPilot heading={heading} priceInTitle={techProduct} initial={Date.now()} deal={deal} title={article.meta.title} description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt} asin={article.meta.amazonAsin} alias={article.meta.affiliateAlias||slug} merchant={article.meta.merchant||""}/>
 <div className="article-content" dangerouslySetInnerHTML={{__html:renderMarkdown(heading ? articleContent : article.content)}}/>
 </> : <>
-            {heading ? <DealPilot heading={heading} initial={Date.now()} title={article.meta.title}
+            {heading ? <DealPilot heading={heading} recordedPrice={recordedPrice} initial={Date.now()} title={article.meta.title}
               description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt}
               asin={article.meta.amazonAsin} alias={affiliateRedirectSlug} merchant={heading.merchant} merchantTip={article.meta.merchantTip}
               terms={terms || undefined} seller={article.meta.seller} shipping={article.meta.deliveryPrice}>
               {liveHero ? null : !article.meta.amazonHeading ? <>
                 {displayPrice && /^[\d\s,.]+€$/.test(displayPrice) && cents(displayPrice)
-                  ? <Price price={cents(displayPrice)} before={article.meta.referenceLabel ? cents(formatPriceLabel(article.meta.prix_origine)) : undefined}
+                  ? <Price comparisonOnly={!!recordedPrice} price={cents(displayPrice)} before={article.meta.referenceLabel ? cents(formatPriceLabel(article.meta.prix_origine)) : undefined}
                       basis={article.meta.referenceLabel || ""} />
                   : <div className={offerStyles.price}>{displayPrice || "Prix à vérifier"}</div>}
                 <small><ArticleDateLabel date={article.meta.date} updated={article.meta.updated} format="long" showUpdated /></small>

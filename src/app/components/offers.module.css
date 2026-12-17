@@ -376,3 +376,10 @@
 @media (min-width:761px) {
   .amazon .heading h1 { max-width: 26ch; }
 }
+
+.titlePrice {
+  color: #822c45;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
