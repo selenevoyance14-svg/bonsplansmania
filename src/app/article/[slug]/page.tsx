@@ -225,7 +225,7 @@ export default async function ArticlePage({ params }: PageProps) {
   const affiliateMerchant = getAffiliateMerchant(rawAffiliate);
   const affiliateLabel = article.meta.affiliateLabel || DEFAULT_OFFER_CTA;
   const multi = !!guide || multipleChoices(article.content);
-  const terms = deal || guide ? undefined : purchaseTerms(article);
+  const terms = deal || guide || article.meta.hideOfferSummary ? undefined : purchaseTerms(article);
   const hideAutomaticCtas = article.meta.hideAutomaticCtas === true || multi;
   // Les programmes gratuits donnent priorité à la participation et aux conditions.
   const isFreebieCategory = article.meta.category === "concours" || article.meta.category === "test-gratuit";
@@ -458,7 +458,7 @@ export default async function ArticlePage({ params }: PageProps) {
 
               {!isExpired && slug === wheyExample && <OfferCodes />}
               {!isExpired && terms && slug !== wheyExample && <p><strong>{terms}</strong> · Voir les conditions ci-dessous</p>}
-              {article.meta.price && !isExpired && <p>{[article.meta.merchant,article.meta.seller,article.meta.variant].filter(Boolean).join(" · ")} · Livraison {article.meta.deliveryPrice || "à vérifier"}</p>}
+              {article.meta.price && !isExpired && !article.meta.hideOfferSummary && <p>{[article.meta.merchant,article.meta.seller,article.meta.variant].filter(Boolean).join(" · ")} · Livraison {article.meta.deliveryPrice || "à vérifier"}</p>}
               {(article.meta.rating || article.meta.price || (affiliateUrl !== "#" && !isFreebieCategory && !article.meta.hideHeaderCta && !hideAutomaticCtas)) && (
                 <div className="article-rating-bar">
                   {article.meta.rating && (
