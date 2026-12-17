@@ -59,6 +59,14 @@ export default async function BonsPlansTechPage() {
       tags: a.meta.tags,
       price: a.meta.price,
       ...cardFields(a),
+      // A secondary comparison link does not change a declared single deal.
+      ...(a.meta.deal?.kind === "single" ? {
+        multipleOffers: false,
+        productHeading: a.meta.productHeading ?? {
+          title: a.meta.title, intro: a.meta.description, detail: "", merchant: "Amazon",
+        },
+      } : {}),
+      techProduct: !!(a.meta.deal || (a.meta.productHeading && a.meta.merchantTip && a.meta.price)),
       affiliateUrl: a.meta.affiliateUrl,
     };
   });

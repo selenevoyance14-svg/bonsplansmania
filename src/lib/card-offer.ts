@@ -5,6 +5,7 @@ import { parsePrice, formatPriceLabel } from "./price";
 import type { LiveAmazonOffer } from "./amazon-offer-client";
 
 export interface CardOfferData {
+  techProduct?: boolean;
   deal?: import("./deal-model").Deal;
   title: string;
   slug: string;
@@ -27,6 +28,7 @@ const simplePrice = /^\d[\d \u00a0\u202f]*(?:[.,]\d{1,2})?\s*€$/;
 
 export function liveCardAsin(a: CardOfferData) {
   if (!a.amazonAsin || a.multipleOffers || isOfferExpired(a) || shouldHideAmazonPrice(a.slug)) return;
+  if (a.techProduct && a.deal?.kind === "single") return a.amazonAsin;
   if (canUseLiveAmazonTitle(a.category, [a.title,a.description,a.slug].join(" "))) return a.amazonAsin;
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import {loadAmazonOffer as loadSharedOffer} from "@/lib/amazon-offer-client";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -33,10 +34,10 @@ export function loadAmazonOffer(asin: string): Promise<AmazonOffer> {
   const pending = pendingOffers.get(key);
   if (pending) return pending;
 
-  const request = fetch(`/api/amazon/${encodeURIComponent(key)}`)
-    .then(async (response) => {
-      if (!response.ok) throw new Error("Amazon image unavailable");
-      return (await response.json()) as AmazonOffer;
+  const request = loadSharedOffer(key)
+    .then(offer => {
+      if (!offer) throw new Error("Amazon image unavailable");
+      return offer;
     })
     .then((offer) => {
       offerCache.set(key, offer);

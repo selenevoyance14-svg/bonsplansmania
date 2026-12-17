@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 export type LiveAmazonOffer = {
+  image?: string | null; title?: string | null;
   currency?: string; priceAmount?: number;
   asin?: string;
   price?: string | null;
@@ -21,14 +22,38 @@ export function loadAmazonOffer(asin: string): Promise<LiveAmazonOffer | null> {
   const key = asin.toUpperCase();
   const cached = requests.get(key);
   if (cached && cached.expires > Date.now()) return cached.promise;
-  const promise = fetch(`/api/amazon/${encodeURIComponent(key)}?v=2`, { signal: AbortSignal.timeout(10_000) })
-    .then(response => response.ok ? response.json() as Promise<LiveAmazonOffer> : null)
-    .catch(() => null);
+  const promise = fetchOffer(key);
   requests.set(key, { expires: Date.now() + 5 * 60_000, promise });
+  promise.then(offer => {
+    if (!offer && requests.get(key)?.promise === promise) requests.delete(key);
+  });
   return promise;
 }
 
+// Images, titles and prices share a single observation. Retry transient errors only.
+async function fetchOffer(key: string): Promise<LiveAmazonOffer | null> {
+  const url = `/api/amazon/${encodeURIComponent(key)}?v=2`;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(10_000), cache: "no-cache" });
+      if (response.ok) {
+        const offer = await response.json() as LiveAmazonOffer;
+        if (offer.asin !== key) return null;
+        const age = Date.now() - Date.parse(offer.checkedAt || "");
+        if (age >= 0 && age < 21600000) return offer;
+      } else if (response.status < 500) return null;
+    } catch { /* Retry once after a timeout or transport failure. */ }
+    if (!attempt) await new Promise(resolve => setTimeout(resolve, 750 + Math.random() * 750));
+  }
+  return null;
+}
+
 export function useAmazonOffer(asin?: string) {
+  return useAmazonOfferState(asin) ?? null;
+}
+
+// undefined while loading, null after a failed lookup.
+export function useAmazonOfferState(asin?: string) {
   const [result, setResult] = useState<{ asin: string; offer: LiveAmazonOffer | null }>();
   useEffect(() => {
     if (!asin) return;
@@ -38,5 +63,5 @@ export function useAmazonOffer(asin?: string) {
     const timer = setInterval(refresh, 5 * 60_000);
     return () => { active = false; clearInterval(timer); };
   }, [asin]);
-  return result && result.asin === asin ? result.offer : null;
+  return result && result.asin === asin ? result.offer : undefined;
 }

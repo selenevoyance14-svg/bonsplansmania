@@ -4242,3 +4242,9 @@ h1, h2, h3,
   font-size:1.4rem;
   font-weight:750;
 }
+
+.amazon-product-heading .tech-title-price {
+  color: #822c45;
+  font-weight: 750;
+  white-space: nowrap;
+}
