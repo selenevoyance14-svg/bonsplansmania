@@ -1,4 +1,4 @@
-import {snapshot,money,saving} from "./deal-model";
+import {amazonReferenceLabel,snapshot,money,saving} from "./deal-model";
 import { isOfferExpired, shouldHideAmazonPrice, withoutAmount } from "./article-commerce";
 import { canUseLiveAmazonTitle, updateAmazonTitle } from "./amazon-title";
 import { parsePrice, formatPriceLabel } from "./price";
@@ -40,9 +40,9 @@ export function cardOffer(a: CardOfferData, live?: LiveAmazonOffer | null) {
   }
   if(a.deal?.kind==="single"){
     const o=snapshot(a.amazonAsin||"",live,Date.now(),a.deal.showObservedPrice)
-    if (o?.price && o.available == null) return {title:a.title,now:money(o.price),labelledReference:o.dispatch || "Disponibilité non confirmée"}
+    if (o?.price && o.available == null) return {title:a.title,now:money(o.price),labelledReference:o.dispatch}
     const gap=saving(o?.price,o?.before)
-    return {title:a.title,now:o?.price?money(o.price):undefined,labelledReference:gap&&o?.before?a.deal.basis+" "+money(o.before)+" · "+money(gap.difference)+" de moins ("+gap.percent+" %)":undefined}
+    return {title:a.title,now:o?.price?money(o.price):undefined,labelledReference:gap&&o?.before?amazonReferenceLabel(a.deal.basis)+" · "+money(o.before)+" · "+money(gap.difference)+" de moins ("+gap.percent+" %)":undefined}
   }
   const parsed = parsePrice(live?.price || a.price);
   const now = parsed.now;

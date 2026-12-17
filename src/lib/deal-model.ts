@@ -1,5 +1,14 @@
 import type { LiveAmazonOffer } from "./amazon-offer-client";
 export type Deal = { kind: "single"; digital?: boolean; showObservedPrice?: boolean | "dispatch"; reference: string; tip: string; basis: string };
+// Only used when Amazon supplied a higher comparison price in this same snapshot.
+export function amazonReferenceLabel(basis?: string) {
+  const label = basis?.trim();
+  if (!label || /^(?:(?:Prix de )?référence Amazon(?: \(type non précisé\)|, nature non précisée| identique au prix affiché)|Prix de référence non communiqué)$/i.test(label)) {
+    return "Prix de référence Amazon";
+  }
+  return label;
+}
+
 export const money = (n: number) =>
   (n / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 export const saving = (price?: number, before?: number) =>

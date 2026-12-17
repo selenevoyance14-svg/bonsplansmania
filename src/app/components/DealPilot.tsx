@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 
 import {
   type Deal,
+  amazonReferenceLabel,
   money,
   saving,
 
@@ -161,12 +162,12 @@ export default function DealPilot({
                 <strong>Indisponible chez {merchant}</strong>
               ) : (
                 <>
-                  {o?.price && o.available == null && <small>Prix relevé · {o.dispatch || "Disponibilité non confirmée"}</small>}
+                  {o?.dispatch && <small>{o.dispatch}</small>}
                   <Price
                     comparisonOnly={!!titlePrice}
                     price={o?.price}
                     before={o?.before}
-                    basis={deal?.basis || "Prix de référence Amazon"}
+                    basis={amazonReferenceLabel(deal?.basis)}
                   />
                   <small>
                     {o?.available && "En stock · "}

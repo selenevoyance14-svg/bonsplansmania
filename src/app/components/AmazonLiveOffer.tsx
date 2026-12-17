@@ -87,7 +87,7 @@ export default function AmazonLiveOffer({ asin, affiliateUrl }: { asin: string; 
           {hasRealDiscount && <del>{offer.oldPrice}</del>}
           {hasRealDiscount && offer.savingsPercent ? <span>-{offer.savingsPercent}%</span> : null}
         </div>
-        <small>{offer.availability || (offer.inStock ? "En stock" : "Disponibilité à vérifier")} · vérifié le {checkedAt}</small>
+        <small>{[offer.availability || (offer.inStock ? "En stock" : ""), "Vérifié le " + checkedAt].filter(Boolean).join(" · ")}</small>
         <a href={affiliateUrl} className="btn btn-primary btn-sm" target="_blank" rel="nofollow sponsored noopener">
           Voir sur Amazon <ExternalLink size={13} aria-hidden />
         </a>
