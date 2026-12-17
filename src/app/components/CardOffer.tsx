@@ -10,7 +10,7 @@ export default function CardOffer({article, mode}: {article: CardOfferData; mode
   const live = useAmazonOfferState(asin);
   const {title, now, was, labelledReference, savings, unavailable} = cardOffer(article, live);
   const inTitle = article.techProduct && article.productHeading && !article.productHeading.title.includes("€")
-    && cents(now) && (!asin || live?.inStock === true);
+    && cents(now) && (!asin || article.deal?.kind === "single" || live?.inStock === true);
   if (mode === "title") return article.productHeading ? <ProductCardTitle heading={article.productHeading} price={inTitle ? now : undefined} /> : <>{title}</>;
   if (unavailable) return <small>Indisponible sur Amazon</small>;
   if (!now && asin && live === undefined) return <small>Chargement du prix…</small>;

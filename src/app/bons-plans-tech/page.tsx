@@ -128,7 +128,7 @@ export default async function BonsPlansTechPage() {
         </section>
 
 
-        <section className="section" style={{ paddingTop: "0" }}>
+        <section className="section bpm-category-offers" style={{ paddingTop: "0" }}>
           <div className="container">
             <h2 style={{ fontSize: "1.35rem", fontWeight: 700, marginBottom: "24px", textAlign: "center" }}>
               Tous les bons plans tech ({articles.length})
