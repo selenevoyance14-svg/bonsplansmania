@@ -156,3 +156,10 @@ Pour une fiche individuelle Amazon à prix automatique, suivre le modèle de ama
 
 ### Calendriers de l’Avent
 Pour toute nouvelle fiche produit de catégorie calendrier-avent, suivre docs/calendriers-avent.md et renseigner advent pour le bon millésime. Vérifier chaque variante, vendeur, échéance et alias /go, conserver les prix Amazon automatiques et protéger les surprises. Aucun report de prix ou de stock entre éditions. Conserver les pages historiques et faire valider les aperçus locaux avant publication.
+
+## Présentation des bons plans Amazon individuels actifs
+
+- Utiliser le modèle commun avec un titre produit court et naturel. Préférer deux lignes équilibrées sur ordinateur, sans limite de lignes ni troncature. Garder la police du site, une taille réduite d’environ 25 % et une graisse plus légère.
+- Pour chaque création, renseigner au besoin `amazonDisplay.title`, `amazonDisplay.detail` (variante et référence fabricant séparées par un point médian) et `amazonDisplay.intro` (conseil concret sans répéter le titre). Exemple de titre « Trottinette pliable Spider-Man de Stamp » et de détail « Bleue · Réf. SM250042 ». Ne rien inventer.
+- Afficher Amazon et donner la priorité au prix automatique en bordeaux. Ne jamais afficher l’ASIN en texte public. Le conserver dans les champs techniques, les appels de prix et le suivi. Conserver photos, boutons, état du stock, livraison et date de contrôle.
+- Préserver URL, dates, SEO, données structurées, affiliation et cockpit. Exclure archives, sélections, comparatifs, autres marchands et catégories. Contrôler les rendus ordinateur et mobile avant livraison.

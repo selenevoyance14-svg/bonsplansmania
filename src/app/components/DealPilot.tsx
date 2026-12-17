@@ -59,6 +59,7 @@ export function Price({
   );
 }
 type Props = {
+  heading?: import("@/lib/amazon-heading").AmazonHeading;
   initial: number;
   deal: Deal;
   title: string;
@@ -78,6 +79,7 @@ const date = (v: string) =>
     minute: "2-digit",
   });
 export default function DealPilot({
+  heading,
   initial,
   deal,
   title,
@@ -99,7 +101,7 @@ export default function DealPilot({
   if (deal.kind === "single") {
     const o = snapshot(asin || "", live, now, deal.showObservedPrice);
     return (
-      <div className={s.wrap}>
+      <div className={heading ? s.wrap+" "+s.amazon : s.wrap}>
         <section className={s.hero}>
           <div className={s.pic}>
             {asin && (
@@ -115,11 +117,17 @@ export default function DealPilot({
             )}
           </div>
           <div className={s.info}>
+            {heading ? <header className={s.heading}>
+              <b className={s.shop}>Amazon</b>
+              <h1>{heading.title}</h1>
+              {heading.detail && <span className={s.detail}>{heading.detail}</span>}
+            </header> : <>
             <b>
               {merchant} · {deal.reference}
             </b>
             <h1>{title}</h1>
-            <p>{description}</p>
+            <p>{description}</p></>}
+            {heading?.intro && <p>{heading.intro}</p>}
             <div aria-live="polite">
               {o?.available === false ? (
                 <strong>Indisponible chez {merchant}</strong>

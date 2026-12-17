@@ -1,3 +1,4 @@
+import { amazonHeading } from "@/lib/amazon-heading";
 import offerStyles from "@/app/components/offers.module.css";
 import { Price } from "@/app/components/DealPilot";
 import { cents } from "@/lib/deal-model";
@@ -229,6 +230,19 @@ export default async function ArticlePage({ params }: PageProps) {
   const affiliateMerchant = getAffiliateMerchant(rawAffiliate);
   const affiliateLabel = article.meta.affiliateLabel || DEFAULT_OFFER_CTA;
   const multi = !!guide || multipleChoices(article.content);
+  const heading = !isExpired && article.meta.category === "bon-plan" && article.meta.amazonAsin &&
+    !guide && !merchantTip && (deal || (!multi && !article.meta.affiliateLinks?.length &&
+    /^https?:\/\/(?:www\.)?(?:amazon\.fr|amzn\.to)\//i.test(rawAffiliate)))
+    ? amazonHeading(article.meta.title, article.meta.description, article.meta.amazonAsin,
+      article.meta.amazonDisplay, article.meta.variant, deal?.reference) : undefined;
+  if (heading && article.meta.amazonAsin) {
+    // Older product tables also printed the technical ID in plain text.
+    const id = article.meta.amazonAsin;
+    articleContent = articleContent
+      .replace(new RegExp("^\\|\\s*(?:Référence Amazon|ASIN)\\s*\\|\\s*"+id+"\\s*\\|[ \t]*$", "gmi"), "")
+      .replaceAll(", référence " + id + " |", " |")
+      .replaceAll("La référence " + id + " ", "Cette offre ");
+  }
   const terms = deal || guide || article.meta.hideOfferSummary ? undefined : purchaseTerms(article);
   const hideAutomaticCtas = article.meta.hideAutomaticCtas === true || multi;
   // Les programmes gratuits donnent priorité à la participation et aux conditions.
@@ -400,11 +414,11 @@ export default async function ArticlePage({ params }: PageProps) {
             <ChevronRight size={12} style={{ margin: "0 4px", opacity: 0.5 }} />
             <a href={categoryHref}>{cat?.emoji} {cat?.label ?? article.meta.category}</a>
             <ChevronRight size={12} style={{ margin: "0 4px", opacity: 0.5 }} />
-            <span>{article.meta.title}</span>
+            <span>{heading?.title || article.meta.title}</span>
           </nav>
 
           <article
-            className="article" style={deal || merchantTip ?{maxWidth:1136}:undefined}
+            className={heading && !deal ? "article "+offerStyles.legacyAmazon : "article"} style={deal || merchantTip ?{maxWidth:1136}:undefined}
             data-content-category={article.meta.category}
             data-content-kind={isFreebieCategory ? "audience" : "commercial"}
             data-content-title={article.meta.title}
@@ -466,8 +480,8 @@ export default async function ArticlePage({ params }: PageProps) {
               </div>
               <div className="article-content" id="selection" dangerouslySetInnerHTML={{__html:renderMarkdown(articleContent)}} />
             </> : deal ? <>
-<DealPilot initial={Date.now()} deal={deal} title={article.meta.title} description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt} asin={article.meta.amazonAsin} alias={article.meta.affiliateAlias||slug} merchant={article.meta.merchant||""}/>
-<div className="article-content" dangerouslySetInnerHTML={{__html:renderMarkdown(article.content)}}/>
+<DealPilot heading={heading} initial={Date.now()} deal={deal} title={article.meta.title} description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt} asin={article.meta.amazonAsin} alias={article.meta.affiliateAlias||slug} merchant={article.meta.merchant||""}/>
+<div className="article-content" dangerouslySetInnerHTML={{__html:renderMarkdown(heading ? articleContent : article.content)}}/>
 </> : <><div className="article-header">
               <div className="article-meta-top">
                 <span className={`pill pill-${archivedDeal ? "archives" : article.meta.category}`}>{cat?.emoji} {cat?.label}</span>
@@ -482,8 +496,10 @@ export default async function ArticlePage({ params }: PageProps) {
                 </span>
               </div>
 
-              <h1>{slug===wheyExample ? "Prozis Whey Prime Isolate + Creatine 907 g, exemple de panier du 13 décembre 2026" : <AmazonOfferText asin={!isExpired && !shouldHideAmazonPrice(slug) && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${slug}`) ? article.meta.amazonAsin : undefined} title={article.meta.title} />}</h1>
-              <p className="article-subtitle">{article.meta.description}</p>
+              {heading && <b className={offerStyles.shop}>Amazon</b>}
+              <h1>{slug===wheyExample ? "Prozis Whey Prime Isolate + Creatine 907 g, exemple de panier du 13 décembre 2026" : <AmazonOfferText asin={!isExpired && !shouldHideAmazonPrice(slug) && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${slug}`) ? article.meta.amazonAsin : undefined} title={heading?.title || article.meta.title} />}</h1>
+              {heading?.detail && <span className={offerStyles.detail}>{heading.detail}</span>}
+              <p className="article-subtitle">{heading?.intro ?? article.meta.description}</p>
 
               {!isExpired && slug === wheyExample && <OfferCodes />}
               {!isExpired && terms && slug !== wheyExample && <p><strong>{terms}</strong> · Voir les conditions ci-dessous</p>}

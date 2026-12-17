@@ -329,3 +329,55 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Only active, single-product Amazon offers. */
+.amazon .heading h1,
+.legacyAmazon :global(.article-header) h1 {
+  font-size: clamp(1.5rem, 2.25vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+  margin: 9px 0;
+}
+.detail {
+  display: block;
+  font-size: .92rem;
+  color: #675961;
+  line-height: 1.5;
+}
+.legacyAmazon .shop,
+.amazon .shop {
+  color: #822c45;
+  letter-spacing: .13em;
+  font: 700 .73rem/1.5 var(--font-dm-sans), sans-serif;
+  text-transform: uppercase;
+}
+.amazon .info > p { line-height: 1.55; margin: 18px 0; }
+.amazon .price,
+.legacyAmazon :global(.amazon-live-prices) strong,
+.legacyAmazon :global(.article-price-current) {
+  font-size: clamp(2rem, 2.8vw, 2.625rem);
+  letter-spacing: -.025em;
+  font-weight: 750;
+  color: #822c45;
+  font-variant-numeric: tabular-nums;
+}
+.amazon .price { margin: 6px 0; }
+.amazon .price em { vertical-align: middle; font-style: normal; }
+.amazon .price small, .amazon .price em { letter-spacing: normal; }
+@media (max-width:760px) {
+  .amazon .heading { grid-row: 1; }
+  .amazon .heading h1,
+  .legacyAmazon :global(.article-header) h1 {
+    font-size: clamp(1.28rem, 5.85vw, 1.55rem);
+    margin: 6px 0;
+  }
+  .amazon .pic { grid-row: 2; }
+  .amazon .info > p { grid-row: 4; margin: 10px 0 2px; }
+  .amazon .info > div { grid-row: 3; }
+  .amazon .price { font-size: 2rem; }
+}
+@media (min-width:761px) {
+  .amazon .heading h1, .legacyAmazon :global(.article-header) h1 { max-width: 26ch; }
+}
