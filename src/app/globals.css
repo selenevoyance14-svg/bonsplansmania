@@ -4253,3 +4253,7 @@ h1, h2, h3,
 .bpm-category-offers .bpm-card-h-title .amazon-product-heading {
   font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
 }
+
+.bpm-category-offers .bpm-card-h-footer > .bpm-card-h-cta {
+  margin-inline-start: auto;
+}
