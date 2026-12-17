@@ -957,7 +957,7 @@ async function sendNewsletter(env: Env, dryRun = false): Promise<object> {
   if (!dryRun && lastSent && Date.now() - Date.parse(lastSent) < 47 * 60 * 60 * 1000) {
     return { status: "skip", reason: "Dernière édition envoyée il y a moins de 48 heures" };
   }
-  const allArticles = selectNewsletterArticles(await fetchLatestArticles(env.SITE_URL), previous);
+  const allArticles = selectNewsletterArticles(await fetchLatestArticles(env.SITE_URL), previous, Date.now());
   if (!allArticles.length) return { status: "skip", reason: "Aucune nouvelle offre" };
   const html = buildNewsletterHTML(allArticles, env.SITE_URL);
   const subject = newsletterSubject(allArticles);

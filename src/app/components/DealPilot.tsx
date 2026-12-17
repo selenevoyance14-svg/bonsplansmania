@@ -97,7 +97,7 @@ export default function DealPilot({
     </aside>
   );
   if (deal.kind === "single") {
-    const o = snapshot(asin || "", live, now);
+    const o = snapshot(asin || "", live, now, deal.showObservedPrice);
     return (
       <div className={s.wrap}>
         <section className={s.hero}>
@@ -125,6 +125,7 @@ export default function DealPilot({
                 <strong>Indisponible chez {merchant}</strong>
               ) : (
                 <>
+                  {o?.price && o.available == null && <small>Prix relevé · {o.dispatch || "Disponibilité non confirmée"}</small>}
                   <Price
                     price={o?.price}
                     before={o?.before}

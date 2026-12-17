@@ -11,7 +11,18 @@ export const NEWSLETTER_CRON = "0 7 * * *";
 export function isNewsletterDay(time: number): boolean {
   return Math.floor(time / 86_400_000) % 2 === 0;
 }
-export function selectNewsletterArticles(data: ArticleInfo[], previous: string[] = []): ArticleInfo[] {
+export function selectNewsletterArticles(data: ArticleInfo[], previous: string[] = [], time?: number): ArticleInfo[] {
+  // Cette sélection de novembre peut être absente des 50 dernières publications.
+  if (time !== undefined && new Date(time).toISOString().slice(0, 10) === "2026-12-19") {
+    const path = "/article/noel-carrefour-6-jouets-premier-age-moins-50-euros-2026";
+    data = [{
+      title: "Jouets de Noël chez Carrefour et Market, deux offres jusqu’au 20 décembre",
+      url: "https://bonsplansmania.fr" + path,
+      image: "/images/articles/noel-carrefour-6-jouets-premier-age-2026.webp",
+      category: "bon-plan",
+      description: "Du 18 au 20 décembre, présentez votre carte Club ou PASS en un seul passage en caisse, hors Drive et Marketplace. Chez Market, 30 € de jouets éligibles donnent un bon de 10 € hors LEGO, valable du 21 au 27 décembre dans le même Market. En hypermarché, 50 € donnent 20 € en bon, jusqu’à 80 € pour 200 € payés. À utiliser du 21 décembre au 3 janvier dans un hypermarché participant. Vous payez vos jouets aujourd’hui et utilisez le bon plus tard.",
+    }, ...data.filter(a => !a.url?.endsWith(path))];
+  }
   const seen = new Set(previous);
   const candidates = data.filter(a => {
     if (!a.title || !a.url || !a.image || /\.svg(?:\?|$)/i.test(a.image) || seen.has(a.url)) return false;

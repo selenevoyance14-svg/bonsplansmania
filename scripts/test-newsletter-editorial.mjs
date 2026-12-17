@@ -11,6 +11,14 @@ try {
  const {selectNewsletterArticles:select,isNewsletterDay:day,buildNewsletterHTML:html,newsletterSubject}=await import(pathToFileURL(out));
  const article=(n,category='bon-plan')=>({title:`Offre ${n}`,url:`/article/${n}`,description:'Une découverte & ses conditions',image:'/image.jpg',category});
  const feed=[...Array.from({length:8},(_,i)=>article(i)),article('concours','concours')];
+ const saturday=Date.UTC(2026,11,19,7);
+ assert(day(saturday));
+ const special=select(feed,[],saturday);
+ assert.equal(special.length,5);
+ assert.match(special[0].title,/Carrefour et Market/);
+ assert.equal(select([...feed,special[0]],[],saturday).filter(a=>a.url===special[0].url).length,1);
+ assert.equal(select(feed,[],saturday+86400000)[0].url,feed[0].url);
+ assert.equal(select(feed,[special[0].url],saturday)[0].url,feed[0].url);
  const selected=select(feed,['/article/0']);
  assert.equal(selected.length,5);assert(!selected.some(a=>a.url==='/article/0'));assert.equal(selected[4].category,'concours');
  assert.equal(select([article(1),article(1)]).length,1);

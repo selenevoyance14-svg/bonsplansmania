@@ -1,5 +1,5 @@
 import type { LiveAmazonOffer } from "./amazon-offer-client";
-export type Deal = { kind: "single"; digital?: boolean; reference: string; tip: string; basis: string };
+export type Deal = { kind: "single"; digital?: boolean; showObservedPrice?: boolean | "dispatch"; reference: string; tip: string; basis: string };
 export const money = (n: number) =>
   (n / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 export const saving = (price?: number, before?: number) =>
@@ -20,6 +20,7 @@ export function snapshot(
   asin: string,
   o?: LiveAmazonOffer | null,
   now = Date.now(),
+  showObservedPrice: Deal["showObservedPrice"] = false,
 ) {
   const age = now - Date.parse(o?.checkedAt || "");
   if (
@@ -32,15 +33,19 @@ export function snapshot(
   )
     return;
   if (o.inStock === false) return { available: false };
+  const dispatch = showObservedPrice === "dispatch" && o.inStock == null &&
+    /^Habituellement expédié sous \d+(?: à \d+)? (?:jours|semaines|mois)$/i.test(o.availability || "")
+    ? o.availability : undefined;
   const price = cents(o.price);
   if (
     !price ||
-    o.inStock !== true ||
+    (o.inStock !== true && !dispatch && !(showObservedPrice === true && o.inStock == null && !o.availability)) ||
     (o.priceAmount != null && Math.round(o.priceAmount * 100) !== price)
   )
     return;
   return {
-    available: true,
+    available: o.inStock,
+    dispatch,
     price,
     before: cents(o.oldPrice),
     checked: o.checkedAt,

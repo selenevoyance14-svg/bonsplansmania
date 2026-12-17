@@ -36,7 +36,8 @@ export function cardOffer(a: CardOfferData, live?: LiveAmazonOffer | null) {
     return { title: product ? withoutAmount(a.title) : a.title, unavailable: live?.inStock === false };
   }
   if(a.deal?.kind==="single"){
-    const o=snapshot(a.amazonAsin||"",live)
+    const o=snapshot(a.amazonAsin||"",live,Date.now(),a.deal.showObservedPrice)
+    if (o?.price && o.available == null) return {title:a.title,now:money(o.price),labelledReference:o.dispatch || "Disponibilité non confirmée"}
     const gap=saving(o?.price,o?.before)
     return {title:a.title,now:o?.price?money(o.price):undefined,labelledReference:gap&&o?.before?a.deal.basis+" "+money(o.before)+" · "+money(gap.difference)+" de moins ("+gap.percent+" %)":undefined}
   }

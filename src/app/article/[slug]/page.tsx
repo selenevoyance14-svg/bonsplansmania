@@ -201,8 +201,9 @@ export default async function ArticlePage({ params }: PageProps) {
   const isExpired = isEffectivelyExpired(article.meta);
   const deal = !isExpired ? article.meta.deal : undefined;
   const hasCuratedGuide = !!deal || !!guide || isSonicareGuide || isAdoptMiniGuide || isRicaudNightGuide;
-  const cat = categoryConfig[article.meta.category];
-  const categoryHref =
+  const archivedDeal = isExpired && article.meta.category === "bon-plan";
+  const cat = archivedDeal ? { label: "Archives", emoji: "📁" } : categoryConfig[article.meta.category];
+  const categoryHref = archivedDeal ? "/archives" :
     normalizeContentInternalUrl(`/categorie/${article.meta.category}`) || "/";
   // Le vrai lien affilié n'est PAS injecté dans le HTML : on renvoie /go/<alias-ou-slug>
   // et Cloudflare Function (functions/go/[slug].ts) fait le 302 vers la vraie destination.
@@ -440,7 +441,7 @@ export default async function ArticlePage({ params }: PageProps) {
 <div className="article-content" dangerouslySetInnerHTML={{__html:renderMarkdown(article.content)}}/>
 </> : <><div className="article-header">
               <div className="article-meta-top">
-                <span className={`pill pill-${article.meta.category}`}>{cat?.emoji} {cat?.label}</span>
+                <span className={`pill pill-${archivedDeal ? "archives" : article.meta.category}`}>{cat?.emoji} {cat?.label}</span>
                 <ArticleDateLabel
                   date={article.meta.date}
                   updated={article.meta.updated}
