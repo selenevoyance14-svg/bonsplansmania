@@ -9,9 +9,10 @@ export default function CardOffer({article, mode}: {article: CardOfferData; mode
   const asin = liveCardAsin(article);
   const live = useAmazonOfferState(asin);
   const {title, now, was, labelledReference, savings, unavailable} = cardOffer(article, live);
-  const amount = article.priceInTitle && cents(now?.replace(/^dès\s+/i, "").replace(/ avec coupon$/i, ""));
+  const offer = article.priceInTitle && now?.match(/^(?:dès\s+|≈\s*)?(\d[\d\s]*(?:[.,]\d{1,2})?\s*€)(?! de réduction)/i);
+  const amount = offer && cents(offer[1]);
   // Match the displayed offer, including prices refreshed after hydration.
-  const editorial = article.priceInTitle && now && !article.productHeading && !article.multipleOffers;
+  const editorial = article.priceInTitle && now && !article.productHeading;
   const heading = amount ? title : article.title;
   const inline = editorial && amount
     ? Array.from(heading.matchAll(/(?:à\s+|dès\s+)?(\d+(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d{1,2})?\s*€)/gi))
@@ -22,13 +23,14 @@ export default function CardOffer({article, mode}: {article: CardOfferData; mode
   const promotion = benefit && heading.match(/(?:[-−]\s*)?\d+(?:[.,]\d+)?\s*(?:%|€ de réduction)/i);
   const normalize = (value: string) => value.replace(/[-−\s]/g, "").toLowerCase();
   const highlight = inline || (promotion && normalize(promotion[0]) === normalize(benefit[0]) ? promotion : null);
-  const append = editorial && amount && !heading.includes("€") && !/\beuros?\b/i.test(heading);
+  const append = editorial && amount && !highlight && (/^dès\s/i.test(now)
+    || (!article.multipleOffers && !/€|\beuros?\b/i.test(heading)));
   const techPrice = article.techProduct && cents(now) && (!asin || article.deal?.kind === "single" || live?.inStock === true);
   const inTitle = highlight || append || (article.productHeading && !article.productHeading.title.includes("€") && (amount || techPrice));
   if (mode === "title") {
     if (article.productHeading) return <ProductCardTitle heading={article.productHeading} price={inTitle ? now : undefined} />;
     if (append) return <span className="amazon-product-heading">{heading}
-      <strong className="tech-title-price"> {/^dès /i.test(now) ? now : `à ${now}`}</strong>
+      <strong className="tech-title-price"> {/^dès /i.test(now) ? "dès " + offer[1] : `à ${now}`}</strong>
     </span>;
     if (!highlight) return <>{title}</>;
     const start = highlight.index!;

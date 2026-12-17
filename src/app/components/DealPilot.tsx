@@ -91,6 +91,7 @@ function AlternateOffer({ variant }: { variant: NonNullable<Deal["alternate"]> }
 type Props = {
   priceInTitle?: boolean;
   recordedPrice?: number;
+  qualifiedPrice?: RegExpMatchArray | null;
   heading?: import("@/lib/amazon-heading").AmazonHeading;
   initial: number;
   deal?: Deal;
@@ -116,7 +117,7 @@ const date = (v: string) =>
     minute: "2-digit",
   });
 export default function DealPilot({
-  heading, priceInTitle, recordedPrice,
+  heading, priceInTitle, recordedPrice, qualifiedPrice,
   merchantTip, terms, shipping, seller, children,
   initial,
   deal,
@@ -138,7 +139,7 @@ export default function DealPilot({
   );
   if (deal || heading) {
     const o = snapshot(asin || "", live, Math.max(now, live?.receivedAt ?? 0), deal ? deal.showObservedPrice : true);
-    const titlePrice = priceInTitle && !children && o?.available === true ? o.price : undefined;
+    const titlePrice = priceInTitle && !children ? o?.price : undefined;
     return (
       <div className={heading ? s.wrap+" "+s.amazon : s.wrap}>
         <section className={s.hero}>
@@ -159,7 +160,9 @@ export default function DealPilot({
             {heading ? <header className={s.heading}>
               <b className={s.shop}>{merchant}</b>
               {priceInTitle && asin ? <PricedTitle title={heading.title} price={titlePrice} /> :
-                <h1>{heading.title}{recordedPrice && <span className={s.titlePrice}> à {money(recordedPrice)}</span>}</h1>}
+                <h1>{heading.title}{recordedPrice && <span className={s.titlePrice}> à {money(recordedPrice)}</span>}
+                  {qualifiedPrice && <><span className={s.titlePrice}> {qualifiedPrice[1] ? "dès" : "à"} {qualifiedPrice[2]}</span>{qualifiedPrice[3]}</>}
+                </h1>}
               {heading.detail && <span className={s.detail}>{heading.detail}</span>}
             </header> : <>
             <b>

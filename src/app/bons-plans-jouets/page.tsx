@@ -59,6 +59,7 @@ export default async function BonsPlansJouetsPage() {
       tags: a.meta.tags,
       price: a.meta.price,
       ...cardFields(a),
+      priceInTitle: !a.meta.guide,
       affiliateUrl: a.meta.affiliateUrl,
     };
   });

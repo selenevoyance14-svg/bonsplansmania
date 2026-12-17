@@ -4254,8 +4254,12 @@ h1, h2, h3,
   font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
 }
 
-.bpm-category-offers .bpm-card-h-footer > .bpm-card-h-cta {
+.bpm-card-h-footer > .bpm-card-h-cta {
   margin-inline-start: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
 }
 
 /* Navigation commune en pied de page */
