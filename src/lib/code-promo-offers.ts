@@ -2504,19 +2504,19 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   },
 
   // ============================================================
-  // BLANCHEPORTE — offre principale vérifiée le 8 décembre 2026
+  // BLANCHEPORTE — offre principale vérifiée le 17 décembre 2026
   // ============================================================
   {
-    id: "blancheporte-299007-decembre-2026",
+    id: "blancheporte-296002-decembre-2026",
     brandSlug: "blanche-porte",
     type: "code",
     value: "-50 %",
     valueLabel: "DÈS LE 2e ARTICLE",
     title: "Un article acheté, le reste de la commande éligible à -50 %",
-    code: "299007",
-    starts: "2026-12-02",
+    code: "296002",
+    starts: "2026-12-16",
     expires: "2026-12-22",
-    conditions: "Conditions officielles vérifiées le 8 décembre 2026, sans essai en panier : un article acheté, le reste de la commande éligible à -50 %. Valable sur le site et le catalogue Automne-Hiver 2026. Articles marqués d’un astérisque et frais d’envoi exclus. Non cumulable avec une autre promotion ; prix selon taille et coloris. Livraison standard annoncée à 4,99 €.",
+    conditions: "Un article acheté, puis −50 % sur les autres articles éligibles. Hors articles marqués d’un astérisque. Non cumulable. Livraison standard offerte dès 59 € en métropole. Conditions vérifiées le 17 décembre 2026, sans essai au panier.",
     featured: true,
   },
   {
