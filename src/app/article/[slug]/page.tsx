@@ -488,7 +488,7 @@ export default async function ArticlePage({ params }: PageProps) {
               </div>
               <div className="article-content" id="selection" dangerouslySetInnerHTML={{__html:renderMarkdown(articleContent)}} />
             </> : deal ? <>
-<DealPilot heading={heading} priceInTitle={techProduct} initial={Date.now()} deal={deal} title={article.meta.title} description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt} asin={article.meta.amazonAsin} alias={article.meta.affiliateAlias||slug} merchant={article.meta.merchant||""}/>
+<DealPilot heading={heading} priceInTitle={techProduct || deal?.priceInTitle} initial={Date.now()} deal={deal} title={article.meta.title} description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt} asin={article.meta.amazonAsin} alias={article.meta.affiliateAlias||slug} merchant={article.meta.merchant||""}/>
 <div className="article-content" dangerouslySetInnerHTML={{__html:renderMarkdown(heading ? articleContent : article.content)}}/>
 </> : <>
             {heading ? <DealPilot heading={heading} recordedPrice={recordedPrice} initial={Date.now()} title={article.meta.title}

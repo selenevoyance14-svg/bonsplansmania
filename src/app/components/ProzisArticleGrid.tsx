@@ -29,6 +29,7 @@ interface ProzisArticle {
   priceNote?: string;
   amazonAsin?: string;
   prozisProduct?: boolean;
+  productHeading?: import("@/lib/product-heading").ProductHeading;
   tags?: string[];
 }
 
@@ -68,12 +69,16 @@ export default function ProzisArticleGrid({ articles }: { articles: ProzisArticl
   const products = useMemo(() => articles.filter(a => !a.expired &&
     (!now || !offerHasEnded(a.endDate, new Date(now)))).map(a => {
     const priced = a.priceDay && (!now || Date.parse(a.priceDay) <= now);
+    const description = /€|%|offert|gratuit|remise|code|réduction|promo/i.test(a.description) ? "" : a.description;
+    const title = withoutAmount(a.title).replace(/(?:\s+(?:avec|et|code|les codes)|[,:+–-])\s*$/i,"").trim() || "Offre Prozis";
     return {
       ...a,
       price: priced ? a.price : undefined,
       priceNote: priced ? a.priceNote : undefined,
-      title: withoutAmount(a.title).replace(/(?:\s+(?:avec|et|code|les codes)|[,:+–-])\s*$/i,"").trim() || "Offre Prozis",
-      description: /€|%|offert|gratuit|remise|code|réduction|promo/i.test(a.description) ? "" : a.description,
+      title,
+      techProduct: !!priced,
+      productHeading: a.productHeading ?? (priced ? { title, merchant: "Prozis", detail: "", intro: description } : undefined),
+      description,
     };
   }), [articles, now]);
   const categoryCounts = useMemo(() => {
@@ -112,7 +117,7 @@ export default function ProzisArticleGrid({ articles }: { articles: ProzisArticl
   };
 
   return (
-    <div className={styles.filters} data-prozis="catalogue">
+    <div className={`${styles.filters} bpm-category-offers`} data-prozis="catalogue">
       <div
         aria-label="Filtres des bons plans Prozis"
         style={{

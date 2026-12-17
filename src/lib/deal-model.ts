@@ -1,5 +1,5 @@
 import type { LiveAmazonOffer } from "./amazon-offer-client";
-export type Deal = { kind: "single"; digital?: boolean; showObservedPrice?: boolean | "dispatch"; reference: string; tip: string; basis: string };
+export type Deal = { kind: "single"; priceInTitle?: boolean; alternate?: { asin: string; alias: string; label: string }; digital?: boolean; showObservedPrice?: boolean | "dispatch"; reference: string; tip: string; basis: string };
 // Only used when Amazon supplied a higher comparison price in this same snapshot.
 export function amazonReferenceLabel(basis?: string) {
   const label = basis?.trim();

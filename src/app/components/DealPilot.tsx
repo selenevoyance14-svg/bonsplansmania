@@ -75,6 +75,19 @@ export function Price({
     </div>
   );
 }
+function AlternateOffer({ variant }: { variant: NonNullable<Deal["alternate"]> }) {
+  const live = useAmazonOffer(variant.asin);
+  const now = useClock();
+  const offer = snapshot(variant.asin, live, Math.max(now, live?.receivedAt ?? 0));
+  return <section className={s.info} aria-live="polite">
+    <strong>{variant.label}</strong>
+    {offer?.available === false ? <small>Indisponible sur Amazon</small> : <>
+      <Price price={offer?.price} before={offer?.before} basis="Prix de référence Amazon" />
+      {offer?.checked && <small>Contrôlé le {date(offer.checked)} · Paris</small>}
+      <a {...go(variant.alias)} className={s.cta}>Voir {variant.label} sur Amazon ↗</a>
+    </>}
+  </section>;
+}
 type Props = {
   priceInTitle?: boolean;
   recordedPrice?: number;
@@ -187,6 +200,7 @@ export default function DealPilot({
             </div>
           </div>
         </section>
+        {deal?.alternate && <AlternateOffer variant={deal.alternate} />}
         {tip}
       </div>
     );

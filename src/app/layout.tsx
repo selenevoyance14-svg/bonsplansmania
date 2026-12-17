@@ -94,6 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         >
           <nav aria-label="Liens de pied de page" style={{ display: "flex", justifyContent: "center", gap: "16px", flexWrap: "wrap", marginBottom: "8px" }}>
+            <a href="/categorie/bon-plan" style={{ color: "#ffffff" }}>Tous les bons plans</a>
             <a href="/categorie/code-promo" style={{ color: "#ffffff" }}>Articles codes promo</a>
             <a href="/categorie/guide" style={{ color: "#ffffff" }}>Guides pratiques</a>
             <a href="/archives" style={{ color: "#ffffff", fontWeight: 700, textDecoration: "underline" }}>Archives</a>
