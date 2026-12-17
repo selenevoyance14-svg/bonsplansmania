@@ -1,3 +1,6 @@
+import offerStyles from "@/app/components/offers.module.css";
+import { Price } from "@/app/components/DealPilot";
+import { cents } from "@/lib/deal-model";
 import DealPilot from "@/app/components/DealPilot";
 import { formatArchiveDate } from "@/lib/deal-archive";
 import OfferCodes from "@/app/components/OfferCodes";
@@ -200,7 +203,8 @@ export default async function ArticlePage({ params }: PageProps) {
   const guide = article.meta.guide;
   const isExpired = isEffectivelyExpired(article.meta);
   const deal = !isExpired ? article.meta.deal : undefined;
-  const hasCuratedGuide = !!deal || !!guide || isSonicareGuide || isAdoptMiniGuide || isRicaudNightGuide;
+  const merchantTip = !isExpired && !guide && !deal ? article.meta.merchantTip : undefined;
+  const hasCuratedGuide = !!merchantTip || !!deal || !!guide || isSonicareGuide || isAdoptMiniGuide || isRicaudNightGuide;
   const archivedDeal = isExpired && article.meta.category === "bon-plan";
   const cat = archivedDeal ? { label: "Archives", emoji: "📁" } : categoryConfig[article.meta.category];
   const categoryHref = archivedDeal ? "/archives" :
@@ -400,7 +404,7 @@ export default async function ArticlePage({ params }: PageProps) {
           </nav>
 
           <article
-            className="article" style={deal?{maxWidth:1136}:undefined}
+            className="article" style={deal || merchantTip ?{maxWidth:1136}:undefined}
             data-content-category={article.meta.category}
             data-content-kind={isFreebieCategory ? "audience" : "commercial"}
             data-content-title={article.meta.title}
@@ -436,7 +440,32 @@ export default async function ArticlePage({ params }: PageProps) {
                 </p>
               </div>
             )}
-            {deal ? <>
+            {merchantTip ? <>
+              <div className={offerStyles.wrap}>
+                <section className={offerStyles.hero}>
+                  <div className={offerStyles.pic}>
+                    <Image src={article.meta.image} alt={article.meta.imageAlt || article.meta.title}
+                      fill sizes="(max-width:760px) 90vw, 420px" style={{objectFit:"contain"}} priority />
+                  </div>
+                  <div className={offerStyles.info}>
+                    <b>{article.meta.merchant} · <ArticleDateLabel date={article.meta.date} updated={article.meta.updated} format="long" showUpdated /></b>
+                    <h1>{article.meta.title}</h1>
+                    <p>{article.meta.description}</p>
+                    {article.meta.price && <>
+                      <Price price={cents(article.meta.price)} before={article.meta.referenceLabel ? cents(article.meta.prix_origine) : undefined}
+                        basis={article.meta.referenceLabel || ""} />
+                      <small>{[article.meta.seller, article.meta.variant, article.meta.deliveryPrice].filter(Boolean).join(" · ")}</small>
+                    </>}
+                    {affiliateUrl !== "#" && !article.meta.hideHeaderCta && !article.meta.hideAutomaticCtas &&
+                      <a href={affiliateUrl} className={offerStyles.cta} target="_blank" rel="nofollow sponsored noopener"
+                        data-affiliate-position="article_header" data-affiliate-merchant={affiliateMerchant}
+                        data-affiliate-offer={article.meta.title}>{affiliateLabel} ↗</a>}
+                  </div>
+                </section>
+                <aside className={offerStyles.tip}><strong>Le conseil de Nathalie</strong> {merchantTip}</aside>
+              </div>
+              <div className="article-content" id="selection" dangerouslySetInnerHTML={{__html:renderMarkdown(articleContent)}} />
+            </> : deal ? <>
 <DealPilot initial={Date.now()} deal={deal} title={article.meta.title} description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt} asin={article.meta.amazonAsin} alias={article.meta.affiliateAlias||slug} merchant={article.meta.merchant||""}/>
 <div className="article-content" dangerouslySetInnerHTML={{__html:renderMarkdown(article.content)}}/>
 </> : <><div className="article-header">

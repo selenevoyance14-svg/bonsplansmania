@@ -269,6 +269,7 @@ export interface ArticleMeta {
   evergreen?: boolean;
   /** Date de fin de l'offre/concours au format YYYY-MM-DD. Si dépassée, l'article est considéré comme expiré. */
   endDate?: string;
+  merchantTip?: string;
   deal?: import("./deal-model").Deal;
   dealOfDay?: boolean;
   noindex?: boolean;
@@ -410,6 +411,7 @@ export function getArticleBySlug(slug: string): Article | null {
       offerEndConfirmed: data.offerEndConfirmed === true,
       offerEndSource: typeof data.offerEndSource === "string" ? data.offerEndSource : undefined,
       offerEndReason: typeof data.offerEndReason === "string" ? data.offerEndReason : undefined,
+      merchantTip: typeof data.merchantTip === "string" ? data.merchantTip : undefined,
       deal: data.deal?.kind === "single" && amazonArticle ? data.deal : undefined,
       dealOfDay: data.dealOfDay || false,
       noindex: data.noindex || false,
