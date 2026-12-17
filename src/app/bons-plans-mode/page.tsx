@@ -59,6 +59,7 @@ export default async function BonsPlansModePage() {
       tags: a.meta.tags,
       price: a.meta.price,
       ...cardFields(a),
+      priceInTitle: !a.meta.guide,
       affiliateUrl: a.meta.affiliateUrl,
     };
   });
@@ -120,7 +121,7 @@ export default async function BonsPlansModePage() {
         </section>
 
 
-        <section className="section" style={{ paddingTop: "0" }}>
+        <section className="section bpm-category-offers" style={{ paddingTop: "0" }}>
           <div className="container">
             <h2 style={{ fontSize: "1.35rem", fontWeight: 700, marginBottom: "24px", textAlign: "center" }}>
               Tous les bons plans mode ({articles.length})

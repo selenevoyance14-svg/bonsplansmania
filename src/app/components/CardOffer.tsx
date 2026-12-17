@@ -9,9 +9,22 @@ export default function CardOffer({article, mode}: {article: CardOfferData; mode
   const asin = liveCardAsin(article);
   const live = useAmazonOfferState(asin);
   const {title, now, was, labelledReference, savings, unavailable} = cardOffer(article, live);
-  const inTitle = article.techProduct && article.productHeading && !article.productHeading.title.includes("€")
-    && cents(now) && (!asin || article.deal?.kind === "single" || live?.inStock === true);
-  if (mode === "title") return article.productHeading ? <ProductCardTitle heading={article.productHeading} price={inTitle ? now : undefined} /> : <>{title}</>;
+  const amount = article.priceInTitle && cents(now?.replace(/^dès\s+/i, "").replace(/ avec coupon$/i, ""));
+  // For editorial titles, retain the wording around the matching amount.
+  const match = amount && !article.productHeading && !article.multipleOffers
+    ? article.title.match(/(?:à|dès)\s+(\d[\d\s]*(?:[.,]\d{1,2})?\s*€)/i) : null;
+  const inline = match && cents(match[1]) === amount ? match : null;
+  const techPrice = article.techProduct && cents(now) && (!asin || article.deal?.kind === "single" || live?.inStock === true);
+  const inTitle = inline || (article.productHeading && !article.productHeading.title.includes("€") && (amount || techPrice));
+  if (mode === "title") {
+    if (article.productHeading) return <ProductCardTitle heading={article.productHeading} price={inTitle ? now : undefined} />;
+    if (!inline) return <>{title}</>;
+    const start = inline.index!;
+    const suffix = article.title.slice(start + inline[0].length);
+    return <span className="amazon-product-heading">{article.title.slice(0,start)}
+      <strong className="tech-title-price">{inline[0]}</strong>{was && /^ au lieu de /i.test(suffix) ? null : suffix}
+    </span>;
+  }
   if (unavailable) return <small>Indisponible sur Amazon</small>;
   if (!now && asin && live === undefined) return <small>Chargement du prix…</small>;
   if (!now) return asin ? <small>Voir le prix sur Amazon</small> : null;

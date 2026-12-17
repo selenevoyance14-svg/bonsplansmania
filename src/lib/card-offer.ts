@@ -6,6 +6,7 @@ import type { LiveAmazonOffer } from "./amazon-offer-client";
 
 export interface CardOfferData {
   techProduct?: boolean;
+  priceInTitle?: boolean;
   deal?: import("./deal-model").Deal;
   title: string;
   slug: string;

@@ -82,34 +82,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={dmSans.className}>
         {children}
         <div data-nosnippet>
-        <footer
-          style={{
-            margin: 0,
-            padding: "16px 20px",
-            background: "#111827",
-            color: "#d1d5db",
-            fontSize: "0.75rem",
-            lineHeight: 1.5,
-            textAlign: "center",
-          }}
-        >
-          <nav aria-label="Liens de pied de page" style={{ display: "flex", justifyContent: "center", gap: "16px", flexWrap: "wrap", marginBottom: "8px" }}>
-            <a href="/categorie/bon-plan" style={{ color: "#ffffff" }}>Tous les bons plans</a>
-            <a href="/categorie/code-promo" style={{ color: "#ffffff" }}>Articles codes promo</a>
-            <a href="/categorie/guide" style={{ color: "#ffffff" }}>Guides pratiques</a>
-            <a href="/archives" style={{ color: "#ffffff", fontWeight: 700, textDecoration: "underline" }}>Archives</a>
-            <a href="/guide-air-fryer-2026" style={{ color: "#ffffff" }}>Guide Air Fryer</a>
-            <a href="/fete-des-peres" style={{ color: "#ffffff" }}>Fête des pères</a>
-            <a href="/idees-cadeaux" style={{ color: "#ffffff" }}>La Fabrique à Cadeaux</a>
-            <a href="/tests-produits-gratuits-2026" style={{ color: "#ffffff" }}>Tests produits gratuits</a>
-            <a href="/marques-partenaires" style={{ color: "#ffffff" }}>Marques partenaires</a>
-            <a href="/mentions-legales" style={{ color: "#ffffff" }}>Mentions légales</a>
-            <a href="/confidentialite" style={{ color: "#ffffff" }}>Confidentialité</a>
-          </nav>
-          <p style={{ margin: 0 }}>
-            En tant que Partenaire Amazon, Bons Plans Mania réalise un bénéfice sur les achats remplissant les conditions requises.
-          </p>
-        </footer>
+          <footer className="bpm-site-footer">
+            <nav aria-label="Liens de pied de page">
+              <div>
+                <h2>Bons plans</h2>
+                <a href="/categorie/bon-plan">Tous les bons plans</a>
+                <a href="/categorie/code-promo">Codes promo</a>
+                <a href="/tests-produits-gratuits-2026">Tests gratuits</a>
+                <a href="/archives">Archives</a>
+              </div>
+              <div>
+                <h2>Découvrir</h2>
+                <a href="/categorie/guide">Guides pratiques</a>
+                <a href="/idees-cadeaux">La Fabrique à Cadeaux</a>
+                <a href="/guide-air-fryer-2026">Guide Air Fryer</a>
+              </div>
+              <div>
+                <h2>Informations</h2>
+                <a href="/marques-partenaires">Marques partenaires</a>
+                <a href="/mentions-legales">Mentions légales</a>
+                <a href="/confidentialite">Confidentialité</a>
+              </div>
+            </nav>
+            <p>En tant que Partenaire Amazon, Bons Plans Mania réalise un bénéfice sur les achats remplissant les conditions requises.</p>
+          </footer>
         </div>
         <ClientShell />
         <Script
