@@ -1,7 +1,7 @@
 "use client";
 import {codexLink} from "@/lib/offer-closure";
 import {OfferButtons} from "./OfferActions";
-import {useEffect,useMemo,useRef,useState} from "react";
+import {useEffect,useMemo,useRef,useState,type ReactNode} from "react";
 import {CalendarClock, Check, ChevronDown, ClipboardList, Clock3, Copy, ExternalLink, FileText, ListFilter, Pencil, RefreshCw, Search, ShoppingBag, X} from "lucide-react";
 import {offerHasEnded,parisDay} from "@/lib/deal-archive";
 import {euros, priceCents, type MerchantReading} from "@/lib/merchant-check";
@@ -20,6 +20,7 @@ const actions=Object.keys(LABELS) as Decision[];
 const pageSize=10;
 const domain="https://bonsplansmania.fr";
 type Props={
+  renderReminder?:(slug:string)=>ReactNode;
   offers:TriageOffer[]; asOf:number; offline?:boolean; authenticated?:boolean; onLogin?:()=>void; setSession?:(active:boolean)=>void;
   pending?:string[]; eligible?:string[]; onReview?:()=>void; onPrepare?:(slug:string,price:string)=>string;
 };
@@ -38,7 +39,7 @@ function Art({item}:{item:TriageOffer}) {
   return <div className={s.art}>{item.image&&!lost?
     <img alt="" src={item.image} onError={()=>setLost(true)} loading="lazy"/>:<ShoppingBag size={26}/>}</div>;
 }
-function Note({row,now,close,save,forward,left}:{row:Row;left:number;now:number;close:()=>void;save:(r?:RecordEntry)=>boolean;forward?:()=>void}){
+function Note({row,now,close,save,forward,left,reminder}:{reminder?:ReactNode;row:Row;left:number;now:number;close:()=>void;save:(r?:RecordEntry)=>boolean;forward?:()=>void}){
   const dialog=useModal();
   const {item,entry,scan,late}=row;
   const [action,choose]=useState<Decision|undefined>(entry?.action);
@@ -67,6 +68,7 @@ function Note({row,now,close,save,forward,left}:{row:Row;left:number;now:number;
     <OfferButtons slug={item.slug}/>
     {item.link&&<small>Lien affilié. Bons Plans Mania peut percevoir une commission sur les achats effectués via ce lien.</small>}
     <p>{item.multi?"Vérifie chaque produit dans l’article. Un lien ne couvre pas toute la sélection.":item.merchant==="Prozis"||item.category==="code-promo"?"Vérifie le code au panier, les cadeaux, le seuil d’achat et les exclusions.":item.merchant==="Carrefour"?"Vérifie le magasin, le vendeur, la variante, le stock et le prix payé. Distingue la remise immédiate du montant crédité sur la carte.":"Vérifie le produit, le vendeur, le stock, le prix final et les conditions."}</p>
+    {reminder}
     <form onSubmit={e=>{e.preventDefault();if(!action||invalid)return;setFailed(!save({action,version:item.version,note:note.trim(),cents:action==="changed"?cents:undefined,time:Date.now()}));}}>
       <div className={s.decisions}>{actions.map(a=><button type="button" key={a} aria-pressed={a===action} disabled={a==="same"&&!valid} onClick={()=>choose(a)}>{LABELS[a]}</button>)}</div>
       {action==="archived"&&<p className={s.warning}>À utiliser si tu as déjà archivé l’article ailleurs. La fiche quittera tes contrôles sur ce navigateur.</p>}
@@ -104,7 +106,7 @@ function Report({body,close}:{body:string;close:()=>void}){
   </dialog>
 }
 
-export default function OfferTriage({offers,asOf,offline=false,authenticated,onLogin,setSession,pending=[],eligible=[],onReview,onPrepare}:Props){
+export default function OfferTriage({offers,renderReminder,asOf,offline=false,authenticated,onLogin,setSession,pending=[],eligible=[],onReview,onPrepare}:Props){
   const key="bpm:hors-amazon:v1:"+(offline?"fichier":"admin");
   const [entries,put]=useState<Entries>({});
   const [scans,setScans]=useState<Record<string,Scan>>({});
@@ -359,6 +361,7 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
           <h3><a href={domain+"/article/"+item.slug} target="_blank" rel="noopener noreferrer">{item.title}</a></h3>
           <div className={s.detail}>Fiche du {fmt(item.updated)}{item.endDate&&!late?" · Fin annoncée le "+fmt(item.endDate):""}
           {!history&&entry&&" · Dernier relevé le "+stamp(entry.time)}{pending.includes(item.slug)&&" · Déjà dans le lot"}</div>
+          {entry?.action!=="archived"&&renderReminder?.(item.slug)}
           {scan&&!scan.deferred&&!history&&<b className={s.reading}>{dailyLabels[group]} · {scan.priceCents?euros(scan.priceCents)+" · ":""}{stamp(Date.parse(scan.checkedAt))}</b>}
           {!history&&group==="manual"&&!late&&<div className={s.detail}>{scan?(scan.priceCents?"Référence, variante ou stock à confirmer.":scan.message):item.merchant==="Prozis"?"Lien court ou panier à vérifier avec le code.":item.multi?"Plusieurs produits à contrôler.":"Conditions à vérifier manuellement."}</div>}
           {history&&entry&&<p>{entry.cents?"Prix constaté "+euros(entry.cents)+" · ":""}{entry.note}</p>}
@@ -373,7 +376,7 @@ export default function OfferTriage({offers,asOf,offline=false,authenticated,onL
       </article>)}
       {total>1&&<div className={s.foot}><button disabled={!pos} onClick={()=>navigate(pos-1)}>Précédent</button><span>Page {pos+1} sur {total}</span><button disabled={pos+1>=total} onClick={()=>navigate(pos+1)}>Suivant</button></div>}
     </div>
-    {active&&<Note key={active.item.slug} row={active} left={left} now={clock} close={()=>focus("")} forward={!history&&next?()=>{limit(n=>n-1);focus(next.item.slug)}:undefined} save={save}/>}
+    {active&&<Note key={active.item.slug} row={active} reminder={active.entry?.action!=="archived"&&renderReminder?.(active.item.slug)} left={left} now={clock} close={()=>focus("")} forward={!history&&next?()=>{limit(n=>n-1);focus(next.item.slug)}:undefined} save={save}/>}
     {report&&<Report body={report} close={()=>setReport("")}/>}
   </section>;
 }

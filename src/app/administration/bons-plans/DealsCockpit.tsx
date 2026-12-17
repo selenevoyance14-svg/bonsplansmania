@@ -39,6 +39,12 @@ function receipts():Record<string,ArchiveReceipt>{
 }
 
 const REMINDERS_KEY = "bonsplansmania:deal-reminders";
+function readReminders(): Record<string, string> {
+  const values = JSON.parse(localStorage.getItem(REMINDERS_KEY) || "{}");
+  if (!values || typeof values !== "object" || Array.isArray(values)) throw new Error("Rappels illisibles");
+  return values;
+}
+
 const PENDING_CHANGES_KEY = "bonsplansmania:pending-changes";
 const statusLabel: Record<DealStatus, string> = { ok: "À jour", scheduled: "Contrôle programmé", due: "À contrôler aujourd’hui", unchecked: "Non contrôlé", unavailable: "Indisponible", "missing-image": "Image manquante", "missing-price": "Prix manquant", "price-check": "Prix à contrôler", "missing-link": "Lien inaccessible", expiring: "Expire bientôt" };
 
@@ -143,6 +149,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   const [amazonState, setAmazonState] = useState<{ asin?: string; offer?: AmazonOffer }>({});
   const [linkResults, setLinkResults] = useState<Record<string, LinkMonitor>>({});
   const [reminders, setReminders] = useState<Record<string, string>>({});
+  const [reminderError, setReminderError] = useState("");
   const [toast, setToast] = useState("");
   const [manualPrices, setManualPrices] = useState<Record<string, string>>({});
   const [priceDrops, setPriceDrops] = useState<Record<string, PriceDrop>>({});
@@ -211,11 +218,13 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   }, []);
 
   useEffect(() => {
-    const saved = localStorage.getItem(REMINDERS_KEY);
-    if (!saved) return;
-    queueMicrotask(() => {
-      try { setReminders(JSON.parse(saved) as Record<string, string>); } catch { localStorage.removeItem(REMINDERS_KEY); }
-    });
+    function reload(event?: StorageEvent) {
+      if (event && event.key !== REMINDERS_KEY && event.key !== null) return;
+      try { setReminders(readReminders()); } catch { /* Ne pas effacer des rappels illisibles. */ }
+    }
+    queueMicrotask(reload);
+    window.addEventListener("storage", reload);
+    return () => window.removeEventListener("storage", reload);
   }, []);
 
   useEffect(() => {
@@ -227,16 +236,46 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   }, [initialDeals]);
 
   function saveReminder(slug: string, date?: string) {
-    const next = { ...reminders };
-    if (date) next[slug] = date; else delete next[slug];
-    setReminders(next);
-    localStorage.setItem(REMINDERS_KEY, JSON.stringify(next));
+    try {
+      // Conserver les rappels créés dans d’autres onglets depuis l’ouverture de la fiche.
+      const next = readReminders();
+      if (date) next[slug] = date; else delete next[slug];
+      localStorage.setItem(REMINDERS_KEY, JSON.stringify(next));
+      setReminders(next);
+      setReminderError("");
+    } catch {
+      setReminderError(slug);
+    }
   }
 
   function scheduleIn(slug: string, days: number) {
     const date = new Date();
     date.setDate(date.getDate() + days);
     saveReminder(slug, date.toLocaleDateString("sv-SE"));
+  }
+
+  function threeWeekButton(slug: string) {
+    return <button type="button" onClick={() => scheduleIn(slug, 21)}>
+      <CalendarClock size={16} aria-hidden="true"/> Dans 3 semaines
+    </button>;
+  }
+
+  function reminderStatus(slug: string) {
+    const date = reminders[slug];
+    return <>
+      {date && <p className={styles.reminderDate} role="status">
+        <span>Prochain contrôle le <strong>{new Date(date + "T12:00:00").toLocaleDateString("fr-FR")}</strong></span>
+        <button type="button" onClick={() => saveReminder(slug)}>Annuler</button>
+      </p>}
+      {reminderError === slug && <p role="alert">Rappel non modifié. Vérifie le stockage de ce navigateur.</p>}
+    </>;
+  }
+
+  function quickReminder(slug: string) {
+    return <div className={styles.quickReminder}>
+      {(!reminders[slug] || reminders[slug] <= new Date().toLocaleDateString("sv-SE")) && threeWeekButton(slug)}
+      {reminderStatus(slug)}
+    </div>;
   }
 
   async function copyAction(action: "update" | "raise" | "archive" | "restore") {
@@ -508,7 +547,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
       {monitorError && <p role="status">Une partie des tests de liens est indisponible. Les fiches concernées restent à contrôler.</p>}
       {reportError&&<p role="alert">{reportError}</p>}
       {section==="events"||section==="reports"?<AttentionList key={section} events={section==="events"} items={section==="events"?eventItems:reportedItems}/>
-      : section === "triage" ? <OfferTriage offers={tracked} asOf={Date.parse(now)} authenticated={authenticated} setSession={setAuthenticated}
+      : section === "triage" ? <OfferTriage offers={tracked} renderReminder={quickReminder} asOf={Date.parse(now)} authenticated={authenticated} setSession={setAuthenticated}
         onLogin={() => {setAuthenticated(false);setShowLogin(true);setActionError("");window.scrollTo(0,0);}}
         pending={pendingChanges.map(c=>c.slug)} onReview={reviewPending} onPrepare={(slug,price) => {
           const deal = effectiveDeals.find(d=>d.slug===slug && d.productRecord && !d.expired && outsideAmazon(d));
@@ -582,7 +621,17 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
             {actionError ? <p className={styles.actionError}><AlertTriangle size={15}/> {actionError}</p> : null}
             <div className={styles.actionButtons}>{!isParticipation(active.category)&&<><button className={styles.updateOnly} disabled={Boolean(actionPending) || active.expired} onClick={() => queueAction("update")}><Check size={16}/> Mettre à jour</button><button className={styles.updateAndRaise} disabled={Boolean(actionPending) || active.expired} onClick={() => queueAction("raise")}><ArrowUp size={16}/> Mettre à jour et remonter</button></>}<button className={styles.archiveButton} onClick={() => queueAction(active.expired ? "restore" : "archive")} disabled={Boolean(actionPending) || (active.expired && isParticipation(active.category) && offerHasEnded(active.endDate)) || (!active.expired && reviewFor(active).group !== "archive")}><Archive size={16}/> {active.expired ? "Restaurer" : "Ajouter au lot d’archivage"}</button></div>
           </div>
-          <div className={styles.reminderBox}><b><CalendarClock size={16}/> Programmer le prochain contrôle</b><div className={styles.reminderPresets}><button onClick={() => scheduleIn(active.slug, 1)}>Demain</button><button onClick={() => scheduleIn(active.slug, 3)}>Dans 3 jours</button><button onClick={() => scheduleIn(active.slug, 7)}>Dans 7 jours</button></div><label>Date précise<input type="date" min={new Date().toLocaleDateString("sv-SE")} value={reminders[active.slug] || ""} onChange={(event) => saveReminder(active.slug, event.target.value || undefined)}/></label>{reminders[active.slug] ? <p>Prochain contrôle le <strong>{new Date(`${reminders[active.slug]}T12:00:00`).toLocaleDateString("fr-FR")}</strong> <button onClick={() => saveReminder(active.slug)}>Annuler</button></p> : null}</div>
+          <div className={styles.reminderBox}>
+            <b><CalendarClock size={16}/> Programmer le prochain contrôle</b>
+            <div className={styles.reminderPresets}>
+              <button type="button" onClick={() => scheduleIn(active.slug, 1)}>Demain</button>
+              <button type="button" onClick={() => scheduleIn(active.slug, 3)}>Dans 3 jours</button>
+              <button type="button" onClick={() => scheduleIn(active.slug, 7)}>Dans 7 jours</button>
+              {threeWeekButton(active.slug)}
+            </div>
+            <label>Date précise<input type="date" min={new Date().toLocaleDateString("sv-SE")} value={reminders[active.slug] || ""} onChange={(event) => saveReminder(active.slug, event.target.value || undefined)}/></label>
+            {reminderStatus(active.slug)}
+          </div>
           {pendingChanges.length ? <div className={styles.pendingBox}><b>{pendingChanges.length} modification{pendingChanges.length > 1 ? "s" : ""} en attente</b><div>{pendingChanges.map((change) => <p key={change.slug}><span><b>{actionLabels[change.action]}</b> · {change.title}</span><button onClick={() => removePending(change.slug)} aria-label={`Retirer ${change.title}`}>×</button></p>)}</div><button disabled={Boolean(actionPending)} onClick={reviewPending}>{actionPending === "publish" ? <LoaderCircle className={styles.spin} size={16}/> : <Check size={16}/>} Vérifier le lot avant confirmation</button></div> : null}
           <button className={styles.copyFallback} onClick={() => copyAction("update")}>Copier la demande pour Codex</button>
         </> : null}</aside>
