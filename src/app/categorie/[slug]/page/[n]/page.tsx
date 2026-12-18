@@ -1,3 +1,7 @@
+import {cardFields} from "@/lib/card-fields";
+import {OfferList} from "@/app/components/BrandFilter";
+import {hasDirectMerchantCta} from "@/lib/article-commerce";
+import {newestFirst} from "@/lib/card-order";
 import { ContestCard } from "@/app/components/Contests";
 import { TestCard } from "@/app/components/TestCampaign";
 import type { Metadata } from "next";
@@ -5,7 +9,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ChevronRight, ChevronLeft, type LucideIcon, Tag, FlaskConical, Gift, Trophy, ShoppingBag, Sparkles, TreePine, Calendar, Ticket } from "lucide-react";
 import Header from "@/app/components/Header";
-import { getArticlesByCategory, isEffectivelyExpired } from "@/lib/articles";
+import { getArticlesByCategory, expiresSoon, isEffectivelyExpired } from "@/lib/articles";
 
 const PER_PAGE = 24;
 
@@ -19,7 +23,8 @@ function getCategoryArticles(slug: string) {
   if (slug === "calendrier") {
     return getArticlesByCategory("calendrier-avent");
   }
-  return getArticlesByCategory(slug);
+  const list=getArticlesByCategory(slug);
+  return slug==="bon-plan"?list.sort((a,b)=>newestFirst(a.meta,b.meta)):list;
 }
 
 export function generateStaticParams() {
@@ -120,7 +125,11 @@ export default async function CategoryPaginatedPage({ params }: PageProps) {
 
         <section className="section">
           <div className="container">
-            <div className="articles-grid">
+            {slug==="bon-plan" ? <OfferList shown={pageArticles.map(a=>{
+              const {slug,title,description,date,image,imageAlt,category,price,endDate}=a.meta;
+              return {slug,title,description,date,image,imageAlt,category,price,endDate,categoryLabel:"Bon Plan",categoryColor:"bon-plan",
+                ...cardFields(a),expiresSoon:expiresSoon(a.meta),direct:hasDirectMerchantCta(a.meta)?"/go/"+(a.meta.affiliateAlias||slug):undefined};
+            })}/> : (<div className="articles-grid">
               {pageArticles.map((a) => a.meta.contest ? <ContestCard key={a.meta.slug} x={a.meta.contest}/> : a.meta.campaign ? <TestCard key={a.meta.slug} x={a.meta.campaign}/> : (
                 <a key={a.meta.slug} href={`/article/${a.meta.slug}`} className={`bpm-card bpm-card-${cat.color} ${isEffectivelyExpired(a.meta) ? "bpm-card-expired" : ""}`}>
                   <div className="bpm-card-image">
@@ -132,8 +141,7 @@ export default async function CategoryPaginatedPage({ params }: PageProps) {
                   </div>
                 </a>
               ))}
-            </div>
-
+            </div>)}
             {/* Pagination */}
             <nav aria-label="Pagination" style={{ marginTop: "40px", display: "flex", justifyContent: "center", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
               <a href={prevHref} rel="prev" style={{ padding: "10px 16px", borderRadius: "10px", border: "1px solid var(--border, #e5e7eb)", textDecoration: "none", color: "inherit", display: "inline-flex", alignItems: "center", gap: "4px" }}>

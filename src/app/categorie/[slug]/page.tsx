@@ -1,3 +1,5 @@
+import {hasDirectMerchantCta} from "@/lib/article-commerce";
+import {newestFirst} from "@/lib/card-order";
 import { ContestCatalogue } from "@/app/components/Contests";
 import { TestCatalogue } from "@/app/components/TestCampaign";
 import {cardFields} from "@/lib/card-fields";
@@ -171,6 +173,7 @@ export default async function CategoryPage({ params }: PageProps) {
         .sort((a, b) => new Date(b.meta.date).getTime() - new Date(a.meta.date).getTime())
     : getArticlesByCategory(slug);
 
+  if(slug==="bon-plan") articles.sort((a,b)=>newestFirst(a.meta,b.meta));
   const cards = articles.map((a) => {
     const cl = categoryLabels[a.meta.category];
     return {
@@ -192,6 +195,7 @@ export default async function CategoryPage({ params }: PageProps) {
       price: a.meta.price,
       ...cardFields(a),
       affiliateUrl: a.meta.affiliateUrl,
+      direct: slug==="bon-plan" && a.meta.affiliateAlias && hasDirectMerchantCta(a.meta) ? "/go/"+a.meta.affiliateAlias : undefined,
       productTypes: slug === "concours"
         ? getContestMechanics({
             title: a.meta.title,

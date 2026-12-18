@@ -4249,8 +4249,9 @@ h1, h2, h3,
   white-space: nowrap;
 }
 
-.bpm-category-offers .bpm-card-h-title,
-.bpm-category-offers .bpm-card-h-title .amazon-product-heading {
+.bpm-card-h-grid .bpm-card-h-title,
+.bpm-card-h-grid .bpm-card-h-title .amazon-product-heading,
+.bpm-card-h-grid .bpm-card-h-title .product-card-title {
   font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
 }
 

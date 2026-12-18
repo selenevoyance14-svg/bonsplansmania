@@ -1,4 +1,5 @@
 "use client";
+import { OfferList } from "../components/BrandFilter";
 import { useSearchParams } from "next/navigation";
 import { useState, useEffect, useMemo } from "react";
 import ArticleCard, { CATEGORY_CONFIG } from "../components/ArticleCard";
@@ -302,11 +303,11 @@ function Results({ q, cat }: { q: string; cat: string }) {
                 {[...groups].map(([name, items]) => (
                   <section key={name}>
                     <h2>{name}</h2>
-                    <div className={css.grid}>
+                    {items.every(a=>a.category==="bon-plan") ? <OfferList shown={items.map(a=>({...a,categoryLabel:"Bon Plan",categoryColor:"bon-plan"}))}/> : (<div className={css.grid}>
                       {items.map((a) => (
                         <ArticleCard key={a.slug} article={{ meta: a }} />
                       ))}
-                    </div>
+                    </div>)}
                   </section>
                 ))}
               </div>

@@ -271,6 +271,7 @@ export interface ArticleMeta {
   /** URL canonique alternative pour regrouper les doublons éditoriaux sans casser leurs anciennes URL. */
   canonical?: string;
   expired?: boolean;
+  supportAliases?: string[];
   archiveOnly?: boolean;
   /** Bon plan permanent (cashback, parrainage, plateforme durable). Désactive le bandeau "post >3 semaines". */
   evergreen?: boolean;
@@ -415,6 +416,8 @@ export function getArticleBySlug(slug: string): Article | null {
       seoDescription: safeSeoDescription,
       canonical: typeof data.canonical === "string" ? data.canonical : undefined,
       expired,
+      supportAliases: data.contentType === "product" && !data.products && !data.presentation && Array.isArray(data.supportAliases)
+        ? data.supportAliases.filter((alias: unknown) => typeof alias === "string" && alias !== (data.affiliateAlias || slug)) : undefined,
       archiveOnly: data.archiveOnly === true,
       evergreen: data.evergreen || false,
       endDate,
@@ -445,7 +448,7 @@ export function getArticleBySlug(slug: string): Article | null {
     article.meta.endDate = article.meta.campaign.end
   }
   if (amazonArticle && article.meta.published && !isEffectivelyExpired(article.meta)
-      && !data.presentation && !multipleChoices(safeContent)) {
+      && !data.presentation && !multipleChoices(safeContent, article.meta.supportAliases)) {
     article.meta.amazonHeading = individualAmazon(article.meta, safeContent);
   }
   if (article.meta.published && !isEffectivelyExpired(article.meta)) {
@@ -453,7 +456,7 @@ export function getArticleBySlug(slug: string): Article | null {
       ? {...article.meta.amazonHeading, merchant: "Amazon"}
       : article.meta.deal?.kind === "single" && article.meta.amazonAsin
         ? { title: article.meta.title, detail: "", intro: article.meta.description, merchant: "Amazon" }
-        : merchantHeading(article.meta, data, multipleChoices(safeContent));
+        : merchantHeading(article.meta, data, multipleChoices(safeContent, article.meta.supportAliases));
   }
   return article;
 }

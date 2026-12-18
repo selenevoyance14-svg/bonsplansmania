@@ -65,8 +65,8 @@ export const biotyfullChristmas = "biotyfull-box-jour-de-chance-noel-vip-calendr
 export const prescriptionLabChristmas = "prescription-lab-jour-de-chance-3-box-noel-decembre-2026";
 export const pricedBoxOffers = new Set([glowriaRoutines, biotyfullChristmas, prescriptionLabChristmas]);
 export const wheyExample = "prozis-whey-opportunity-free-bonsmania-decembre-2026";
-export function multipleChoices(content: string) {
-  return new Set(Array.from(content.matchAll(/(?:\(|href=["'])\/go\/([\w.-]+)/gi), m => m[1])).size > 1;
+export function multipleChoices(content: string, supportAliases: readonly string[] = []) {
+  return new Set(Array.from(content.matchAll(/(?:\(|href=["'])\/go\/([\w.-]+)/gi), m => m[1]).filter(alias => !supportAliases.includes(alias))).size > 1;
 }
 export function purchaseTerms({meta,content}: {meta:{slug:string;title:string;description:string;price?:string;deal?:unknown},content:string}) {
   if (meta.deal) return "";

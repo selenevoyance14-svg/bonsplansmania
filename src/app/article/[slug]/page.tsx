@@ -234,7 +234,7 @@ export default async function ArticlePage({ params }: PageProps) {
   }
   const affiliateMerchant = getAffiliateMerchant(rawAffiliate);
   const affiliateLabel = article.meta.affiliateLabel || DEFAULT_OFFER_CTA;
-  const multi = !!guide || multipleChoices(article.content);
+  const multi = !!guide || multipleChoices(article.content, article.meta.supportAliases);
   const singleDeal = !isExpired && !guide && article.meta.category === "bon-plan" && !isOfferExpired(article.meta);
   const techProduct = !isExpired && !guide && isTechArticle(article.meta) && !!(deal || article.meta.merchantTip && article.meta.price);
   // A single Amazon deal may also link to a comparison model in its body.

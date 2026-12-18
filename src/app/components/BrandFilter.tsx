@@ -1,13 +1,14 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, X } from "lucide-react";
 import AmazonProductImage from "@/app/components/AmazonProductImage";
 import ListAd from "@/app/components/ListAd";
-import { extractPriceAmount, parsePrice } from "@/lib/price";
+import { parsePrice } from "@/lib/price";
 import { DEFAULT_OFFER_CTA, hasDirectMerchantCta } from "@/lib/article-commerce";
 
+import { newestFirst } from "@/lib/card-order";
 import CardOffer from "./CardOffer";
 import { cardOffer, type CardOfferData } from "@/lib/card-offer";
 
@@ -21,7 +22,8 @@ interface ArticleListItem extends CardOfferData {
   category: string;
   categoryLabel: string;
   categoryColor: string;
-  readingTime: string;
+  readingTime?: string;
+  direct?: string;
   expired?: boolean;
   expiresSoon?: boolean;
   endDate?: string;
@@ -71,20 +73,6 @@ const BADGE_BY_COLOR: Record<string, string> = {
 function normalize(s: string): string {
   return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
-
-/**
- * Les anciens articles n'ont pas toujours de champ `price` dans leur
- * frontmatter, alors que le prix est présent dans le titre ou la description.
- * On l'utilise comme solution de secours afin que les tris par prix restent
- * fiables pendant la remise à niveau progressive des archives.
- */
-function getSortablePrice(article: ArticleListItem): number | undefined {
-  const structured = parsePrice(article.price).nowAmount;
-  if (structured !== undefined) return structured;
-
-  return extractPriceAmount(`${article.title} ${article.description}`);
-}
-
 type SortBy = "discount" | "recent" | "oldest" | "price-asc" | "price-desc";
 type PriceRange = "all" | "lt20" | "20to50" | "50to100" | "gt100";
 
@@ -116,6 +104,25 @@ export default function BrandFilter({
   const [selectedProductType, setSelectedProductType] = useState<string>("");
   const [priceRange, setPriceRange] = useState<PriceRange>("all");
   const [sortBy, setSortBy] = useState<SortBy>("recent");
+
+  // Conserver les filtres par entrée du navigateur, sans modifier l’URL.
+  const [restored, setRestored] = useState(false);
+  useEffect(() => {
+    const saved = history.state?.bpmBrand;
+    if (saved?.path === location.pathname) {
+      setVisible(saved.visible);
+      setSelectedBrand(saved.selectedBrand);
+      setSelectedProductType(saved.selectedProductType);
+      setPriceRange(saved.priceRange);
+      setSortBy(saved.sortBy);
+    }
+    setRestored(true);
+  }, []);
+  useEffect(() => {
+    if (!restored) return;
+    const bpmBrand = { path: location.pathname, visible, selectedBrand, selectedProductType, priceRange, sortBy };
+    history.replaceState({ ...history.state, bpmBrand }, "");
+  }, [restored, visible, selectedBrand, selectedProductType, priceRange, sortBy]);
 
   // Une même marque peut provenir de plusieurs univers avec des clés techniques
   // différentes (ex. `amazon`, `amazon-maison`, `amazon-jardin`). On fusionne
@@ -165,7 +172,7 @@ export default function BrandFilter({
             })
             .map((productType) => productType.key);
       const parsed = parsePrice(a.price);
-      return { article: a, matchedKeys, matchedProductTypeKeys, ...parsed, nowNum: carrefour ? (/^\d[\d \u00a0\u202f]*(?:[.,]\d{1,2})?\s*€(?:\s+au lieu de\s+.+)?$/i.test(a.price?.trim() ?? "") ? parsed.nowAmount : undefined) : getSortablePrice(a) };
+      return { article: a, matchedKeys, matchedProductTypeKeys, ...parsed, nowNum: carrefour ? (/^\d[\d \u00a0\u202f]*(?:[.,]\d{1,2})?\s*€(?:\s+au lieu de\s+.+)?$/i.test(a.price?.trim() ?? "") ? parsed.nowAmount : undefined) : parsed.nowAmount };
     });
   }, [articles, uniqueBrands, productTypes, carrefour]);
 
@@ -226,7 +233,7 @@ export default function BrandFilter({
     if (sortBy === "discount") {
       sorted.sort((a,b) => (b.discountPct ?? -1) - (a.discountPct ?? -1));
     } else if (sortBy === "recent") {
-      sorted.sort((a, b) => expiredFirst(a, b) || (new Date(b.article.date).getTime() - new Date(a.article.date).getTime()));
+      sorted.sort((a, b) => expiredFirst(a, b) || newestFirst(a.article,b.article));
     } else if (sortBy === "oldest") {
       sorted.sort((a, b) => expiredFirst(a, b) || (new Date(a.article.date).getTime() - new Date(b.article.date).getTime()));
     } else if (sortBy === "price-asc") {
@@ -385,6 +392,26 @@ export default function BrandFilter({
         </div>
       ) : (
         <>
+          <OfferList shown={shown} carrefour={carrefour} adEvery={adEvery ?? 0} offerDetailsAtTop={offerDetailsAtTop} />
+          {hasMore && (
+            <div style={{ textAlign: "center", marginTop: "40px" }}>
+              <button onClick={() => setVisible((v) => v + PER_PAGE)} className="btn btn-primary" style={{ cursor: "pointer" }}>
+                Voir plus d&apos;articles ({filtered.length - visible} restants)
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </>
+  );
+}
+
+export type { BrandDef, ProductTypeDef };
+
+export function OfferList({shown,carrefour=false,adEvery=-1,offerDetailsAtTop=false}:{
+  shown:ArticleListItem[]; carrefour?:boolean;adEvery?:number;offerDetailsAtTop?:boolean
+}) {
+  return (
           <div className="bpm-card-h-grid">
             {shown.map((article, index) => {
               const cta = carrefour ? "Voir les conditions" : CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
@@ -393,14 +420,14 @@ export default function BrandFilter({
               const amazonAsin = article.amazonAsin
                 || article.affiliateUrl?.match(/amazon\.fr\/[^\s]*\/dp\/([A-Z0-9]{10})/i)?.[1]
                 || article.affiliateUrl?.match(/amazon\.fr\/dp\/([A-Z0-9]{10})/i)?.[1];
-              const hasExternalAffiliate = hasDirectMerchantCta({
+              const hasExternalAffiliate = !!article.direct || hasDirectMerchantCta({
                 category: article.category,
                 affiliateUrl: article.affiliateUrl,
                 expired: article.expired,
                 endDate: article.endDate,
               });
               // Le vrai lien affilié reste côté serveur (Cloudflare Function /go/[slug])
-              const affiliateHref = hasExternalAffiliate ? `/go/${article.slug}` : "#";
+              const affiliateHref = article.direct || (hasExternalAffiliate ? `/go/${article.slug}` : "#");
               return (
                 <Fragment key={article.slug}>
                   <article className={`bpm-card-h bpm-card-h-${article.categoryColor} ${article.expired ? "bpm-card-h-expired" : ""}`}>
@@ -438,7 +465,7 @@ export default function BrandFilter({
                         <span className={`bpm-card-h-pill bpm-pill-${article.categoryColor}`}>{article.categoryLabel}</span>
                         <span className="bpm-card-h-sep" aria-hidden>·</span>
                         <time className="bpm-card-h-date">
-                          {new Date(article.date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" })}
+                          {new Date(article.date.length === 10 ? article.date + "T12:00:00" : article.date).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" })}
                         </time>
                       </div>
                       <h2 className="bpm-card-h-title"><CardOffer article={article} mode="title" /></h2>
@@ -468,22 +495,10 @@ export default function BrandFilter({
                       </div>
                     </div>
                   </article>
-                  <ListAd afterCard={index + 1} every={adEvery} />
+                  {adEvery >= 0 && <ListAd afterCard={index + 1} every={adEvery} />}
                 </Fragment>
               );
             })}
           </div>
-          {hasMore && (
-            <div style={{ textAlign: "center", marginTop: "40px" }}>
-              <button onClick={() => setVisible((v) => v + PER_PAGE)} className="btn btn-primary" style={{ cursor: "pointer" }}>
-                Voir plus d&apos;articles ({filtered.length - visible} restants)
-              </button>
-            </div>
-          )}
-        </>
-      )}
-    </>
   );
 }
-
-export type { BrandDef, ProductTypeDef };

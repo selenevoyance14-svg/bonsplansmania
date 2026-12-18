@@ -75,7 +75,7 @@
   color: #79213d;
 }
 .hero h1,
-.page h2 {
+.page section > h2 {
   font:
     600 clamp(1.45rem, 3vw, 2rem)/1.2 Lora,
     Georgia,
@@ -135,6 +135,7 @@
   .form span {
     display: none;
   }
+  .chips a { flex: 0 0 auto; }
   .chips {
     justify-content: start;
     flex-wrap: nowrap;
