@@ -127,6 +127,18 @@ export function PromoCard({
   return (
     <article className={"cpCard" + (featured ? " cpStar" : "")} data-kind={tag}>
       <div className="cpTop">
+        {!logo && d.brandSlug === "prozis" && (
+          <span
+            aria-hidden="true"
+            style={{
+              flex: "0 0 74px",
+              height: 12,
+              background: "url(/images/featured-partner-prozis-50-v2.webp) center -8px / 160px 160px no-repeat",
+              filter: "grayscale(1) contrast(2)",
+              mixBlendMode: "multiply",
+            }}
+          />
+        )}
         {logo && !broken && (
           <img
             src={logo}
@@ -173,10 +185,14 @@ export function PromoCard({
         </div>
       )}
       <div className="cpFoot">
-        <small>
-          {state}
-          {d.checked && " · " + format(d.checked)}
-        </small>
+        {d.brandSlug === "prozis" && state === "Code à reconfirmer" ? (
+          d.checked && <small>{format(d.checked)}</small>
+        ) : (
+          <small>
+            {state}
+            {d.checked && " · " + format(d.checked)}
+          </small>
+        )}
         {d.code && (
           <div className="cpCode">
             <code>{d.code}</code>
@@ -339,11 +355,10 @@ export default function PromoBoard({
     order ||
     index !== page
   );
-  const results = all.filter(
+  const matches = all.filter(
     (d) =>
       (!merchant || merchant === d.name) &&
       (!cat || cat === d.category) &&
-      (!amount || (cents > 0 && d.minimum != null && cents >= d.minimum)) &&
       selected.every((k) => flags[k](d)) &&
       clean(query.trim())
         .split(/\s+/)
@@ -353,6 +368,23 @@ export default function PromoBoard({
           ).includes(word),
         ),
   );
+  const results = cents
+    ? matches.filter(d => d.minimum != null && cents >= d.minimum)
+    : matches;
+  const searching = !!(query.trim() || merchant || cat || selected.length || cents);
+  const count = results.length;
+  const counter = !count ? "Aucune offre correspondante"
+    : count === 1 ? (searching ? "1 offre trouvée" : "1 offre disponible")
+    : count + (searching ? " offres trouvées" : " offres disponibles");
+  const basket = (cents / 100).toLocaleString("fr-FR") + " €";
+  const hidden = matches.length - count;
+  const brandName = matches.length && matches.every(d => d.name === matches[0].name)
+    ? " " + matches[0].name : "";
+  const offers = matches.length + (matches.length === 1 ? " offre" : " offres") + brandName;
+  function clearBasket() {
+    amountTo("");
+    move(1);
+  }
   if (order === "date")
     results.sort((a, b) =>
       (b.published || b.starts || "").localeCompare(
@@ -442,8 +474,15 @@ export default function PromoBoard({
                   }}
                 />
               </label>
-              <b aria-live="polite">{all.length} offres répertoriées</b>
+              <b aria-live="polite">{counter}</b>
             </div>
+            {cents > 0 && (
+              <button type="button" onClick={clearBasket}
+                aria-label={"Retirer le filtre panier de " + basket}
+                style={{marginTop: 12, background: "var(--w)", color: "#fffdfa", borderRadius: 24, padding: "10px 16px", minHeight: 44}}>
+                Panier de {basket} actif <span aria-hidden="true">✕</span>
+              </button>
+            )}
           </div>
         </section>
       )}
@@ -461,7 +500,7 @@ export default function PromoBoard({
             <section className="cpBasket">
               <ShoppingBag />
               <label htmlFor="cpAmount">
-                Quel est le montant de votre panier ?
+                Combien comptez-vous dépenser ?
               </label>
               <div>
                 <input
@@ -479,7 +518,7 @@ export default function PromoBoard({
               <small>
                 {amount && !cents
                   ? "Saisissez un montant positif avec deux décimales au maximum."
-                  : "Indiquez le total des articles éligibles hors port. Seuls les seuils connus et compatibles seront retenus. Estimation sous conditions, à confirmer au panier."}
+                  : "Indiquez le montant de vos achats hors livraison pour découvrir les codes promo compatibles avec votre budget et estimer vos économies. Seuls les seuils connus sont pris en compte. Remise à confirmer au panier."}
               </small>
             </section>
             <div className="cpTools">
@@ -547,17 +586,27 @@ export default function PromoBoard({
         <div role="status">{warning}</div>
         {!compact && (
           <>
-            <h2 aria-live="polite">
-              {results.length} offre{results.length === 1 ? "" : "s"}{" "}
-              {filtered ? "correspondant à votre recherche" : "au catalogue"}
-            </h2>
+            <h2>{hidden && !count ? "Aucune offre compatible avec votre panier de " + basket + "." : counter}</h2>
+            {hidden > 0 && (
+              <div style={{background: "#fff6eb", padding: 16, borderRadius: 14}}>
+                <p>{count
+                  ? hidden + (hidden === 1 ? " autre offre" : " autres offres") + brandName + " à découvrir avec les conditions de chaque offre."
+                  : "Nous avons toutefois trouvé " + offers + (matches.length === 1 ? " susceptible" : " susceptibles") + " de vous intéresser."}
+                  {" "}Le minimum d’achat dépasse votre panier ou reste à confirmer.
+                </p>
+                <button type="button" onClick={clearBasket}
+                  style={{textDecoration: "underline", fontWeight: 700, minHeight: 44, textAlign: "left", whiteSpace: "normal"}}>
+                  {matches.length === 1 ? "Voir l’offre" + brandName : "Voir les " + offers} sans filtre de montant
+                </button>
+              </div>
+            )}
             <p>
               Liens affiliés · Bons Plans Mania peut percevoir une commission
               sur vos achats.
             </p>
           </>
         )}
-        {!results.length && (
+        {!matches.length && (
           <p>
             {compact
               ? "Aucune offre en cours."
