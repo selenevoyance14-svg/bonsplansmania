@@ -23,6 +23,20 @@ export function catalog() {
         pages.add(b.slug);
         brands.set(t, b.name);
       }
+  // Normalize before filtering so a single option includes every spelling.
+  const labels = new Map<string, string>();
+  const brandKey = (name: string) => name.trim().replace(/\s+/g, " ").toLowerCase();
+  for (const name of [
+    ...BRAND_DEFINITIONS.map((b) => b.name),
+    "LEGO", "Dyson", "Apple", "Samsung", "VTech", "Barbie", "Ninja",
+    "Clarins", "adidas", "Sony", "Philips", "Tefal", "Xiaomi", "Nuxe",
+  ]) labels.set(brandKey(name), name);
+  function brandLabel(value?: string) {
+    if (!value?.trim()) return undefined;
+    const key = brandKey(value);
+    if (!labels.has(key)) labels.set(key, value.trim());
+    return labels.get(key);
+  }
   const rows = all
     .filter((a) => active(a.meta) && a.meta.date.slice(0, 10) <= parisDay())
     .map((a) => {
@@ -78,7 +92,7 @@ export function catalog() {
         endDate,
         updated,
         affiliateLabel,
-        brand,
+        brand: brandLabel(brand),
         tags: m.tags,
         price,
         checked: fresh ? checked : undefined,
