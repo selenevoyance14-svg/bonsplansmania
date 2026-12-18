@@ -33,7 +33,13 @@ try {
   response=await worker.fetch(request(),e);assert.equal(response.status,503);assert.equal(e.store.get(key),pending);
   const confirmed={...JSON.parse(pending),confirmedAt:new Date().toISOString()};e.store.set(key,JSON.stringify(confirmed));
   response=await worker.fetch(request(),e);assert.equal((await response.json()).alreadyExists,true);
-  globalThis.fetch=async()=>new Response('upstream error',{status:500});
+  const manage='https://test.invalid/manage?token='+confirmed.unsubscribeToken;
+  assert.equal((await worker.fetch(new Request(manage),e)).status,200);
+  assert.equal((await worker.fetch(new Request(manage,{method:'POST',headers:{Origin:'https://test.invalid'},body:new URLSearchParams({query:'Dyson sous 250 €',frequency:'daily'})}),e)).status,200);
+  assert.equal(JSON.parse(e.store.get(key)).frequency,'daily');
+  assert.equal((await worker.fetch(new Request(manage.replace('/manage','/unsubscribe')),e)).status,200);
+  assert.equal(e.store.has(key),false);
+  globalThis.fetch=async()=>new Response('upstream error' ,{status:500});
   response=await onRequestPost({request:request()});assert.equal(response.status,503);
   globalThis.fetch=async()=>Response.json({error:'Too many requests'},{status:429});
   response=await onRequestPost({request:request()});assert.equal(response.status,429);

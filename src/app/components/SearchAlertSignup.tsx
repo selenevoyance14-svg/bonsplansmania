@@ -44,7 +44,7 @@ export default function SearchAlertSignup({ initialQuery, compact = false }: { i
           query: query.trim(),
           kind,
           frequency,
-          source: typeof window === "undefined" ? "/recherche" : window.location.pathname + window.location.search,
+          source: typeof window === "undefined" ? "/recherche" : window.location.pathname,
           website: "",
         }),
       });

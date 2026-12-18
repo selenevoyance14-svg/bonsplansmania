@@ -1,3 +1,6 @@
+import {searchArticles,interpret,type Entry} from "../../../src/lib/article-search"
+import {snapshot} from "../../../src/lib/deal-model"
+import {reviewDue} from "../../../src/lib/gift-freshness"
 import { dueMonitoringBatch } from "../../../src/lib/gift-monitoring";
 interface Env {
   ALERTS: KVNamespace;
@@ -58,9 +61,10 @@ export default {
         return json({ error: "Le service d’alertes est momentanément indisponible. Réessayez plus tard." }, 503);
       }
     }
+    if (url.pathname === "/manage" && ["GET","POST"].includes(request.method)) return manage(request,url,env)
     if (request.method === "GET" && url.pathname === "/confirm") return confirmAlert(url, env);
     if (request.method === "GET" && url.pathname === "/unsubscribe") return unsubscribeAlert(url, env);
-    if (request.method === "GET" && url.pathname === "/health") return json({ ok: true, service: "bonsplansmania-alerts" });
+    if (request.method === "GET" && url.pathname === "/health") return json({ ok: true, service: "bonsplansmania-alerts", searchVersion: 2 });
     if (request.method === "GET" && url.pathname === "/monitoring/summary") return monitoringSummary(env);
     if (request.method === "GET" && url.pathname === "/monitoring/status") return monitoringStatus(url, env);
     if (request.method === "GET" && url.pathname === "/monitoring/statuses") return monitoringStatuses(url, env);
@@ -209,7 +213,7 @@ async function createAlert(request: Request, env: Env): Promise<Response> {
   if (currentRate >= 8) return json({ error: "Trop de demandes. Réessayez dans une heure." }, 429);
   await env.ALERTS.put(rateKey, String(currentRate + 1), { expirationTtl: 3600 });
 
-  const duplicate = await findDuplicate(env, email, normalize(query), kind);
+  const duplicate = await findDuplicate(env, email, query, kind);
   if (duplicate?.confirmedAt) return json({ ok: true, alreadyExists: true });
 
   const id = duplicate?.id || crypto.randomUUID();
@@ -254,6 +258,23 @@ async function unsubscribeAlert(url: URL, env: Env): Promise<Response> {
   return htmlPage("Alerte supprimée", `Vous ne recevrez plus d’alerte pour « ${escapeHtml(alert.query)} ».`, env.SITE_URL);
 }
 
+async function manage(request:Request,url:URL,env:Env){
+ const token=url.searchParams.get("token")||""
+ const alert=await findByToken(env,token,"unsubscribeToken")
+ const headers={"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; form-action 'self'; frame-ancestors 'none'"}
+ if(!alert?.confirmedAt)return new Response("Lien invalide",{status:404,headers})
+ if(request.method==="POST"){
+ if(request.headers.get("Origin")!==url.origin)return new Response(null,{status:403})
+ const form=await request.formData(),query=String(form.get("query")||"").trim(),frequency=form.get("frequency")
+ if(query.length<2||query.length>80||!(frequency==="instant"||frequency==="daily"))return new Response("Critères incorrects",{status:400,headers})
+ const duplicate=await findDuplicate(env,alert.email,query,alert.kind)
+ if(duplicate&&duplicate.id!==alert.id)return new Response("Cette alerte existe déjà.",{status:409,headers})
+ await env.ALERTS.put("alert:"+alert.id,JSON.stringify({...alert,query,normalizedQuery:normalize(query),frequency,pendingUrls:[]}))
+ return new Response("Alerte mise à jour.",{headers})
+ }
+ return new Response(`<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mon alerte</title><h1>Modifier mon alerte</h1><form method="post"><label>Recherche <input required minlength="2" maxlength="80" name="query" value="${escapeHtml(alert.query)}"></label><label> Fréquence <select name="frequency"><option value="instant">À chaque nouveauté</option><option value="daily" ${alert.frequency==="daily"?"selected":""}>Chaque jour</option></select></label><button>Enregistrer</button></form><a href="/unsubscribe?token=${encodeURIComponent(token)}">Supprimer cette alerte</a></html>`,{headers})
+}
+
 async function scanArticles(env: Env): Promise<{ seeded?: number; newArticles?: number; emails?: number }> {
   const response = await fetch(`${env.SITE_URL}/articles.json`, { headers: { "User-Agent": "BonsPlansMania-Alerts/1.0" } });
   if (!response.ok) throw new Error(`Catalogue indisponible (${response.status})`);
@@ -279,7 +300,34 @@ async function scanArticles(env: Env): Promise<{ seeded?: number; newArticles?: 
   let emails = 0;
   const parisHour = Number(new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", hour12: false }).format(new Date()));
 
-  for (const alert of alerts.filter((item) => item.confirmedAt)) {
+  const subscribed=alerts.filter(a=>a.confirmedAt)
+  const pending=new Set(subscribed.flatMap(a=>parisHour===8?a.pendingUrls||[]:[]))
+  const candidates=eligibleArticles.filter(a=>pending.has(a.url)||!seenSet.has(a.url))
+  const lookup=new Map<string,Entry>()
+  if(subscribed.length&&candidates.length){
+    const res=await fetch(env.SITE_URL+"/search-index.json")
+    if(!res.ok)throw Error("Index de recherche indisponible")
+    const entries=(await res.json<{rows:Entry[]}>()).rows
+    const wanted=new Set(candidates.map(a=>a.url.split("/article/").pop()))
+    const rows=entries.filter(a=>wanted.has(a.slug))
+    const priceAlerts=subscribed.filter(a=>{const i=interpret(a.query);return i.off||i.min||isFinite(i.max)||i.terms.includes("promo")})
+    for(const a of rows){
+      if(a.checked&&reviewDue(a.checked,a.merchant||"")<Date.now()){delete a.price;delete a.off}
+      if(a.amazonAsin&&!a.multipleOffers&&priceAlerts.some(s=>searchArticles([a],s.query,true).length)){
+        const res=await fetch(env.SITE_URL+"/api/amazon/"+a.amazonAsin+"?v=2")
+        const obs=res.ok?snapshot(a.amazonAsin,await res.json<import("../../../src/lib/amazon-offer-client").LiveAmazonOffer>(),Date.now(),(a as Entry&{deal?:import("../../../src/lib/deal-model").Deal}).deal?.showObservedPrice):undefined
+        a.amount=obs?.price
+        a.available=obs?.available
+        a.off=obs?.price&&obs.before&&obs.before>obs.price?100*(obs.before-obs.price)/obs.before:undefined
+      }
+      lookup.set(a.slug,a)
+    }
+  }
+  function articleMatches(article:Article,alert:DealAlert){
+    const a=lookup.get(article.url.split("/article/").pop()||"")
+    return !!a&&searchArticles([a],alert.query).length>0
+  }
+  for (const alert of subscribed) {
     const matches = newArticles.filter((article) => articleMatches(article, alert));
     if (!matches.length) continue;
     if (alert.frequency === "instant") {
@@ -293,7 +341,7 @@ async function scanArticles(env: Env): Promise<{ seeded?: number; newArticles?: 
 
   if (parisHour === 8) {
     for (const alert of alerts.filter((item) => item.confirmedAt && item.frequency === "daily" && item.pendingUrls?.length)) {
-      const matches = eligibleArticles.filter((article) => alert.pendingUrls?.includes(article.url));
+      const matches = eligibleArticles.filter((article) => alert.pendingUrls?.includes(article.url)&&articleMatches(article,alert));
       if (matches.length) {
         await sendDeals(alert, matches, env);
         emails += 1;
@@ -309,12 +357,6 @@ async function scanArticles(env: Env): Promise<{ seeded?: number; newArticles?: 
   return { newArticles: newArticles.length, emails };
 }
 
-function articleMatches(article: Article, alert: DealAlert): boolean {
-  const haystack = normalize(`${article.title} ${article.description} ${article.category}`);
-  const tokens = alert.normalizedQuery.split(" ").filter((token) => token.length > 1);
-  return tokens.length > 0 && tokens.every((token) => haystack.includes(token));
-}
-
 async function sendConfirmation(alert: DealAlert, env: Env) {
   const workerBase = "https://bonsplansmania-alerts.selenevoyance14.workers.dev";
   const confirmUrl = `${workerBase}/confirm?token=${encodeURIComponent(alert.confirmToken)}`;
@@ -327,7 +369,7 @@ async function sendConfirmation(alert: DealAlert, env: Env) {
       <h1 style="margin:0 0 18px;font:700 30px Georgia,serif;color:#291d20">Confirmez votre alerte</h1>
       <p style="color:#5f5551;line-height:1.7">Vous souhaitez être prévenu(e) des nouveaux bons plans correspondant à <strong>« ${escapeHtml(alert.query)} »</strong>.</p>
       <p style="margin:28px 0"><a href="${confirmUrl}" style="display:inline-block;padding:14px 22px;border-radius:8px;background:#96344e;color:#fff;text-decoration:none;font-weight:700">Activer mon alerte</a></p>
-      <p style="font-size:12px;color:#827772">Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail ou <a href="${unsubscribeUrl}">supprimez-la</a>.</p>`),
+      <p style="font-size:12px;color:#827772"><a href="${workerBase}/manage?token=${encodeURIComponent(alert.unsubscribeToken)}">Modifier après confirmation</a> · <a href="${unsubscribeUrl}">Supprimer cette alerte</a>. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message.</p>`),
   });
 }
 
@@ -337,7 +379,7 @@ async function sendDeals(alert: DealAlert, articles: Article[], env: Env) {
   await sendEmail(env, {
     to: alert.email,
     subject: articles.length === 1 ? `Nouveau bon plan pour « ${alert.query} »` : `${articles.length} nouveaux bons plans pour « ${alert.query} »`,
-    html: emailShell(`<p style="margin:0 0 10px;color:#96344e;font-weight:700">VOTRE ALERTE « ${escapeHtml(alert.query).toUpperCase()} »</p><h1 style="margin:0 0 16px;font:700 30px Georgia,serif;color:#291d20">${articles.length === 1 ? "Une nouvelle offre vient de paraître" : `${articles.length} nouvelles offres viennent de paraître`}</h1>${cards}<p style="margin-top:24px;font-size:12px;color:#827772">Cette alerte est indépendante de la newsletter. <a href="${workerBase}/unsubscribe?token=${encodeURIComponent(alert.unsubscribeToken)}">Supprimer cette alerte</a>.</p>`),
+    html: emailShell(`<p style="margin:0 0 10px;color:#96344e;font-weight:700">VOTRE ALERTE « ${escapeHtml(alert.query).toUpperCase()} »</p><h1 style="margin:0 0 16px;font:700 30px Georgia,serif;color:#291d20">${articles.length === 1 ? "Une nouvelle offre vient de paraître" : `${articles.length} nouvelles offres viennent de paraître`}</h1>${cards}<p style="margin-top:24px;font-size:12px;color:#827772">Cette alerte est indépendante de la newsletter. <a href="${workerBase}/manage?token=${encodeURIComponent(alert.unsubscribeToken)}">Modifier cette alerte</a> · <a href="${workerBase}/unsubscribe?token=${encodeURIComponent(alert.unsubscribeToken)}">Supprimer cette alerte</a>.</p>`),
   });
 }
 
@@ -362,8 +404,12 @@ async function listAlerts(env: Env): Promise<DealAlert[]> {
   return alerts;
 }
 
+function signature(q:string){
+ const {age,kind,terms,min,max,strict,off}=interpret(q)
+ return JSON.stringify([age,kind,terms.sort(),min,max,strict,off])
+}
 async function findDuplicate(env: Env, email: string, query: string, kind: AlertKind) {
-  return (await listAlerts(env)).find((alert) => alert.email === email && alert.normalizedQuery === query && alert.kind === kind);
+  return (await listAlerts(env)).find((alert) => alert.email === email && signature(alert.query) === signature(query) && alert.kind === kind);
 }
 
 async function findByToken(env: Env, token: string, field: "confirmToken" | "unsubscribeToken") {

@@ -61,7 +61,7 @@ type Article = {
         merchant?: string;
         expired?: boolean;
         endDate?: string;
-        affiliateUrl?: string;
+        affiliateUrl?: string; direct?:string;
         affiliateLabel?: string;
         deal?: import("@/lib/deal-model").Deal;
         productHeading?: import("@/lib/product-heading").ProductHeading;
@@ -85,14 +85,14 @@ export default function ArticleCard({
     const articleHref = `/article/${article.meta.slug}`;
     const rawAffiliate = article.meta.affiliateUrl;
     // "content-first" (test-avis, comparatif, beaute…) : le footer reste sur l'article même si affiliateUrl existe.
-    const hasExternalAffiliate = hasDirectMerchantCta({
+    const hasExternalAffiliate = !!article.meta.direct || hasDirectMerchantCta({
         category: article.meta.category,
         affiliateUrl: rawAffiliate,
         expired: isExpired,
         endDate: article.meta.endDate,
     });
     // On ne laisse JAMAIS le vrai lien affilié dans le HTML : /go/<slug> côté Cloudflare Function fait le 302
-    const affiliateHref = hasExternalAffiliate ? `/go/${article.meta.slug}` : rawAffiliate;
+    const affiliateHref = article.meta.direct || (hasExternalAffiliate ? `/go/${article.meta.slug}` : rawAffiliate);
     const ctaLabel = hasExternalAffiliate && article.meta.affiliateLabel
         ? article.meta.affiliateLabel
         : cat.cta;

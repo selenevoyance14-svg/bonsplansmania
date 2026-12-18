@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Search } from "lucide-react";
+import SearchBar from "../recherche/SearchBar";
 
 // Placeholder qui tourne toutes les 3 s pour suggérer des termes de recherche populaires.
 const SUGGESTIONS = [
@@ -30,16 +30,6 @@ export default function HeroSearchBar() {
   const placeholder = `Une marque, un produit… ex: ${SUGGESTIONS[index]}`;
 
   return (
-    <form action="/recherche" method="get" className="bpm-hero-search" role="search">
-      <input
-        type="search"
-        name="q"
-        placeholder={placeholder}
-        aria-label="Rechercher un bon plan, un test, un concours"
-      />
-      <button type="submit">
-        <Search size={16} aria-hidden /> Chercher
-      </button>
-    </form>
+    <SearchBar hero placeholder={placeholder} />
   );
 }

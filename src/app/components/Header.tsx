@@ -1,10 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic"
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import styles from "./EditorialHeader.module.css";
 
+const SearchPanel=dynamic(()=>import("../recherche/SearchPanel"))
 const menus = [
   {
     label: "Catégories",
@@ -42,6 +44,7 @@ const menus = [
 ] as const;
 
 export default function Header({ activePage = "" }: { activePage?: string }) {
+  const [showSearch,toggleSearch]=useState(false)
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -77,13 +80,14 @@ export default function Header({ activePage = "" }: { activePage?: string }) {
               {openMenu === menu.label && <div className={styles.dropdownPanel}>{menu.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>}
             </div>
           ))}
-          <Link href="/recherche" className={styles.searchLink} aria-label="Rechercher sur Bons Plans Mania" title="Rechercher">
+          <Link href="/recherche" onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();toggleSearch(true)}}} className={styles.searchLink} aria-label="Rechercher sur Bons Plans Mania" title="Rechercher">
             <Search size={17} aria-hidden="true" />
           </Link>
         </nav>
-        <Link href="/recherche" className={styles.mobileQuick}><Search size={17} aria-hidden="true" /> Rechercher</Link>
+        <Link href="/recherche" onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();toggleSearch(true)}}} className={styles.mobileQuick}><Search size={17} aria-hidden="true" /> Rechercher</Link>
         <button type="button" className={styles.burger} aria-expanded={mobileOpen} aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setMobileOpen(!mobileOpen)}><span /><span /><span /></button>
       </div>
+      {showSearch&&<SearchPanel close={()=>toggleSearch(false)}/>}
       {mobileOpen && (
         <nav className={styles.mobilePanel} aria-label="Navigation mobile">
           <Link href="/">Accueil</Link>

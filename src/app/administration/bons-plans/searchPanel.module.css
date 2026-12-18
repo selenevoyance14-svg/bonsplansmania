@@ -1,0 +1,40 @@
+.panel {
+  padding: 18px;
+  border-radius: 14px;
+  background: white;
+  margin: 15px 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow: auto;
+}
+.panel summary,
+.panel h3 {
+  cursor: pointer;
+  color: #80233d;
+  font-weight: 700;
+  padding: 8px 0;
+}
+.panel button,
+.panel input,
+.panel a {
+  border: 1px solid #e8dad4;
+  border-radius: 8px;
+  padding: 8px;
+  color: #80233d;
+  background: #fffbf6;
+  margin: 4px;
+  cursor: pointer;
+}
+.panel button[aria-pressed="true"] {
+  color: white;
+  background: #80233d;
+}
+.panel table {
+  width: 100%;
+  text-align: left;
+}
+.panel th,
+.panel td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}

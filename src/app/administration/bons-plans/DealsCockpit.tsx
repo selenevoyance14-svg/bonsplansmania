@@ -1,5 +1,6 @@
 "use client";
 
+import VisitorSearch from "./VisitorSearch"
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { Flag, Ticket, AlertTriangle, Archive, ArrowDown, ArrowUp, CalendarClock, Check, ChevronDown, ExternalLink, ImageOff, Link2Off, LoaderCircle, RefreshCw, Search, ShoppingBag, Tag } from "lucide-react";
@@ -534,6 +535,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
           <RefreshCw size={17}/> {section === "triage" || (!triage && section === "merchant-checks") ? "Fiches produit" : "Vérifier hors Amazon"}
         </button>
       </header>
+      {authenticated&&<VisitorSearch/>}
       <section className={styles.connectionPanel} aria-label="Connexion administrateur et Affilae">
         <p>{authenticated ? "Session administrateur active" : "Contrôle manuel disponible. Connecte-toi pour lire les prix en ligne, tester Affilae ou publier un lot."}</p>
         <div className={styles.connectionButtons}>

@@ -1,156 +1,325 @@
 "use client";
-
-import { ContestCard } from "@/app/components/Contests";
-import { TestCard } from "@/app/components/TestCampaign";
-import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import Image from "next/image";
-import Link from "next/link";
+import { useState, useEffect, useMemo } from "react";
+import ArticleCard, { CATEGORY_CONFIG } from "../components/ArticleCard";
+import SearchAlertSignup from "../components/SearchAlertSignup";
+import SearchBar, { shortcuts, shop, url, useCatalog } from "./SearchBar";
+import { searchArticles, interpret, amountOf } from "@/lib/article-search";
+import type { Item } from "@/lib/search-catalog";
 import { giftSearchLink } from "@/lib/gift-shortcuts";
-import SearchAlertSignup from "@/app/components/SearchAlertSignup";
-import { searchArticles } from "@/lib/article-search";
-import { DEFAULT_OFFER_CTA } from "@/lib/article-commerce";
+import { loadAmazonOffer } from "@/lib/amazon-offer-client";
+import { liveCardAsin } from "@/lib/card-offer";
+import { snapshot } from "@/lib/deal-model";
+import css from "./search.module.css";
+import { measure } from "./measure";
 
-interface ArticleData {
-  contest?: import("@/lib/contests").Contest;
-  campaign?: import("@/lib/test-campaign").Campaign;
-  slug: string;
-  title: string;
-  description: string;
-  category: string;
-  tags: string[];
-  image: string;
-  imageAlt: string;
-  date: string;
-  price?: string;
-  expired?: boolean;
-}
-
-const categoryLabels: Record<string, string> = {
-  "bon-plan": "Bon Plan",
-  "bon-plan-beaute": "Bon Plan",
-  "test-gratuit": "Test Gratuit",
-  "concours": "Concours",
-  "box-beaute": "Box Beauté",
-  "calendrier": "Calendrier",
-  "calendrier-avent": "Calendrier de l'Avent",
-  "beaute": "Beauté",
-  "selection": "Beauté",
-  "test-avis": "Test & Avis",
-  "code-promo": "Code Promo",
-};
-
-export default function SearchClient({ articles }: { articles: ArticleData[] }) {
-  const searchParams = useSearchParams();
-  const initialQ = searchParams?.get("q") ?? "";
-  const [query, setQuery] = useState(initialQ);
-  const q = query.trim();
-
-  // Si l'URL change (navigation client), on synchronise le champ
-  useEffect(() => {
-    const urlQ = searchParams?.get("q") ?? "";
-    if (urlQ !== query) setQuery(urlQ);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
-
-  const results = searchArticles(articles, q);
-  const giftLink = giftSearchLink(q);
-
+const section = (a: Item) =>
+  a.category === "bon-plan" && /coffret|cadeau/i.test(a.title)
+    ? "Coffrets et cadeaux"
+    : CATEGORY_CONFIG[a.category]?.label || a.category;
+export default function SearchClient() {
+  const params = useSearchParams(),
+    q = params?.get("q")?.trim().slice(0, 120) || "";
   return (
-    <main style={{ minHeight: "80vh" }}>
-      <section style={{ background: "var(--primary)", padding: "48px 0 40px" }}>
-        <div className="container" style={{ maxWidth: "680px" }}>
-          <h1 style={{ color: "white", fontSize: "clamp(1.5rem,4vw,2rem)", fontWeight: 800, marginBottom: "24px", textAlign: "center" }}>
-            Rechercher un bon plan
-          </h1>
-          <form action="/recherche" method="get" role="search" style={{ display: "flex", gap: "8px" }}>
-            <input
-              type="search"
-              name="q"
-              aria-label="Rechercher un bon plan"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Ex : biotyfull, concours, test gratuit..."
-              autoFocus
-              style={{
-                flex: 1, padding: "14px 18px", borderRadius: "12px",
-                border: "none", fontSize: "1rem", outline: "none",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
-              }}
-            />
-            <button
-              type="submit"
-              style={{
-                padding: "14px 24px", borderRadius: "12px", border: "none",
-                background: "white", color: "var(--primary)", fontWeight: 700,
-                fontSize: "0.95rem", cursor: "pointer", display: "flex",
-                alignItems: "center", gap: "6px", whiteSpace: "nowrap",
-              }}
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              Rechercher
-            </button>
-          </form>
-          {giftLink && <Link href={giftLink} prefetch={false} style={{ display: "block", textAlign: "center", marginTop: 16, color: "white", textDecoration: "underline" }}>
-            Explorer les idées cadeaux avec la Fabrique →
-          </Link>}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          {!q && (
-            <p style={{ textAlign: "center", color: "var(--muted-foreground)", fontSize: "1.05rem", marginTop: "24px" }}>
-              Tapez un mot-clé pour trouver un bon plan, concours ou test gratuit.
+    <Results key={params?.toString()} q={q} cat={params?.get("cat") || ""} />
+  );
+}
+function Results({ q, cat }: { q: string; cat: string }) {
+  const { data, error } = useCatalog(true);
+  const [filters, set] = useState<Record<string, string>>({ category: cat }),
+    [limit, more] = useState(18),
+    [budgetPages, check] = useState(1);
+  const [prices, save] = useState<Record<string, Partial<Item>>>({});
+  const intent = useMemo(() => interpret(q), [q]);
+  const candidates = useMemo(
+    () => (data ? searchArticles(data.rows, q, true) : []),
+    [data, q],
+  );
+  const need = !!(
+    intent.min ||
+    isFinite(intent.max) ||
+    intent.off ||
+    intent.cheap ||
+    intent.terms.includes("promo") ||
+    filters.min ||
+    filters.max ||
+    filters.off ||
+    ["asc", "desc"].includes(filters.sort)
+  );
+  const amazon = useMemo(
+    () =>
+      candidates.filter(
+        (a) =>
+          liveCardAsin(a) &&
+          (!filters.category || a.category === filters.category) &&
+          (!filters.brand || a.brand === filters.brand) &&
+          (!filters.merchant || a.merchant === filters.merchant),
+      ),
+    [candidates, filters],
+  );
+  const count = need ? Math.min(amazon.length, budgetPages * 18) : 0;
+  useEffect(() => {
+    let stop = false,
+      i = 0;
+    async function run() {
+      while (!stop && i < count) {
+        const a = amazon[i++],
+          key = a.amazonAsin!;
+        const o = snapshot(
+          key,
+          await loadAmazonOffer(key),
+          Date.now(),
+          a.deal?.showObservedPrice,
+        );
+        if (!stop)
+          save((prev) => ({
+            ...prev,
+            [key]: {
+              available: o?.available,
+              amount: o?.price,
+              checked: o?.checked,
+              off:
+                o?.price && o.before && o.before > o.price
+                  ? (100 * (o.before - o.price)) / o.before
+                  : undefined,
+            },
+          }));
+      }
+    }
+    for (let j = 0; j < 3; j++) void run();
+    return () => {
+      stop = true;
+    };
+  }, [amazon, count]);
+  const loading = amazon
+    .slice(0, count)
+    .some((a) => !(a.amazonAsin! in prices));
+  const results = useMemo(
+    () =>
+      searchArticles(
+        candidates.map((a) =>
+          prices[a.amazonAsin || ""] ? { ...a, ...prices[a.amazonAsin!] } : a,
+        ),
+        q,
+      ),
+    [prices, candidates, q],
+  );
+  const related =
+    !results.length && !loading && data
+      ? intent.terms
+          .filter((t) => !t.startsWith("sans") && t !== "promo")
+          .flatMap((t) => searchArticles(data.rows, t).slice(0, 2))
+          .slice(0, 3)
+      : [];
+  const facets = ["category", "brand", "merchant"] as const;
+  const hits = results.filter((a) => {
+    const p = amountOf(a);
+    return (
+      facets.every((k) => !filters[k] || a[k] === filters[k]) &&
+      (!filters.min || (p != null && p >= Math.round(+filters.min * 100))) &&
+      (!filters.max || (p != null && p <= Math.round(+filters.max * 100))) &&
+      (!filters.off || Number(a.off) >= +filters.off)
+    );
+  });
+  const end = (a: Item) =>
+    a.endDate || a.campaign?.end || a.contest?.end || "9999";
+  if (filters.sort)
+    hits.sort((a, b) =>
+      filters.sort === "new"
+        ? b.date.localeCompare(a.date)
+        : filters.sort === "end"
+          ? end(a).localeCompare(end(b))
+          : filters.sort === "asc"
+            ? (amountOf(a) ?? Infinity) - (amountOf(b) ?? Infinity)
+            : (amountOf(b) ?? -1) - (amountOf(a) ?? -1),
+    );
+  const groups = new Map<string, Item[]>();
+  for (const a of hits.slice(0, limit)) {
+    const key = filters.sort ? "Résultats" : section(a);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(a);
+  }
+  const bind = (key: string, label: string) => ({
+    "aria-label": label,
+    value: filters[key] || "",
+    onChange: (e: { target: { value: string } }) => {
+      set({ ...filters, [key]: e.target.value });
+      more(18);
+    },
+  });
+  const brand = shop(data, intent.terms.filter((t) => t !== "promo").join(" ")),
+    gift = giftSearchLink(
+      q.replace(/(\d+)\s*(?:e|€|euros?)\s*max(?:imum)?/i, "budget $1 euros"),
+    );
+  useEffect(() => {
+    if (data && q && !loading)
+      measure(q, results.length, false, candidates.length);
+  }, [data, q, loading, results.length, candidates.length]);
+  return (
+    <main>
+      <section className={css.hero}>
+        <div>
+          <h1>Que recherchez-vous aujourd’hui ?</h1>
+          <SearchBar initial={q} />
+          <nav className={css.chips}>
+            {shortcuts.map((s) => (
+              <a href={url(s)} key={s}>
+                {s}
+              </a>
+            ))}
+          </nav>
+          {brand && <a href={brand[1]}>Découvrir la page {brand[0]} →</a>}
+          {gift && (
+            <p>
+              <a href={gift}>Explorer la Fabrique à Cadeaux →</a>
             </p>
           )}
-
-          {q && results.length === 0 && (
-            <div style={{ textAlign: "center", padding: "48px 0" }}>
-              <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", marginBottom: "12px" }}>
-                Aucun résultat pour <strong>&ldquo;{query}&rdquo;</strong>
-              </p>
-              <p style={{ color: "var(--muted-foreground)", fontSize: "0.9rem" }}>
-                Essayez avec un autre mot-clé ou parcourez les catégories depuis l&apos;accueil.
-              </p>
-              <SearchAlertSignup initialQuery={query} />
-            </div>
-          )}
-
-          {q && results.length > 0 && (
-            <>
-              <p style={{ marginBottom: "28px", color: "var(--muted-foreground)", fontSize: "0.95rem" }}>
-                <strong>{results.length}</strong> résultat{results.length > 1 ? "s" : ""} pour &ldquo;<strong>{query}</strong>&rdquo;{results.length > 50 ? " — les 50 plus pertinents sont affichés" : ""}
-              </p>
-              <div className="articles-grid">
-                {results.slice(0, 50).map((article) => article.contest?<ContestCard key={article.slug} x={article.contest}/> : article.campaign?<TestCard key={article.slug} x={article.campaign}/> : (
-                  <a data-affiliate-position="search" key={article.slug} href={`/article/${article.slug}`} className="card" style={{ textDecoration: "none" }}>
-                    <div style={{ position: "relative", height: "180px", overflow: "hidden" }}>
-                      <Image src={article.image.toLowerCase().endsWith(".svg") ? "/images/articles/_placeholder-bonsplansmania-beige.png" : article.image} alt={article.imageAlt} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
-                    </div>
-                    <div className="card-body">
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
-                        <span className={`card-category card-category-${article.category}`} style={{ textTransform: "capitalize", fontSize: "0.75rem" }}>
-                          {categoryLabels[article.category] ?? article.category}
-                        </span>
-                        <time style={{ fontSize: "0.75rem", color: "var(--muted-foreground)" }}>
-                          {new Date(article.date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" })}
-                        </time>
-                      </div>
-                      <h3 className="card-title">{article.title}</h3>
-                      <p className="card-excerpt">{article.description}</p>
-                    </div>
-                    <div className="card-footer">
-                      <span style={{ color: "var(--primary)", fontWeight: 600, fontSize: "0.82rem" }}>{DEFAULT_OFFER_CTA} →</span>
-                    </div>
-                  </a>
-                ))}
-              </div>
-              <SearchAlertSignup initialQuery={query} compact />
-            </>
-          )}
         </div>
       </section>
+      <div className={css.page}>
+        {error ? (
+          <p role="alert">
+            Catalogue indisponible. <a href="">Réessayer</a>
+          </p>
+        ) : q && !data ? (
+          <p>Recherche en cours…</p>
+        ) : (
+          q && (
+            <>
+              <div className={css.filters}>
+                {facets.map((k, i) => {
+                  const label = ["Catégorie", "Marque", "Marchand"][i];
+                  return (
+                    <select key={k} {...bind(k, label)}>
+                      <option value="">{label}</option>
+                      {[...new Set(candidates.map((a) => a[k]).filter(Boolean))]
+                        .sort()
+                        .map((v) => (
+                          <option key={v} value={v}>
+                            {k === "category"
+                              ? CATEGORY_CONFIG[v!]?.label || v
+                              : v}
+                          </option>
+                        ))}
+                    </select>
+                  );
+                })}
+                {["min", "max", "off"].map((k, i) => {
+                  const label = ["Min €", "Max €", "Remise min %"][i];
+                  return (
+                    <input
+                      key={k}
+                      type="number"
+                      step=".01"
+                      min="0"
+                      placeholder={label}
+                      {...bind(k, label)}
+                    />
+                  );
+                })}
+                <select {...bind("sort", "Trier")}>
+                  <option value="">Pertinence</option>
+                  <option value="new">Nouveautés</option>
+                  <option value="end">Fin proche</option>
+                  <option value="asc">Prix croissant</option>
+                  <option value="desc">Prix décroissant</option>
+                </select>
+                <button
+                  onClick={() => {
+                    set({});
+                    more(18);
+                  }}
+                >
+                  Réinitialiser
+                </button>
+              </div>
+              <p role="status">
+                {hits.length} résultat{hits.length === 1 ? "" : "s"} pour « {q}{" "}
+                » {loading && " · Vérification des prix Amazon…"}
+              </p>
+              {need && (
+                <p>
+                  Seuls les prix confirmés comptent pour les budgets.{" "}
+                  {amazon.length > count && (
+                    <button onClick={() => check(budgetPages + 1)}>
+                      Vérifier plus de prix Amazon ({amazon.length - count}{" "}
+                      restants)
+                    </button>
+                  )}
+                </p>
+              )}
+              {!hits.length && !loading && (
+                <>
+                  <p>
+                    {results.length
+                      ? "Essayez de retirer un filtre."
+                      : "Aucune correspondance exacte."}
+                  </p>
+                  {intent.suggestion && (
+                    <a href={url(intent.suggestion)}>
+                      Vouliez-vous dire « {intent.suggestion} » ?
+                    </a>
+                  )}
+                  <p>
+                    Autres pistes, sans les contraintes de la recherche,
+                    éventuellement hors budget
+                  </p>
+                  {related.map((a, i) => (
+                    <p key={i}>
+                      <a href={"/article/" + a.slug}>
+                        {a.productHeading?.title || a.title}
+                      </a>
+                    </p>
+                  ))}
+                  <div className={css.chips}>
+                    {intent.terms
+                      .filter((t) => !t.startsWith("sans"))
+                      .map((t) => (
+                        <a key={t} href={url(t)}>
+                          {t}
+                        </a>
+                      ))}
+                    <a
+                      href={
+                        intent.kind === "code-promo"
+                          ? "/code-promo"
+                          : intent.kind
+                            ? "/categorie/" + intent.kind
+                            : "/idees-cadeaux"
+                      }
+                    >
+                      {intent.kind || "Idées cadeaux"}
+                    </a>
+                  </div>
+                </>
+              )}
+              <div
+                onClickCapture={(e) => {
+                  if ((e.target as Element).closest('a[href^="/go/"]'))
+                    measure(q, results.length, true, candidates.length);
+                }}
+              >
+                {[...groups].map(([name, items]) => (
+                  <section key={name}>
+                    <h2>{name}</h2>
+                    <div className={css.grid}>
+                      {items.map((a) => (
+                        <ArticleCard key={a.slug} article={{ meta: a }} />
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+              {hits.length > limit && (
+                <button className={css.more} onClick={() => more(limit + 18)}>
+                  Voir plus de résultats
+                </button>
+              )}
+              <SearchAlertSignup initialQuery={q} compact={!!hits.length} />
+            </>
+          )
+        )}
+      </div>
     </main>
   );
 }

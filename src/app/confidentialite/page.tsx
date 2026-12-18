@@ -74,6 +74,7 @@ export default function Confidentialite() {
           <section style={{ marginBottom: "32px" }}>
             <h2 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "12px" }}>Services tiers &amp; cookies</h2>
             <p>
+              Avec votre accord pour la mesure d’audience, les recherches validées et clics directs vers les offres sont comptés par thème pendant 181 jours pour comparer deux périodes de 90 jours. Les statistiques internes ne contiennent ni le texte libre ni votre adresse IP. Un compteur de session évite les doublons pendant une minute.
               Le site utilise Google Analytics (statistiques anonymisées) et Google AdSense
               (publicités personnalisées). Ces services peuvent déposer des cookies analytiques
               et publicitaires uniquement selon les choix exprimés dans le gestionnaire de consentement. Certains liens affiliés
