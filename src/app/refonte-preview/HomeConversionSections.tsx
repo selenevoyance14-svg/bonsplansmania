@@ -134,6 +134,9 @@ function OfferCards({ articles, emptyMessage }: { articles: Article[]; emptyMess
   return <TodayRail count={articles.length}>{articles.map((article,index)=>{
     const {meta}=article;
     const copy=todayCopy(article);
+    const heading = meta.productHeading ?? (copy.show && !copy.title.includes("€")
+      ? { title: copy.title, merchant: "", detail: "", intro: "" }
+      : undefined);
     const direct=hasHomeDestination(article) && !copy.internal;
     const link=offerLink(meta,direct,"home_highlight");
     return <article className={styles.todayCard} key={meta.slug}>
@@ -141,12 +144,12 @@ function OfferCards({ articles, emptyMessage }: { articles: Article[]; emptyMess
         {(meta.image || meta.amazonAsin) && <a {...link} className={styles.todayPhoto}>
           <AmazonProductImage asin={meta.amazonAsin} fallbackSrc={copy.photo} alt={meta.imageAlt || copy.title} priority={index===0} sizes="(max-width:640px) 90vw, 180px" objectFit="contain" padding="4px" />
         </a>}
-        <div><span>{copy.merchant}</span><h2><a {...link}>{meta.productHeading ? <HomeOfferPrice mode="title" heading={meta.productHeading} asin={copy.show ? meta.amazonAsin : undefined} deal={meta.deal} price={copy.show && !meta.amazonAsin ? meta.price : undefined} /> : copy.title}</a></h2>
+        <div><span>{copy.merchant}</span><h2><a {...link}>{heading ? <HomeOfferPrice mode="title" heading={heading} asin={copy.show ? meta.amazonAsin : undefined} deal={meta.deal} price={copy.show && !meta.amazonAsin ? meta.price : undefined} /> : copy.title}</a></h2>
           {copy.hint && <p>{copy.hint}</p>}
         </div>
       </div>
       <div className={styles.todayBuy}>
-        <div>{copy.show && <HomeOfferPrice heading={meta.productHeading} mode="price" asin={meta.amazonAsin} deal={meta.deal} price={meta.amazonAsin?undefined:meta.price} originalPrice={copy.before} referenceLabel={meta.referenceLabel} />}</div>
+        <div>{copy.show && <HomeOfferPrice heading={heading} mode="price" asin={meta.amazonAsin} deal={meta.deal} price={meta.amazonAsin?undefined:meta.price} originalPrice={copy.before} referenceLabel={meta.referenceLabel} />}</div>
         <a {...link}>{direct?"Voir l’offre ↗":copy.action}</a>
       </div>
       <footer>{copy.note && <span>{copy.note}</span>}
