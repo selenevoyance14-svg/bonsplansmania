@@ -285,13 +285,15 @@ export function ContestCard({ x }: { x: Contest }) {
     </div>
   );
 }
-function section(title: string, list: Contest[], now: Date, mini = false) {
+function section(title: string | null, list: Contest[], now: Date, mini = false) {
   return list.length ? (
     <section>
-      <h2 className="testSection group">
-        <Trophy />
-        {title}
-      </h2>
+      {title && (
+        <h2 className="testSection group">
+          <Trophy />
+          {title}
+        </h2>
+      )}
       <div className={"grid " + (mini ? "small" : "")}>
         {list.map((x) => (
           <Card x={x} key={x.slug} now={now} mini={mini} />
@@ -521,8 +523,14 @@ export function ContestCatalogue({ items }: { items: Contest[] }) {
             key={JSON.stringify(filters)}
             open={filtered && !dated.length}
           >
-            <summary>Ouverture à vérifier ({unknown.length})</summary>
-            {section("Sans date de clôture confirmée", unknown, now, true)}
+            <summary>
+              <span aria-hidden="true">🎁</span> Concours sans date de fin confirmée ({unknown.length})
+            </summary>
+            <p>
+              Ces concours peuvent encore être accessibles. Pensez à vérifier les
+              conditions de participation auprès de l’organisateur.
+            </p>
+            {section(null, unknown, now, true)}
           </details>
         )}
         {!list.length && (
