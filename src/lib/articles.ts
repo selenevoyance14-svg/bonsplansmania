@@ -1,3 +1,4 @@
+import {campaignFor} from "./test-campaign";
 import { merchantHeading } from "./product-heading";
 import { individualAmazon } from "./amazon-heading";
 import { multipleChoices } from "./article-commerce";
@@ -218,6 +219,7 @@ let _allArticlesCache: Article[] | null = null;
 let _allPublishedArticlesCache: Article[] | null = null;
 
 export interface ArticleMeta {
+  campaign?: import("@/lib/test-campaign").Campaign;
   guide?: ProductGuide;
   offerEndConfirmed?: boolean;
   offerEndSource?: string;
@@ -427,6 +429,11 @@ export function getArticleBySlug(slug: string): Article | null {
     },
     content: safeContent,
   };
+  if(category === "test-gratuit"){
+    article.meta.title = article.meta.title.replace(/(jusqu[’']au \d+ \p{L}+(?: \d{4})?)\s*[—–-]\s*\1$/iu, "$1")
+    article.meta.campaign = campaignFor(article.meta, safeContent, data.campaign)
+    article.meta.endDate = article.meta.campaign.end
+  }
   if (amazonArticle && article.meta.published && !isEffectivelyExpired(article.meta)
       && !data.presentation && !multipleChoices(safeContent)) {
     article.meta.amazonHeading = individualAmazon(article.meta, safeContent);

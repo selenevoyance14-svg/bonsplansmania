@@ -1,3 +1,5 @@
+import { TestDetail } from "@/app/components/TestCampaign";
+import { getArticlesByCategory } from "@/lib/articles";
 import { isOfferExpired } from "@/lib/article-commerce";
 import { isTechArticle } from "@/lib/tech-article";
 import { formatPriceLabel, extractPriceAmount, priceInRelatedTitle, titlePriceParts } from "@/lib/price";
@@ -418,6 +420,9 @@ export default async function ArticlePage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Header activePage="/blog" />
 
+      {article.meta.campaign ? <TestDetail x={article.meta.campaign} url={affiliateUrl}
+        html={renderMarkdown(affiliateUrl === "#" ? articleContent : articleContent.replace(/<DealButton\b[^>]*>[\s\S]*?<\/DealButton>/gi,""))}
+        others={getArticlesByCategory("test-gratuit").flatMap(({meta})=>meta.campaign?.end && meta.slug!==slug && meta.campaign.kind==="Test produit" ? [meta.campaign] : []).sort((a,b)=>Number(b.u===article.meta.campaign?.u)-Number(a.u===article.meta.campaign?.u)).slice(0,9)} /> : <>
       <main className="article-page">
         <div className="container">
           <nav className="breadcrumbs">
@@ -805,6 +810,7 @@ export default async function ArticlePage({ params }: PageProps) {
         <StickyAdMobile />
       ))}
 
+      </>}
       <footer className="footer">
         <div className="container">
           <div className="footer-bottom">

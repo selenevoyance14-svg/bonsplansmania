@@ -3,6 +3,7 @@ import {multipleChoices} from "./article-commerce";
 
 export function cardFields({meta, content}: Article) {
   return {
+    campaign: meta.campaign,
     productHeading: meta.productHeading,
     referenceLabel: meta.referenceLabel,
     amazonAsin: meta.amazonAsin,

@@ -1,12 +1,13 @@
 "use client";
 
+import { TestCard } from "@/app/components/TestCampaign";
 import { priceInRelatedTitle } from "@/lib/price";
 import ProductCardTitle from "@/app/components/ProductCardTitle";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { RelatedArticle } from "@/lib/related-articles";
 
-type Card = Pick<RelatedArticle, "slug" | "title" | "category" | "image" | "imageAlt" | "price" | "productHeading">;
+type Card = Pick<RelatedArticle, "slug" | "title" | "category" | "image" | "imageAlt" | "price" | "campaign" | "productHeading">;
 type Props = { sourceSlug: string; initialSlugs: string[]; excludedSlugs: string[]; categories: Record<string, { emoji: string; label: string }> };
 export default function LiveRelatedArticles({ sourceSlug, initialSlugs, excludedSlugs, categories }: Props) {
   const [articles, setArticles] = useState<Card[] | null>(null);
@@ -42,7 +43,7 @@ export default function LiveRelatedArticles({ sourceSlug, initialSlugs, excluded
     <h2 style={{ fontSize: "1.4rem", marginBottom: "6px" }}>À lire aussi</h2>
     <p style={{ margin: "0 0 16px", color: "var(--text-muted, #6b7280)", fontSize: "0.88rem" }}>Des articles proches pour comparer, vérifier les conditions et trouver la meilleure offre.</p>
     <div className="articles-grid related-articles-grid">
-      {articles.map(article => <a key={article.slug} href={`/article/${article.slug}`} className="card" style={{ textDecoration: "none" }}>
+      {articles.map(article => article.campaign?<TestCard key={article.slug} x={article.campaign}/> : <a key={article.slug} href={`/article/${article.slug}`} className="card" style={{ textDecoration: "none" }}>
         <div style={{ position: "relative", height: "140px", overflow: "hidden" }}>
           <Image src={article.image.toLowerCase().endsWith(".svg") ? "/images/articles/_placeholder-bonsplansmania-beige.png" : article.image} alt={article.imageAlt} fill style={{ objectFit: "cover" }} sizes="(max-width: 700px) 100vw, 25vw" />
         </div>

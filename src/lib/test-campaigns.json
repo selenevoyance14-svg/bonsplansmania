@@ -1,0 +1,220 @@
+{
+  "test-cattier-concentre-regard-bio-30-places-decembre-2026": {
+    "b": "Cattier",
+    "p": "Trustt",
+    "u": 0,
+    "c": [
+      0,
+      2,
+      3
+    ],
+    "n": "Concentré Regard bio",
+    "q": 30,
+    "r": "Produit offert sur sélection",
+    "w": "Du 6 au 19 janvier 2027",
+    "t": "Une photo du soin, un questionnaire et des avis sur le site Cattier et sur Google.",
+    "rank": 0
+  },
+  "test-mamadvisor-cybex-coya-nacelle-pliable-2026": {
+    "b": "Cybex",
+    "p": "Mam’Advisor",
+    "u": 1,
+    "c": [],
+    "n": "Poussette COYA et nacelle pliable",
+    "r": "Essai gratuit sur sélection",
+    "t": "Compte Mam’Advisor requis. Le duo est destiné aux familles dès la naissance.",
+    "rank": 1,
+    "value": "Dès 949,90 € pour le duo",
+    "registration": "Compte Mam’Advisor requis"
+  },
+  "test-collosol-mousse-chantilly-micro-peeling-tiktok-decembre-2026": {
+    "b": "Collosol",
+    "p": "Trustt",
+    "u": 0,
+    "c": [
+      4,
+      6
+    ],
+    "n": "Mousse Chantilly Micro-Peeling",
+    "q": 30,
+    "r": "Produit offert sur sélection",
+    "w": "Du 6 au 12 janvier 2027",
+    "t": "Compte TikTok public à connecter et vidéo de 15 à 30 secondes à publier.",
+    "rank": 2
+  },
+  "test-medela-collecteurs-symphony-consobaby-decembre-2026": {
+    "b": "Medela",
+    "p": "ConsoBaby&Kid",
+    "u": 1,
+    "c": [],
+    "n": "Collecteurs mains libres Symphony",
+    "q": 30,
+    "t": "Posséder un tire-lait Symphony et avoir publié trois avis de moins de 90 jours.",
+    "rank": 3
+  },
+  "test-purina-one-protein-extra-wamiz-3000-packs-decembre-2026": {
+    "b": "Purina ONE",
+    "p": "Wamiz",
+    "u": 6,
+    "c": [
+      7
+    ],
+    "n": "Protein Extra pour chat",
+    "q": 3000,
+    "t": "Tirage au sort parmi les profils éligibles. Avis demandé après le test.",
+    "rank": 4
+  },
+  "test-peggy-sage-demaquillant-yeux-waterproof-bleuet-2026": {
+    "b": "Peggy Sage",
+    "p": "Trustt",
+    "u": 0,
+    "c": [
+      2
+    ],
+    "n": "Démaquillant yeux au bleuet",
+    "q": 30,
+    "t": "Questionnaire de candidature et avis après utilisation.",
+    "rank": 5
+  },
+  "test-gouiran-beaute-3-masques-kocostar-decembre-2026": {
+    "b": "Kocostar",
+    "p": "Gouiran Beauty Club",
+    "u": 0,
+    "c": [
+      0,
+      3
+    ],
+    "n": "Trois masques K-beauty",
+    "t": "Avis et photo demandés. Aucune publication sur les réseaux sociaux.",
+    "rank": 6
+  },
+  "test-aboca-hepa-action-advanced-700-participants-decembre-2026": {
+    "n": "Hepa Action Advanced",
+    "b": "Aboca",
+    "p": "Cercle Aboca Life",
+    "end": "",
+    "w": "Du 7 décembre 2026 au 9 janvier 2027"
+  },
+  "test-boiron-duo-stoplants-instagram-20-places-decembre-2026": {
+    "n": "Duo StoPlants",
+    "c": [
+      2,
+      5
+    ]
+  },
+  "test-boiron-sirop-stoplants-15-places-decembre-2026": {
+    "n": "Sirop StoPlants",
+    "c": [
+      0,
+      2
+    ]
+  },
+  "test-cattier-deodorant-bio-fleur-cerisier-30-places-decembre-2026": {
+    "n": "Déodorant bio Fleur de cerisier",
+    "c": [
+      0,
+      3
+    ],
+    "t": "Une photo du soin et des avis sont demandés. Ne publiez rien sur les réseaux sociaux."
+  },
+  "test-cattier-lait-hydratant-fleur-figuier-30-places-decembre-2026": {
+    "n": "Lait hydratant Fleur de figuier",
+    "c": [
+      0,
+      2,
+      3
+    ],
+    "t": "Une photo du soin et des avis sont demandés. Ne publiez rien sur les réseaux sociaux."
+  },
+  "test-cattier-lait-modelant-aloe-vera-30-places-decembre-2026": {
+    "n": "Lait modelant à l’aloe vera",
+    "c": [
+      0,
+      3
+    ],
+    "t": "Une photo du soin et des avis sont demandés. Ne publiez rien sur les réseaux sociaux."
+  },
+  "test-cattier-lait-revitalisant-fleur-cerisier-30-places-decembre-2026": {
+    "n": "Lait revitalisant Fleur de cerisier",
+    "q": 30,
+    "c": [
+      0,
+      3
+    ],
+    "t": "Une photo du soin et des avis sont demandés. Ne publiez rien sur les réseaux sociaux."
+  },
+  "test-cattier-soin-riche-lissant-bio-15-places-decembre-2026": {
+    "n": "Soin riche lissant bio",
+    "c": [
+      0,
+      2,
+      3
+    ],
+    "t": "Une photo du soin et des avis sont demandés. Ne publiez rien sur les réseaux sociaux."
+  },
+  "test-cattier-trio-multi-masking-30-places-decembre-2026": {
+    "n": "Trio multi-masking",
+    "c": [
+      0,
+      3
+    ],
+    "t": "Une photo du soin et des avis sont demandés. Ne publiez rien sur les réseaux sociaux."
+  },
+  "test-dove-cremes-mains-try-and-review-2026": {
+    "n": "Crème pour les mains"
+  },
+  "test-la-nouvelle-peau-t01-creme-visage-cou-trustt-2027": {
+    "n": "Crème visage et cou T01",
+    "c": [
+      3
+    ]
+  },
+  "test-la-nouvelle-peau-t01-kit-regard-trustt-2027": {
+    "n": "Kit regard T01",
+    "c": [
+      3
+    ]
+  },
+  "test-opinagora-bombes-chocolat-chaud-50-testeurs-2027": {
+    "n": "Coffret de bombes de chocolat chaud"
+  },
+  "test-opinagora-reveil-veilleuse-poire-2026": {
+    "n": "Réveil veilleuse poire"
+  },
+  "test-peggy-sage-durcisseur-cure-express-milky-pink-2026": {
+    "n": "Durcisseur Cure Express Milky Pink"
+  },
+  "test-peggy-sage-lotion-tonifiante-visage-framboise-2026": {
+    "n": "Lotion tonifiante à la framboise"
+  },
+  "test-produit-boiron-stoplants-kids-trustt-decembre-2026": {
+    "n": "Sirop StoPlants Kids",
+    "c": [
+      0,
+      2
+    ]
+  },
+  "test-produit-my-spouty-enjoy-family-2026": {
+    "n": "Embout pour gourde de compote",
+    "b": "My Spouty"
+  },
+  "test-try-and-review-mission-hotel-kit-voyage-2026": {
+    "n": "Mission hôtel et kit de voyage"
+  },
+  "test-bose-quietcomfort-testerdesproduits-decembre-2026": {
+    "n": "Casque QuietComfort",
+    "b": "Bose",
+    "q": 3
+  },
+  "test-bougie-woodwick-the-blanc-jasmin-mars-2027": {
+    "n": "Bougie Thé blanc et jasmin",
+    "b": "WoodWick",
+    "p": "Tester des Produits",
+    "q": 18
+  },
+  "test-produit-loccitane-creme-mains-karite-25-testeurs-janvier-2027": {
+    "n": "Crème mains au karité",
+    "b": "L’Occitane",
+    "q": 25
+  }
+}

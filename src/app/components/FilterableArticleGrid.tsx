@@ -1,5 +1,6 @@
 "use client";
 
+import { TestCard } from "@/app/components/TestCampaign";
 import { Fragment, useMemo, useState } from "react";
 import { ArrowRight, Filter, X } from "lucide-react";
 import ListAd from "@/app/components/ListAd";
@@ -11,6 +12,7 @@ import CardOffer from "./CardOffer";
 import { cardOffer, type CardOfferData } from "@/lib/card-offer";
 
 interface ArticleListItem extends CardOfferData {
+  campaign?: import("@/lib/test-campaign").Campaign;
   slug: string;
   title: string;
   description: string;
@@ -589,6 +591,7 @@ export default function FilterableArticleGrid({ articles, category, brandsOnly }
         <>
           <div className="bpm-card-h-grid">
             {shown.map((article, index) => {
+              if(article.campaign)return <TestCard key={article.slug} x={article.campaign}/>;
               const cta = CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
               const badge = BADGE_BY_COLOR[article.categoryColor];
               const savings = article.amazonAsin ? undefined : cardOffer(article).savings;

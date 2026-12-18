@@ -12,7 +12,7 @@ export const metadata = {
 export default function RecherchePage() {
   const all = getAllArticles();
   const articlesData = all.map((a) => ({
-    slug: a.meta.slug,
+    campaign:a.meta.campaign, slug: a.meta.slug,
     title: a.meta.title,
     description: a.meta.description,
     category: a.meta.category,

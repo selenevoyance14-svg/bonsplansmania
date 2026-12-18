@@ -1,5 +1,6 @@
 "use client";
 
+import { TestCard } from "@/app/components/TestCampaign";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -10,6 +11,7 @@ import { searchArticles } from "@/lib/article-search";
 import { DEFAULT_OFFER_CTA } from "@/lib/article-commerce";
 
 interface ArticleData {
+  campaign?: import("@/lib/test-campaign").Campaign;
   slug: string;
   title: string;
   description: string;
@@ -119,7 +121,7 @@ export default function SearchClient({ articles }: { articles: ArticleData[] }) 
                 <strong>{results.length}</strong> résultat{results.length > 1 ? "s" : ""} pour &ldquo;<strong>{query}</strong>&rdquo;{results.length > 50 ? " — les 50 plus pertinents sont affichés" : ""}
               </p>
               <div className="articles-grid">
-                {results.slice(0, 50).map((article) => (
+                {results.slice(0, 50).map((article) => article.campaign?<TestCard key={article.slug} x={article.campaign}/> : (
                   <a data-affiliate-position="search" key={article.slug} href={`/article/${article.slug}`} className="card" style={{ textDecoration: "none" }}>
                     <div style={{ position: "relative", height: "180px", overflow: "hidden" }}>
                       <Image src={article.image.toLowerCase().endsWith(".svg") ? "/images/articles/_placeholder-bonsplansmania-beige.png" : article.image} alt={article.imageAlt} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />

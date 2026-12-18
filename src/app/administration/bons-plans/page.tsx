@@ -93,5 +93,8 @@ export default function DealsAdministrationPage() {
     displayed: deals.length,
   };
 
-  return <DealsCockpit initialDeals={deals} triage={triage} summary={summary} initialNow={new Date().toISOString()} />;
+  const review = getAllArticles().filter(({meta})=>meta.campaign && !meta.campaign.closed && !meta.campaign.end)
+  return <><details style={{padding:16,background:"#fff9f4",color:"#802741"}}><summary>Tests gratuits · clôture à vérifier ({review.length})</summary>
+    {review.map(({meta})=><p key={meta.slug}><a href={"/article/"+meta.slug}>{meta.title}</a> · {meta.date}</p>)}
+  </details><DealsCockpit initialDeals={deals} triage={triage} summary={summary} initialNow={new Date().toISOString()} /></>;
 }

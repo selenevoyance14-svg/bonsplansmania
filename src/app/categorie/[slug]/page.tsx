@@ -1,3 +1,4 @@
+import { TestCatalogue } from "@/app/components/TestCampaign";
 import {cardFields} from "@/lib/card-fields";
 import { getArticlesByCategory, isEffectivelyExpired, expiresSoon } from "@/lib/articles";
 import Header from "@/app/components/Header";
@@ -249,7 +250,7 @@ export default async function CategoryPage({ params }: PageProps) {
         }) }}
       />
       <Header />
-      <main>
+      {slug==="test-gratuit" ? <TestCatalogue items={articles.flatMap(({meta})=>meta.campaign?[meta.campaign]:[])} /> : <main>
         <section className="category-header">
           <div className="container">
             <nav className="breadcrumbs">
@@ -349,7 +350,7 @@ export default async function CategoryPage({ params }: PageProps) {
         <section className="container" style={{ paddingTop: "0", paddingBottom: "24px" }}>
           <AdBlock format="in-article" collapseWhenEmpty />
         </section>
-      </main>
+      </main>}
 
       <div data-nosnippet>
       <footer className="footer">
