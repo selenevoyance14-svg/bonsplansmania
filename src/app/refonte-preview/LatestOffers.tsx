@@ -1,4 +1,5 @@
 "use client";
+import "./latest-campaigns.css";
 import { ContestCard } from "@/app/components/Contests";
 import { TestCard } from "@/app/components/TestCampaign";
 import { offerLink } from "./offerLink";
@@ -62,7 +63,7 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
           </select>
         </div>
         {!deals.length && <p>Aucune offre dans cette catégorie pour le moment.</p>}
-        <div className={styles.editorialGrid}>
+        <div className={styles.editorialGrid} data-latest-offers>
           {deals.map((article, index) => {
             if(article.meta.contest)return <ContestCard key={article.meta.slug} x={article.meta.contest}/>;
             if(article.meta.campaign)return <TestCard key={article.meta.slug} x={article.meta.campaign}/>;

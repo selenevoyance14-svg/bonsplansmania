@@ -24,12 +24,17 @@ const merchants = [
 import { recentObservation } from "@/lib/offer-observation";
 import { offerLink } from "./offerLink";
 import { eaconnSellerOffer, hasDirectMerchantCta, multipleChoices, purchaseTerms, wheyExample, prescriptionLabChristmas } from "@/lib/article-commerce";
-export function hasHomeDestination({ meta, content }: Article) {
-  if (meta.guide || !hasDirectMerchantCta(meta) || (meta.slug !== wheyExample && multipleChoices(content, meta.supportAliases))) return false;
+export function hasHomeDestination({ meta, content }: Article, primaryOffer?: string) {
+  if (meta.guide || !hasDirectMerchantCta(meta)) return false;
   const alias = meta.affiliateAlias || meta.slug;
   const entry: string | { url: string; startsAt?: string; endsAt?: string } | undefined =
     manual[alias as keyof typeof manual] ?? generated[alias as keyof typeof generated];
   if (typeof entry === "string" || !entry?.url || !/^https?:\/\//i.test(entry.url) || /^(?:www\.)?bonsplansmania\.fr$/i.test(new URL(entry.url).hostname)) return false;
+  if (meta.slug !== wheyExample && multipleChoices(content, meta.supportAliases)) {
+    if (!primaryOffer) return false;
+    const product = manual[primaryOffer as keyof typeof manual] ?? generated[primaryOffer as keyof typeof generated];
+    if (!product || typeof product === "string" || product.url !== entry.url) return false;
+  }
   const now = Date.now();
   return (!entry.startsAt || Date.parse(entry.startsAt) <= now) && (!entry.endsAt || Date.parse(entry.endsAt) > now);
 }
@@ -137,7 +142,7 @@ function OfferCards({ articles, emptyMessage }: { articles: Article[]; emptyMess
     const heading = meta.productHeading ?? (copy.show && !copy.title.includes("€")
       ? { title: copy.title, merchant: "", detail: "", intro: "" }
       : undefined);
-    const direct=hasHomeDestination(article) && !copy.internal;
+    const direct=hasHomeDestination(article, copy.primaryOffer) && !copy.internal;
     const link=offerLink(meta,direct,"home_highlight");
     return <article className={styles.todayCard} key={meta.slug}>
       <div className={styles.todayTop}>
@@ -150,7 +155,7 @@ function OfferCards({ articles, emptyMessage }: { articles: Article[]; emptyMess
       </div>
       <div className={styles.todayBuy}>
         <div>{copy.show && <HomeOfferPrice heading={heading} mode="price" asin={meta.amazonAsin} deal={meta.deal} price={meta.amazonAsin?undefined:meta.price} originalPrice={copy.before} referenceLabel={meta.referenceLabel} />}</div>
-        <a {...link}>{direct?"Voir l’offre ↗":copy.action}</a>
+        <a {...link}>{direct ? (copy.action === "Voir les détails" ? "Voir l’offre ↗" : copy.action + " ↗") : copy.action}</a>
       </div>
       <footer>{copy.note && <span>{copy.note}</span>}
         {direct && <Link href={`/article/${meta.slug}`}>Détails et conditions</Link>}

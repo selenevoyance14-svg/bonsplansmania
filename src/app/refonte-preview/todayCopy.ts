@@ -23,7 +23,9 @@ export function todayCopy(article:Article){
   let note=[terms,m.variant,m.seller,m.deliveryPrice && "Port "+m.deliveryPrice].filter(Boolean).join(" · ");
   let action="Voir les détails";
   let show=!!m.amazonAsin || (!!price && fresh && !terms);
-  let internal=!!terms || !show;
+  let primaryOffer: string | undefined;
+  // La présence du prix ne détermine pas la destination d’un produit.
+  let internal=!m.productHeading && (!!terms || !show);
   let before:string|undefined;
   const shipping=text.match(/Colissimo \| ([\d,]+ €), soit ([\d,]+ €) livré/);
   const renewal=text.match(/Mois suivants \| ([\d,]+ €) par box/);
@@ -42,7 +44,7 @@ export function todayCopy(article:Article){
       title="4 routines pour Noël";
     }
     note=show?`+ ${shipping[1]} de port · Premier colis à ${shipping[2]} livré. Puis abonnement à ${renewal[1]}/mois jusqu’à résiliation.`:"Consulter les conditions d’abonnement";
-    action="Voir l’abonnement";internal=true;
+    action="Voir l’abonnement";internal=false;
   }else if(products && /salle de bains|shampoing/i.test(text) && ref && price && ref>price && text.includes(m.prix_origine+" au catalogue")){
     title=products[1]+" essentiels de salle de bains";
     hint="Un panier à composer en ajoutant chaque produit séparément.";
@@ -51,11 +53,14 @@ export function todayCopy(article:Article){
   }else if(shade && /boho/i.test(m.title) && foundation && price && price===cents(shade[4])){
     title="Correcteur "+shade[2]+" de Boho";
     hint="Pour retrouver la bonne teinte, repère le numéro "+shade[1]+" sur le stick.";
-    show=fresh;internal=true;action="Voir les teintes";
+    show=fresh;internal=false;action="Voir le correcteur";
+    // La carte met en avant le correcteur, le fond de teint reste dans les détails.
+    primaryOffer=shade[0].match(/\(\/go\/([\w-]+)\)/)?.[1];
     if(ref===cents(shade[3]))before=m.prix_origine;
     note=show?`Stick seul, hors port. Fond de teint ${foundation[1]} vendu séparément à ${foundation[2]}.`:"";
   }else if(gifts && /Noël/i.test(text) && price && Number(gifts[1])*Number(cents(gifts[2]))===price){
-    title=gifts[1]+" crackers de Noël";action="Voir le coffret";internal=true;
+    title=gifts[1]+" crackers de Noël";action="Voir le coffret";internal=false;
+    primaryOffer=text.match(/\[([^\]]*crackers[^\]]*)\]\(\/go\/([\w-]+)\)/i)?.[2];
     hint=/deux mini-soins/.test(m.description)?"Deux mini-soins dans chaque papillote à partager entre proches.":hint;
     note=show?`Prix du coffret · ${gifts[2]} par personne hors port en le partageant.`:terms;
   }else if(/Hello Kitty/.test(title) && /88209/.test(text) && /dès 6 ans/.test(m.description)){
@@ -68,5 +73,5 @@ export function todayCopy(article:Article){
     const bowls=text.match(/([\d,]+) litre de capacité.*?préparer (trois bols de \d+ ml)/);
     if(bowls)hint=`Sa cuve de ${bowls[1]} L permet de préparer ${bowls[2]}.`;
   }
-  return {photo,merchant,title,hint,note,action,show,internal,before};
+  return {photo,merchant,title,hint,note,action,show,internal,primaryOffer,before};
 }
