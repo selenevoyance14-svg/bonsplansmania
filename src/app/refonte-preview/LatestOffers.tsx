@@ -1,4 +1,5 @@
 "use client";
+import { ContestCard } from "@/app/components/Contests";
 import { TestCard } from "@/app/components/TestCampaign";
 import { offerLink } from "./offerLink";
 import {useState} from "react";
@@ -29,7 +30,7 @@ const BON_PLAN_CATEGORIES = new Set(["bon-plan", "bon-plan-beaute", "calendrier-
 
 const filters = ["Beauté", "Jouets", "Box beauté", "Maison", "Bébé", "Coin Tech", "Mode", "Prozis", "Ninja", "Jardin & animaux"];
 type Item = {
-  meta: Pick<Article["meta"], "campaign"|"productHeading"|"deal"|"slug"|"category"|"title"|"description"|"image"|"imageAlt"|"date"|"updated"|"amazonAsin"|"merchant"|"price"|"deliveryPrice"|"affiliateAlias"|"hideReferencePriceInTitle"|"referenceLabel"|"expired">;
+  meta: Pick<Article["meta"], "contest"|"campaign"|"productHeading"|"deal"|"slug"|"category"|"title"|"description"|"image"|"imageAlt"|"date"|"updated"|"amazonAsin"|"merchant"|"price"|"deliveryPrice"|"affiliateAlias"|"hideReferencePriceInTitle"|"referenceLabel"|"expired">;
   filters:string[];
   originalPrice?:string;
   terms:string;
@@ -63,6 +64,7 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
         {!deals.length && <p>Aucune offre dans cette catégorie pour le moment.</p>}
         <div className={styles.editorialGrid}>
           {deals.map((article, index) => {
+            if(article.meta.contest)return <ContestCard key={article.meta.slug} x={article.meta.contest}/>;
             if(article.meta.campaign)return <TestCard key={article.meta.slug} x={article.meta.campaign}/>;
             const { originalPrice, terms, datedPrice, liveOnly, directMerchantCta } = article;
             const showPrice = datedPrice || !terms || (!!article.meta.amazonAsin && !liveOnly && !terms.includes("Prix à confirmer"));

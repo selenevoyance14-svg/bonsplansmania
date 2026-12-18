@@ -1,3 +1,4 @@
+import { offerHasEnded } from "../src/lib/deal-archive";
 import { reviewPolicy } from "../src/lib/gift-freshness";
 import fs from "node:fs";
 import path from "node:path";
@@ -19,8 +20,13 @@ function files(dir: string): string[] {
   });
 }
 
-const rows = files(contentDir).flatMap((file) => {
+const rows = files(contentDir).flatMap<{slug:string;url:string;merchant:string;reviewHours:number;amazonAsin?:string;price?:string}>((file) => {
   const { data } = matter(fs.readFileSync(file, "utf8"));
+  if (data.category === "concours") {
+    if (!data.published || data.expired || data.archiveOnly || offerHasEnded(data.endDate) || /awin1\.com|metaffiliation|amazon\.|affilae|kwanko/i.test(data.affiliateUrl || "") || !/^https?:\/\//i.test(data.affiliateUrl || "")) return [];
+    const slug = String(data.slug || path.basename(file, ".mdx"));
+    return [{ slug, url: "https://bonsplansmania.fr/go/" + (data.affiliateAlias || slug), merchant: "Concours", reviewHours: 24, amazonAsin: undefined, price: undefined }];
+  }
   if (!data.published || data.expired || !categories.has(String(data.category)) || !data.affiliateUrl) return [];
   const url = String(data.affiliateUrl);
   let destination = url;

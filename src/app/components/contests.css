@@ -1,0 +1,130 @@
+.games .gameTabs,
+.games .gameTools,
+.games .gameTabs button,
+.games .gameTools button,
+.games .more {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.games .gameTools {
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.games .gameTabs,
+.games .row {
+  flex-wrap: wrap;
+}
+.games .gameTabs button,
+.games .gameTools button {
+  padding: 7px 10px;
+  color: var(--w);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  background: white;
+}
+.games button[aria-pressed="true"] {
+  background: var(--rose);
+  border-color: #ce929e;
+}
+.games .gameTools button[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+.games .gameTools button {
+  border: none;
+  max-width: 67%;
+}
+.games .tag {
+  margin: 8px 0;
+}
+.games .info h3 {
+  font-size: 22px;
+}
+.games .info p {
+  margin: 7px 0 15px;
+}
+.games .info {
+  padding: 17px;
+}
+.games .testCard .pic {
+  height: 205px;
+}
+.games .pic.game2 img {
+  object-fit: contain;
+  background: #850400;
+}
+.games .pic.game3 img,
+.games .pic.gameundefined img {
+  object-fit: contain;
+  background: white;
+}
+.games .pic.game0 img {
+  object-position: center bottom;
+}
+.games .sub {
+  font-size: 13px;
+}
+.games .testSection {
+  margin: 23px 0 15px;
+}
+.games .detail .line b {
+  max-width: 65%;
+}
+.games .story {
+  margin-bottom: 20px;
+}
+.games .copy .cta {
+  margin-top: 16px;
+}
+.games .story a.btn {
+  color: var(--w);
+  background: white;
+}
+@media (max-width: 760px) {
+  .games .gameTools button,
+  .games .gameTabs button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .games .filter select {
+    width: 37%;
+  }
+  .games .filter .filters2 select {
+    width: 100%;
+  }
+  .games .row {
+    gap: 4px;
+  }
+  .games .info h3 {
+    font-size: 20px;
+  }
+  .games .copy {
+    padding: 16px;
+  }
+  .games .sub {
+    font-size: 12px;
+  }
+  .games .testCard .pic {
+    height: 185px;
+  }
+}
+@media (max-width: 480px) {
+  .games .filter select {
+    width: 34%;
+    padding: 0 3px;
+    font-size: 12px;
+  }
+  .games .filter select[aria-label="Participation"] {
+    width: 40%;
+  }
+  .games .filter .more {
+    padding: 0 4px;
+    gap: 3px;
+    font-size: 12px;
+  }
+  .games .filter .filters2 select {
+    width: 100%;
+  }
+}

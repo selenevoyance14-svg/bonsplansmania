@@ -8,7 +8,7 @@ export function toRelatedArticle(meta: ArticleMeta): RelatedArticle {
   const tags = meta.tags.map(normalize);
   const text = ` ${normalize(meta.title)} `;
   const matches = brands.filter(brand => brand.keywords.some(keyword => tags.includes(normalize(keyword)) || text.includes(` ${normalize(keyword)} `))).map(brand => brand.key);
-  return { campaign:meta.campaign, productHeading: meta.productHeading && { title: meta.productHeading.title, detail: meta.productHeading.detail, merchant: meta.productHeading.merchant }, slug: meta.slug, title: meta.title, category: meta.category, tags: meta.tags, brands: matches,
+  return { contest:meta.contest, campaign:meta.campaign, productHeading: meta.productHeading && { title: meta.productHeading.title, detail: meta.productHeading.detail, merchant: meta.productHeading.merchant }, slug: meta.slug, title: meta.title, category: meta.category, tags: meta.tags, brands: matches,
     themes: relatedThemes(meta.title, meta.tags), image: meta.image, imageAlt: meta.imageAlt,
     date: meta.date, updated: meta.updated, price: meta.price, published: meta.published,
     expired: isEffectivelyExpired(meta), archiveOnly: meta.archiveOnly, endDate: meta.endDate, evergreen: meta.evergreen };

@@ -1,3 +1,4 @@
+import { ContestCatalogue } from "@/app/components/Contests";
 import { TestCatalogue } from "@/app/components/TestCampaign";
 import {cardFields} from "@/lib/card-fields";
 import { getArticlesByCategory, isEffectivelyExpired, expiresSoon } from "@/lib/articles";
@@ -250,7 +251,7 @@ export default async function CategoryPage({ params }: PageProps) {
         }) }}
       />
       <Header />
-      {slug==="test-gratuit" ? <TestCatalogue items={articles.flatMap(({meta})=>meta.campaign?[meta.campaign]:[])} /> : <main>
+      {slug==="concours" ? <ContestCatalogue items={articles.flatMap(({meta})=>meta.contest?[meta.contest]:[])}/> : slug==="test-gratuit" ? <TestCatalogue items={articles.flatMap(({meta})=>meta.campaign?[meta.campaign]:[])} /> : <main>
         <section className="category-header">
           <div className="container">
             <nav className="breadcrumbs">

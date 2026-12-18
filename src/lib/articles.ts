@@ -1,3 +1,4 @@
+import {contestFor,cleanContestTitle} from "./contests";
 import {campaignFor} from "./test-campaign";
 import { merchantHeading } from "./product-heading";
 import { individualAmazon } from "./amazon-heading";
@@ -219,6 +220,7 @@ let _allArticlesCache: Article[] | null = null;
 let _allPublishedArticlesCache: Article[] | null = null;
 
 export interface ArticleMeta {
+  contest?: import("@/lib/contests").Contest;
   campaign?: import("@/lib/test-campaign").Campaign;
   guide?: ProductGuide;
   offerEndConfirmed?: boolean;
@@ -429,6 +431,14 @@ export function getArticleBySlug(slug: string): Article | null {
     },
     content: safeContent,
   };
+  if(category === "concours"){
+    article.meta.title=cleanContestTitle(article.meta.title)
+    const game=contestFor(article.meta,safeContent,data.contest,data.contestHasPurchase)
+    article.meta.contest=game
+    article.meta.endDate=game.end
+    article.meta.image=game.image
+    article.meta.imageAlt=game.alt
+  }
   if(category === "test-gratuit"){
     article.meta.title = article.meta.title.replace(/(jusqu[’']au \d+ \p{L}+(?: \d{4})?)\s*[—–-]\s*\1$/iu, "$1")
     article.meta.campaign = campaignFor(article.meta, safeContent, data.campaign)

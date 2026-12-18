@@ -1,5 +1,6 @@
 "use client";
 
+import { ContestCard } from "@/app/components/Contests";
 import { TestCard } from "@/app/components/TestCampaign";
 import { Fragment, useMemo, useState } from "react";
 import { ArrowRight, Filter, X } from "lucide-react";
@@ -12,6 +13,7 @@ import CardOffer from "./CardOffer";
 import { cardOffer, type CardOfferData } from "@/lib/card-offer";
 
 interface ArticleListItem extends CardOfferData {
+  contest?: import("@/lib/contests").Contest;
   campaign?: import("@/lib/test-campaign").Campaign;
   slug: string;
   title: string;
@@ -591,6 +593,7 @@ export default function FilterableArticleGrid({ articles, category, brandsOnly }
         <>
           <div className="bpm-card-h-grid">
             {shown.map((article, index) => {
+              if(article.contest)return <ContestCard key={article.slug} x={article.contest}/>;
               if(article.campaign)return <TestCard key={article.slug} x={article.campaign}/>;
               const cta = CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
               const badge = BADGE_BY_COLOR[article.categoryColor];

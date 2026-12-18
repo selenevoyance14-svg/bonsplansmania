@@ -1,0 +1,499 @@
+{
+  "concours-box-cosmopolitan-edition-noel-2026": {
+    "org": "Cosmopolitan",
+    "name": "Box de Noël Cosmopolitan",
+    "sub": "13 surprises beauté",
+    "winners": "1 gagnant",
+    "conditions": "Dès 15 ans · France métropolitaine",
+    "frequency": "Une fois par personne et par foyer",
+    "types": [
+      3
+    ],
+    "modes": [
+      0,
+      3,
+      6
+    ],
+    "cents": 24920,
+    "rank": 0
+  },
+  "concours-maxi-parc-asterix-noel-27-decembre-2026": {
+    "org": "Maxi · Bauer Media France",
+    "name": "4 entrées au Parc Astérix",
+    "sub": "Une sortie à quatre",
+    "winners": "2 gagnants de 4 entrées",
+    "conditions": "Majeurs · France métropolitaine",
+    "frequency": "Un seul gain par personne",
+    "types": [
+      10
+    ],
+    "modes": [
+      0,
+      3,
+      6
+    ],
+    "rank": 1
+  },
+  "concours-calendrier-avent-le-slip-francais-2026": {
+    "org": "Le Slip Français",
+    "name": "Calendrier de l’Avent",
+    "sub": "Un cadeau différent chaque jour",
+    "winners": "1 gagnant par jour",
+    "conditions": "Majeurs · France, outre-mer inclus",
+    "frequency": "Une nouvelle case chaque jour",
+    "types": [
+      4
+    ],
+    "modes": [
+      0,
+      3,
+      6,
+      8
+    ],
+    "rank": 2,
+    "end": "2026-12-24T23:59:00+01:00",
+    "replay": true
+  },
+  "concours-ptit-louis-asterix-achat-obligatoire-2026-2027": {
+    "org": "P’tit Louis · Fromarsac France",
+    "name": "2 billets pour le Parc Astérix",
+    "sub": "Tirage chaque mois",
+    "winners": "17 gagnants par mois",
+    "conditions": "Nouveau ticket requis à chaque participation",
+    "frequency": "Une fois par jour avec un ticket différent",
+    "types": [
+      10
+    ],
+    "modes": [
+      1,
+      6,
+      8
+    ],
+    "rank": 3,
+    "replay": true
+  },
+  "concours-actu-padel-noel-siux-fenix-pro-5-black-2026": {
+    "end": "2026-12-26T23:59:00+01:00",
+    "org": "Actu Padel"
+  },
+  "concours-air-corsica-rennes-noel-2026": {
+    "end": "2026-12-20T23:59:00+01:00"
+  },
+  "concours-aldi-jeu-tentation-noel-cartes-cadeaux-2026": {
+    "end": "2027-01-03T23:59:00Z"
+  },
+  "concours-ancel-cartes-cadeaux-kits-apero-decembre-2026": {
+    "end": "2026-12-31T23:59:00+01:00",
+    "cents": 10000
+  },
+  "concours-ariel-60-ans-un-an-lessive-2027": {
+    "end": "2027-06-30T23:59:00+01:00"
+  },
+  "concours-aufeminin-colgate-purple-reveal-31-decembre-2026": {
+    "end": "2026-12-31T23:59:00+01:00",
+    "org": "aufeminin × Colgate"
+  },
+  "concours-avengers-cheetos-disneyland-paris-pepsico-2026": {
+    "end": "2027-01-31T23:00:00+01:00",
+    "org": "Cheetos",
+    "replay": true
+  },
+  "concours-aviva-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-bb-hotels-calendrier-avent-bastia-2026": {
+    "end": "2026-12-25T23:59:00+01:00"
+  },
+  "concours-blackstore-noel-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-bm-calendrier-avent-2026": {
+    "end": "2026-12-24T23:45:00+01:00",
+    "replay": true
+  },
+  "concours-brico-cash-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00",
+    "replay": true
+  },
+  "concours-bridelice-1000-euros-cartes-cadeaux-hiver-2026-2027": {
+    "end": "2027-02-28T23:59:00+01:00",
+    "org": "Bridélice"
+  },
+  "concours-brioche-pasquier-weekend-wonderbox-2027": {
+    "end": "2027-08-31T23:59:00+01:00"
+  },
+  "concours-but-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00",
+    "replay": true
+  },
+  "concours-calendrier-avent-asterix-hotte-noel-2026": {
+    "end": "2026-12-24T23:30:00+01:00"
+  },
+  "concours-calendrier-avent-les-inrocks-2026": {
+    "end": "2026-12-24T23:59:00+01:00",
+    "org": "Les Inrocks"
+  },
+  "concours-calendrier-avent-parc-spirou-wave-island-2026": {
+    "end": "2026-12-26T18:00:00+01:00"
+  },
+  "concours-calendrier-avent-sharkninja-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-calendrier-prevention-macif-2026": {
+    "end": "2026-12-31T23:59:00+01:00"
+  },
+  "concours-candia-candy-up-pokemon-181-cadeaux-2026": {
+    "end": "2027-03-31T23:59:00+01:00",
+    "org": "Candy’Up"
+  },
+  "concours-carrefour-assurance-suivez-le-fil-velo-trottinette-2026": {
+    "end": "2026-12-21T23:59:00+01:00",
+    "org": "Carrefour Assurance"
+  },
+  "concours-coca-cola-disneyland-paris-noel-2026": {
+    "end": "2027-01-15T23:59:00+01:00"
+  },
+  "concours-codes-rousseau-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00",
+    "replay": true
+  },
+  "concours-corsica-linea-tap-tap-noel-2026": {
+    "end": "2026-12-24T17:59:00+01:00",
+    "replay": true
+  },
+  "concours-cuisineandcie-noel-2026": {
+    "end": "2026-12-31T23:59:00+01:00"
+  },
+  "concours-curly-lidl-videoprojecteur-mensuel-2026-2027": {
+    "end": "2027-10-31T23:59:00+01:00",
+    "org": "Curly × Lidl"
+  },
+  "concours-delpeyrat-gastronomie-sud-ouest-ticket-or-2026": {
+    "end": "2027-01-31T23:59:00+01:00",
+    "org": "Delpeyrat"
+  },
+  "concours-des-hotels-des-iles-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-detente-jardin-30-abonnements-1-an-2026": {
+    "end": "2026-12-31T23:59:00+01:00",
+    "org": "Détente Jardin"
+  },
+  "concours-esteban-calendrier-parfume-2026": {
+    "end": "2026-12-25T23:59:00+01:00"
+  },
+  "concours-fitadium-noel-cartes-cadeaux-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-fnac-google-sapin-surprises-noel-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-france-kebab-calendrier-avent-2026": {
+    "end": "2026-12-25T23:59:00+01:00"
+  },
+  "concours-fransat-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00",
+    "replay": true
+  },
+  "concours-gas-bijoux-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00",
+    "replay": true
+  },
+  "concours-gibsons-british-district-sejour-londres-verres-2026": {
+    "end": "2026-12-31T23:59:00+01:00",
+    "org": "Gibson’s"
+  },
+  "concours-gmf-calendrier-avent-2026": {
+    "end": "2026-12-25T23:59:00+01:00"
+  },
+  "concours-groupe-chopard-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-ikea-family-train-cadeaux-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-intersport-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-la-halle-noel-parc-asterix-joueclub-2026": {
+    "end": "2026-12-20T23:59:00+01:00",
+    "org": "La Halle"
+  },
+  "concours-la-villageoise-lunchbox-decembre-2026": {
+    "end": "2026-12-18T23:59:00+01:00",
+    "org": "La Villageoise"
+  },
+  "concours-lancome-ecalendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-lotus-60-ans-douceur-voyage-5000-euros-wonderbox-peluches-411-lots-juillet-decembre-2026": {
+    "end": "2026-12-31T23:59:00+01:00",
+    "org": "Lotus",
+    "cents": 500000,
+    "modes": [
+      1,
+      5
+    ]
+  },
+  "concours-m6-jumanji-bienvenue-dans-notre-monde-cinema-2026": {
+    "end": "2026-12-27T23:59:00+01:00",
+    "org": "M6"
+  },
+  "concours-mairie-paris-20-calendrier-avent-instagram-2026": {
+    "end": "2026-12-26T11:00:00+01:00"
+  },
+  "concours-maison-verte-pates-au-beurre-octobre-decembre-2026": {
+    "end": "2026-12-31T23:59:00+01:00",
+    "org": "Maison Verte"
+  },
+  "concours-maison-verte-trottinette-electrique-2026": {
+    "end": "2027-08-20T23:59:00+01:00",
+    "org": "Maison Verte"
+  },
+  "concours-milwaukee-outils-gagner-chaque-mois-2027": {
+    "end": "2027-04-30T23:59:00+01:00",
+    "org": "Milwaukee"
+  },
+  "concours-mr-bricolage-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-nicolas-feuillatte-50-ans-cartes-thefork-2026": {
+    "end": "2026-12-31T10:00:00+01:00",
+    "org": "Nicolas Feuillatte"
+  },
+  "concours-noel-404-editions-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-nutella-duo-pulls-noel-2026": {
+    "end": "2027-01-31T23:59:00+01:00",
+    "org": "Nutella"
+  },
+  "concours-ogc-nice-grande-roue-noel-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-or-en-cash-24-travaux-pere-noel-lingot-5g-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-orange-pro-mots-mysteres-noel-2026": {
+    "end": "2026-12-18T23:59:00+01:00",
+    "org": "Orange Pro",
+    "replay": true
+  },
+  "concours-oreo-bts-voyage-10000-euros-264-lots-2026": {
+    "end": "2026-12-31T23:59:00+01:00",
+    "org": "Oreo",
+    "cents": 1000000,
+    "modes": [
+      1,
+      5
+    ]
+  },
+  "concours-paris-basketball-calendrier-avent-2026": {
+    "end": "2026-12-31T23:59:00+01:00"
+  },
+  "concours-photobox-calendrier-avent-instagram-2026": {
+    "end": "2026-12-26T08:00:00+01:00"
+  },
+  "concours-pierre-vacances-rivadouce-decembre-2026": {
+    "end": "2026-12-24T23:59:00+01:00",
+    "org": "Pierre & Vacances"
+  },
+  "concours-pixmania-iphone-duo-decembre-2026": {
+    "end": "2026-12-23T14:00:00+01:00"
+  },
+  "concours-point-s-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00",
+    "cents": 15000
+  },
+  "concours-project-x-paris-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-purina-gourmet-feeries-etoilees-coussins-chat-2026": {
+    "end": "2027-01-31T23:59:00+01:00",
+    "org": "Purina GOURMET"
+  },
+  "concours-quiveutdufromage-calendrier-gourmand-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-riffx-en-avant-2027-decembre-2026": {
+    "end": "2026-12-31T23:59:00+01:00"
+  },
+  "concours-ristorante-streaming-kits-pizza-decembre-2026": {
+    "end": "2026-12-31T23:59:00+01:00"
+  },
+  "concours-rochas-calendrier-avent-parfums-2026": {
+    "end": "2026-12-24T23:59:00+01:00",
+    "replay": true
+  },
+  "concours-royal-kids-gabby-glamping-famille-decembre-2026": {
+    "end": "2026-12-20T12:00:00+01:00",
+    "org": "Royal Kids"
+  },
+  "concours-rts-fm-novembre-2026": {
+    "end": "2026-12-31T22:59:00+01:00",
+    "org": "RTS FM"
+  },
+  "concours-sampar-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00",
+    "org": "SAMPAR"
+  },
+  "concours-soignon-pave-affinois-listes-noel-2026": {
+    "end": "2027-01-07T23:59:00+01:00",
+    "org": "Soignon et Pavé d’Affinois"
+  },
+  "concours-sopalin-allie-du-chef-ubereats-thermomix-2026": {
+    "end": "2026-12-31T23:59:00+01:00",
+    "org": "Sopalin"
+  },
+  "concours-terra-volcana-calendrier-avent-2026": {
+    "end": "2026-12-25T23:59:00+01:00",
+    "replay": true
+  },
+  "concours-v33-calendrier-avent-2026": {
+    "end": "2026-12-24T23:59:00+01:00"
+  },
+  "concours-voyagespirates-calendrier-avent-2026": {
+    "end": "2026-12-27T23:59:00+01:00"
+  },
+  "concours-vulcania-calendrier-avent-2026": {
+    "end": "2026-12-25T23:30:00+01:00",
+    "replay": true
+  },
+  "jeu-concours-mon-gaston-assurance-habitation-2026": {
+    "end": "2026-12-31T23:59:00+01:00",
+    "org": "Mon Gaston"
+  },
+  "jeu-concours-president-rechauffez-vos-soirees-chaussettes-2026-2027": {
+    "end": "2027-03-31T23:59:00+01:00",
+    "org": "Président"
+  },
+  "jeu-concours-starwax-80-ans-10000-euros-cadeaux-2026": {
+    "end": "2026-12-31T23:59:00+01:00"
+  },
+  "concours-aldi-grande-roue-instant-gagnant-bon-achat-10-euros-2026": {
+    "org": "ALDI",
+    "cents": 1000,
+    "replay": true
+  },
+  "concours-bayard-jeunesse-noel-roue-fortune-decembre-2026": {
+    "org": "Bayard Jeunesse"
+  },
+  "concours-bel-kiri-60-ans-300-box-instant-gagnant-2026": {
+    "org": "Bel · Kiri"
+  },
+  "concours-cache-cache-hotel-noel-200-euros-coupons-2026": {
+    "org": "Cache Cache"
+  },
+  "concours-dolce-gusto-parc-asterix-entrees-sejours-2026-2027": {
+    "org": "Dolce Gusto"
+  },
+  "concours-ecully-grand-ouest-calendrier-avent-sur-place-2026": {
+    "org": "Écully Grand Ouest"
+  },
+  "concours-enjoy-family-bugaboo-giraffe-2027": {
+    "org": "Enjoy Family"
+  },
+  "concours-etat-pur-calendrier-avent-2026": {
+    "org": "État Pur"
+  },
+  "concours-ferrero-rocher-touche-magie-noel-2026": {
+    "org": "Ferrero Rocher"
+  },
+  "concours-grand-fan-ricore-goodnest-decembre-2026": {
+    "org": "Ricoré"
+  },
+  "concours-la-boite-rose-poussette-kinderkraft-indy3-noel-2026": {
+    "org": "La Boîte Rose"
+  },
+  "concours-lipton-original-ou-rien-pepsico-1000-euros-semaine-2026": {
+    "org": "Lipton",
+    "replay": true,
+    "modes": [
+      0,
+      5,
+      8
+    ]
+  },
+  "concours-maison-creative-25-abonnements-1-an-2026": {
+    "org": "Maison Créative"
+  },
+  "concours-maxi-futuroscope-nuits-magiques-noel-2026": {
+    "org": "Maxi"
+  },
+  "concours-milan-noel-ticket-gratter-2026": {
+    "org": "Milan"
+  },
+  "concours-normal-jeu-des-des-noel-2026": {
+    "org": "NORMAL",
+    "cents": 123400,
+    "replay": true
+  },
+  "concours-oral-b-kids-amazon-vacances-2026": {
+    "org": "Oral-B"
+  },
+  "concours-president-coeur-en-or-cheques-1000-euros-2026": {
+    "org": "Président"
+  },
+  "concours-purina-emprunte-mon-toutou-500-euros-2026": {
+    "org": "Purina"
+  },
+  "concours-ucpa-jackpot-givre-sejours-decembre-2026": {
+    "org": "UCPA"
+  },
+  "concours-wamiz-noel-memory-litieres-mova-2026": {
+    "org": "Wamiz"
+  },
+  "concours-xtra-capture-les-tous-la-belle-adresse-2026": {
+    "org": "X.TRA"
+  },
+  "concours-xtra-juste-prix-labelleadresse-350-lots-mai-decembre-2026": {
+    "org": "X.TRA"
+  },
+  "jeu-beghin-say-la-perruche-cookut-2026-2027": {
+    "org": "Béghin Say et La Perruche"
+  },
+  "jeu-concours-elephant-130-ans-voyage-thailande-botswana-2026": {
+    "org": "Éléphant",
+    "cents": 790000
+  },
+  "lays-pomme-de-terre-or-instant-gagnant-2026": {
+    "org": "Lay’s"
+  },
+  "panzani-tomacouli-jeu-concours-2026": {
+    "org": "Panzani"
+  },
+  "sites-iconiks-vienne-jeu-entrees-futuroscope-sejours-2026": {
+    "org": "iCONiKS Vienne",
+    "replay": true
+  },
+  "st-hubert-concours-velo-electrique-decathlon-2026": {
+    "org": "St Hubert",
+    "cents": 110000
+  },
+  "concours-autosur-wonderbox-parcs-attractions-500-euros-2026": {
+    "cents": 50000
+  },
+  "concours-fleurus-presse-calendrier-avent-2026": {
+    "replay": true
+  },
+  "concours-4-pieds-noel-carte-cadeau-500-euros-2026": {
+    "cents": 50000,
+    "winners": "1 gagnant"
+  },
+  "concours-comptoir-mathilde-noel-pate-tartiner-carte-cadeau-2026": {
+    "cents": 34600
+  },
+  "concours-kiabi-calendrier-avent-2026": {
+    "replay": true
+  },
+  "concours-ouest-france-calendrier-avent-2026": {
+    "replay": true
+  },
+  "concours-produit-en-bretagne-calendrier-avent-2026": {
+    "cents": 30000,
+    "replay": true
+  },
+  "concours-yelloh-village-calendrier-avent-2026": {
+    "replay": true
+  }
+}

@@ -1,3 +1,4 @@
+import { ContestCard } from "@/app/components/Contests";
 import { TestCard } from "@/app/components/TestCampaign";
 import {
     Tag, Gift, Trophy, ShoppingBag, Sparkles, Calendar, TreePine,
@@ -44,7 +45,8 @@ export const CATEGORY_CONFIG: Record<string, CardCategoryConfig> = {
 
 type Article = {
     meta: {
-        campaign?: import("@/lib/test-campaign").Campaign;
+        contest?: import("@/lib/contests").Contest;
+  campaign?: import("@/lib/test-campaign").Campaign;
         slug: string;
         title: string;
         description: string;
@@ -74,6 +76,7 @@ export default function ArticleCard({
     article: Article;
     priority?: boolean;
 }) {
+    if(article.meta.contest)return <ContestCard x={article.meta.contest}/>;
     if(article.meta.campaign)return <TestCard x={article.meta.campaign}/>;
     const cat = CATEGORY_CONFIG[article.meta.category] ?? CATEGORY_CONFIG["bon-plan"];
     const isExpired = isOfferExpired(article.meta);

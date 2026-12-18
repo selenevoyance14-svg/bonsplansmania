@@ -1,3 +1,4 @@
+import { ContestCard } from "@/app/components/Contests";
 import { TestCard } from "@/app/components/TestCampaign";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -120,7 +121,7 @@ export default async function CategoryPaginatedPage({ params }: PageProps) {
         <section className="section">
           <div className="container">
             <div className="articles-grid">
-              {pageArticles.map((a) => a.meta.campaign ? <TestCard key={a.meta.slug} x={a.meta.campaign}/> : (
+              {pageArticles.map((a) => a.meta.contest ? <ContestCard key={a.meta.slug} x={a.meta.contest}/> : a.meta.campaign ? <TestCard key={a.meta.slug} x={a.meta.campaign}/> : (
                 <a key={a.meta.slug} href={`/article/${a.meta.slug}`} className={`bpm-card bpm-card-${cat.color} ${isEffectivelyExpired(a.meta) ? "bpm-card-expired" : ""}`}>
                   <div className="bpm-card-image">
                     <Image src={a.meta.image.toLowerCase().endsWith(".svg") ? "/images/articles/_placeholder-bonsplansmania-beige.png" : a.meta.image} alt={a.meta.imageAlt} fill style={{ objectFit: "contain", padding: "10px" }} sizes="(max-width: 768px) 100vw, 33vw" loading="lazy" />

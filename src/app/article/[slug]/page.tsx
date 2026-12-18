@@ -1,3 +1,4 @@
+import { ContestDetail } from "@/app/components/Contests";
 import { TestDetail } from "@/app/components/TestCampaign";
 import { getArticlesByCategory } from "@/lib/articles";
 import { isOfferExpired } from "@/lib/article-commerce";
@@ -420,7 +421,9 @@ export default async function ArticlePage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Header activePage="/blog" />
 
-      {article.meta.campaign ? <TestDetail x={article.meta.campaign} url={affiliateUrl}
+      {article.meta.contest ? <ContestDetail x={article.meta.contest} url={affiliateUrl}
+        html={renderMarkdown(articleContent.replace(/<DealButton\b[^>]*>([\s\S]*?)<\/DealButton>/gi,(link,label)=>affiliateUrl==="#"||/règlement|modalités/i.test(label)?link:""))}
+        others={getArticlesByCategory("concours").flatMap(({meta})=>meta.contest?.end && meta.slug!==slug?[meta.contest]:[]).sort((a,b)=>Number(b.types.some(t=>article.meta.contest?.types.includes(t)))-Number(a.types.some(t=>article.meta.contest?.types.includes(t)))).slice(0,12)} /> : article.meta.campaign ? <TestDetail x={article.meta.campaign} url={affiliateUrl}
         html={renderMarkdown(affiliateUrl === "#" ? articleContent : articleContent.replace(/<DealButton\b[^>]*>[\s\S]*?<\/DealButton>/gi,""))}
         others={getArticlesByCategory("test-gratuit").flatMap(({meta})=>meta.campaign?.end && meta.slug!==slug && meta.campaign.kind==="Test produit" ? [meta.campaign] : []).sort((a,b)=>Number(b.u===article.meta.campaign?.u)-Number(a.u===article.meta.campaign?.u)).slice(0,9)} /> : <>
       <main className="article-page">

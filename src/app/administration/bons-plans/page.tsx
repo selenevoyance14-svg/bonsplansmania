@@ -1,3 +1,4 @@
+import { ContestReview } from "@/app/components/Contests";
 import { isParticipation } from "@/lib/offer-closure";
 import { triageItem } from "@/lib/triage-catalogue";
 import type { TriageOffer } from "@/lib/offer-triage";
@@ -94,7 +95,12 @@ export default function DealsAdministrationPage() {
   };
 
   const review = getAllArticles().filter(({meta})=>meta.campaign && !meta.campaign.closed && !meta.campaign.end)
-  return <><details style={{padding:16,background:"#fff9f4",color:"#802741"}}><summary>Tests gratuits · clôture à vérifier ({review.length})</summary>
+  const games=getAllPublishedArticles().flatMap(({meta})=>{
+    const x=meta.contest
+    if(!x)return []
+    return [{slug:x.slug,name:x.name,end:x.end,closed:x.closed,alert:!/^https?:\/\/[^/ ]+\.[^/ ]+/i.test(meta.affiliateUrl||""),review:!x.org||x.local===true||!x.modes.length||!x.end?.includes("T")}]
+  })
+  return <><ContestReview items={games}/><details style={{padding:16,background:"#fff9f4",color:"#802741"}}><summary>Tests gratuits · clôture à vérifier ({review.length})</summary>
     {review.map(({meta})=><p key={meta.slug}><a href={"/article/"+meta.slug}>{meta.title}</a> · {meta.date}</p>)}
   </details><DealsCockpit initialDeals={deals} triage={triage} summary={summary} initialNow={new Date().toISOString()} /></>;
 }
