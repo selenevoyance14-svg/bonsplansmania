@@ -76,7 +76,7 @@ export default function Header({ activePage = "" }: { activePage?: string }) {
           {menus.slice(2).map((menu) => (
             <div className={styles.dropdown} key={menu.label}>
               <button type="button" aria-expanded={openMenu === menu.label} onClick={() => setOpenMenu(openMenu === menu.label ? null : menu.label)} className={menu.active.some((path) => activePage.includes(path)) ? styles.active : ""}>{menu.label}<span>⌄</span></button>
-              {openMenu === menu.label && <div className={styles.dropdownPanel}>{menu.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>}
+              {openMenu === menu.label && <div className={`${styles.dropdownPanel} ${styles.dropdownPanelWide} ${styles.beautyPanel}`}>{menu.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>}
             </div>
           ))}
           <Link href="/recherche" onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();toggleSearch(true)}}} className={styles.searchLink} aria-label="Rechercher sur Bons Plans Mania" title="Rechercher">
