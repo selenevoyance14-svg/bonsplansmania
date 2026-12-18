@@ -1,0 +1,390 @@
+.cp {
+  --paper: #fffdfa;
+  --gold: #80582d;
+  padding-bottom: 24px;
+}
+.cp h2,
+.cp .cpBasket label {
+  font:
+    500 clamp(21px, 2.4vw, 30px)/1.2 var(--font-lora),
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.cp h2 {
+  margin: 32px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cp h2 svg,
+.cp .cpBasket svg,
+.cp .cpFind,
+.cp button,
+.cp p a {
+  color: var(--w);
+}
+.cp p a {
+  text-decoration: underline;
+}
+.cp .testHero h1 {
+  font-size: clamp(30px, 4vw, 48px);
+}
+.cp .cpFind,
+.cpFind label,
+.cpTop,
+.cpDeal,
+.cpCode,
+.cpTools,
+.cpFilters,
+.cpBasket,
+.cpVote,
+.cp button,
+.cp .cpGo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cpFind,
+.cpTools,
+.cpFilters,
+.cpBasket,
+.cpVote {
+  flex-wrap: wrap;
+}
+.cp .cpFind {
+  margin-top: 22px;
+  gap: 20px;
+}
+.cpFind label {
+  flex: 1 1 270px;
+  background: white;
+  max-width: 670px;
+  padding: 0 18px;
+  border: 1px solid #d6bec2;
+  border-radius: 28px;
+  box-shadow: 0 4px 12px #56142b08;
+}
+.cpFind input {
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 14px 0;
+  font-size: 16px;
+}
+.cpGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 325px), 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.cpCard {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 14px #4c292107;
+  --accent: var(--w);
+}
+.cpCard[data-kind="Cadeau"] {
+  --accent: #804866;
+}
+.cpCard[data-kind="Cashback"] {
+  --accent: #257060;
+}
+.cpCard[data-kind="Remise immédiate"],
+.cpCard[data-kind="Livraison"] {
+  --accent: #825622;
+}
+.cpStar {
+  background: linear-gradient(145deg, #fff6f5, white 60%);
+  border-color: #e4c8cb;
+}
+.cpStar:nth-child(2) {
+  background: linear-gradient(145deg, #fff5e3, white 65%);
+}
+.cpStar:nth-child(3) {
+  background: linear-gradient(145deg, #eef6ef, white 65%);
+}
+.cpTop {
+  font-size: 18px;
+  font-weight: 700;
+}
+.cpTop img {
+  object-fit: contain;
+}
+.cp .cpHeart {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  background: #fff;
+  justify-content: center;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 50%;
+}
+.cpDeal {
+  flex-wrap: wrap;
+  margin: 10px 0;
+  color: var(--accent);
+}
+.cpDeal strong {
+  font:
+    600 32px/1.1 var(--font-lora),
+    Georgia,
+    serif;
+}
+.cpDeal span {
+  border: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 650;
+  border-radius: 20px;
+  padding: 3px 9px;
+}
+.cp .cpCard h3 {
+  font-size: 18px;
+  line-height: 1.35;
+}
+.cpInfo,
+.cpCard p,
+.cpFoot small,
+.cp .testBody > p {
+  font-size: 14px;
+  color: #62555c;
+  margin: 8px 0;
+  line-height: 1.45;
+}
+.cpCard p {
+  margin: 0 0 8px;
+}
+.cpFoot {
+  margin-top: auto;
+}
+.cpFoot small {
+  display: block;
+  font-size: 12px;
+}
+.cpCode {
+  border: 1px dashed #b87a8a;
+  border-radius: 10px;
+  padding: 9px 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+  background: #fff9f9;
+}
+.cpCode code {
+  font: bold 15px monospace;
+  user-select: all;
+  color: var(--w);
+}
+.cpCode button,
+.cpTools button,
+.cpVote button {
+  font-size: 14px;
+  font-weight: 650;
+  gap: 5px;
+}
+.cp .cpGo,
+.cp .cpPrimary {
+  background: var(--w);
+  color: #fff;
+  font-weight: 650;
+  justify-content: center;
+  padding: 11px 15px;
+  border-radius: 10px;
+}
+.cp summary {
+  cursor: pointer;
+  margin: 12px 0 1px;
+  color: #644752;
+  font-size: 13px;
+  font-weight: 600;
+}
+.cp details p {
+  margin: 10px 0;
+  white-space: pre-line;
+}
+.cpVote button {
+  text-decoration: underline;
+}
+.cpBasket {
+  margin: 30px 0 22px;
+  padding: 22px 26px;
+  background: #f7f0e5;
+  border-radius: 17px;
+}
+.cp .cpBasket label {
+  font-size: 23px;
+}
+.cpBasket div {
+  margin-left: auto;
+}
+.cpBasket small {
+  width: 100%;
+  color: #60524c;
+  font-size: 14px;
+}
+.cpBasket input,
+.cp select,
+.cpAdmin input,
+.cpAdmin textarea {
+  background: white;
+  padding: 11px;
+  border: 1px solid #d7cac6;
+  border-radius: 10px;
+  max-width: 100%;
+  font-size: 16px;
+}
+.cpBasket input {
+  width: 138px;
+}
+.cpTools select {
+  flex: 1 1 190px;
+}
+.cpFilters {
+  margin: 16px 0;
+  gap: 7px;
+}
+.cpFilters button,
+.cp nav a,
+.cp nav button {
+  border: 1px solid var(--line);
+  padding: 8px 13px;
+  border-radius: 24px;
+  font-size: 14px;
+  background: white;
+}
+.cp [aria-pressed="true"],
+.cp [aria-current="page"] {
+  color: #fff;
+  background: var(--w);
+}
+.cp nav {
+  justify-content: center;
+  width: 100%;
+  flex-wrap: wrap;
+  height: auto;
+  margin: 22px 0;
+  gap: 5px;
+}
+.cpEstimate {
+  background: #edf6ef;
+  color: #254937;
+  padding: 10px;
+  border-radius: 9px;
+}
+.cp :focus-visible {
+  outline: 3px solid #b47928;
+  outline-offset: 3px;
+}
+.cp button:hover,
+.cp a:hover {
+  filter: brightness(0.91);
+  text-decoration: underline;
+}
+.cpAdmin {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+.cpAdmin details {
+  background: white;
+  padding: 15px;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.cpAdmin summary {
+  font-size: 16px;
+  margin: 0;
+}
+.cpAdmin label {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0;
+}
+.cpAdmin textarea {
+  min-height: 110px;
+  font: inherit;
+}
+@media (max-width: 630px) {
+  .cp .testHero > div {
+    padding: 24px 0;
+  }
+  .cp .cpFind {
+    gap: 9px;
+  }
+  .cpFind label {
+    flex-basis: 100%;
+  }
+  .cpCard {
+    padding: 16px;
+  }
+  .cpBasket {
+    padding: 17px;
+  }
+  .cpBasket div {
+    margin: 0;
+  }
+  .cpBasket label {
+    width: 85%;
+  }
+  .cpTools > svg {
+    display: none;
+  }
+  .cp .cpTools select {
+    flex-basis: 100%;
+    width: 100%;
+  }
+  .cp nav a,
+  .cp nav button {
+    padding: 8px 10px;
+  }
+  .cp .cpHeart {
+    min-width: 44px;
+    height: 44px;
+  }
+}
+.cpTop img {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+}
+.cpStar .cpInfo {
+  font-weight: 550;
+}
+.cp .cpStar h3 {
+  font-size: 19px;
+}
+.cp .cpBasket {
+  scroll-margin: 80px;
+}
+.cpAdmin h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 18px 0;
+}
+.cpAdmin > p {
+  margin: 0 0 18px;
+  max-width: 76ch;
+}
+.cpAdmin details p {
+  margin: 10px 0;
+}
+.cpAdmin summary {
+  font-weight: 600;
+}
+.cpAdmin details a {
+  text-decoration: underline;
+  color: var(--w);
+}
+.cpAdmin [role="status"]:not(:empty) {
+  position: sticky;
+  top: 10px;
+  z-index: 1;
+  background: #f8eee3;
+  padding: 14px;
+}

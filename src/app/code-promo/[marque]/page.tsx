@@ -6,9 +6,9 @@ import { ChevronRight, ExternalLink } from "lucide-react";
 import Header from "@/app/components/Header";
 import AdBlock from "@/app/components/AdBlock";
 import NewsletterInline from "@/app/components/NewsletterInline";
-import OfferCard from "@/app/components/OfferCard";
+import OfferGrid from "@/app/components/OfferGrid";
 import { CODE_PROMO_BRANDS, getBrandBySlug } from "@/lib/code-promo-data";
-import { getActiveOffers } from "@/lib/code-promo-offers";
+import { CODE_PROMO_OFFERS } from "@/lib/code-promo-offers";
 import { getAllArticles, isEffectivelyExpired } from "@/lib/articles";
 
 interface PageProps { params: Promise<{ marque: string }>; }
@@ -77,8 +77,8 @@ export default async function CodePromoBrandPage({ params }: PageProps) {
   const { marque } = await params;
   const brand = getBrandBySlug(marque);
   if (!brand) notFound();
-  const currentOffers = getActiveOffers().filter((offer) => offer.brandSlug === brand.slug);
-  const referenceDate = new Date().toISOString().slice(0, 10);
+  const currentOffers = CODE_PROMO_OFFERS.filter((offer) => !offer.archived && offer.brandSlug === brand.slug);
+  const referenceDate = new Date().toISOString();
 
   const allMatching = getAllArticles().filter((a) => matchesBrand(a.meta.tags, brand.matchTags));
   const directOffers = allMatching.filter((a) =>
@@ -126,7 +126,7 @@ export default async function CodePromoBrandPage({ params }: PageProps) {
             </h1>
             <p style={{ color: "rgba(255,255,255,0.92)", fontSize: "1.05rem", maxWidth: "780px", marginBottom: "20px", lineHeight: 1.5 }}>
               {currentOffers.length > 0 ? (
-                <><strong>{currentOffers.length} offre{currentOffers.length > 1 ? "s" : ""} en cours</strong> pour {brand.name}, avec leurs codes et conditions ci-dessous.</>
+                <>Retrouvez les conditions des offres {brand.name} ci-dessous.</>
               ) : active.length > 0 ? (
                 <><strong>{active.length} article{active.length > 1 ? "s" : ""}</strong> consacré{active.length > 1 ? "s" : ""} à {brand.name}, plus nos guides utiles.</>
               ) : (
@@ -184,41 +184,12 @@ export default async function CodePromoBrandPage({ params }: PageProps) {
                 </p>
               )}
               <div style={{ display: "grid", gap: "14px" }}>
-                {currentOffers.map((offer) => (
-                  <OfferCard key={offer.id} offer={offer} referenceDate={referenceDate} />
-                ))}
+                <OfferGrid compact offers={currentOffers} referenceTime={referenceDate} />
               </div>
             </div>
           </section>
         )}
 
-        {brand.currentOffer && (
-          <section className="section-sm">
-            <div className="container">
-              <div style={{
-                maxWidth: "760px",
-                margin: "0 auto",
-                padding: "24px",
-                border: `2px solid ${brand.color}`,
-                borderRadius: "18px",
-                background: "white",
-                boxShadow: "0 12px 30px -18px rgba(0,0,0,0.35)",
-                textAlign: "center",
-              }}>
-                <p style={{ margin: "0 0 6px", color: "#6B7280", fontWeight: 700 }}>Code promo vérifié</p>
-                <div style={{ fontSize: "clamp(1.7rem, 6vw, 2.5rem)", fontWeight: 900, letterSpacing: "0.06em", color: brand.color }}>
-                  {brand.currentOffer.code}
-                </div>
-                <p style={{ fontSize: "1.15rem", fontWeight: 800, margin: "8px 0 4px" }}>{brand.currentOffer.discount}</p>
-                <p style={{ color: "#6B7280", margin: "0 0 16px" }}>{brand.currentOffer.conditions}</p>
-                <a href={brand.affiliateUrl} target="_blank" rel="nofollow sponsored noopener" className="btn btn-primary" style={{ padding: "12px 24px" }}>
-                  Utiliser {brand.currentOffer.code} <ExternalLink size={15} />
-                </a>
-                <p style={{ color: "#9CA3AF", fontSize: "0.78rem", margin: "12px 0 0" }}>Vérifié le {brand.currentOffer.verifiedAt}</p>
-              </div>
-            </div>
-          </section>
-        )}
 
         {active.length > 0 && (
           <section className="section">

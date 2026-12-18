@@ -1,7 +1,8 @@
 import type { CodePromoOffer } from "./code-promo-offers";
 
+const calendar = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" });
 export function parisDate(now: Date): string {
-  return now.toLocaleDateString("en-CA", { timeZone: "Europe/Paris" });
+  return calendar.format(now);
 }
 
 /** Une date sans heure reste valable jusqu'à la fin du jour, à Paris. */

@@ -12,6 +12,7 @@ import { isCodePromoOfferActive } from "./code-promo-status";
 export type OfferType = "code" | "offre" | "soldes" | "cashback" | "livraison" | "newsletter" | "parrainage" | "cadeau" | "fidelite";
 
 export interface CodePromoOffer {
+  details?: import("./promo-rules").Rule;
   id: string;                    // unique
   brandSlug: string;             // référence à CODE_PROMO_BRANDS (sinon utilise brandName)
   brandName?: string;            // override du nom marque si brandSlug n'est pas dans CODE_PROMO_BRANDS

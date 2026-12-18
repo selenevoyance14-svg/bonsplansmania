@@ -518,6 +518,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
         <button className={section === "archived" ? styles.navActive : ""} onClick={() => showSection("archived")}><Archive size={18}/> Fiches archivées <b>{archivedCount}</b></button>
         <a href="/administration/cadeaux"><ShoppingBag size={18}/> Collections cadeaux</a>
         <a href="/administration/prozis">Pilotage Prozis</a>
+        <a href="/administration/codes-promo">Suivi des codes promo</a>
         <button className={section === "deals" ? styles.navActive : ""} onClick={() => showSection("deals")}><ShoppingBag size={18}/> Toutes les offres <b>{effectiveDeals.length}</b></button>
         <button className={section === "codes" ? styles.navActive : ""} onClick={() => showSection("codes")}><Tag size={18}/> Codes promo <b>{summary.totalCodes}</b></button>
         <button className={section === "homepage" ? styles.navActive : ""} onClick={() => showSection("homepage")}><ArrowUp size={18}/> Page d’accueil <b>15</b></button>

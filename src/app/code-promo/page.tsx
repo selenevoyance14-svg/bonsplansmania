@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ChevronRight, Tag } from "lucide-react";
+import { Tag } from "lucide-react";
 import Header from "@/app/components/Header";
 import AdBlock from "@/app/components/AdBlock";
 import OfferGrid from "@/app/components/OfferGrid";
@@ -7,8 +7,8 @@ import { CODE_PROMO_BRANDS } from "@/lib/code-promo-data";
 import { CODE_PROMO_OFFERS } from "@/lib/code-promo-offers";
 
 export const metadata: Metadata = {
-  title: "Codes promo du moment vérifiés | BonsPlansMania",
-  description: "Tous les codes promo, offres, ventes privées et cashback des grandes marques beauté, mode et lifestyle. Mis à jour chaque jour.",
+  title: "Codes promo et réductions du moment | BonsPlansMania",
+  description: "Recherchez une réduction par marchand et comparez les seuils, les dates et les conditions avant de commander.",
   alternates: { canonical: "https://bonsplansmania.fr/code-promo" },
 };
 
@@ -23,38 +23,7 @@ export default function CodePromoIndexPage() {
     <>
       <Header activePage="/code-promo" />
       <main>
-        {/* Hero */}
-        <section
-          style={{
-            background: "linear-gradient(135deg, #F4F0E8 0%, #F7EBED 100%)",
-            padding: "48px 0 34px",
-            color: "#1F1B19",
-            borderBottom: "1px solid #D9D2C8",
-          }}
-        >
-          <div className="container">
-            <nav className="breadcrumbs" style={{ color: "#635C56" }}>
-              <a href="/" style={{ color: "#635C56" }}>Accueil</a>
-              <ChevronRight size={12} style={{ margin: "0 4px", opacity: 0.5 }} />
-              <span>Codes promo du moment</span>
-            </nav>
-            <h1 style={{ fontSize: "clamp(1.8rem, 4.5vw, 2.5rem)", fontWeight: 900, marginBottom: "10px", letterSpacing: "-0.02em" }}>
-              Codes promo du moment
-            </h1>
-            <p style={{ color: "#635C56", fontSize: "1.05rem", maxWidth: "780px", lineHeight: 1.6 }}>
-              Retrouve les codes promo, remises, cashback et offres de livraison en cours.
-              Consulte les dates et les conditions avant de commander.
-            </p>
-          </div>
-        </section>
-
-        {/* Mur d'offres */}
-        <section className="section" style={{ paddingTop: "32px" }}>
-          <div className="container">
-            <OfferGrid offers={CODE_PROMO_OFFERS} referenceDate={referenceDate} referenceTime={now.toISOString()} />
-          </div>
-        </section>
-
+        <OfferGrid offers={CODE_PROMO_OFFERS} referenceDate={referenceDate} referenceTime={now.toISOString()} />
         <section className="container" style={{ padding: "0" }}>
           <AdBlock />
         </section>
