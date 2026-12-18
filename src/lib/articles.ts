@@ -261,6 +261,7 @@ export interface ArticleMeta {
   hideHeaderCta?: boolean;
   hideOfferSummary?: boolean;
   /** Guides multi-produits : seuls les boutons éditoriaux du contenu sont affichés. */
+  promoOfferIds?: string[];
   hideAutomaticCtas?: boolean;
   amazonAsin?: string;
   readingTime: string;
@@ -407,6 +408,7 @@ export function getArticleBySlug(slug: string): Article | null {
       affiliateLabel: data.affiliateLabel,
       hideHeaderCta: data.hideHeaderCta === true,
       hideOfferSummary: data.hideOfferSummary === true,
+      promoOfferIds: Array.isArray(data.promoOfferIds) ? data.promoOfferIds.filter((id: unknown) => typeof id === "string") : typeof data.promoOfferId === "string" ? [data.promoOfferId] : undefined,
       hideAutomaticCtas: !!guide || data.hideAutomaticCtas === true,
       amazonAsin: amazonArticle ? extractAmazonAsin(data, content) : undefined,
       readingTime: stats.text.replace("min read", "min"),

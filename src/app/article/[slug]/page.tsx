@@ -9,6 +9,8 @@ import { Price } from "@/app/components/DealPilot";
 import { cents } from "@/lib/deal-model";
 import DealPilot from "@/app/components/DealPilot";
 import { formatArchiveDate } from "@/lib/deal-archive";
+import OfferGrid from "@/app/components/OfferGrid";
+import { CODE_PROMO_OFFERS } from "@/lib/code-promo-offers";
 import OfferCodes from "@/app/components/OfferCodes";
 import {multipleChoices,purchaseTerms,wheyExample,pricedBoxOffers} from "@/lib/article-commerce";
 import LiveRelatedArticles from "@/app/components/LiveRelatedArticles";
@@ -538,6 +540,9 @@ export default async function ArticlePage({ params }: PageProps) {
               <h1>{slug===wheyExample ? "Prozis Whey Prime Isolate + Creatine 907 g, exemple de panier du 13 décembre 2026" : <AmazonOfferText asin={!isExpired && !shouldHideAmazonPrice(slug) && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${slug}`) ? article.meta.amazonAsin : undefined} title={article.meta.title} />}</h1>
               <p className="article-subtitle">{article.meta.description}</p>
 
+              {!isExpired && !!article.meta.promoOfferIds?.length && (
+                <OfferGrid compact offers={CODE_PROMO_OFFERS.filter(offer => article.meta.promoOfferIds?.includes(offer.id))} />
+              )}
               {!isExpired && slug === wheyExample && <OfferCodes />}
               {!isExpired && terms && slug !== wheyExample && <p><strong>{terms}</strong> · Voir les conditions ci-dessous</p>}
               {article.meta.price && !isExpired && !article.meta.hideOfferSummary && <p>{[article.meta.merchant,article.meta.seller,article.meta.variant].filter(Boolean).join(" · ")} · Livraison {article.meta.deliveryPrice || "à vérifier"}</p>}
