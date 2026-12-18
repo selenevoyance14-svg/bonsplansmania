@@ -150,13 +150,15 @@ export function TestCard({ x }: { x: Campaign }) {
     </div>
   );
 }
-function section(title: string, list: Campaign[], now: Date, mini = false) {
+function section(title: string | null, list: Campaign[], now: Date, mini = false) {
   return list.length ? (
     <section>
-      <h2 className="testSection group">
-        <Sparkles size={22} />
-        {title}
-      </h2>
+      {title && (
+        <h2 className="testSection group">
+          <Sparkles size={22} />
+          {title}
+        </h2>
+      )}
       <div className={"grid " + (mini ? "small" : "")}>
         {list.map((x) => (
           <Card key={x.slug} x={x} now={now} mini={mini} />
@@ -325,8 +327,14 @@ export function TestCatalogue({ items }: { items: Campaign[] }) {
             key={JSON.stringify(filters)}
             open={filtered && !dated.length}
           >
-            <summary>Ouverture à vérifier ({unknown.length})</summary>
-            {section("Sans date de clôture confirmée", unknown, now, true)}
+            <summary>
+              <span aria-hidden="true">🎁</span> Tests produits sans date de clôture confirmée ({unknown.length})
+            </summary>
+            <p>
+              Certaines campagnes peuvent encore accepter des candidatures.
+              Vérifiez leur disponibilité auprès de la marque.
+            </p>
+            {section(null, unknown, now, true)}
           </details>
         )}
         {!matches.length && (
