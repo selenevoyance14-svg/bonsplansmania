@@ -4,7 +4,7 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { getAllArticles, isEffectivelyExpired } from './articles';
 import { ageInYears, priceForBudget, referenceFor } from './gift-details';
-import { amount, fresh, type Gift, type GiftInterest } from './gift-engine';
+import { amount, fresh, giftImageAllowed, type Gift, type GiftInterest } from './gift-engine';
 import { BRAND_DEFINITIONS, normalizeBrandTag } from './brand-directory';
 const rules: [
     GiftInterest,
@@ -24,7 +24,7 @@ export function getGiftCatalog(now = Date.now(), includeStale = false): {
     let excluded = 0;
     const seen = new Set<string>();
     for (const { meta } of getAllArticles()) {
-        if (!['bon-plan', 'box-beaute', 'calendrier-avent'].includes(meta.category) || isEffectivelyExpired(meta) || meta.archiveOnly || meta.noindex || !meta.affiliateUrl) {
+        if (!['bon-plan', 'box-beaute', 'calendrier-avent', 'guide'].includes(meta.category) || isEffectivelyExpired(meta) || meta.archiveOnly || meta.noindex) {
             excluded++;
             continue;
         }
@@ -34,6 +34,18 @@ export function getGiftCatalog(now = Date.now(), includeStale = false): {
             continue;
         const raw = matter(fs.readFileSync(file, 'utf8'));
         const d = raw.data;
+        if (Array.isArray(d.products) && d.products.length) {
+            for (const item of selectionGifts(d.products, meta.slug, meta.date, meta.endDate)) {
+                if (!fresh(item, now)) continue;
+                const identity = normalize(item.brand + ' ' + item.title.split(' · ')[0]);
+                if (seen.has(identity) || seen.has(item.go)) continue;
+                seen.add(identity);
+                seen.add(item.go);
+                gifts.push(item);
+            }
+            continue;
+        }
+        if (!meta.affiliateUrl || meta.category === "guide") continue;
         const text = normalize([meta.title, meta.description, ...meta.tags].join(' '));
         if (/concours|a gagner|test gratuit|candidature|\bcode promo\b|abonnement|satisfait.rembourse|100.?%.?rembourse|selection de|comparatif|bons plans.*:|complement alimentaire|huile essentielle.*gelul|glucosamine|creatine|whey|proteine|amino.pump|amino.acide|pre.workout|granions|magnesium|chardon.marie/.test(text))
             continue;
@@ -73,3 +85,40 @@ export function getGiftCatalog(now = Date.now(), includeStale = false): {
     }
     return { asOf: now, gifts, latest: gifts.map(g => g.checked!).sort().at(-1) || null, excluded };
 }
+
+// A grouped article is not itself a purchasable gift. Use only its dated,
+// available individual offers, never a conditional basket or an Amazon snapshot.
+function selectionGifts(products: ProductRow[], slug: string, published: string, ends?: string) {
+    const result: Gift[] = [];
+    for (const p of products) {
+        if (!p?.brand || !p.name || !p.photo || !Array.isArray(p.offers)) continue;
+        const text = normalize(p.brand + ' ' + p.name);
+        let interests: GiftInterest[];
+        if (/^lego\b|^play-doh|^asmodee|^hasbro|^buki |^clementoni|^canal toys|^science4you|^aquabeads/.test(text)) interests = ['Jouets'];
+        else if (/^scribble snacks/.test(text)) interests = /trousse/.test(text) ? ['Loisirs créatifs'] : /sac |porte-cles/.test(text) ? ['Mode'] : ['Maison'];
+        else if (/^kusmi tea|^palais des thes/.test(text)) interests = ['Gourmandises'];
+        else if (/^mon bijou secret/.test(text)) interests = ['Maison'];
+        else if (/^adopt\b/.test(text) && /30\s*ml/i.test(p.format)) interests = ['Beauté'];
+        else continue;
+        if (!giftImageAllowed(p.photo)) continue;
+        for (const o of p.offers) {
+            if (!o?.merchant || o.available !== true || !Number.isSafeInteger(o.cents) || o.cents <= 0 ||
+                !o.checked || !/^[\w.-]+$/.test(o.alias || '') || o.asin || /amazon/i.test(o.merchant) || o.code || o.condition) continue;
+            const label = /^adopt\b/.test(text) ? 'Eau de parfum ' : /^mon bijou secret/.test(text) ? 'Bougie bijou ' : interests.includes('Gourmandises') ? 'Thé ' : '';
+            const title = [label + p.name, p.format].filter(Boolean).join(' · ');
+            if (priceForBudget((o.cents / 100).toFixed(2) + ' €', p.name) === null) continue;
+            result.push({
+                title, brand: canonicalBrand(p.brand), interests, description: p.advice || '', image:p.photo, alt:p.alt || p.name,
+                id: 'selection-' + o.alias, href: '/article/' + slug, go: '/go/' + o.alias,
+                price:o.cents / 100, merchant:o.merchant, checked:o.checked, published, ends,
+                reference:null, referenceKind:null, audiences:[], occasions:[],
+                minAge:ageInYears((p.format || '').replace(/(\d+) ans et plus/i, 'dès $1 ans')), adultOnly:false,
+            });
+        }
+    }
+    return result;
+}
+type ProductRow = {
+    brand:string; name:string; format:string; photo:string; alt:string; advice:string;
+    offers:{merchant:string; available:boolean; cents:number; alias:string; checked:string; asin?:string; code?:string; condition?:string}[];
+};

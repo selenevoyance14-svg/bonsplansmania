@@ -119,6 +119,9 @@ export type GiftList = {
     people: GiftPerson[];
 };
 export const initialList: GiftList = { version: 1, people: [] };
+export function giftImageAllowed(src: string) {
+    return /^(?:\/images\/|https:\/\/(?:media\.e\.leclerc|media\.carrefour\.fr)\/)/.test(src) && !/\.svg\b/i.test(src);
+}
 export function readList(text: string | null): GiftList { try {
     const x = JSON.parse(text || 'null');
     if (x?.version !== 1 || !Array.isArray(x.people))
@@ -132,7 +135,7 @@ export function readList(text: string | null): GiftList { try {
         const ids = new Set();
         const items: SavedGift[] = [];
         for (const i of p.items.slice(0, 50)) {
-            if (!i || typeof i.giftId !== 'string' || ids.has(i.giftId) || typeof i.title !== 'string' || typeof i.href !== 'string' || !i.href.startsWith('/article/') || typeof i.image !== 'string' || (!i.image.startsWith('/images/') && !(i.image === '' && i.giftId.startsWith('guide-'))))
+            if (!i || typeof i.giftId !== 'string' || ids.has(i.giftId) || typeof i.title !== 'string' || typeof i.href !== 'string' || !i.href.startsWith('/article/') || typeof i.image !== 'string' || (!giftImageAllowed(i.image) && !(i.image === '' && i.giftId.startsWith('guide-'))))
                 continue;
             ids.add(i.giftId);
             const valid = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && n >= 0;

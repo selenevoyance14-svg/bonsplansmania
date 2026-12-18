@@ -56,7 +56,8 @@ export default function GiftFinder({gifts,guides,now,defaultOccasion,standalone,
   const nearby=useMemo(()=>query && search && !search.results.length ? similarCollections(shoppingCollections(gifts,now),query,gifts,now) : [],[query,search,gifts,now]);
   const matches=useMemo(()=>{
     const ordered=recommend(found,profile,now);
-    if (!surprise.length) return ordered;
+    if (!surprise.length) return profile.sort === 'pertinence' && profile.budget && !query
+      ? diverseGifts(ordered) : ordered;
     return surprise.flatMap(id=>ordered.filter(g=>g.id===id));
   },[found,profile,now,surprise]);
   const guideMatches=useMemo(()=>recommend(search?.results.filter(g=>g.href===g.go) ?? ideas,profile,now),[search,ideas,profile,now]);

@@ -2,6 +2,9 @@ import type { Gift } from './gift-engine';
 export const giftText = (g: Gift) => [g.title,g.description,g.brand,...(g.tags||[])].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 export function giftPotential(g: Gift): number {
  const text=giftText(g);
+ const title=normalizedTerm(g.title);
+ if (/\b(omega [369]|omegas? 3|complements? alimentaires?|gelules?|deodorants?|anti transpirants?|cremes? de jour|gel lavant|droguerie|beurre de cacao|duos rechargeables?)\b/.test(title) && !/\b(coffret cadeau|box cadeau)\b/.test(title)) return 10;
+ if (/\b(peluche|bougie bijou|jeu de societe|coffret|lego|play doh|scribble snacks|kusmi tea|palais des thes|mon bijou secret|adopt)\b/.test(normalizedTerm(g.brand+' '+g.title))) return 90;
  if (/\blessive\b|\bdetergent\b|\badoucissant\b|\bdetachant\b|liquide vaisselle|capsules? lave vaisselle|tablettes? lave vaisselle|lingettes? desinfectantes?|papier toilette|essuie tout|sacs? poubelle|\bjavel\b|\bcouches\b|protections? urinaires?|serviettes? hygieniques?|croquettes?|patee pour chat/.test(text)) return 0;
  if (/tondeuse autoportee|tracteur de jardin|robot tondeuse|robot (?:de )?piscine|debroussailleuse|nettoyeur haute pression|cartouches? d encre|imprimante|routeur|repeteur wifi|distributeur croquettes|litiere|meuble sous lavabo|hotte|refrigerateur|lave linge|scie beton|aspirateur/.test(text)) return 10;
  if (/coffret|cadeau|peluche|bijou|collier|bracelet|parfum|bougie|puzzle|lego|playmobil|barbie|stitch/.test(text)) return 75;

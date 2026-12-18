@@ -15,7 +15,7 @@ export function searchGifts(gifts: Gift[], query: string, now: number) {
  const recipient=RECIPIENTS.find(r=>has(text,r)) || (monthMatch?'Bébé':'') || (/\b(mamie|papi)\b/.test(text) ? 'Grands-parents' : '') || (/\b(fille|garcon|ado|adolescente)\b/.test(text) ? (ageMatch ? Number(ageMatch[1]) < 13 ? 'Enfant' : Number(ageMatch[1]) < 18 ? 'Adolescent' : '' : /\bado(?:lescente)?\b/.test(text) ? 'Adolescent' : 'Enfant') : ageMatch&&Number(ageMatch[1])<18?(Number(ageMatch[1])>=13?'Adolescent':'Enfant'):'');
  const audience=/\bfille\b/.test(text)?'Femme':/\bgarcon\b/.test(text)?'Homme':'';
  const occasion=OCCASIONS.find(o=>has(text,o))||emptyProfile.occasion;
- const allowPractical=/\b(lessive|detergent|aspirateur|imprimante|litiere|tondeuse|debroussailleuse|croquettes)\b|robot (?:de )?piscine|repeteur wifi|cartouche.*encre/.test(text);
+ const allowPractical=/\b(omega 3|deodorant|creme de jour|gel lavant|complement alimentaire|beurre de cacao|droguerie)\b|\b(lessive|detergent|aspirateur|imprimante|litiere|tondeuse|debroussailleuse|croquettes)\b|robot (?:de )?piscine|repeteur wifi|cartouche.*encre/.test(text);
  const profile={...emptyProfile,ageMonths:monthMatch?.[1]||'',brands,interests,recipient,audience,occasion,allowPractical,allowChildToys:false,age:ageMatch?.[1]||'',budget:budget!==null?String(strict?Math.max(0,Math.round(budget*100)-1)/100:budget):''};
  const requestedThemes=GIFT_THEMES.filter(t=>t.terms.some(term=>has(text,term)));
  profile.allowChildToys = requestedThemes.some(t=>t.kind==='Licences');
