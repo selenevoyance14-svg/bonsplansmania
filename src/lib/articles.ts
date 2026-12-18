@@ -434,7 +434,9 @@ export function getArticleBySlug(slug: string): Article | null {
   if (article.meta.published && !isEffectivelyExpired(article.meta)) {
     article.meta.productHeading = article.meta.amazonHeading
       ? {...article.meta.amazonHeading, merchant: "Amazon"}
-      : merchantHeading(article.meta, data, multipleChoices(safeContent));
+      : article.meta.deal?.kind === "single" && article.meta.amazonAsin
+        ? { title: article.meta.title, detail: "", intro: article.meta.description, merchant: "Amazon" }
+        : merchantHeading(article.meta, data, multipleChoices(safeContent));
   }
   return article;
 }

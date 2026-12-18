@@ -127,3 +127,14 @@ export function parsePrice(raw?: string): ParsedPrice {
         : undefined,
   };
 }
+
+// Keep qualifiers such as “dès” and coupon conditions with the selling price.
+export function titlePriceParts(raw?: string) {
+  return formatPriceLabel(raw)?.replace(/^à partir de\s+/i, "dès ").replace(/\s*\($/, "")
+    .match(/^(dès\s+)?(\d[\d\s]*(?:[.,]\d{1,2})?\s*€)(?! de réduction| remboursé)(.*)$/i);
+}
+
+export function priceInRelatedTitle(item: { category: string; productHeading?: { title: string }; price?: string }) {
+  return item.category === "bon-plan" && item.productHeading && !item.productHeading.title.includes("€")
+    && !!titlePriceParts(item.price);
+}

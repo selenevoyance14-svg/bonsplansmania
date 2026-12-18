@@ -189,6 +189,8 @@ export default function CarrefourBrand({
             {list.slice(0, limit).map((r) => {
               const url = "/article/" + r.slug;
               const amount = r.paid ?? r.recorded;
+              const amountInTitle = Array.from(r.title.matchAll(/(\d+(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d{1,2})?)\s*€/g))
+                .some(([, value]) => Math.round(Number(value.replace(/\s/g, "").replace(",", ".")) * 100) === amount);
               const old =
                 !r.evergreen &&
                 now - Date.parse(r.updated || r.date) > 21 * 86400000;
@@ -223,10 +225,8 @@ export default function CarrefourBrand({
                       />
                     </div>
                     <h2 className="bpm-card-h-title">{r.title}
-                      {!r.selection && amount != null && !r.title.includes("€") && <>
-                        {" à "}{money.format(amount / 100)}
-                        {r.before != null && r.before > amount && " au lieu de " + money.format(r.before / 100)}
-                      </>}
+                      {!r.selection && amount != null && !amountInTitle &&
+                        <strong className="tech-title-price">{r.title.includes("€") ? " · " : " à "}{money.format(amount / 100)}{r.paid != null ? " à payer" : ""}</strong>}
                     </h2>
                     {old && (
                       <small>
@@ -239,9 +239,9 @@ export default function CarrefourBrand({
                       <div>
                         {amount != null && (
                           <div className="bpm-card-h-price">
-                            <strong className="bpm-card-h-price-now">
+                            {r.selection && <strong className="bpm-card-h-price-now">
                               {money.format(amount / 100)}{r.paid != null ? " à payer" : ""}
-                            </strong>
+                            </strong>}
                             {r.before && r.before > amount && <>
                               <del className="bpm-card-h-price-was">{money.format(r.before / 100)}</del>
                               <span className="bpm-card-h-chip">−{Math.round(100 * (1 - amount / r.before))} %</span>

@@ -98,6 +98,7 @@ export default function BrandFilter({
   adEvery,
   showPriceFilter = false,
   carrefour = false,
+  offerDetailsAtTop = false,
 }: {
   articles: ArticleListItem[];
   brands: BrandDef[];
@@ -108,6 +109,7 @@ export default function BrandFilter({
   adEvery?: number;
   showPriceFilter?: boolean;
   carrefour?: boolean;
+  offerDetailsAtTop?: boolean;
 }) {
   const [visible, setVisible] = useState(PER_PAGE);
   const [selectedBrand, setSelectedBrand] = useState<string>("");
@@ -440,9 +442,10 @@ export default function BrandFilter({
                         </time>
                       </div>
                       <h2 className="bpm-card-h-title"><CardOffer article={article} mode="title" /></h2>
+                      {offerDetailsAtTop && <CardOffer article={article} mode="status" />}
                       <p className="bpm-card-h-excerpt">{article.productHeading?.intro ?? article.description}</p>
                       <div className="bpm-card-h-footer">
-                        <CardOffer article={article} mode="price" />
+                        <CardOffer article={article} mode={offerDetailsAtTop ? "reference" : "price"} />
                         {hasExternalAffiliate ? (
                           <a
                             href={affiliateHref}

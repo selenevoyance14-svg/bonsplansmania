@@ -10,6 +10,6 @@ export function cardFields({meta, content}: Article) {
       ? undefined : meta.prix_origine,
     hideReferencePriceInTitle: meta.hideReferencePriceInTitle,
     deal: meta.deal,
-    multipleOffers: !!meta.guide || (!!meta.amazonAsin && multipleChoices(content)),
+    multipleOffers: !!meta.guide || (!!meta.amazonAsin && !meta.deal && multipleChoices(content)),
   };
 }

@@ -708,3 +708,13 @@
   color:#822c45;
   font-size:1.45rem;
 }
+
+.cardCopy h3:has(:global(.tech-title-price)),
+.todayTop h2:has(:global(.tech-title-price)),
+.merchantOfferTitle:has(:global(.tech-title-price)) {
+  display: block;
+  overflow: visible;
+  max-height: none;
+  -webkit-line-clamp: unset;
+  overflow-wrap: anywhere;
+}

@@ -44,7 +44,7 @@ export function merchantHeading(meta:ArticleMeta, data:Record<string,unknown>, m
     || /\b(?:sélection|comparatif|bons plans|ventes privées|idées cadeaux)\b/i.test(meta.title))) return
   const merchant=productMerchant(meta)
   if(!merchant) return
-  const title=meta.title.replace(/^bon plan\s*[:–-]?\s+/i,'')
+  const title=meta.title.replace(/\s*\(\d+(?:[.,]\d+)?\s*€\)(?=\s+à\s+\d)/i, '').replace(/^bon plan\s*[:–-]?\s+/i,'')
     .replace(/\s+(?:à partir de|à|dès|pour|au prix de|passe à|:)\s+\d[\d .,  ]*€.*$/i,'').trim()
     .replace(/\s*[:—–-]\s*dernier prix relevé de\s+[\d .,  ]+€(.*)$/i,'$1')
     .replace(/\s+\(?\d+[,.]\d{2}\s*€\)?$/,'')

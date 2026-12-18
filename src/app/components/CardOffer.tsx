@@ -1,19 +1,22 @@
 "use client";
 
+import {isOfferExpired} from "@/lib/article-commerce";
 import {cents} from "@/lib/deal-model";
 import ProductCardTitle from "./ProductCardTitle";
 import {useAmazonOfferState} from "@/lib/amazon-offer-client";
 import {cardOffer, liveCardAsin, type CardOfferData} from "@/lib/card-offer";
 
-export default function CardOffer({article, mode}: {article: CardOfferData; mode: "title" | "price"}) {
+export default function CardOffer({article, mode}: {article: CardOfferData; mode: "title" | "price" | "status" | "reference"}) {
   const asin = liveCardAsin(article);
   const live = useAmazonOfferState(asin);
-  const {title, now, was, labelledReference, savings, unavailable} = cardOffer(article, live);
-  const offer = article.priceInTitle && now?.match(/^(?:dès\s+|≈\s*)?(\d[\d\s]*(?:[.,]\d{1,2})?\s*€)(?! de réduction)/i);
+  const {title, now: rawPrice, was, labelledReference, savings, unavailable} = cardOffer(article, live);
+  const placeAtTop = article.priceInTitle ?? (article.category === "bon-plan" && !isOfferExpired(article));
+  const now = placeAtTop ? rawPrice?.replace(/\s*\($/, "").replace(/^(?:à partir de|offres neuves dès)\s+/i, "dès ") : rawPrice;
+  const offer = placeAtTop && now?.match(/^(?:dès\s+|≈\s*)?(\d[\d\s]*(?:[.,]\d{1,2})?\s*€)(?! de réduction| remboursé)/i);
   const amount = offer && cents(offer[1]);
   // Match the displayed offer, including prices refreshed after hydration.
-  const editorial = article.priceInTitle && now && !article.productHeading;
-  const heading = amount ? title : article.title;
+  const editorial = placeAtTop && now && !article.productHeading;
+  const heading = amount && live?.price ? title : article.title;
   const inline = editorial && amount
     ? Array.from(heading.matchAll(/(?:à\s+|dès\s+)?(\d+(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d{1,2})?\s*€)/gi))
         .find(m => cents(m[1]) === amount)
@@ -23,14 +26,15 @@ export default function CardOffer({article, mode}: {article: CardOfferData; mode
   const promotion = benefit && heading.match(/(?:[-−]\s*)?\d+(?:[.,]\d+)?\s*(?:%|€ de réduction)/i);
   const normalize = (value: string) => value.replace(/[-−\s]/g, "").toLowerCase();
   const highlight = inline || (promotion && normalize(promotion[0]) === normalize(benefit[0]) ? promotion : null);
-  const append = editorial && amount && !highlight && (/^dès\s/i.test(now)
+  const append = editorial && amount && !highlight && ((/^dès\s/i.test(now) && !heading.includes("€"))
     || (!article.multipleOffers && !/€|\beuros?\b/i.test(heading)));
   const techPrice = article.techProduct && cents(now) && (!asin || article.deal?.kind === "single" || live?.inStock === true);
   const inTitle = highlight || append || (article.productHeading && !article.productHeading.title.includes("€") && (amount || techPrice));
   if (mode === "title") {
     if (article.productHeading) return <ProductCardTitle heading={article.productHeading} price={inTitle ? now : undefined} />;
+    if (editorial && /^offres neuves dès/i.test(rawPrice || "")) return <span className="amazon-product-heading">{heading} <strong className="tech-title-price">{rawPrice}</strong></span>;
     if (append) return <span className="amazon-product-heading">{heading}
-      <strong className="tech-title-price"> {/^dès /i.test(now) ? "dès " + offer[1] : `à ${now}`}</strong>
+      <strong className="tech-title-price"> {/^(dès |≈)/i.test(now) ? now : `à ${now}`}</strong>
     </span>;
     if (!highlight) return <>{title}</>;
     const start = highlight.index!;
@@ -39,6 +43,10 @@ export default function CardOffer({article, mode}: {article: CardOfferData; mode
       <strong className="tech-title-price">{highlight[0]}</strong>{was && /^ au lieu de /i.test(suffix) ? null : suffix}
     </span>;
   }
+  // Never repeat a selected variant below a range or a multi-product headline.
+  if (editorial && amount && !inTitle && (heading.includes("€") || article.multipleOffers)) return null;
+  if (mode === "status" && inTitle) return null;
+  if (mode === "reference" && !inTitle) return null;
   if (unavailable) return <small>Indisponible sur Amazon</small>;
   if (!now && asin && live === undefined) return <small>Chargement du prix…</small>;
   if (!now) return asin ? <small>Voir le prix sur Amazon</small> : null;

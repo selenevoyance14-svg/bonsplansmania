@@ -1,6 +1,6 @@
-import { isJouetsArticle } from "@/lib/jouets-article";
+import { isOfferExpired } from "@/lib/article-commerce";
 import { isTechArticle } from "@/lib/tech-article";
-import { formatPriceLabel } from "@/lib/price";
+import { formatPriceLabel, extractPriceAmount, priceInRelatedTitle, titlePriceParts } from "@/lib/price";
 import offerStyles from "@/app/components/offers.module.css";
 import { Price } from "@/app/components/DealPilot";
 import { cents } from "@/lib/deal-model";
@@ -35,7 +35,6 @@ import AmazonLiveOffer from "@/app/components/AmazonLiveOffer";
 import AmazonProductImage from "@/app/components/AmazonProductImage";
 import { DEFAULT_OFFER_CTA, shouldHideAmazonPrice } from "@/lib/article-commerce";
 import ArticleDateLabel from "@/app/components/ArticleDateLabel";
-import { extractPriceAmount } from "@/lib/price";
 
 interface PageProps { params: Promise<{ slug: string }>; }
 
@@ -233,17 +232,17 @@ export default async function ArticlePage({ params }: PageProps) {
   const affiliateMerchant = getAffiliateMerchant(rawAffiliate);
   const affiliateLabel = article.meta.affiliateLabel || DEFAULT_OFFER_CTA;
   const multi = !!guide || multipleChoices(article.content);
-  const toyProduct = !isExpired && !guide && isJouetsArticle(article.meta);
+  const singleDeal = !isExpired && !guide && article.meta.category === "bon-plan" && !isOfferExpired(article.meta);
   const techProduct = !isExpired && !guide && isTechArticle(article.meta) && !!(deal || article.meta.merchantTip && article.meta.price);
   // A single Amazon deal may also link to a comparison model in its body.
-  const heading = !isExpired ? article.meta.productHeading ?? (techProduct && deal
+  const heading = !isExpired ? article.meta.productHeading ?? (singleDeal && deal
     ? { title: article.meta.title, detail: "", intro: article.meta.description, merchant: "Amazon" }
     : undefined) : undefined;
-  const displayPrice = formatPriceLabel(article.meta.price);
-  const recordedPrice = (techProduct || (toyProduct && !article.meta.amazonAsin)) && !deal && heading && !heading.title.includes("€")
+  const displayPrice = formatPriceLabel(article.meta.price)?.replace(/^à partir de\s+/i, "dès ");
+  const recordedPrice = (techProduct || (singleDeal && !article.meta.amazonAsin)) && !deal && heading && !heading.title.includes("€")
     ? cents(displayPrice) : undefined;
-  const qualifiedPrice = toyProduct && heading && !article.meta.amazonAsin && !recordedPrice && !heading.title.includes("€")
-    ? displayPrice?.match(/^(dès\s+)?(\d[\d\s]*(?:[.,]\d{1,2})?\s*€)( .+)$/i) : undefined;
+  const qualifiedPrice = singleDeal && heading && !article.meta.amazonAsin && !recordedPrice && !heading.title.includes("€")
+    ? titlePriceParts(displayPrice) : undefined;
   const liveHero = heading && article.meta.amazonHeading && article.meta.amazonAsin && !shouldHideAmazonPrice(slug) && affiliateUrl !== "#";
   if (heading && article.meta.amazonAsin) {
     // Older product tables also printed the technical ID in plain text.
@@ -492,10 +491,10 @@ export default async function ArticlePage({ params }: PageProps) {
               </div>
               <div className="article-content" id="selection" dangerouslySetInnerHTML={{__html:renderMarkdown(articleContent)}} />
             </> : deal ? <>
-<DealPilot heading={heading} priceInTitle={techProduct || toyProduct || deal?.priceInTitle} initial={Date.now()} deal={deal} title={article.meta.title} description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt} asin={article.meta.amazonAsin} alias={article.meta.affiliateAlias||slug} merchant={article.meta.merchant||""}/>
+<DealPilot heading={heading} priceInTitle={techProduct || singleDeal || deal?.priceInTitle} initial={Date.now()} deal={deal} title={article.meta.title} description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt} asin={article.meta.amazonAsin} alias={article.meta.affiliateAlias||slug} merchant={article.meta.merchant||""}/>
 <div className="article-content" dangerouslySetInnerHTML={{__html:renderMarkdown(heading ? articleContent : article.content)}}/>
 </> : <>
-            {heading ? <DealPilot heading={heading} qualifiedPrice={qualifiedPrice} priceInTitle={toyProduct && !!liveHero} recordedPrice={recordedPrice} initial={Date.now()} title={article.meta.title}
+            {heading ? <DealPilot heading={heading} qualifiedPrice={qualifiedPrice} priceInTitle={singleDeal && !!liveHero} recordedPrice={recordedPrice} initial={Date.now()} title={article.meta.title}
               description={article.meta.description} image={article.meta.image} alt={article.meta.imageAlt}
               asin={article.meta.amazonAsin} alias={affiliateRedirectSlug} merchant={heading.merchant} merchantTip={article.meta.merchantTip}
               terms={terms || undefined} seller={article.meta.seller} shipping={article.meta.deliveryPrice}>
@@ -677,8 +676,8 @@ export default async function ArticlePage({ params }: PageProps) {
                         <Image src={recommended.meta.image.toLowerCase().endsWith(".svg") ? "/images/articles/_placeholder-bonsplansmania-beige.png" : recommended.meta.image} alt={recommended.meta.imageAlt} fill style={{ objectFit: "cover" }} sizes="25vw" />
                       </div>
                       <div className="card-body" style={{ padding: "12px" }}>
-                        <h3 className="card-title" style={{ fontSize: "0.92rem", lineHeight: 1.3, margin: 0 }}>{recommended.meta.productHeading ? <ProductCardTitle heading={recommended.meta.productHeading} /> : recommended.meta.title}</h3>
-                        {recommended.meta.price && (
+                        <h3 className="card-title" style={{ fontSize: "0.92rem", lineHeight: 1.3, margin: 0 }}>{recommended.meta.productHeading ? <ProductCardTitle heading={recommended.meta.productHeading} price={recommended.meta.category === "bon-plan" ? recommended.meta.price : undefined} /> : recommended.meta.title}</h3>
+                        {recommended.meta.price && !priceInRelatedTitle(recommended.meta) && (
                           <strong style={{ display: "block", marginTop: "8px", fontSize: "0.9rem", color: "var(--foreground)" }}>
                             {recommended.meta.price}
                           </strong>

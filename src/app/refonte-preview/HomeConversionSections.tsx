@@ -37,11 +37,11 @@ export function hasHomeDestination({ meta, content }: Article) {
 function cardTitle(article: Article) {
   const {meta} = article;
   const asin = meta.slug === eaconnSellerOffer ? undefined : meta.amazonAsin;
-  if (meta.productHeading) return <ProductCardTitle heading={meta.productHeading} />;
+  if (meta.productHeading) return <CardPrice article={article} title />;
   return <HomeOfferPrice deal={meta.deal} mode="title" title={meta.title}
     asin={asin} price={meta.price} originalPrice={meta.prix_origine} referenceLabel={meta.referenceLabel} hideReferencePriceInTitle={meta.hideReferencePriceInTitle} />;
 }
-function CardPrice({article}:{article:Article}) {
+function CardPrice({article, title = false}:{article:Article; title?:boolean}) {
   const terms = purchaseTerms(article);
   const {meta} = article;
   const example = meta.slug === wheyExample;
@@ -51,9 +51,14 @@ function CardPrice({article}:{article:Article}) {
   const details = [meta.slug === eaconnSellerOffer ? "Relevé du 14 décembre" : "", meta.seller,meta.variant,meta.deliveryPrice ? "Livraison "+meta.deliveryPrice : meta.slug==="valise-vertical-studio-silkstrom-24-verte-sport-outlet-2026" ? "Livraison 8 € · offerte dès 100 €" : "",
     example ? "Exemple du 13 déc. hors port · FREE puis BONSMANIA" :
     kenwood ? "Prix payé · remboursement éventuel en plus" : terms].filter(Boolean).join(" · ");
+  if (title && meta.productHeading) {
+    if ((meta.slug.includes("prozis") && !recentObservation(article.content, "Prozis")) || (!displayPrice && (terms || !meta.amazonAsin)))
+      return <ProductCardTitle heading={meta.productHeading} />;
+    return <HomeOfferPrice heading={meta.productHeading} deal={meta.deal} mode="title" asin={meta.slug === eaconnSellerOffer ? undefined : meta.amazonAsin} price={meta.price} />;
+  }
   return <>
     {(displayPrice || (!terms && meta.amazonAsin)) &&
-      <HomeOfferPrice deal={meta.deal} mode="price" asin={meta.slug === eaconnSellerOffer ? undefined : meta.amazonAsin} price={meta.price} originalPrice={meta.prix_origine} referenceLabel={meta.referenceLabel} />}
+      <HomeOfferPrice heading={meta.productHeading} deal={meta.deal} mode="price" asin={meta.slug === eaconnSellerOffer ? undefined : meta.amazonAsin} price={meta.price} originalPrice={meta.prix_origine} referenceLabel={meta.referenceLabel} />}
     {details && <small>{details}</small>}
   </>;
 }
@@ -136,12 +141,12 @@ function OfferCards({ articles, emptyMessage }: { articles: Article[]; emptyMess
         {(meta.image || meta.amazonAsin) && <a {...link} className={styles.todayPhoto}>
           <AmazonProductImage asin={meta.amazonAsin} fallbackSrc={copy.photo} alt={meta.imageAlt || copy.title} priority={index===0} sizes="(max-width:640px) 90vw, 180px" objectFit="contain" padding="4px" />
         </a>}
-        <div><span>{copy.merchant}</span><h2><a {...link}>{meta.productHeading ? <ProductCardTitle heading={meta.productHeading} /> : copy.title}</a></h2>
+        <div><span>{copy.merchant}</span><h2><a {...link}>{meta.productHeading ? <HomeOfferPrice mode="title" heading={meta.productHeading} asin={copy.show ? meta.amazonAsin : undefined} deal={meta.deal} price={copy.show && !meta.amazonAsin ? meta.price : undefined} /> : copy.title}</a></h2>
           {copy.hint && <p>{copy.hint}</p>}
         </div>
       </div>
       <div className={styles.todayBuy}>
-        <div>{copy.show && <HomeOfferPrice mode="price" asin={meta.amazonAsin} deal={meta.deal} price={meta.amazonAsin?undefined:meta.price} originalPrice={copy.before} referenceLabel={meta.referenceLabel} />}</div>
+        <div>{copy.show && <HomeOfferPrice heading={meta.productHeading} mode="price" asin={meta.amazonAsin} deal={meta.deal} price={meta.amazonAsin?undefined:meta.price} originalPrice={copy.before} referenceLabel={meta.referenceLabel} />}</div>
         <a {...link}>{direct?"Voir l’offre ↗":copy.action}</a>
       </div>
       <footer>{copy.note && <span>{copy.note}</span>}

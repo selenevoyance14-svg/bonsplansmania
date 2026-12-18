@@ -43,6 +43,9 @@ export default async function BonsPlansJardinPage() {
 
   const cards = articles.map((a) => {
     const cl = categoryLabels[a.meta.category];
+    const fields = cardFields(a);
+    // A comparison can quote a minimum in its title and a different model in its metadata.
+    const hasRange = fields.multipleOffers && /dès\s+[\d\s,.]+€/i.test(a.meta.title);
     return {
       slug: a.meta.slug,
       title: a.meta.title,
@@ -57,8 +60,9 @@ export default async function BonsPlansJardinPage() {
       expired: a.meta.expired,
       endDate: a.meta.endDate,
       tags: a.meta.tags,
-      price: a.meta.price,
-      ...cardFields(a),
+      price: hasRange ? undefined : a.meta.price?.replace(/^à partir de\s+/i, "dès "),
+      ...fields,
+      priceInTitle: !a.meta.guide,
       affiliateUrl: a.meta.affiliateUrl,
     };
   });
@@ -132,6 +136,7 @@ export default async function BonsPlansJardinPage() {
             ) : (
               <BrandFilter
                 articles={cards}
+                offerDetailsAtTop
                 brands={JARDIN_BRANDS}
                 productTypes={JARDIN_PRODUCT_TYPES}
                 sortBrandsBy="alpha"

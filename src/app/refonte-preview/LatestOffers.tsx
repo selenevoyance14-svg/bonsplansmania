@@ -4,7 +4,6 @@ import {useState} from "react";
 import type {Article} from "@/lib/articles";
 import {withoutAmount} from "@/lib/article-commerce";
 import { canUseLiveAmazonTitle } from "@/lib/amazon-title";
-import ProductCardTitle from "../components/ProductCardTitle";
 import HomeOfferPrice from "./HomeOfferPrice";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -89,8 +88,8 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
                   updated={article.meta.updated}
                   variant="posted"
                 />
-                <h3><a {...link}>{article.meta.productHeading ? <ProductCardTitle heading={article.meta.productHeading} /> : (BON_PLAN_CATEGORIES.has(article.meta.category) || article.meta.category === "box-beaute")
-                  ? <HomeOfferPrice deal={article.meta.deal} referenceLabel={article.meta.referenceLabel} mode="title"
+                <h3><a {...link}>{(BON_PLAN_CATEGORIES.has(article.meta.category) || article.meta.category === "box-beaute")
+                  ? <HomeOfferPrice heading={article.meta.productHeading} deal={article.meta.deal} referenceLabel={article.meta.referenceLabel} mode="title"
                         title={liveOnly || !showPrice ? withoutAmount(article.meta.title) : article.meta.title}
                         price={liveOnly || !showPrice ? undefined : article.meta.price}
                         originalPrice={liveOnly || !showPrice ? undefined : originalPrice}
@@ -100,7 +99,7 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
                 <div className={styles.cardFooter}>
                   <div className={styles.priceGroup}>
                     {showPrice && (article.meta.price || asin) && (
-                      <HomeOfferPrice deal={article.meta.deal} referenceLabel={article.meta.referenceLabel} mode="price" price={liveOnly ? undefined : article.meta.price}
+                      <HomeOfferPrice heading={article.meta.productHeading} deal={article.meta.deal} referenceLabel={article.meta.referenceLabel} mode="price" price={liveOnly ? undefined : article.meta.price}
                         originalPrice={liveOnly ? undefined : originalPrice} asin={asin} />
                     )}
                     {article.meta.deliveryPrice ? (
