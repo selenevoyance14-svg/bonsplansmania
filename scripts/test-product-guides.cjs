@@ -65,5 +65,7 @@ test('Prix Amazon indépendants, port inconnu, rupture et contrôle impossible',
   const result=render(copy)
   assert(result.includes('Port à vérifier')&&!result.includes('Port compris'))
   assert(!result.includes('/go/'+b.alias))
-  assert(result.includes('Vérifier le prix') && result.includes('Disponibilité à vérifier'))
+  const unknown = result.split('<section').find(card => card.includes('/go/'+c.alias))
+  assert(unknown && unknown.includes('Prix à vérifier') && unknown.includes('Vérifier le prix'))
+  assert(!/Indisponible au relevé|En stock|<b>[^<]*€/.test(unknown))
 })

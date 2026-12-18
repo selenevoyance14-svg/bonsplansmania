@@ -79,35 +79,38 @@ function check(){
 }
 function inventory(){
   const {isEffectivelyExpired}=require('../src/lib/articles.ts')
+  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris'}).format(new Date())
   const rows=[]
   let total=0,active=0
   for(const file of git('ls-files','content/*.mdx')){
     if(!fs.existsSync(file))continue
     total++
     const {d,slug,title,guide,ids,reasons,intention,multi,content}=inspect(file)
-    if(d.published===false||d.draft||d.archiveOnly||isEffectivelyExpired(d))continue
+    if(String(d.date instanceof Date?d.date.toISOString():d.date||'').slice(0,10)>today||d.published===false||d.draft||d.archiveOnly||isEffectivelyExpired(d))continue
     active++
     if(special.test(d.category))continue
     const bespoke=custom.has(slug)
     if(!guide&&!bespoke&&d.category!=='guide'&&!intention&&ids.size<3)continue
     if(!guide&&!bespoke&&d.category!=='guide'&&d.price&&!intention&&!/^\|.*\/go\//m.test(content))continue
-    if(!guide&&!bespoke&&!multi&&!(d.category==='guide' && /achat|cadeau|choisir|offrir/i.test(title)))continue
-    const dated=/black friday|french days|printemps 2026|été 2026|rentrée 2026|(?:septembre|octobre|novembre) 2026/i.test(title)||d.endDate && String(d.endDate).slice(0,10)<'2026-12-16'
+    const info=!guide&&!bespoke&&!multi&&d.category==='guide'
+    if(!guide&&!bespoke&&!multi&&!info)continue
+    const dated=/black friday|french days|printemps 2026|été 2026|rentrée 2026|(?:septembre|octobre|novembre) 2026/i.test(title)||d.endDate && String(d.endDate instanceof Date?d.endDate.toISOString():d.endDate).slice(0,10)<today
     const count=guide?.products.length||ids.size
     const explicit=title.match(/(?:^|\s)(\d{1,2}) (?:idées|parfums|cadeaux|coffrets|modèles|références|produits|jouets|jeux|soins)\b/i)?.[1]
-    if(!guide&&!bespoke){
+    if(!guide&&!bespoke&&!info){
       if(dated)reasons.push('Période passée, offre à recontrôler')
       if(count<2||explicit && Number(explicit)!==count)reasons.push('Nombre de références à confirmer')
       if(!d.image||/placeholder|\.svg/.test(d.image))reasons.push('Visuel à revoir')
       if(!intention)reasons.push('Intention à confirmer')
       if(/marchands|vendeurs|où acheter/i.test(title))reasons.push('Produit unique possible')
     }
-    const status=guide?'Pilote':bespoke?'Personnalisé':reasons.length?'Avis requis':'Prêt à étudier'
-    rows.push({title,url:'https://bonsplansmania.fr/article/'+slug,count:guide?String(count):bespoke?(explicit||'?'):count?('≈ '+count):'?',model:guide?.presentation||intention||(/compar|différences|avantages et inconvénients/i.test(content)?'comparatif':'selection'),status,priority:guide||bespoke?'Déjà traité':dated?'Recontrôler':/noël|cadeaux/i.test(title)?'1':'2',issues:reasons.join(' · ')|| (bespoke?'Rendu dédié à conserver':guide?'Validation visuelle':'Prix et stocks à vérifier avant reprise')})
+    const status=info?'Guide informatif':bespoke?'Personnalisé':guide?'Pilote':reasons.length?'Avis requis':'Prêt à étudier'
+    rows.push({title,url:'https://bonsplansmania.fr/article/'+slug,count:guide?String(count):bespoke?(explicit||'?'):count?('≈ '+count):'?',model:info?'guide':guide?.presentation||intention||(/compar|différences|avantages et inconvénients/i.test(content)?'comparatif':'selection'),status,priority:guide||bespoke?'Déjà traité':dated?'Recontrôler':/noël|cadeaux/i.test(title)?'1':'2',issues:info?'Préserver le format éditorial':reasons.join(' · ')|| (bespoke?'Rendu dédié à conserver':guide?'Validation visuelle':'Prix et stocks à vérifier avant reprise')})
   }
   rows.sort((a,b)=>a.priority.localeCompare(b.priority)||a.title.localeCompare(b.title,'fr'))
   fs.mkdirSync('reports',{recursive:true})
-  fs.writeFileSync('reports/inventaire-guides.json',JSON.stringify({total,active,rows},null,2))
+  fs.writeFileSync('reports/inventaire-guides.json',JSON.stringify({today,total,active,rows},null,2))
+  require('./guide-inventory-html.cjs')({today,total,active,rows})
   console.log(total,active,rows.length)
 }
 if (require.main === module) { if (process.argv.includes('--inventory')) inventory(); else check() }
