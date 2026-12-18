@@ -236,15 +236,14 @@ function Results({ q, cat }: { q: string; cat: string }) {
               </div>
               <p role="status">
                 {hits.length} résultat{hits.length === 1 ? "" : "s"} pour « {q}{" "}
-                » {loading && " · Vérification des prix Amazon…"}
+                » {loading && <small>Recherche en cours…</small>}
               </p>
               {need && (
                 <p>
                   Seuls les prix confirmés comptent pour les budgets.{" "}
                   {amazon.length > count && (
-                    <button onClick={() => check(budgetPages + 1)}>
-                      Vérifier plus de prix Amazon ({amazon.length - count}{" "}
-                      restants)
+                    <button disabled={loading} onClick={() => check(budgetPages + 1)}>
+                      Rechercher d’autres offres
                     </button>
                   )}
                 </p>
