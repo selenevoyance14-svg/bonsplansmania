@@ -9,7 +9,9 @@ import {cardOffer, liveCardAsin, type CardOfferData} from "@/lib/card-offer";
 export default function CardOffer({article, mode}: {article: CardOfferData; mode: "title" | "price" | "status" | "reference"}) {
   const asin = liveCardAsin(article);
   const live = useAmazonOfferState(asin);
-  const {title, now: rawPrice, was, labelledReference, savings, unavailable} = cardOffer(article, live);
+  const liveCalendar = asin && (article.category === "calendrier-avent" || article.category === "calendrier");
+  const {title, now: rawPrice, was, labelledReference, savings, unavailable} = cardOffer(
+    liveCalendar ? {...article, price: undefined, prix_origine: undefined} : article, live);
   const placeAtTop = article.priceInTitle ?? (article.category === "bon-plan" && !isOfferExpired(article));
   const now = placeAtTop ? rawPrice?.replace(/\s*\($/, "").replace(/^(?:à partir de|offres neuves dès)\s+/i, "dès ") : rawPrice;
   const offer = placeAtTop && now?.match(/^(?:dès\s+|≈\s*)?(\d[\d\s]*(?:[.,]\d{1,2})?\s*€)(?! de réduction| remboursé)/i);

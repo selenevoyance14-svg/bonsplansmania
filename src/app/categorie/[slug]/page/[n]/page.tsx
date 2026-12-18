@@ -1,3 +1,4 @@
+import { adventCard, isAdventCategory } from "@/lib/advent-card";
 import {cardFields} from "@/lib/card-fields";
 import {OfferList} from "@/app/components/BrandFilter";
 import {hasDirectMerchantCta} from "@/lib/article-commerce";
@@ -125,7 +126,7 @@ export default async function CategoryPaginatedPage({ params }: PageProps) {
 
         <section className="section">
           <div className="container">
-            {slug==="bon-plan" ? <OfferList shown={pageArticles.map(a=>{
+            {isAdventCategory(slug) ? <OfferList shown={pageArticles.map(adventCard)} offerDetailsAtTop /> : slug==="bon-plan" ? <OfferList shown={pageArticles.map(a=>{
               const {slug,title,description,date,image,imageAlt,category,price,endDate}=a.meta;
               return {slug,title,description,date,image,imageAlt,category,price,endDate,categoryLabel:"Bon Plan",categoryColor:"bon-plan",
                 ...cardFields(a),expiresSoon:expiresSoon(a.meta),direct:hasDirectMerchantCta(a.meta)?"/go/"+(a.meta.affiliateAlias||slug):undefined};

@@ -24,6 +24,7 @@ interface ArticleListItem extends CardOfferData {
   categoryColor: string;
   readingTime?: string;
   direct?: string;
+  advent?: boolean;
   expired?: boolean;
   expiresSoon?: boolean;
   endDate?: string;
@@ -414,13 +415,13 @@ export function OfferList({shown,carrefour=false,adEvery=-1,offerDetailsAtTop=fa
   return (
           <div className="bpm-card-h-grid">
             {shown.map((article, index) => {
-              const cta = carrefour ? "Voir les conditions" : CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
+              const cta = article.advent && !article.direct ? "Voir les détails" : carrefour ? "Voir les conditions" : CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
               const badge = BADGE_BY_COLOR[article.categoryColor];
               const savings = article.amazonAsin ? undefined : cardOffer(article).savings;
               const amazonAsin = article.amazonAsin
                 || article.affiliateUrl?.match(/amazon\.fr\/[^\s]*\/dp\/([A-Z0-9]{10})/i)?.[1]
                 || article.affiliateUrl?.match(/amazon\.fr\/dp\/([A-Z0-9]{10})/i)?.[1];
-              const hasExternalAffiliate = !!article.direct || hasDirectMerchantCta({
+              const hasExternalAffiliate = article.advent ? !!article.direct : !!article.direct || hasDirectMerchantCta({
                 category: article.category,
                 affiliateUrl: article.affiliateUrl,
                 expired: article.expired,
@@ -432,7 +433,8 @@ export function OfferList({shown,carrefour=false,adEvery=-1,offerDetailsAtTop=fa
                 <Fragment key={article.slug}>
                   <article className={`bpm-card-h bpm-card-h-${article.categoryColor} ${article.expired ? "bpm-card-h-expired" : ""}`}>
                     <a
-                      href={`/article/${article.slug}`}
+                      href={article.advent && article.direct || `/article/${article.slug}`}
+                      {...(article.advent && article.direct ? {target: "_blank", rel: "nofollow sponsored noopener"} : {})}
                       className="bpm-card-h-main-link"
                       aria-label={article.title}
                     />
@@ -470,9 +472,13 @@ export function OfferList({shown,carrefour=false,adEvery=-1,offerDetailsAtTop=fa
                       </div>
                       <h2 className="bpm-card-h-title"><CardOffer article={article} mode="title" /></h2>
                       {offerDetailsAtTop && <CardOffer article={article} mode="status" />}
+                      {article.advent && offerDetailsAtTop && <CardOffer article={article} mode="reference" />}
                       <p className="bpm-card-h-excerpt">{article.productHeading?.intro ?? article.description}</p>
                       <div className="bpm-card-h-footer">
-                        <CardOffer article={article} mode={offerDetailsAtTop ? "reference" : "price"} />
+                        {!(article.advent && offerDetailsAtTop) && <CardOffer article={article} mode={offerDetailsAtTop ? "reference" : "price"} />}
+                        {article.advent && article.direct && (
+                          <a href={`/article/${article.slug}`} style={{position:"relative",zIndex:2,textDecoration:"underline"}} aria-label={`Détails de l’offre — ${article.title}`}>Détails</a>
+                        )}
                         {hasExternalAffiliate ? (
                           <a
                             href={affiliateHref}

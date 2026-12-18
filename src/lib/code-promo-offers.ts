@@ -32,6 +32,15 @@ export interface CodePromoOffer {
 
 export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   {
+    id: "atida-tva-cash-decembre-2026", brandSlug: "atida", type: "cashback",
+    title: "Atida rembourse la TVA en cagnotte sans minimum d’achat",
+    value: "TVA", valueLabel: "EN ATIDA CASH",
+    starts: "2026-12-17", expires: "2026-12-18",
+    affiliateUrl: "https://nwq.atida.fr/?P512F8957CD2D1F1&redir=https%3A%2F%2Fwww.atida.fr%2F",
+    conditions: "Sans minimum d’achat, hors laits premier âge. Vous payez le prix affiché. Atida crédite la TVA en Atida Cash sous 24 h après confirmation de la commande.",
+    ...{ details: { category: "Parapharmacie", verification: "merchant" as const, checked: "2026-12-18", minimum: 0, immediate: false, summary: "Hors laits premier âge. Crédit en cagnotte sous 24 h après confirmation." } },
+  },
+  {
     id: "xmas15-decembre-2026", brandSlug: "beaba", type: "code", code: "XMAS15",
     value: "-15 %", valueLabel: "DÈS 90 €", featured: true,
     title: "Béaba – 15 % de remise dès 90 € d’achat pour Noël",

@@ -1,3 +1,4 @@
+import { adventCard, isAdventCategory } from "@/lib/advent-card";
 import {hasDirectMerchantCta} from "@/lib/article-commerce";
 import {newestFirst} from "@/lib/card-order";
 import { ContestCatalogue } from "@/app/components/Contests";
@@ -175,6 +176,10 @@ export default async function CategoryPage({ params }: PageProps) {
 
   if(slug==="bon-plan") articles.sort((a,b)=>newestFirst(a.meta,b.meta));
   const cards = articles.map((a) => {
+    if (isAdventCategory(slug)) return {
+      ...adventCard(a),
+      productTypes: getAdventCalendarUniverses(a.meta),
+    };
     const cl = categoryLabels[a.meta.category];
     return {
       slug: a.meta.slug,
@@ -202,13 +207,7 @@ export default async function CategoryPage({ params }: PageProps) {
             description: a.meta.description,
             tags: a.meta.tags,
           })
-        : (slug === "calendrier-avent" || slug === "calendrier")
-          ? getAdventCalendarUniverses({
-              title: a.meta.title,
-              slug: a.meta.slug,
-              tags: a.meta.tags,
-            })
-          : undefined,
+        : undefined,
     };
   });
 
@@ -216,7 +215,7 @@ export default async function CategoryPage({ params }: PageProps) {
   // Filtres : liste blanche dédiée par catégorie (box-beaute, bon-plan)
   const useBoxFilter = slug === "box-beaute";
   const useBonPlanFilter = slug === "bon-plan";
-  const useAdventFilter = slug === "calendrier-avent" || slug === "calendrier";
+  const useAdventFilter = isAdventCategory(slug);
   const useContestFilter = slug === "concours";
   // Tri seul (sans dropdown marques) pour faciliter le nettoyage des vieilles entrées
   const useSortOnlyFilter = ["test-produit", "test-gratuit", "test-avis"].includes(slug);
@@ -319,7 +318,7 @@ export default async function CategoryPage({ params }: PageProps) {
             ) : useBonPlanFilter ? (
               <BrandFilter articles={cards} brands={ALL_DEAL_BRANDS} sortBrandsBy="alpha" />
             ) : useAdventFilter ? (
-              <BrandFilter articles={cards} brands={[]} productTypes={ADVENT_CALENDAR_UNIVERSES} />
+              <BrandFilter articles={cards} brands={[]} offerDetailsAtTop productTypes={ADVENT_CALENDAR_UNIVERSES} />
             ) : useContestFilter ? (
               <BrandFilter
                 articles={cards}
