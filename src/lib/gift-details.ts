@@ -34,7 +34,7 @@ export function productName(title: string) {
   // Avoid repeating a price in the title or advertising a price with no current observation.
   const short = title.replace(/\s+(?:à|dès|pour|au prix de)\s+\d[\d\s.,]*\s*€.*$/iu, '')
     .replace(/\s+chez [^:]+\s*:\s*[−-]\d+\s*%.*$/u,'').trim();
-  return short || title;
+  return short && short.split(/\s+/).length > 1 ? short : title.replace(/\s+à \d+(?:[,.]\d+)?\s*€/gu,'');
 }
 
 export function ageInYears(body: string): number | null {

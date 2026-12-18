@@ -3,7 +3,7 @@ import { giftShortcut } from '@/lib/gift-shortcuts';
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Baby, Blocks, BookOpen, Check, ChevronRight, CircleUserRound, Coffee, Flower2, Gamepad2, Gift as Present, Heart, LayoutGrid, ListChecks, Search, Sparkles, Users } from 'lucide-react';
-import { emptyProfile, euro, INTERESTS, OCCASIONS, RECIPIENTS, recommend, savings, type Gift, type GiftPerson, type GiftProfile } from '@/lib/gift-engine';
+import { giftReason, emptyProfile, euro, INTERESTS, OCCASIONS, RECIPIENTS, recommend, savings, type Gift, type GiftPerson, type GiftProfile } from '@/lib/gift-engine';
 import { ageLabel, giftLabel, productName } from '@/lib/gift-details';
 import { normalizedTerm } from '@/lib/gift-relevance';
 import { counted, diverseGifts } from '@/lib/gift-diversity';
@@ -56,8 +56,11 @@ export default function GiftFinder({gifts,guides,now,defaultOccasion,standalone,
   const nearby=useMemo(()=>query && search && !search.results.length ? similarCollections(shoppingCollections(gifts,now),query,gifts,now) : [],[query,search,gifts,now]);
   const matches=useMemo(()=>{
     const ordered=recommend(found,profile,now);
-    if (!surprise.length) return profile.sort === 'pertinence' && profile.budget && !query
-      ? diverseGifts(ordered) : ordered;
+    if (!surprise.length) {
+      if(profile.sort!=='pertinence') return ordered;
+      const favorites=ordered.filter(g=>g.choice==='favorite');
+      return [...diverseGifts(favorites),...diverseGifts(ordered.filter(g=>g.choice!=='favorite'))];
+    }
     return surprise.flatMap(id=>ordered.filter(g=>g.id===id));
   },[found,profile,now,surprise]);
   const guideMatches=useMemo(()=>recommend(search?.results.filter(g=>g.href===g.go) ?? ideas,profile,now),[search,ideas,profile,now]);
@@ -161,7 +164,7 @@ export default function GiftFinder({gifts,guides,now,defaultOccasion,standalone,
         <button aria-pressed={view==='browse'} onClick={browse}><LayoutGrid size={18}/>Collections</button>
         <a href="#gift-list"><ListChecks size={19}/>Ma liste <b>{count}</b></a>
       </nav>
-      {view==='browse' ? <GiftDiscovery gifts={gifts} now={now} onAdd={g=>onAdd(g)} onExplore={f=>{
+      {view==='browse' ? <GiftDiscovery gifts={live} now={now} onAdd={g=>onAdd(g)} onExplore={f=>{
         edit({...(f.brand?{brands:[f.brand]}:{}), ...(f.interest?{interests:[f.interest]}:{}), ...(f.age?{age:f.age,ageMonths:''}:{}), ...(f.recipient?{recipient:f.recipient,ageMonths:'',age:''}:{}), ...(f.occasion?{occasion:f.occasion}:{}), ...(f.budget?{budget:f.budget}:{})});jump(3);
       }}/> :
       <section className={styles.workspace} aria-label="Assistant cadeaux">
@@ -220,8 +223,9 @@ export default function GiftFinder({gifts,guides,now,defaultOccasion,standalone,
               <div className={styles.cards}>{matches.slice(0,limit).map(g=><article key={g.id} className={styles.card}>
                 <a href={g.href} aria-label={productName(g.title)} onClick={()=>trackGift('article',{product:g.id})}><div className={styles.productImage}><Image src={g.image} width={320} height={260} alt={g.alt}/></div></a>
                 <div className={styles.cardBody}>
-                  <p className={styles.brand}>{giftLabel(g)}</p>
+                  <p className={styles.brand}>{g.choice==='favorite'?'★ Coup de cœur · ':null}{giftLabel(g)}</p>
                   <h4><a href={g.href}>{productName(g.title)}</a></h4>
+                  <p className={styles.help}>{giftReason(g,profile)}</p>
                   {g.minAge!==null && <p className={styles.help}>{ageLabel(g.minAge)}</p>}
                   <div className={styles.price}>{g.price===null?'Prix à confirmer':euro(g.price)}
                     {g.reference!==null && savings(g,now)>0 && <><del>{euro(g.reference)}</del><small>{g.referenceKind} · −{Math.round(savings(g,now)/g.reference*100)} %</small></>}

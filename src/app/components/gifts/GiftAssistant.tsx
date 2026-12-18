@@ -8,8 +8,10 @@ import { GIFT_METRICS_KEY, trackGift } from '@/lib/gift-metrics';
 const KEY = 'bpm-gift-list-v1';
 const event = trackGift;
 const date = (s: string | null) => s ? new Date(s + 'T12:00:00').toLocaleDateString('fr-FR') : 'Non renseignée';
-export default function GiftAssistant({ gifts, defaultOccasion = 'Pour faire plaisir', latest, guides=[], standalone=false, asOf }: {
-    gifts: Gift[]; defaultOccasion?: string; latest: string | null; guides?: Guide[]; standalone?: boolean; asOf?: number;
+import {useGiftOffers} from './useGiftOffers';
+const none:Gift[]=[];
+export default function GiftAssistant({ gifts,pendingOffers=none, defaultOccasion = 'Pour faire plaisir', latest, guides=[], standalone=false, asOf }: {
+    gifts: Gift[]; pendingOffers?:Gift[]; defaultOccasion?: string; latest: string | null; guides?: Guide[]; standalone?: boolean; asOf?: number;
 }) {
     const [pending, setPending] = useState<{gift:Gift; budget:string}|null>(null);
     const [list, setList] = useState<GiftList>(initialList);
@@ -46,7 +48,7 @@ export default function GiftAssistant({ gifts, defaultOccasion = 'Pour faire pla
     catch {
         queueMicrotask(()=>setStorageError('Votre navigateur ne peut pas sauvegarder cette liste. Exportez-la avant de quitter la page.'));
     } }, [list, ready]);
-    const catalog = useMemo(() => gifts.filter(g => fresh(g, now)), [gifts, now]);
+    const catalog = useGiftOffers(gifts,pendingOffers,now);
     const summary = totals(list);
 
     const lookup = useMemo(() => new Map([...catalog,...guides.flatMap(g=>g.rows || []).filter(g=>fresh(g,now))].map(g => [g.id, g])), [catalog,guides,now]);

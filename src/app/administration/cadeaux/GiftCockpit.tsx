@@ -5,7 +5,7 @@ import { researchBrief, type GiftPilot } from '@/lib/gift-pilot';
 import { readGiftMetrics } from '@/lib/gift-metrics';
 import { counted } from '@/lib/gift-diversity';
 import styles from './pilot.module.css';
-export default function GiftCockpit({ report }: { report: GiftPilot }) {
+export default function GiftCockpit({ report,children }: { report: GiftPilot;children?:React.ReactNode }) {
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState('Tout');
   const [gapsOnly, setGapsOnly] = useState(true);
@@ -19,6 +19,7 @@ export default function GiftCockpit({ report }: { report: GiftPilot }) {
   async function copy(text: string) { try { await navigator.clipboard.writeText(text); setCopied('Copié : prêt à utiliser dans vos recherches.'); } catch { setCopyText(text); setCopied('La copie automatique est indisponible. Sélectionnez le texte ci-dessous.'); } }
   const due = report.review.filter(r => !r.retained);
   return <main className={styles.shell}>
+    {children}
     <nav className={styles.nav}><a href="/administration/bons-plans">← Administration des bons plans</a><a href="/idees-cadeaux">Voir La Fabrique à Cadeaux ↗</a></nav>
     <header><p className={styles.eyebrow}>Pilotage éditorial · données du catalogue</p><h1>Faire grandir les collections cadeaux</h1><p>Des priorités concrètes pour vos prochaines recherches. Les objectifs sont éditoriaux : aucune offre ni réduction n’est inventée.</p><p>Rapport calculé le {new Date(report.generatedAt).toLocaleDateString('fr-FR')} à la construction du site. Les contrôles marchands ne modifient pas automatiquement les prix des articles.</p></header>
     <div className={styles.stats}>{[[report.live,'produits récents adaptés'],[report.rows.filter(r => r.missing > 0).length,'sélections à enrichir'],[report.reviewDueTotal,'fiches à revérifier']].map(([value,label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
