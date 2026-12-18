@@ -89,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <a href="/categorie/bon-plan">Tous les bons plans</a>
                 <a href="/categorie/code-promo">Codes promo</a>
                 <a href="/tests-produits-gratuits-2026">Tests gratuits</a>
+                <a href="/echantillons-gratuits">Échantillons gratuits</a>
                 <a href="/archives">Archives</a>
               </div>
               <div>

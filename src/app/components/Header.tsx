@@ -30,7 +30,6 @@ const menus = [
     label: "Tests Produits",
     active: ["/test-", "/comparatif"],
     links: [
-      ["Échantillons gratuits", "/echantillons-gratuits"],
       ["Tests gratuits", "/categorie/test-gratuit"],
       ["Tests & avis", "/categorie/test-avis"],
       ["Comparatifs", "/categorie/comparatif"],
