@@ -35,15 +35,19 @@
 
 ### Titre principal H1
 
-- Utiliser un seul H1 contenant le produit, la marque et le prix promotionnel principal lorsque ce prix a été vérifié.
-- Privilégier un ton éditorial vivant et accrocheur, proche d'un titre de magazine de bons plans : `Bons plans [marque] d'[mois année] : [produit phare] à [prix ou remise vérifiée] !`.
-- Lorsque plusieurs produits sont regroupés, mettre en avant dans le H1 l'offre la plus forte ou le produit principal, puis présenter les autres offres dans le contenu.
-- Les formulations dynamiques comme « chute de prix », « prix choc » ou « belle remise » ne doivent être utilisées que si la baisse est réellement vérifiée. Éviter « s'effondre », « imbattable » ou tout autre superlatif lorsque les données disponibles ne permettent pas de le justifier.
-- Pour une offre ponctuelle, ajouter le mois et l'année lorsque cela aide réellement à situer l'offre.
+- Pour tous les prochains bons plans, privilégier **40 à 55 caractères** et viser un maximum de **60 caractères**, espaces et ponctuation compris. Au-delà de 60, justifier le dépassement dans le compte rendu éditorial, par exemple si une condition essentielle changerait le sens de l’offre.
+- Rédiger un seul H1, naturel et lisible sur mobile. Pour une offre individuelle, commencer par le produit, intégrer la marque et le modèle dans l’ordre le plus fluide, puis ajouter « à » et le prix vérifié. Afficher le prix une seule fois. Préserver les prix Amazon dynamiques sans jamais les écrire en dur.
+- Éviter les accroches génériques, les répétitions et les superlatifs. Réserver au sous-titre ou au tableau le marchand, la date, les caractéristiques secondaires et le détail des économies. Garder les précisions indispensables pour comprendre le prix, notamment un abonnement, une quantité imposée ou une remise différée.
+- Pour une sélection ou un comparatif, nommer le thème commun sans attribuer le prix d’une référence à l’ensemble.
+- Vérifier la longueur du titre réellement affiché dans le post et sur les cartes, prix dynamique inclus lorsqu’il est disponible. Relire sur mobile et ordinateur. Reformuler les titres trop longs sans les tronquer ni ajouter de mots pour atteindre 40 caractères.
+- Exemples de rédaction fournis par Nathalie, avec des prix illustratifs à vérifier avant toute utilisation commerciale :
+  - Trottinette Spider-Man de Stamp à 31,49 €
+  - Air fryer Moulinex Easy Fry XXL à 84,99 €
+  - Machine à café Ninja Luxe Café à 399,99 €
 - Pour un guide permanent ou un test produit, privilégier un titre durable.
 - Ne jamais actualiser une date uniquement pour donner une impression de fraîcheur : vérifier et actualiser réellement le contenu avant de modifier sa date.
 - Si le titre de l'article génère déjà le H1, ne jamais ajouter un deuxième H1 dans le corps du contenu.
-- Exemples de structure : « Bons plans Blink d'octobre 2026 : le pack de 3 caméras extérieures passe à 129,99 € ! » ou « Ninja Foodi MAX à 179 € : le bon plan d'octobre 2026 ».
+
 
 ### Introduction
 

@@ -237,7 +237,7 @@ export default async function ArticlePage({ params }: PageProps) {
   const affiliateMerchant = getAffiliateMerchant(rawAffiliate);
   const affiliateLabel = article.meta.affiliateLabel || DEFAULT_OFFER_CTA;
   const multi = !!guide || multipleChoices(article.content, article.meta.supportAliases);
-  const singleDeal = !isExpired && !guide && article.meta.category === "bon-plan" && !isOfferExpired(article.meta);
+  const singleDeal = !isExpired && !guide && ["bon-plan", "box-beaute", "bon-plan-beaute"].includes(article.meta.category) && !isOfferExpired(article.meta);
   const techProduct = !isExpired && !guide && isTechArticle(article.meta) && !!(deal || article.meta.merchantTip && article.meta.price);
   // A single Amazon deal may also link to a comparison model in its body.
   const heading = !isExpired ? article.meta.productHeading ?? (singleDeal && deal
@@ -689,7 +689,7 @@ export default async function ArticlePage({ params }: PageProps) {
                         <Image src={recommended.meta.image.toLowerCase().endsWith(".svg") ? "/images/articles/_placeholder-bonsplansmania-beige.png" : recommended.meta.image} alt={recommended.meta.imageAlt} fill style={{ objectFit: "cover" }} sizes="25vw" />
                       </div>
                       <div className="card-body" style={{ padding: "12px" }}>
-                        <h3 className="card-title" style={{ fontSize: "0.92rem", lineHeight: 1.3, margin: 0 }}>{recommended.meta.productHeading ? <ProductCardTitle heading={recommended.meta.productHeading} price={recommended.meta.category === "bon-plan" ? recommended.meta.price : undefined} /> : recommended.meta.title}</h3>
+                        <h3 className="card-title" style={{ fontSize: "0.92rem", lineHeight: 1.3, margin: 0 }}>{recommended.meta.productHeading ? <ProductCardTitle heading={recommended.meta.productHeading} price={priceInRelatedTitle(recommended.meta) ? recommended.meta.price : undefined} /> : recommended.meta.title}</h3>
                         {recommended.meta.price && !priceInRelatedTitle(recommended.meta) && (
                           <strong style={{ display: "block", marginTop: "8px", fontSize: "0.9rem", color: "var(--foreground)" }}>
                             {recommended.meta.price}

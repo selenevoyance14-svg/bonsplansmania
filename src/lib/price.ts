@@ -135,6 +135,6 @@ export function titlePriceParts(raw?: string) {
 }
 
 export function priceInRelatedTitle(item: { category: string; productHeading?: { title: string }; price?: string }) {
-  return item.category === "bon-plan" && item.productHeading && !item.productHeading.title.includes("€")
+  return ["bon-plan", "box-beaute", "bon-plan-beaute"].includes(item.category) && item.productHeading && !item.productHeading.title.includes("€")
     && !!titlePriceParts(item.price);
 }

@@ -50,7 +50,7 @@ export default function LiveRelatedArticles({ sourceSlug, initialSlugs, excluded
         </div>
         <div className="card-body" style={{ padding: "12px" }}>
           <span style={{ fontSize: "0.7rem", fontWeight: 600, color: "var(--primary)", textTransform: "uppercase", letterSpacing: "0.5px" }}>{categories[article.category]?.emoji} {categories[article.category]?.label}</span>
-          <h3 className="card-title" style={{ fontSize: "0.92rem", lineHeight: 1.3, margin: "6px 0 0" }}>{article.productHeading ? <ProductCardTitle heading={article.productHeading} price={article.category === "bon-plan" ? article.price : undefined} /> : article.title}</h3>
+          <h3 className="card-title" style={{ fontSize: "0.92rem", lineHeight: 1.3, margin: "6px 0 0" }}>{article.productHeading ? <ProductCardTitle heading={article.productHeading} price={priceInRelatedTitle(article) ? article.price : undefined} /> : article.title}</h3>
           {article.price && !priceInRelatedTitle(article) && <span style={{ display: "inline-block", marginTop: "8px", fontWeight: 800, fontSize: "0.86rem", color: "var(--foreground)" }}>{article.price}</span>}
         </div>
       </a>)}
