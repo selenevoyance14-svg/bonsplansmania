@@ -6,6 +6,7 @@
 // Les liens affiliés sont ceux définis dans code-promo-data.ts par défaut.
 // Une offre peut override affiliateUrl si elle pointe vers une landing différente.
 
+import { ricaudWinterOffers } from "./ricaud-winter-2027";
 import { getBrandBySlug } from "./code-promo-data";
 import { isCodePromoOfferActive } from "./code-promo-status";
 
@@ -31,6 +32,7 @@ export interface CodePromoOffer {
 }
 
 export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
+  ...ricaudWinterOffers,
   {
     id: "atida-tva-cash-decembre-2026", brandSlug: "atida", type: "cashback",
     title: "Atida rembourse la TVA en cagnotte sans minimum d’achat",
