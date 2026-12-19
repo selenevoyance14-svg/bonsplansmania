@@ -1,3 +1,4 @@
+import { hasDirectMerchantCta } from "@/lib/article-commerce";
 import {cardFields} from "@/lib/card-fields";
 import { isBeauteArticle } from "@/lib/beaute-article";
 import { getAllArticles, isEffectivelyExpired } from "@/lib/articles";
@@ -91,6 +92,9 @@ export default async function BonsPlansBeautePage() {
 
   const cards = articles.map((a) => {
     const cl = categoryLabels[a.meta.category];
+    const fields = cardFields(a);
+    const hasRange = fields.multipleOffers && /dès\s+[\d\s,.]+€/i.test(a.meta.title);
+    const direct = !a.meta.guide && !fields.multipleOffers && hasDirectMerchantCta(a.meta);
     return {
       slug: a.meta.slug,
       title: a.meta.title,
@@ -105,9 +109,13 @@ export default async function BonsPlansBeautePage() {
       expired: a.meta.expired,
       endDate: a.meta.endDate,
       tags: a.meta.tags,
-      price: a.meta.price,
-      ...cardFields(a),
-      affiliateUrl: a.meta.affiliateUrl,
+      ...fields,
+      price: hasRange || a.meta.guide ? undefined : a.meta.price?.replace(/^à partir de\s+/i, "dès "),
+      priceInTitle: !a.meta.guide,
+      articleCta: a.meta.guide
+        ? (a.meta.guide.presentation === "selection" ? "Voir la sélection" : "Voir le comparatif")
+        : fields.multipleOffers ? "Voir les offres" : undefined,
+      direct: direct ? "/go/" + (a.meta.affiliateAlias || a.meta.slug) : undefined,
     };
   });
 
@@ -182,6 +190,7 @@ export default async function BonsPlansBeautePage() {
             ) : (
               <BrandFilter
                 articles={cards}
+                offerDetailsAtTop
                 brands={BEAUTE_BRANDS}
                 productTypes={BEAUTE_PRODUCT_TYPES}
                 sortBrandsBy="alpha"

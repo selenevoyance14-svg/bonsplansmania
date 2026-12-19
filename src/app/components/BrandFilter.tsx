@@ -24,6 +24,7 @@ interface ArticleListItem extends CardOfferData {
   categoryColor: string;
   readingTime?: string;
   direct?: string;
+  articleCta?: string;
   advent?: boolean;
   expired?: boolean;
   expiresSoon?: boolean;
@@ -415,7 +416,7 @@ export function OfferList({shown,carrefour=false,adEvery=-1,offerDetailsAtTop=fa
   return (
           <div className="bpm-card-h-grid">
             {shown.map((article, index) => {
-              const cta = article.advent && !article.direct ? "Voir les détails" : carrefour ? "Voir les conditions" : CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article";
+              const cta = article.articleCta ?? (article.advent && !article.direct ? "Voir les détails" : carrefour ? "Voir les conditions" : CTA_BY_COLOR[article.categoryColor] ?? "Lire l'article");
               const badge = BADGE_BY_COLOR[article.categoryColor];
               const savings = article.amazonAsin ? undefined : cardOffer(article).savings;
               const amazonAsin = article.amazonAsin
