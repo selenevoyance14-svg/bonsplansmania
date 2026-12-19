@@ -1,3 +1,4 @@
+import CarrefourPoissons from "./CarrefourPoissons";
 import DartyWeekend from "./DartyWeekend";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -156,6 +157,7 @@ export default async function CodePromoBrandPage({ params }: PageProps) {
           </div>
         </section>
 
+        {brand.slug === "carrefour" && <CarrefourPoissons />}
         {brand.slug === "darty" && <DartyWeekend />}
 
         {brand.slug === "amazon" && <section className="section"><div className="container" style={{ maxWidth: 900 }}>
