@@ -88,6 +88,7 @@ function Meta({ x }: { x: Campaign }) {
     </div>
   );
 }
+const isGuide = (x: Campaign) => x.kind === "Guide" && !x.end;
 const places = (x: Campaign) =>
   x.q
     ? x.q.toLocaleString("fr-FR") + (x.q === 1 ? " place" : " places")
@@ -96,7 +97,7 @@ function Card({ x, now, mini }: { x: Campaign; now: Date; mini?: boolean }) {
   if (ended(x, now)) return null;
   const href = "/article/" + x.slug,
     tag = badge(x, now),
-    deadline = x.end ? "Jusqu’au " + fr(x.end) : "Clôture à vérifier";
+    deadline = isGuide(x) ? "Guide pratique" : x.end ? "Jusqu’au " + fr(x.end) : "Clôture à vérifier";
   if (mini)
     return (
       <a className="mini" href={href}>
@@ -129,14 +130,14 @@ function Card({ x, now, mini }: { x: Campaign; now: Date; mini?: boolean }) {
         <div className="tag">
           <UsersRound size={16} />
           {x.q ? places(x) + " · " : ""}
-          {x.r || x.kind}
+          {isGuide(x) ? "Guide pratique" : x.r || x.kind}
         </div>
         <div className="date">
           <CalendarDays size={16} /> {deadline}
         </div>
         <p>{x.t}</p>
-        <a className="cta" href={href} aria-label={"Découvrir le test " + x.n}>
-          Découvrir le test <ArrowRight size={17} />
+        <a className="cta" href={href} aria-label={(isGuide(x) ? "Lire le guide " : "Découvrir le test ") + x.n}>
+          {isGuide(x) ? "Lire le guide" : "Découvrir le test"} <ArrowRight size={17} />
         </a>
       </div>
     </article>
@@ -199,7 +200,8 @@ export function TestCatalogue({ items }: { items: Campaign[] }) {
         : b.date.localeCompare(a.date),
   );
   const dated = matches.filter((x) => x.end),
-    unknown = matches.filter((x) => !x.end),
+    guides = matches.filter(isGuide),
+    unknown = matches.filter((x) => !x.end && !isGuide(x)),
     filtered = Object.values(filters).some(Boolean);
   const tests = dated.filter((x) => x.kind !== "Échantillon");
   const top = [...tests]
@@ -322,6 +324,7 @@ export function TestCatalogue({ items }: { items: Campaign[] }) {
           now,
           true,
         )}
+        {section("Guides pratiques", guides, now, true)}
         {!!unknown.length && (
           <details
             key={JSON.stringify(filters)}
@@ -360,7 +363,8 @@ export function TestDetail({
 }) {
   const now = useParisClock(),
     closed = ended(x, now);
-  const rows = [
+  const guide = isGuide(x);
+  const rows = guide ? [] : [
     ["Participation", x.r || x.kind],
     ["Places", places(x)],
     ["Sélection", x.selection && fr(x.selection)],
@@ -396,6 +400,7 @@ export function TestDetail({
                   : x.n +
                     (x.b && !norm(x.n).includes(norm(x.b)) ? " " + x.b : "")}
               </h1>
+              {guide ? <p>{x.t}</p> : (
               <div className="date">
                 <CalendarDays size={18} />{" "}
                 {closed
@@ -404,6 +409,7 @@ export function TestDetail({
                     ? "Candidatures jusqu’au " + fr(x.end)
                     : "Clôture non communiquée · ouverture à vérifier"}
               </div>
+              )}
               {rows.map(([k, v]) =>
                 v ? (
                   <div key={k} className="line">
@@ -421,7 +427,7 @@ export function TestDetail({
                     target="_blank"
                     rel="nofollow sponsored noopener"
                   >
-                    {x.end
+                    {guide ? x.r || "Voir les projets sur " + x.p : x.end
                       ? x.kind === "Échantillon"
                         ? "Demander un échantillon"
                         : "Je souhaite candidater"
@@ -429,7 +435,7 @@ export function TestDetail({
                     <ArrowRight size={18} />
                   </a>
                   <div className="sub">
-                    La participation dépend des conditions de l’organisateur.
+                    {guide ? "Consultez les conditions sur le site avant de vous inscrire." : "La participation dépend des conditions de l’organisateur."}
                   </div>
                 </>
               )}
