@@ -2,8 +2,9 @@ export type SolarGuideProduct = {
   brand: string;
   name: string;
   spf: string;
-  price: string;
-  checkedAt: string;
+  asin?: string;
+  price?: string;
+  checkedAt?: string;
   referencePrice?: string;
   savings?: string;
   conditions?: string;
@@ -16,45 +17,29 @@ export type SolarGuideProduct = {
   merchantHref: string;
 };
 
-// Prix revus le 26 novembre 2026 ; références Amazon issues de l’API du site.
 export const SOLAR_GUIDE_2026: SolarGuideProduct[] = [
   {
     brand: "Beauty of Joseon",
-    name: "Relief Sun Rice & Probiotics",
+    name: "Relief Sun Riz + Niacinamide (2026)",
     spf: "SPF 50+ PA++++",
-    price: "Prix à vérifier",
-    checkedAt: "26 novembre 2026",
-    conditions: "La page consultée est configurée pour une livraison en Espagne : tarif France non confirmé.",
+    price: "14,40 €",
+    checkedAt: "19 décembre 2026",
+    conditions: "YesStyle France · En stock au relevé. Livraison standard offerte dès 45 € selon la fiche. Aucun test au panier.",
+    referencePrice: "18,00 € barrés sur YesStyle",
+    savings: "Économie de 3,60 € (20 %)",
     usages: ["Visage", "K-Beauty"],
     skinTypes: ["Peau normale à sèche", "Peau sensible"],
-    format: "Crème visage",
+    format: "Crème visage 50 ml",
     image: "/images/articles/beauty-of-joseon-relief-sun-creme-solaire-yesstyle-2026.png",
     imageAlt: "Crème solaire Beauty of Joseon Relief Sun SPF 50+",
     articleHref: "/article/beauty-of-joseon-relief-sun-creme-solaire-yesstyle-2026",
     merchantHref: "/go/beauty-of-joseon-relief-sun-creme-solaire-yesstyle-2026",
   },
   {
-    brand: "Bioregena",
-    name: "Crème solaire bébé bio",
-    spf: "SPF 50+",
-    price: "Prix à vérifier",
-    checkedAt: "26 novembre 2026",
-    conditions: "Le prix actuel et le stock n’ont pas pu être confirmés sur la fiche marchande.",
-    usages: ["Bébé et enfant", "Visage et corps"],
-    skinTypes: ["Peau sensible", "Peau de bébé"],
-    format: "40 ml · dès 6 mois",
-    image: "/images/articles/bon-plan-lea-nature-bioregena-creme-solaire-bebe-spf50-40ml-10-euros-juillet-2026.png",
-    imageAlt: "Crème solaire bébé Bioregena bio SPF 50",
-    articleHref: "/article/bon-plan-lea-nature-bioregena-creme-solaire-bebe-spf50-40ml-10-euros-juillet-2026",
-    merchantHref: "/go/bon-plan-lea-nature-bioregena-creme-solaire-bebe-spf50-40ml-10-euros-juillet-2026",
-  },
-  {
     brand: "CeraVe",
     name: "Lait solaire invisible hydratant",
     spf: "SPF 50+",
-    price: "10,50 €",
-    checkedAt: "26 novembre 2026",
-    conditions: "Prix API Amazon, en stock au relevé. Vendeur et frais de livraison à vérifier. Référence de prix : nature non précisée par l’API.",
+    asin: "B0G1N8TBST",
     usages: ["Visage et corps"],
     skinTypes: ["Peau sensible", "Peau normale à sèche"],
     format: "Lait visage et corps",
@@ -67,11 +52,7 @@ export const SOLAR_GUIDE_2026: SolarGuideProduct[] = [
     brand: "Clinique",
     name: "Émulsion Hydratante Tellement Différente",
     spf: "SPF 50",
-    price: "18,55 €",
-    checkedAt: "26 novembre 2026",
-    referencePrice: "19,53 €",
-    savings: "0,98 € d’économie",
-    conditions: "Prix API Amazon, en stock au relevé. Vendeur et frais de livraison à vérifier. Référence de prix : nature non précisée par l’API.",
+    asin: "B0F9H7LP8D",
     usages: ["Visage"],
     skinTypes: ["Peau normale à sèche"],
     format: "75 ml",
@@ -84,11 +65,7 @@ export const SOLAR_GUIDE_2026: SolarGuideProduct[] = [
     brand: "Corine de Farme",
     name: "Crème solaire au monoï",
     spf: "SPF 50",
-    price: "5,54 €",
-    checkedAt: "26 novembre 2026",
-    referencePrice: "6,60 €",
-    savings: "1,06 € d’économie",
-    conditions: "Prix API Amazon, en stock au relevé. Vendeur et frais de livraison à vérifier. Référence de prix : nature non précisée par l’API.",
+    asin: "B0CZXWPXZC",
     usages: ["Visage et corps"],
     skinTypes: ["Toute la famille"],
     format: "50 ml",
@@ -101,9 +78,7 @@ export const SOLAR_GUIDE_2026: SolarGuideProduct[] = [
     brand: "ISDIN",
     name: "FotoUltra Active Unify",
     spf: "SPF 50+",
-    price: "21,90 €",
-    checkedAt: "26 novembre 2026",
-    conditions: "Prix API Amazon, en stock au relevé. Vendeur et frais de livraison à vérifier. Référence de prix : nature non précisée par l’API.",
+    asin: "B00KYOVRLS",
     usages: ["Visage"],
     skinTypes: ["Taches pigmentaires", "Peau normale à sèche"],
     format: "50 ml",
@@ -116,9 +91,7 @@ export const SOLAR_GUIDE_2026: SolarGuideProduct[] = [
     brand: "ISDIN",
     name: "Fusion Fluid matifiant",
     spf: "SPF 50+",
-    price: "31,55 €",
-    checkedAt: "26 novembre 2026",
-    conditions: "Prix API Amazon, en stock au relevé. Vendeur et frais de livraison à vérifier. Référence de prix : nature non précisée par l’API.",
+    asin: "B00J5G2Q1Q",
     usages: ["Visage"],
     skinTypes: ["Peau mixte à grasse"],
     format: "50 ml",
@@ -131,11 +104,7 @@ export const SOLAR_GUIDE_2026: SolarGuideProduct[] = [
     brand: "Nivea",
     name: "Sun Protect & Hydrate Kids spray coloré",
     spf: "SPF 50+",
-    price: "8,50 €",
-    checkedAt: "26 novembre 2026",
-    referencePrice: "9,28 €",
-    savings: "0,78 € d’économie",
-    conditions: "Prix API Amazon, en stock au relevé. Vendeur et frais de livraison à vérifier. Référence de prix : nature non précisée par l’API.",
+    asin: "B07BR6WLK1",
     usages: ["Bébé et enfant", "Visage et corps"],
     skinTypes: ["Peau sensible", "Toute la famille"],
     format: "Spray 200 ml",

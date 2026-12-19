@@ -22,7 +22,9 @@ export function todayCopy(article:Article){
   if(hint.length>110 || /€|%|promo|offert/i.test(hint))hint="";
   let note=[terms,m.variant,m.seller,m.deliveryPrice && "Port "+m.deliveryPrice].filter(Boolean).join(" · ");
   let action="Voir les détails";
-  let show=!!m.amazonAsin || (!!price && fresh && !terms);
+  // Le tarif de départ reste qualifié dans le titre et ne sert pas aux calculs de remise.
+  const startingPrice = m.price?.match(/^\s*dès\s+(.+)$/i)?.[1];
+  let show=!!m.amazonAsin || (!!(price || cents(startingPrice)) && fresh && !terms);
   let primaryOffer: string | undefined;
   // La présence du prix ne détermine pas la destination d’un produit.
   let internal=!m.productHeading && (!!terms || !show);

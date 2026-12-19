@@ -181,6 +181,22 @@ export default async function CategoryPage({ params }: PageProps) {
       productTypes: getAdventCalendarUniverses(a.meta),
     };
     const cl = categoryLabels[a.meta.category];
+    const fields = cardFields(a);
+    const priceInTitle = slug === "box-beaute" && !isEffectivelyExpired(a.meta);
+    const heading = fields.productHeading;
+    if (priceInTitle && heading && a.meta.price) {
+      // Garder la valeur du parrainage distincte du prix de l’abonnement.
+      const referral = heading.title.match(/ et (parrainage de .*€.*)$/i);
+      if (referral && /^\d+[,.]?\d*\s*€/.test(a.meta.price)) {
+        fields.productHeading = {
+          ...heading,
+          title: heading.title.slice(0, referral.index),
+          detail: [heading.detail, referral[1]].filter(Boolean).join(" · "),
+        };
+      } else if (/première box$/i.test(heading.title) && /€ la première box/i.test(a.meta.price)) {
+        fields.productHeading = { ...heading, title: heading.title.replace(/\s*:\s*première box$/i, "") };
+      }
+    }
     return {
       slug: a.meta.slug,
       title: a.meta.title,
@@ -198,7 +214,8 @@ export default async function CategoryPage({ params }: PageProps) {
       featured: a.meta.featured,
       tags: a.meta.tags,
       price: a.meta.price,
-      ...cardFields(a),
+      ...fields,
+      priceInTitle: priceInTitle || undefined,
       affiliateUrl: a.meta.affiliateUrl,
       direct: slug==="bon-plan" && a.meta.affiliateAlias && hasDirectMerchantCta(a.meta) ? "/go/"+a.meta.affiliateAlias : undefined,
       productTypes: slug === "concours"

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { SOLAR_GUIDE_2026, type SolarGuideProduct } from "@/lib/solar-guide-2026";
+import SolarPrice from "./SolarPrice";
 import styles from "./page.module.css";
 
 export default function SolarFilters({ catalog }: { catalog: SolarGuideProduct[] }) {
@@ -28,7 +29,7 @@ export default function SolarFilters({ catalog }: { catalog: SolarGuideProduct[]
     </div>
     {products.length ? <div className={styles.grid}>{products.map((item) => <article className={styles.card} key={`${item.brand}-${item.name}`}>
       <Link href={item.articleHref} className={styles.imageLink}><img src={item.image} alt={item.imageAlt} loading="lazy" /></Link>
-      <div className={styles.cardBody}><p className={styles.brand}>{item.brand}</p><h3>{item.name}</h3><div className={styles.badges}><span>{item.spf}</span><span>{item.format}</span></div><p className={styles.price}>{item.price}</p>{item.referencePrice && <p>Référence : {item.referencePrice}<br />{item.savings}</p>}<p className={styles.forWho}>{item.usages.join(" · ")}<br />{item.skinTypes.join(" · ")}</p><p className={styles.checked}>Relevé le {item.checkedAt}{item.conditions && <><br />{item.conditions}</>}</p><div className={styles.actions}><Link href={item.articleHref}>Lire la fiche</Link><a href={item.merchantHref} target="_blank" rel="nofollow sponsored noopener">Voir l’offre</a></div></div>
+      <div className={styles.cardBody}><p className={styles.brand}>{item.brand}</p><h3>{item.name}</h3><div className={styles.badges}><span>{item.spf}</span><span>{item.format}</span></div><SolarPrice item={item} /><p className={styles.forWho}>{item.usages.join(" · ")}<br />{item.skinTypes.join(" · ")}</p><div className={styles.actions}><Link href={item.articleHref}>Lire la fiche</Link><a href={item.merchantHref} target="_blank" rel="nofollow sponsored noopener">Voir l’offre</a></div></div>
     </article>)}</div> : <p className={styles.empty}>Aucun solaire ne correspond à ces critères. Modifiez un filtre pour élargir la sélection.</p>}
   </>;
 }

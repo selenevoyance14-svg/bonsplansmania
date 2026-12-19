@@ -4,6 +4,8 @@ export type GuideOffer = {
 };
 export type GuideProduct = {
   id: string; name: string; brand: string; format: string; photo: string; alt: string;
+  consumable?: { name: string; alias: string; dose: number; pack: number; cents?: number; asin?: string };
+  fallbackPhoto?: string; fallbackAlt?: string;
   advice: string; detail?: string; offers: GuideOffer[];
 };
 export type ProductGuide = {

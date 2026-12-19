@@ -1,4 +1,4 @@
-import { getAllArticles } from "@/lib/articles";
+import { getAllArticles, isEffectivelyExpired } from "@/lib/articles";
 import { SOLAR_GUIDE_2026, type SolarGuideProduct } from "@/lib/solar-guide-2026";
 
 const BRANDS: Array<[string, string[]]> = [
@@ -68,15 +68,12 @@ function getSkinTypes(searchable: string): string[] {
   return types.length ? types : ["Tous types de peau"];
 }
 
-function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }).format(new Date(`${value}T12:00:00`));
-}
-
 export function getSolarCatalog(): SolarGuideProduct[] {
   const curated = new Map(SOLAR_GUIDE_2026.map((item) => [item.articleHref, item]));
+  const seen = new Set(SOLAR_GUIDE_2026.map(item => item.asin).filter(Boolean));
   const discovered = getAllArticles().flatMap((article): SolarGuideProduct[] => {
     const { meta } = article;
-    if (meta.category !== "bon-plan" || !meta.affiliateUrl) return [];
+    if (meta.archiveOnly || isEffectivelyExpired(meta) || meta.category !== "bon-plan" || !meta.affiliateUrl) return [];
     if (/^(soldes|offres|promotions|sélection)\b/i.test(meta.title)) return [];
     const searchable = `${meta.title} ${meta.description} ${meta.tags.join(" ")}`.toLowerCase();
     if (!SOLAR_TERMS.some((term) => searchable.includes(term))) return [];
@@ -85,14 +82,16 @@ export function getSolarCatalog(): SolarGuideProduct[] {
     if (!brand) return [];
     const articleHref = `/article/${meta.slug}`;
     const selected = curated.get(articleHref);
-    if (selected) return [selected];
+    if (selected || !/solaire|sun(screen| stick)|spf|relief sun/i.test(meta.title)) return [];
+    const asin = meta.amazonAsin && meta.affiliateUrl.includes("/dp/" + meta.amazonAsin) ? meta.amazonAsin : undefined;
+    if (asin && seen.has(asin)) return [];
+    if (asin) seen.add(asin);
     return [{
       brand,
-      name: meta.title.replace(/^bon plan\s+/i, "").replace(/\s+[àa]\s+\d[\s\S]*$/i, "").trim(),
+      name: meta.title.replace(/^bon plan\s+/i, "").replace(/\s*(?::|\s[àa])\s+\d[\s\S]*$/i, "").trim(),
       spf: getSpf(searchable),
-      price: "Prix à vérifier",
+      asin,
       conditions: "Autre référence du catalogue : prix actuel à consulter chez le marchand.",
-      checkedAt: formatDate(meta.updated || meta.date),
       usages: getUsages(searchable),
       skinTypes: getSkinTypes(searchable),
       format: getFormat(meta.title),

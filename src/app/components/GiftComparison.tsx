@@ -23,7 +23,11 @@ function Product({ item, guide, withPort, expired }: {
   const visible = withPort ? total : price;
   const stock = live?.inStock ?? offer?.available;
   const available = !expired && offer && stock !== false;
-  const image = item.photo && <Image src={item.photo} alt={item.alt || item.name} width={280} height={174} />;
+  const [failedPhoto, setFailedPhoto] = useState("");
+  const fallback = item.fallbackPhoto && failedPhoto === item.photo;
+  const image = item.photo && <Image src={fallback ? item.fallbackPhoto! : item.photo}
+    alt={fallback ? item.fallbackAlt || "" : item.alt || item.name} width={280} height={174}
+    onError={item.fallbackPhoto && !fallback ? () => setFailedPhoto(item.photo) : undefined} />;
   const reference = !amount && offer?.basis ? offer.reference : undefined;
   return <section className={css.card}>
     {image && (available ? <a className={css.photo} {...link(offer.alias)}>{image}</a> : <div className={css.photo}>{image}</div>)}
@@ -57,6 +61,26 @@ function Product({ item, guide, withPort, expired }: {
   </section>;
 }
 
+function UsageRow({ item }: { item: GuideProduct }) {
+  const coffee = item.consumable!;
+  const machine = item.offers[0];
+  const live = useAmazonOffer(coffee.asin);
+  const appliance = useAmazonOffer(machine?.asin);
+  const packPrice = coffee.asin ? extractPriceAmount(live?.price ?? undefined) : undefined;
+  const cents = coffee.asin ? (packPrice && live?.inStock === true ? Math.round(packPrice * 100) : undefined) : coffee.cents;
+  const amount = extractPriceAmount(appliance?.price ?? undefined);
+  const machinePrice = machine?.asin ? (amount && appliance?.inStock === true ? Math.round(amount * 100) : undefined) : machine?.cents;
+  const cost = (cups: number) => cents ? euro(Math.round(cups * coffee.dose * cents / coffee.pack)) : "À vérifier";
+  const packs = Math.ceil(730 * coffee.dose / coffee.pack);
+  return <tr>
+    <td>{live?.inStock === false ? coffee.name : <a {...link(coffee.alias)}>{coffee.name}</a>}
+      <br />{cents ? euro(cents) : "Prix à vérifier"} · {coffee.asin ? "1 capsule" : coffee.dose + " g"} par café</td>
+    <td>{cost(60)}</td><td>{cost(730)}</td>
+    <td>{packs} lots{cents ? " · " + euro(packs * cents) : ""}</td>
+    <td>{machinePrice && cents ? euro(machinePrice + packs * cents) : "À vérifier"}</td>
+  </tr>;
+}
+
 export default function GiftComparison({ guide, expired }: { guide: ProductGuide; expired: boolean }) {
   const [withPort, toggle] = useState(false);
   const compare = guide.presentation === "comparatif" && guide.quantity === 1 && !expired &&
@@ -72,6 +96,15 @@ export default function GiftComparison({ guide, expired }: { guide: ProductGuide
     <div className={css.grid}>
       {guide.products.map(item => <Product key={item.id} item={item} guide={guide} withPort={compare && withPort} expired={expired} />)}
     </div>
+    {!expired && guide.products.every(p => p.consumable && p.consumable.pack > 0 && p.consumable.dose > 0) && <>
+      <h2>Deux cafés par jour, combien ça coûte ?</h2>
+      <div style={{overflowX:"auto"}} tabIndex={0} role="region" aria-label="Budget café hors livraison">
+        <table><thead><tr><th>Café et dose</th><th>30 jours</th><th>365 jours</th><th>Lots entiers sur un an</th><th>Machine + lots</th></tr></thead>
+          <tbody>{guide.products.map(item => <UsageRow key={item.id} item={item} />)}</tbody>
+        </table>
+      </div>
+      <small>30 et 365 jours correspondent au café consommé, hors machine. La dernière colonne comprend la machine et les lots entiers, hors livraison et entretien.</small>
+    </>}
     {guide.tip && <aside><strong>Le conseil de Nathalie</strong><span>{guide.tip}</span></aside>}
     {guide.note && <small>{guide.note}</small>}
   </div>;

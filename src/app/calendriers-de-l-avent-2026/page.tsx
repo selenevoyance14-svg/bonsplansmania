@@ -1,49 +1,42 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/app/components/Header";
-import { ADVENT_CALENDARS_2026 } from "@/lib/advent-calendars-2026";
-import { getAdventCalendarCatalog, getArticleMerchantRedirect, sortAdventCalendarsForFeatured } from "@/lib/advent-calendar-catalog";
+import { getAllArticles, isEffectivelyExpired } from "@/lib/articles";
+import { getAdventCalendarCatalog } from "@/lib/advent-calendar-catalog";
+import { review, type Calendar } from "./review";
 import BrandCalendarFilter from "./BrandCalendarFilter";
 import styles from "./page.module.css";
 
-const COMPARISON_CALENDAR_HREFS = new Set([
-  "/article/calendrier-avent-dr-pierre-ricaud-2026-reedition-2025",
-  "/article/calendrier-avent-biotyfull-box-2026-majestueuse-malle-noel-27-produits",
-  "/article/calendrier-apres-prescription-lab-25-produits-59-euros-mai-2026",
-  "/article/glowria-calendrier-apres-shine-on-39-euros-2026",
-  "/article/calendrier-avent-adopt-seine-etoilee-2026-24-parfums",
-  "/article/calendrier-avent-fleurance-nature-nuit-etoilee-24-soins-bio-2026",
-  "/article/calendrier-avent-weleda-2026-24-surprises-grands-formats",
-  "/article/calendriers-avent-loccitane-2026-classique-prestige",
-  "/article/bon-plan-lookfantastic-offres-semaine-10-mars-2026",
-  "/article/calendrier-avent-marie-claire-2026-24-surprises-74-99-euros",
-  "/article/calendrier-avent-mademoiselle-confettis-2026-89-euros",
-  "/article/calendrier-avent-miin-cosmetics-kbeauty-2026-24-produits",
-  "/article/calendrier-avent-clarins-2026-24-soins-maquillage",
-  "/article/calendrier-avent-blissim-2026-sortie-9-septembre",
-]);
-
 export const metadata: Metadata = {
   title: "Calendriers de l'Avent 2026 : prix, contenu et comparatif",
-  description: "Comparez les calendriers de l'Avent 2026 : prix vérifiés, valeur annoncée, contenu, date de sortie et liens pour les acheter.",
+  description: "Comparez les calendriers de l'Avent 2026 : prix datés, contenu, frais de port et conditions d’abonnement.",
   alternates: { canonical: "https://bonsplansmania.fr/calendriers-de-l-avent-2026" },
   openGraph: {
     title: "Calendriers de l'Avent 2026 : le comparatif mis à jour",
-    description: "Tous les calendriers de l'Avent 2026 vérifiés, avec leurs prix, contenus et dates de disponibilité.",
+    description: "Calendriers de l’Avent 2026 par marque, prix et univers.",
     url: "https://bonsplansmania.fr/calendriers-de-l-avent-2026",
     type: "website",
   },
 };
 
 export default function AdventCalendarsHub() {
-  const updatedAt = "24 novembre 2026";
-  const catalog = getAdventCalendarCatalog();
-  const comparisonCalendars = sortAdventCalendarsForFeatured(ADVENT_CALENDARS_2026
-    .filter((calendar) => COMPARISON_CALENDAR_HREFS.has(calendar.articleHref))
-    .map((calendar) => ({
-      ...calendar,
-      merchantHref: getArticleMerchantRedirect(calendar.articleHref, calendar.merchantHref),
-    })));
+  const articles = new Map(getAllArticles().map(({ meta }) => [meta.slug, meta]));
+  const catalog = getAdventCalendarCatalog().flatMap((item): Calendar[] => {
+    const slug = item.articleHref.slice("/article/".length);
+    const meta = articles.get(slug);
+    const update = review[slug];
+    if (!meta?.affiliateUrl || meta.archiveOnly || isEffectivelyExpired(meta) || update === null) return [];
+    return [{
+      ...item,
+      merchantHref: `/go/${meta.affiliateAlias || slug}`,
+      asin: meta.amazonAsin,
+      name: item.name.split(/ à [0-9]+[,.][0-9]+\s*€/)[0],
+      contents: "", price: "Prix à vérifier", value: undefined,
+      checkedAt: "", status: "Disponibilité à vérifier",
+      ...update,
+    }];
+  });
+  const comparisonCalendars = catalog.filter(item => item.price.includes("€"));
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -64,11 +57,11 @@ export default function AdventCalendarsHub() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
         <section className={styles.hero}>
           <div className="container">
-            <p className={styles.eyebrow}>Comparateur et agrégateur de calendriers</p>
+            <p className={styles.eyebrow}>Beauté · Jeux · Gourmandises</p>
             <h1>Calendriers de l’Avent 2026 : prix, contenu et comparatif</h1>
-            <p className={styles.intro}>Beauté, parfums et soins : comparez les contenus, le montant à payer avec la livraison et les conditions de chaque offre. Les abonnements et les calendriers indisponibles sont signalés séparément.</p>
-            <div className={styles.stats}><span><strong>{catalog.length}</strong> calendriers référencés</span><span><strong>{new Set(catalog.map((item) => item.brand)).size}</strong> marques comparées</span><span><strong>Prix datés</strong> et disponibilités indiquées</span></div>
-            <p className={styles.updated}>Sélection actualisée le {updatedAt} · date de contrôle indiquée pour chaque calendrier</p>
+            <p className={styles.intro}>Comparez les surprises et les formats avant de choisir. Les prix sont hors livraison. Pour les coffrets avec abonnement, vérifiez aussi le montant des prochaines box.</p>
+            <div className={styles.stats}><span><strong>{catalog.length}</strong> fiches référencées</span><span><strong>{new Set(catalog.map((item) => item.brand)).size}</strong> marques comparées</span><span><strong>Prix datés</strong> et disponibilités indiquées</span></div>
+            <p className={styles.updated}>Revue du 19 décembre 2026 · Prix Amazon actualisés automatiquement</p>
             <Link href="/calendriers-de-l-avent-lego-2026" className={styles.legoSpotlight}>
               <span>🧱</span>
               <span><strong>Page spéciale LEGO 2026</strong>Comparez City, Friends, Disney, Marvel, Star Wars et Harry Potter.</span>
@@ -78,8 +71,8 @@ export default function AdventCalendarsHub() {
         </section>
 
         <section className={`container ${styles.section}`}>
-          <h2>Comparatif rapide des calendriers de l’Avent 2026</h2>
-          <p className={styles.sectionIntro}>Les valeurs produits annoncées ne sont pas des anciens prix de vente des calendriers. Glowria et Prescription Lab déclenchent un abonnement : vérifiez la résiliation et les mensualités suivantes. Liens affiliés : Bons Plans Mania peut percevoir une commission sur vos achats, sans surcoût pour vous.</p>
+          <h2>Calendriers beauté · Prix relevés chez les marchands</h2>
+          <p className={styles.sectionIntro}>Les valeurs produits annoncées ne sont pas des anciens prix de vente des calendriers. Les prix et les conditions sont ceux des fiches marchandes, sans test au panier. Liens affiliés : Bons Plans Mania peut percevoir une commission sur vos achats, sans surcoût pour vous.</p>
           <div className={styles.tableWrap}>
             <table>
               <thead><tr><th>Calendrier</th><th>Prix constaté</th><th>Contenu</th><th>Disponibilité</th></tr></thead>
@@ -103,8 +96,8 @@ export default function AdventCalendarsHub() {
         </section>
 
         <section className={`container ${styles.section}`}>
-          <h2>Tous les calendriers disponibles et annoncés</h2>
-          <p className={styles.sectionIntro}>Recherchez un calendrier puis filtrez par marque, univers, destinataire ou disponibilité. Les calendriers de bières restent volontairement dans leur hub dédié et ne sont pas intégrés à ce comparatif.</p>
+          <h2>Tous les calendriers de la sélection</h2>
+          <p className={styles.sectionIntro}>Recherchez un calendrier puis filtrez par marque, univers, destinataire ou disponibilité. Les offres Fnac et Amazon d’un même modèle LEGO sont présentées séparément. Les prix inconnus restent en fin de tri.</p>
           <BrandCalendarFilter catalog={catalog} />
         </section>
 
@@ -112,7 +105,7 @@ export default function AdventCalendarsHub() {
           <h2>Comment choisir son calendrier de l’Avent 2026 ?</h2>
           <p>Comparez le prix payé, la valeur annoncée par la marque, le nombre de grands formats et surtout le type de produits. Un calendrier moins cher mais adapté à vos habitudes peut être plus intéressant qu’un coffret premium rempli de produits que vous n’utiliserez pas.</p>
           <h2>Quand acheter son calendrier de l’Avent ?</h2>
-          <p>Les premières sorties commencent en août et septembre. Les éditions limitées les plus recherchées peuvent partir avant décembre. Nous mettons cette page à jour à chaque annonce et retirons les offres terminées.</p>
+          <p>En décembre, vérifiez la date de livraison pour votre adresse ou la disponibilité en retrait avant de commander. Pour ouvrir les cases après Noël, regardez aussi les calendriers de l’Après.</p>
         </section>
       </main>
     </>
