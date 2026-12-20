@@ -262,6 +262,8 @@ export interface ArticleMeta {
   affiliateLabel?: string;
   hideHeaderCta?: boolean;
   hideOfferSummary?: boolean;
+  /** Masque la ligne de date dans la carte de presentation, sans modifier les dates SEO. */
+  hideOfferDate?: boolean;
   /** Guides multi-produits : seuls les boutons éditoriaux du contenu sont affichés. */
   promoOfferIds?: string[];
   hideAutomaticCtas?: boolean;
@@ -411,6 +413,7 @@ export function getArticleBySlug(slug: string): Article | null {
       affiliateLabel: data.affiliateLabel,
       hideHeaderCta: data.hideHeaderCta === true,
       hideOfferSummary: data.hideOfferSummary === true,
+      hideOfferDate: data.hideOfferDate === true,
       promoOfferIds: Array.isArray(data.promoOfferIds) ? data.promoOfferIds.filter((id: unknown) => typeof id === "string") : typeof data.promoOfferId === "string" ? [data.promoOfferId] : undefined,
       hideAutomaticCtas: !!guide || data.hideAutomaticCtas === true,
       amazonAsin: amazonArticle ? extractAmazonAsin(data, content) : undefined,

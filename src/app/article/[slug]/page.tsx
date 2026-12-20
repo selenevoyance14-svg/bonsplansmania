@@ -514,7 +514,7 @@ export default async function ArticlePage({ params }: PageProps) {
                   ? <Price comparisonOnly={!!recordedPrice} price={cents(displayPrice)} before={article.meta.referenceLabel ? cents(formatPriceLabel(article.meta.prix_origine)) : undefined}
                       basis={article.meta.referenceLabel || ""} />
                   : <div className={offerStyles.price}>{displayPrice || "Prix à vérifier"}</div>}
-                <small><ArticleDateLabel date={article.meta.date} updated={article.meta.updated} format="long" showUpdated /></small>
+                {!article.meta.hideOfferDate && <small><ArticleDateLabel date={article.meta.date} updated={article.meta.updated} format="long" showUpdated /></small>}
                 {affiliateUrl !== "#" && !hideAutomaticCtas && !article.meta.hideHeaderCta && !/indisponible|rupture/i.test(displayPrice || "") &&
                   <a href={affiliateUrl} className={offerStyles.cta} target="_blank" rel="nofollow sponsored noopener"
                     data-affiliate-position="article_header" data-affiliate-merchant={affiliateMerchant}
