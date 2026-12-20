@@ -1,23 +1,29 @@
-# Choisir la présentation d’un article
+# Comparatifs et sélections
 
-Si la personne hésite entre trois aspirateurs, comparer les trois sur des critères communs (sols, autonomie, entretien, budget livré). Si elle veut six cadeaux à moins de 20 €, sélectionner des idées en expliquant pour qui et pourquoi. Pour un seul aspirateur chez deux marchands, conserver le bon plan classique sans champ presentation. Garder la catégorie éditoriale. Les tests, concours et codes conservent leur format.
+## Choisir selon le besoin
 
-## Exemples complets à copier
+- **Comparer des produits sur les mêmes critères** — `presentation: comparatif`, comme les [trois thés Earl Grey](../content/noel-thes-noirs-agrumes-kusmi-palais-des-thes.mdx).
+- **Réunir des idées par thème, occasion ou budget** — `presentation: selection`, comme les [crèmes mains](../content/cadeaux-maitresse-atsem-cremes-mains-fin-ecole.mdx) ou les [parfums Adopt](../content/noel-adopt-3-parfums-30ml-2026.mdx).
+- **Un produit chez plusieurs vendeurs** — [offre individuelle](consignes-editoriales.md) sans champ `presentation`.
 
-- [Comparatif des trois Earl Grey](../content/noel-thes-noirs-agrumes-kusmi-palais-des-thes.mdx) avec plusieurs marchands et un calcul par portion.
-- [Sélection de trois crèmes](../content/cadeaux-maitresse-atsem-cremes-mains-fin-ecole.mdx) avec trois exemplaires du même produit.
-- [Sélection de parfums](../content/noel-adopt-3-parfums-30ml-2026.mdx) avec une offre de panier distincte du prix par flacon.
+Respecter le format demandé et la catégorie. Le nombre de liens ne décide pas du modèle. Consulter l’inventaire lors d’une reprise. Réutiliser la structure des pilotes sans copier leurs textes, montants, dates ou identifiants.
 
-Copier la structure, remplacer tous les produits, identifiants, montants, sources, dates, alias et textes. Conserver un seul H1, deux phrases de description, le visuel de partage et la mention d’affiliation en fin de texte. Écrire les critères distinctifs dans advice et les limites dans detail. Le champ tip contient le conseil de Nathalie. Ne pas inventer d’avis.
+## Présentation validée
 
-## Données
+Un H1 commun, deux phrases d’introduction, une image de partage, des cartes crème et bordeaux équilibrées. Réserver les prix et les boutons aux produits concernés. Aucun bloc Amazon global pour le premier produit. Ajouter « Le conseil de Nathalie » dans `tip`. Réserver « Le choix de Nathalie » à son accord. Mention d’affiliation en fin de texte.
 
-Le champ presentation vaut comparatif ou selection. Le tableau products contient au moins deux id distincts. Chaque fiche porte brand, name, format, photo, alt, advice et offers. Une offre porte merchant, alias (sans /go/), checked (date ISO entre guillemets), available, cents, shipping et, pour Amazon, asin. Déclarer la vraie URL dans affiliateUrl avec affiliateAlias ou dans le mapping manuel. Chaque vendeur a son alias. Garder les liens affiliés existants. Préciser mode, adresse type et conditions dans note. Les montants sont en centimes. Une remise exige une référence documentée dans reference et basis.
+Pour chaque référence, indiquer à qui elle convient. Dans un comparatif, placer une vraie photo sous chaque sous-titre produit, hors tableau. Dans le tableau, la photo et le nom du même produit ouvrent le même `/go/` vérifié.
 
-quantity indique le nombre d’exemplaires identiques par commande. shipping est le coût total du port pour cette quantité. Pour une sélection de produits différents, conserver quantity à 1 et détailler séparément les conditions du panier. Pour un comparatif, n’utiliser le sélecteur de port que si les scénarios sont comparables. budget est facultatif. Pour 20 tasses à 2 g par boîte de 100 g, portion.count vaut 40 et portion.capacity vaut 100.
+## Produits et prix avant/après
 
-Omettre cents ou shipping si inconnu. available vaut false uniquement pour une rupture confirmée. Omettre ce champ si le contrôle échoue. Ne jamais compter un port inconnu comme gratuit. Contrôler l’affichage au clavier, sur téléphone et ordinateur, y compris pour chaque vendeur. Vérifier la redirection 302 et les calculs après changement de prix.
+1. Dans `products`, au moins deux `id` distincts. Par produit, remplir `brand`, `name`, `format`, `photo`, `alt`, `advice` (critères), `detail` (limites) et `offers`.
+2. Par offre, renseigner `merchant`, `alias` sans préfixe, `checked` (date ISO entre guillemets), disponibilité et montants vérifiés en centimes (`cents`, `shipping`). Pour Amazon, ajouter `asin` et préserver les prix dynamiques. Garder les liens affiliés existants. Préciser mode, adresse type et conditions dans `note`.
+3. **Cartes hors Amazon.** Activer `livePriceComparison: true` à la racine de la fiche comme dans la [sélection YesStyle](../content/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026.mdx). Renseigner par offre `reference` en centimes et `basis` uniquement sur preuve. Contrôler le prix barré, le prix actuel unique et les économies en euros et en pourcentage directement sur chaque carte éligible. Ce réglage ne pilote pas Amazon.
+4. Si prix ou port inconnu, omettre la valeur et inviter à la vérifier. Expliquer l’alerte du contrôle sans saisir zéro par défaut. Réserver `available: false` aux ruptures confirmées, masquer bouton et total. Omettre `available` si le contrôle échoue. Réserver `localPrice` à un prix local vérifié et identifié.
+5. `quantity` compte les exemplaires identiques par commande, 1 pour des produits différents. `shipping` couvre cette quantité. Compter une seule fois le port d’un panier groupé confirmé. Comparer les coûts livrés uniquement à conditions comparables. `budget` est facultatif. `volumeMl` indique le volume total du lot. Pour 20 tasses à 2 g sur 100 g, `portion.count` vaut 40 et `portion.capacity` vaut 100.
 
-## Contrôle local
+## Vérification
 
-La commande npm run guides:check examine les fichiers modifiés et les nouveaux articles. Elle émet des avertissements avant compilation. Pour plusieurs commits, préciser GUIDE_BASE avec le commit de départ ou passer les chemins MDX en arguments. npm run guides:inventory produit reports/inventaire-guides.json sans modifier les contenus. Les quantités approximatives sont des destinations distinctes après dédoublonnage des ASIN et liens. Vérifier manuellement les variantes, les sélections thématiques et les vendeurs multiples avant toute reprise.
+- `npm run guides:inventory` prépare `reports/inventaire-guides.json` sans modifier les contenus. Contrôler les quantités estimées après regroupement des liens et ASIN.
+- `npm run guides:check -- content/nom-du-guide.mdx` vérifie la fiche. Pour un lot, passer les chemins ou définir `GUIDE_BASE`. Corriger ou expliquer les alertes.
+- `npm run test:guides` contrôle les modèles et prix. Vérifier également vendeurs, variantes, redirections, port, panier et rendu au clavier, sur téléphone et ordinateur. Signaler les contrôles impossibles.
