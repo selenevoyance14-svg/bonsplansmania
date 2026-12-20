@@ -1,9 +1,11 @@
 export type GuideOffer = {
-  merchant: string; alias: string; checked: string; available?: boolean;
+  merchant: string; alias: string; checked: string; available?: boolean; localPrice?: boolean;
   cents?: number; shipping?: number; asin?: string; reference?: number; basis?: string;
 };
 export type GuideProduct = {
   id: string; name: string; brand: string; format: string; photo: string; alt: string;
+  /** Volume total de tous les tubes du lot. */
+  volumeMl?: number;
   consumable?: { name: string; alias: string; dose: number; pack: number; cents?: number; asin?: string };
   fallbackPhoto?: string; fallbackAlt?: string;
   advice: string; detail?: string; offers: GuideOffer[];

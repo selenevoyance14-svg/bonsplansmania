@@ -23,6 +23,9 @@ function Product({ item, guide, withPort, expired }: {
   const visible = withPort ? total : price;
   const stock = live?.inStock ?? offer?.available;
   const available = !expired && offer && stock !== false;
+  const localPrice = offer?.localPrice === true && !offer.asin && stock == null;
+  const showPrice = visible != null && (stock === true || localPrice);
+  const volume = item.volumeMl;
   const [failedPhoto, setFailedPhoto] = useState("");
   const fallback = item.fallbackPhoto && failedPhoto === item.photo;
   const image = item.photo && <Image src={fallback ? item.fallbackPhoto! : item.photo}
@@ -42,7 +45,10 @@ function Product({ item, guide, withPort, expired }: {
       </div>}
       {available ? <>
         <div aria-live="polite">
-          {visible != null && stock === true ? <><b>{euro(visible)}</b> <small>{withPort ? "Port compris" : "Hors livraison"}</small></> : "Prix à vérifier"}
+          {showPrice ? <><b>{euro(visible)}</b> <small>{withPort ? "Port compris" : "Hors livraison"}</small></> : "Prix à vérifier"}
+          {showPrice && volume != null && volume > 0 && <div><small>
+            {euro(Math.round(visible * 100 / volume))} les 100 ml{localPrice ? " · prix local indicatif" : ""}
+          </small></div>}
         </div>
         <a className={css.cta} {...link(offer.alias)}>{price == null || stock == null ? "Vérifier le prix" : "Voir"} chez {offer.merchant} ↗</a>
         {offer.shipping == null && <small>Port à vérifier</small>}
