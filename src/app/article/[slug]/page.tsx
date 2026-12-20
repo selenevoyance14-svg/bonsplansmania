@@ -17,6 +17,7 @@ import LiveRelatedArticles from "@/app/components/LiveRelatedArticles";
 import RicaudNightGuide from "@/app/components/RicaudNightGuide";
 import AdoptMiniGuide from "@/app/components/AdoptMiniGuide";
 import GiftComparison from "@/app/components/GiftComparison";
+import comparisonStyles from "@/app/components/GiftComparison.module.css";
 import SonicareGuide from "@/app/components/SonicareGuide";
 import { giftContext } from '@/lib/gift-context';
 import { replaceExactAffiliateUrl } from "@/lib/affiliate-content-links";
@@ -428,7 +429,7 @@ export default async function ArticlePage({ params }: PageProps) {
         others={getArticlesByCategory("concours").flatMap(({meta})=>meta.contest?.end && meta.slug!==slug?[meta.contest]:[]).sort((a,b)=>Number(b.types.some(t=>article.meta.contest?.types.includes(t)))-Number(a.types.some(t=>article.meta.contest?.types.includes(t)))).slice(0,12)} /> : article.meta.campaign ? <TestDetail x={article.meta.campaign} url={affiliateUrl}
         html={renderMarkdown(affiliateUrl === "#" ? articleContent : articleContent.replace(/<DealButton\b[^>]*>[\s\S]*?<\/DealButton>/gi,""))}
         others={getArticlesByCategory("test-gratuit").flatMap(({meta})=>meta.campaign?.end && meta.slug!==slug && meta.campaign.kind==="Test produit" ? [meta.campaign] : []).sort((a,b)=>Number(b.u===article.meta.campaign?.u)-Number(a.u===article.meta.campaign?.u)).slice(0,9)} /> : <>
-      <main className="article-page">
+      <main className={guide?.comparisonModel === "beurer" ? "article-page " + comparisonStyles.beurerPage : "article-page"}>
         <div className="container">
           <nav className="breadcrumbs">
             <a href="/">Accueil</a>

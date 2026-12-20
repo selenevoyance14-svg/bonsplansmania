@@ -18,7 +18,8 @@
     "test:amazon-sanitizer": "npx tsx scripts/test-amazon-sanitizer.ts",
     "optimize:images": "node scripts/optimize-large-images.mjs",
     "agent:offres": "npx tsx scripts/prepare-freebie-drafts.ts",
-    "audit:gifts": "node --import tsx scripts/build-gift-coverage.ts"
+    "audit:gifts": "node --import tsx scripts/build-gift-coverage.ts",
+    "guide:amazon": "node scripts/new-amazon-comparison.cjs"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.19.1",

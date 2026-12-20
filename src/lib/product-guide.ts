@@ -13,6 +13,7 @@ export type GuideProduct = {
 export type ProductGuide = {
   presentation: "selection" | "comparatif"; products: GuideProduct[];
   livePriceComparison?: boolean;
+  comparisonModel?: "beurer";
   label: string; tip: string; note: string; quantity: number; unit: string;
   budget?: number; portion?: { label: string; count: number; capacity: number };
 };
@@ -25,7 +26,9 @@ export function readGuide(data: Partial<ProductGuide>): ProductGuide | undefined
       ? p.offers.filter(o => o?.merchant && /^[a-z0-9-]+$/.test(o.alias || "")) : []
   }));
   if (new Set(items.map(p => p.id)).size < 2) return;
-  return { presentation, products: items, livePriceComparison: data.livePriceComparison === true, label: data.label || "", tip: data.tip || "",
+  return { presentation, products: items,
+    comparisonModel: presentation === "comparatif" && data.comparisonModel === "beurer" ? "beurer" : undefined,
+    livePriceComparison: data.livePriceComparison === true, label: data.label || "", tip: data.tip || "",
     note: data.note || "", unit: data.unit || "Produit", budget: data.budget, portion: data.portion,
     quantity: Number.isSafeInteger(data.quantity) && Number(data.quantity) > 0 ? Number(data.quantity) : 1 };
 }

@@ -1,0 +1,414 @@
+{
+  "description": "Rendu de quatre modèles existants avant activation du modèle Beurer ; données de test figées, non commerciales.",
+  "css": ".guide {--wine:#812940;--edge:#e6ded6;color:#2b2223;line-height:1.5}\n.guide small {font-size:13px;color:#665d5a;display:inline-block}\n.bar,.guide aside,.bar div,.shops {display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.bar {justify-content:space-between;margin-bottom:14px}\n.bar div {border:1px solid var(--edge);background:white;padding:3px;border-radius:28px;gap:2px}\n.guide button,.guide summary {cursor:pointer;font-family:inherit;color:var(--wine)}\n.guide button {font-size:13px;font-weight:600;background:white;border:0;border-radius:22px;padding:8px 14px}\n.guide button[aria-pressed=true] {background:#f7edef}\n.guide :is(a,button,summary):focus-visible {outline:3px solid #1d5e75;outline-offset:3px}\n.label {text-transform:uppercase;letter-spacing:1.1px;font-size:11px;font-weight:700;color:var(--wine)}\n.label em {font:normal 13px sans-serif;text-transform:none;color:#665d5a;letter-spacing:0}\n.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px}\n.card {display:flex;flex-direction:column;background:white;border:1px solid var(--edge);border-radius:14px;padding:16px;min-width:0;overflow-wrap:anywhere}\n.guide .card .photo {padding:0;border:0;background:white;display:block}\n.guide .photo img {display:block;width:100%;height:160px;object-fit:contain;margin:0 auto 12px}\n.guide .card h2 {font:normal 25px/1.15 Georgia,serif;margin:5px 0 8px;letter-spacing:-.6px}\n.guide .card p {font-size:15px;line-height:1.45;color:#564e4c;margin:0 0 14px}\n.buy {border-top:1px solid var(--edge);padding-top:10px;margin-top:auto}\n.shops {gap:3px;margin-bottom:6px}\n.shops button {padding:7px;font-size:12px}\n.buy b {font-size:22px;color:var(--wine)}\n.guide .buy a.cta {display:block;text-align:center;background:var(--wine);color:white;text-decoration:none;padding:12px 4px;font-size:14px;border:0;border-radius:8px;margin:9px 0}\n.guide .buy a.cta:hover {background:#591a2b}\n.guide summary {padding:4px 0;font-weight:600;font-size:14px}\n.guide details p {font-size:14px;margin:6px 0}\n.guide aside {background:#f2ede4;padding:17px 20px;gap:16px;border-radius:10px;margin:18px 0 10px;font-size:15px}\n.guide aside strong {font:italic 21px Georgia,serif;color:var(--wine)}\n.guide aside span {flex:1;border-left:1px solid #d3c4b4;padding-left:16px}\n@media(max-width:760px){\n.grid {grid-template-columns:1fr;gap:10px}\n.bar {justify-content:center}\n.card {display:grid;grid-template-columns:28% 1fr;gap:6px 13px;padding:14px}\n.guide .photo img {height:112px;margin:0}\n.guide .card h2 {font-size:23px}\n.guide .card p {font-size:14px;margin-bottom:6px}\n.buy {grid-column:1/-1}\n.guide aside {display:block}\n.guide aside span {display:block;border:0;padding:8px 0 0}\n}\n",
+  "cases": [
+    {
+      "slug": "noel-thes-noirs-agrumes-kusmi-palais-des-thes",
+      "data": {
+        "presentation": "comparatif",
+        "products": [
+          {
+            "id": "B085HV1KTB",
+            "brand": "Kusmi Tea",
+            "name": "Anastasia",
+            "format": "100 g",
+            "photo": "/images/articles/anastasia-boite-100g.webp",
+            "alt": "Boîte de thé Anastasia de Kusmi Tea",
+            "advice": "Pour qui aime la fleur d’oranger avec une pointe de citron et de bergamote.",
+            "offers": [
+              {
+                "merchant": "Amazon",
+                "asin": "B085HV1KTB",
+                "cents": 1650,
+                "shipping": 0,
+                "alias": "kusmi-anastasia-bio-100g-amazon",
+                "available": true,
+                "checked": "2026-12-16"
+              },
+              {
+                "merchant": "Kusmi Tea",
+                "cents": 1650,
+                "shipping": 390,
+                "alias": "kusmi-anastasia-boutique",
+                "available": true,
+                "checked": "2026-12-16"
+              }
+            ]
+          },
+          {
+            "id": "B00M307JTU",
+            "brand": "Palais des Thés",
+            "name": "Blue of London",
+            "format": "100 g",
+            "photo": "/images/articles/blue-of-london-boite-100g.webp",
+            "alt": "Boîte de thé Blue of London de Palais des Thés",
+            "advice": "Pour qui préfère une bergamote délicate qui laisse place au thé noir du Yunnan.",
+            "offers": [
+              {
+                "merchant": "Amazon",
+                "asin": "B00M307JTU",
+                "cents": 1716,
+                "shipping": 687,
+                "alias": "palais-thes-blue-of-london-100g-amazon",
+                "available": true,
+                "checked": "2026-12-16"
+              },
+              {
+                "merchant": "Palais des Thés",
+                "cents": 1540,
+                "shipping": 450,
+                "alias": "palais-blue-boite",
+                "available": true,
+                "checked": "2026-12-16"
+              }
+            ]
+          },
+          {
+            "id": "B0HTZBSFVC",
+            "brand": "Palais des Thés",
+            "name": "Thé des Lords",
+            "format": "100 g",
+            "photo": "/images/articles/palais-thes-lords-100g.jpg",
+            "alt": "Boîte de thé Thé des Lords de Palais des Thés",
+            "advice": "Pour les amateurs d’une bergamote intense et de notes de zeste.",
+            "offers": [
+              {
+                "merchant": "Amazon",
+                "asin": "B0HTZBSFVC",
+                "cents": 1815,
+                "shipping": 687,
+                "alias": "palais-thes-lords-100g-amazon",
+                "available": true,
+                "checked": "2026-12-16"
+              },
+              {
+                "merchant": "Palais des Thés",
+                "cents": 1470,
+                "shipping": 450,
+                "alias": "palais-lords-boite",
+                "available": true,
+                "checked": "2026-12-16"
+              }
+            ]
+          }
+        ],
+        "livePriceComparison": false,
+        "label": "3 thés en vrac · 100 g chacun",
+        "tip": "Pour rester sous 25 €, comparez le prix livré avant de choisir les biscuits. Une boîte vendue moins cher peut laisser moins de place aux gourmandises une fois le port ajouté.",
+        "note": "Une boîte commandée seule en France métropolitaine. Livraison Amazon à l’adresse consultée, point relais en boutique en ligne. Les prix Amazon peuvent évoluer automatiquement. Les frais sont ceux du relevé et dépendent du vendeur et de l’adresse. Aucun prix barré vérifié.",
+        "unit": "Boîte",
+        "budget": 2500,
+        "portion": {
+          "label": "20 tasses à 2 g",
+          "count": 40,
+          "capacity": 100
+        },
+        "quantity": 1
+      },
+      "live": {
+        "B085HV1KTB": {
+          "asin": "B085HV1KTB",
+          "currency": "EUR",
+          "price": "16,50 €",
+          "priceAmount": 16.5,
+          "inStock": true,
+          "checkedAt": "2026-12-20T09:59:00Z"
+        },
+        "B00M307JTU": {
+          "asin": "B00M307JTU",
+          "currency": "EUR",
+          "price": "17,16 €",
+          "priceAmount": 17.16,
+          "inStock": true,
+          "checkedAt": "2026-12-20T09:59:00Z"
+        },
+        "B0HTZBSFVC": {
+          "asin": "B0HTZBSFVC",
+          "currency": "EUR",
+          "price": "18,15 €",
+          "priceAmount": 18.15,
+          "inStock": true,
+          "checkedAt": "2026-12-20T09:59:00Z"
+        }
+      },
+      "html": "<link rel=\"preload\" as=\"image\" href=\"/images/articles/anastasia-boite-100g.webp\"/><link rel=\"preload\" as=\"image\" href=\"/images/articles/blue-of-london-boite-100g.webp\"/><link rel=\"preload\" as=\"image\" href=\"/images/articles/palais-thes-lords-100g.jpg\"/><div class=\"guide\"><div class=\"bar\"><span class=\"label\">3 thés en vrac · 100 g chacun</span><div role=\"group\" aria-label=\"Prix affichés\"><button type=\"button\" aria-pressed=\"true\">Boîte seule</button><button type=\"button\" aria-pressed=\"false\">Port compris</button></div></div><div class=\"grid\"><section class=\"card\"><a class=\"photo\" href=\"/go/kusmi-anastasia-bio-100g-amazon\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/anastasia-boite-100g.webp\" alt=\"Boîte de thé Anastasia de Kusmi Tea\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">Kusmi Tea <em>100 g</em></span><h2>Anastasia</h2><p>Pour qui aime la fleur d’oranger avec une pointe de citron et de bergamote.</p></div><div class=\"buy\"><div class=\"shops\" role=\"group\" aria-label=\"Marchand pour Anastasia\"><button type=\"button\" aria-pressed=\"true\">Amazon</button><button type=\"button\" aria-pressed=\"false\">Kusmi Tea</button></div><div aria-live=\"polite\"><b>16,50 €</b> <small>Hors livraison</small></div><a class=\"cta\" href=\"/go/kusmi-anastasia-bio-100g-amazon\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez Amazon ↗</a><details><summary>Le détail du budget</summary><p>1 × 16,50 € + 0,00 € de port = <strong>16,50 €</strong>.</p><p>20 tasses à 2 g · 6,60 € hors port.</p><p>Budget de 25,00 € · reste 8,50 €.</p><small>Relevé du 16/12/2026</small></details></div></section><section class=\"card\"><a class=\"photo\" href=\"/go/palais-thes-blue-of-london-100g-amazon\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/blue-of-london-boite-100g.webp\" alt=\"Boîte de thé Blue of London de Palais des Thés\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">Palais des Thés <em>100 g</em></span><h2>Blue of London</h2><p>Pour qui préfère une bergamote délicate qui laisse place au thé noir du Yunnan.</p></div><div class=\"buy\"><div class=\"shops\" role=\"group\" aria-label=\"Marchand pour Blue of London\"><button type=\"button\" aria-pressed=\"true\">Amazon</button><button type=\"button\" aria-pressed=\"false\">Palais des Thés</button></div><div aria-live=\"polite\"><b>17,16 €</b> <small>Hors livraison</small></div><a class=\"cta\" href=\"/go/palais-thes-blue-of-london-100g-amazon\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez Amazon ↗</a><details><summary>Le détail du budget</summary><p>1 × 17,16 € + 6,87 € de port = <strong>24,03 €</strong>.</p><p>20 tasses à 2 g · 6,86 € hors port.</p><p>Budget de 25,00 € · reste 0,97 €.</p><small>Relevé du 16/12/2026</small></details></div></section><section class=\"card\"><a class=\"photo\" href=\"/go/palais-thes-lords-100g-amazon\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/palais-thes-lords-100g.jpg\" alt=\"Boîte de thé Thé des Lords de Palais des Thés\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">Palais des Thés <em>100 g</em></span><h2>Thé des Lords</h2><p>Pour les amateurs d’une bergamote intense et de notes de zeste.</p></div><div class=\"buy\"><div class=\"shops\" role=\"group\" aria-label=\"Marchand pour Thé des Lords\"><button type=\"button\" aria-pressed=\"true\">Amazon</button><button type=\"button\" aria-pressed=\"false\">Palais des Thés</button></div><div aria-live=\"polite\"><b>18,15 €</b> <small>Hors livraison</small></div><a class=\"cta\" href=\"/go/palais-thes-lords-100g-amazon\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez Amazon ↗</a><details><summary>Le détail du budget</summary><p>1 × 18,15 € + 6,87 € de port = <strong>25,02 €</strong>.</p><p>20 tasses à 2 g · 7,26 € hors port.</p><p>Budget de 25,00 € · dépassement de 0,02 €.</p><small>Relevé du 16/12/2026</small></details></div></section></div><aside><strong>Le conseil de Nathalie</strong><span>Pour rester sous 25 €, comparez le prix livré avant de choisir les biscuits. Une boîte vendue moins cher peut laisser moins de place aux gourmandises une fois le port ajouté.</span></aside><small>Une boîte commandée seule en France métropolitaine. Livraison Amazon à l’adresse consultée, point relais en boutique en ligne. Les prix Amazon peuvent évoluer automatiquement. Les frais sont ceux du relevé et dépendent du vendeur et de l’adresse. Aucun prix barré vérifié.</small></div>"
+    },
+    {
+      "slug": "cadeaux-maitresse-atsem-cremes-mains-fin-ecole",
+      "data": {
+        "presentation": "selection",
+        "products": [
+          {
+            "id": "caudalie-75",
+            "brand": "Caudalie",
+            "name": "Thé des Vignes",
+            "format": "75 ml",
+            "photo": "/images/articles/mains-caudalie-75.webp",
+            "alt": "Tube prune Thé des Vignes de Caudalie",
+            "advice": "Pour qui aime les soins parfumés et garde un grand tube sur son bureau.",
+            "detail": "Pour une crème à laisser sur le bureau, je privilégierais ce grand tube pour les mains et les ongles. Il contient autant de crème que deux tubes et demi de 30 ml. À réserver à celles qui aiment les soins parfumés.",
+            "offers": [
+              {
+                "merchant": "Caudalie",
+                "alias": "caudalie-the-des-vignes-mains-371",
+                "cents": 890,
+                "shipping": 0,
+                "checked": "2026-12-16",
+                "available": true
+              }
+            ]
+          },
+          {
+            "id": "cherry-50",
+            "brand": "Weleda",
+            "name": "Very Cherry",
+            "format": "50 ml",
+            "photo": "/images/articles/mains-cherry-50.webp",
+            "alt": "Tube rouge Very Cherry de Weleda",
+            "advice": "Pour les amatrices de cerise. La remise hiver se déduit au panier.",
+            "detail": "Si votre budget est de 25 € pour les trois cadeaux, cette édition à la cerise laisse 3,64 € pour les petites attentions. La remise hiver se déduit au panier. Vérifiez que le total des tubes passe bien de 26,70 € à 21,36 €.",
+            "offers": [
+              {
+                "merchant": "Weleda",
+                "alias": "weleda-mains-very-cherry-50ml",
+                "cents": 712,
+                "shipping": 0,
+                "checked": "2026-12-16",
+                "available": true,
+                "reference": 890,
+                "basis": "Prix affiché avant remise hiver"
+              }
+            ]
+          },
+          {
+            "id": "ricaud-30",
+            "brand": "Dr Pierre Ricaud",
+            "name": "Mains 10 % d’urée",
+            "format": "30 ml",
+            "photo": "/images/articles/mains-ricaud-30.webp",
+            "alt": "Tube rose de crème mains sans parfum Dr Pierre Ricaud",
+            "advice": "Pour les mains très sèches. Ce petit tube sans parfum se glisse dans un sac.",
+            "detail": "Les trois tubes coûtent 34,50 €. Il manque 50 centimes pour le port offert dès 35 €. Si un autre produit vous est utile et coûte moins de 5,90 €, vérifiez que le port disparaît. Votre panier peut alors coûter moins cher avec quatre articles qu’avec trois !",
+            "offers": [
+              {
+                "merchant": "Dr Pierre Ricaud",
+                "alias": "ricaud-mains-uree-25700",
+                "cents": 1150,
+                "shipping": 590,
+                "checked": "2026-12-16",
+                "available": true
+              }
+            ]
+          }
+        ],
+        "livePriceComparison": false,
+        "label": "3 idées de crèmes mains",
+        "tip": "Un même tube pour chacune, mais trois souvenirs différents. Demandez à votre enfant de dessiner un moment passé avec chaque personne pour en faire un emballage unique.",
+        "note": "Chaque calcul correspond à trois tubes identiques chez une seule marque, livrés à une adresse en France métropolitaine. Hors emballage payant. Aucun prix de référence vérifié pour Caudalie et Dr Pierre Ricaud.",
+        "unit": "Tube",
+        "quantity": 3
+      },
+      "live": {},
+      "html": "<link rel=\"preload\" as=\"image\" href=\"/images/articles/mains-caudalie-75.webp\"/><link rel=\"preload\" as=\"image\" href=\"/images/articles/mains-cherry-50.webp\"/><link rel=\"preload\" as=\"image\" href=\"/images/articles/mains-ricaud-30.webp\"/><div class=\"guide\"><div class=\"bar\"><span class=\"label\">3 idées de crèmes mains</span><small>Prix à l’unité, hors livraison</small></div><div class=\"grid\"><section class=\"card\"><a class=\"photo\" href=\"/go/caudalie-the-des-vignes-mains-371\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/mains-caudalie-75.webp\" alt=\"Tube prune Thé des Vignes de Caudalie\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">Caudalie <em>75 ml</em></span><h2>Thé des Vignes</h2><p>Pour qui aime les soins parfumés et garde un grand tube sur son bureau.</p></div><div class=\"buy\"><div aria-live=\"polite\"><b>8,90 €</b> <small>Hors livraison</small></div><a class=\"cta\" href=\"/go/caudalie-the-des-vignes-mains-371\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez Caudalie ↗</a><details><summary>Pour 3 cadeaux</summary><p>3 × 8,90 € + 0,00 € de port = <strong>26,70 €</strong> soit 8,90 € par cadeau.</p><p>Pour une crème à laisser sur le bureau, je privilégierais ce grand tube pour les mains et les ongles. Il contient autant de crème que deux tubes et demi de 30 ml. À réserver à celles qui aiment les soins parfumés.</p><small>Relevé du 16/12/2026</small></details></div></section><section class=\"card\"><a class=\"photo\" href=\"/go/weleda-mains-very-cherry-50ml\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/mains-cherry-50.webp\" alt=\"Tube rouge Very Cherry de Weleda\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">Weleda <em>50 ml</em></span><h2>Very Cherry</h2><p>Pour les amatrices de cerise. La remise hiver se déduit au panier.</p></div><div class=\"buy\"><div aria-live=\"polite\"><b>7,12 €</b> <small>Hors livraison</small></div><a class=\"cta\" href=\"/go/weleda-mains-very-cherry-50ml\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez Weleda ↗</a><details><summary>Pour 3 cadeaux</summary><small>Prix affiché avant remise hiver 8,90 € · économie de 1,78 € (−20 %)</small><p>3 × 7,12 € + 0,00 € de port = <strong>21,36 €</strong> soit 7,12 € par cadeau.</p><p>Si votre budget est de 25 € pour les trois cadeaux, cette édition à la cerise laisse 3,64 € pour les petites attentions. La remise hiver se déduit au panier. Vérifiez que le total des tubes passe bien de 26,70 € à 21,36 €.</p><small>Relevé du 16/12/2026</small></details></div></section><section class=\"card\"><a class=\"photo\" href=\"/go/ricaud-mains-uree-25700\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/mains-ricaud-30.webp\" alt=\"Tube rose de crème mains sans parfum Dr Pierre Ricaud\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">Dr Pierre Ricaud <em>30 ml</em></span><h2>Mains 10 % d’urée</h2><p>Pour les mains très sèches. Ce petit tube sans parfum se glisse dans un sac.</p></div><div class=\"buy\"><div aria-live=\"polite\"><b>11,50 €</b> <small>Hors livraison</small></div><a class=\"cta\" href=\"/go/ricaud-mains-uree-25700\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez Dr Pierre Ricaud ↗</a><details><summary>Pour 3 cadeaux</summary><p>3 × 11,50 € + 5,90 € de port = <strong>40,40 €</strong> soit 13,47 € par cadeau.</p><p>Les trois tubes coûtent 34,50 €. Il manque 50 centimes pour le port offert dès 35 €. Si un autre produit vous est utile et coûte moins de 5,90 €, vérifiez que le port disparaît. Votre panier peut alors coûter moins cher avec quatre articles qu’avec trois !</p><small>Relevé du 16/12/2026</small></details></div></section></div><aside><strong>Le conseil de Nathalie</strong><span>Un même tube pour chacune, mais trois souvenirs différents. Demandez à votre enfant de dessiner un moment passé avec chaque personne pour en faire un emballage unique.</span></aside><small>Chaque calcul correspond à trois tubes identiques chez une seule marque, livrés à une adresse en France métropolitaine. Hors emballage payant. Aucun prix de référence vérifié pour Caudalie et Dr Pierre Ricaud.</small></div>"
+    },
+    {
+      "slug": "noel-adopt-3-parfums-30ml-2026",
+      "data": {
+        "presentation": "selection",
+        "products": [
+          {
+            "id": "vanille-bourbon",
+            "name": "Vanille Bourbon",
+            "brand": "Adopt",
+            "format": "30 ml",
+            "photo": "/images/articles/adopt-noel-30ml-0.webp",
+            "alt": "Flacon de 30 ml Adopt Vanille Bourbon",
+            "advice": "Pour qui aime les parfums gourmands. L’amande et l’iris accompagnent la vanille.",
+            "offers": [
+              {
+                "merchant": "Adopt",
+                "alias": "adopt-noel-vanille-bourbon-30ml",
+                "cents": 1195,
+                "shipping": 390,
+                "checked": "2026-12-16",
+                "available": true
+              }
+            ]
+          },
+          {
+            "id": "musc-blanc",
+            "name": "Musc Blanc",
+            "brand": "Adopt",
+            "format": "30 ml",
+            "photo": "/images/articles/adopt-noel-30ml-1.webp",
+            "alt": "Flacon de 30 ml Adopt Musc Blanc",
+            "advice": "Pour une adepte des bouquets enveloppants. Rose et ylang-ylang ouvrent sur les muscs blancs.",
+            "offers": [
+              {
+                "merchant": "Adopt",
+                "alias": "adopt-noel-musc-blanc-30ml",
+                "cents": 1195,
+                "shipping": 390,
+                "checked": "2026-12-16",
+                "available": true
+              }
+            ]
+          },
+          {
+            "id": "fleur-de-coton",
+            "name": "Fleur de Coton",
+            "brand": "Adopt",
+            "format": "30 ml",
+            "photo": "/images/articles/adopt-noel-30ml-2.webp",
+            "alt": "Flacon de 30 ml Adopt Fleur de Coton",
+            "advice": "Pour qui aime l’odeur du linge propre. Freesia, fleur de coton et muscs blancs composent un accord poudré.",
+            "offers": [
+              {
+                "merchant": "Adopt",
+                "alias": "adopt-noel-fleur-de-coton-30ml",
+                "cents": 1195,
+                "shipping": 390,
+                "checked": "2026-12-16",
+                "available": true
+              }
+            ]
+          }
+        ],
+        "livePriceComparison": false,
+        "label": "3 eaux de parfum · 30 ml chacune",
+        "tip": "Pensez aux odeurs que la personne aime déjà chez elle. Une bougie à la vanille ou le parfum du linge frais donnent souvent un meilleur indice que la couleur du flacon.",
+        "note": "Prix unitaires chez Adopt France le 16 décembre 2026. Le budget de chaque fiche correspond à un seul flacon en relais standard. La remise éventuelle concerne le panier de trois parfums.",
+        "unit": "Flacon",
+        "quantity": 1
+      },
+      "live": {},
+      "html": "<link rel=\"preload\" as=\"image\" href=\"/images/articles/adopt-noel-30ml-0.webp\"/><link rel=\"preload\" as=\"image\" href=\"/images/articles/adopt-noel-30ml-1.webp\"/><link rel=\"preload\" as=\"image\" href=\"/images/articles/adopt-noel-30ml-2.webp\"/><div class=\"guide\"><div class=\"bar\"><span class=\"label\">3 eaux de parfum · 30 ml chacune</span><small>Prix à l’unité, hors livraison</small></div><div class=\"grid\"><section class=\"card\"><a class=\"photo\" href=\"/go/adopt-noel-vanille-bourbon-30ml\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/adopt-noel-30ml-0.webp\" alt=\"Flacon de 30 ml Adopt Vanille Bourbon\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">Adopt <em>30 ml</em></span><h2>Vanille Bourbon</h2><p>Pour qui aime les parfums gourmands. L’amande et l’iris accompagnent la vanille.</p></div><div class=\"buy\"><div aria-live=\"polite\"><b>11,95 €</b> <small>Hors livraison</small></div><a class=\"cta\" href=\"/go/adopt-noel-vanille-bourbon-30ml\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez Adopt ↗</a><details><summary>Le détail du budget</summary><p>1 × 11,95 € + 3,90 € de port = <strong>15,85 €</strong>.</p><small>Relevé du 16/12/2026</small></details></div></section><section class=\"card\"><a class=\"photo\" href=\"/go/adopt-noel-musc-blanc-30ml\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/adopt-noel-30ml-1.webp\" alt=\"Flacon de 30 ml Adopt Musc Blanc\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">Adopt <em>30 ml</em></span><h2>Musc Blanc</h2><p>Pour une adepte des bouquets enveloppants. Rose et ylang-ylang ouvrent sur les muscs blancs.</p></div><div class=\"buy\"><div aria-live=\"polite\"><b>11,95 €</b> <small>Hors livraison</small></div><a class=\"cta\" href=\"/go/adopt-noel-musc-blanc-30ml\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez Adopt ↗</a><details><summary>Le détail du budget</summary><p>1 × 11,95 € + 3,90 € de port = <strong>15,85 €</strong>.</p><small>Relevé du 16/12/2026</small></details></div></section><section class=\"card\"><a class=\"photo\" href=\"/go/adopt-noel-fleur-de-coton-30ml\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/adopt-noel-30ml-2.webp\" alt=\"Flacon de 30 ml Adopt Fleur de Coton\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">Adopt <em>30 ml</em></span><h2>Fleur de Coton</h2><p>Pour qui aime l’odeur du linge propre. Freesia, fleur de coton et muscs blancs composent un accord poudré.</p></div><div class=\"buy\"><div aria-live=\"polite\"><b>11,95 €</b> <small>Hors livraison</small></div><a class=\"cta\" href=\"/go/adopt-noel-fleur-de-coton-30ml\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez Adopt ↗</a><details><summary>Le détail du budget</summary><p>1 × 11,95 € + 3,90 € de port = <strong>15,85 €</strong>.</p><small>Relevé du 16/12/2026</small></details></div></section></div><aside><strong>Le conseil de Nathalie</strong><span>Pensez aux odeurs que la personne aime déjà chez elle. Une bougie à la vanille ou le parfum du linge frais donnent souvent un meilleur indice que la couleur du flacon.</span></aside><small>Prix unitaires chez Adopt France le 16 décembre 2026. Le budget de chaque fiche correspond à un seul flacon en relais standard. La remise éventuelle concerne le panier de trois parfums.</small></div>"
+    },
+    {
+      "slug": "bon-plan-yesstyle-5-laits-demaquillants-coreens-2026",
+      "data": {
+        "presentation": "selection",
+        "products": [
+          {
+            "id": "skin1004",
+            "brand": "SKIN1004",
+            "name": "Madagascar Centella Hyalu-Cica Gentle Cleansing Milk",
+            "format": "200 ml · flacon-pompe",
+            "photo": "/images/articles/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026.jpg",
+            "alt": "Flacon-pompe bleu clair SKIN1004 Hyalu-Cica Gentle Cleansing Milk",
+            "volumeMl": 200,
+            "advice": "Pour une texture lactée à rincer : la marque met en avant centella, panthénol et céramide NP, notamment pour les peaux sèches ou normales.",
+            "detail": "Un nettoyant, distinct de la Light Cleansing Oil. La mention peau sensible n’est pas une garantie de tolérance. La fiche exclut les codes promotionnels.",
+            "offers": [
+              {
+                "merchant": "YesStyle",
+                "alias": "bon-plan-yesstyle-5-laits-demaquillants-coreens-2026",
+                "cents": 1222,
+                "reference": 2058,
+                "basis": "Prix barré affiché par YesStyle",
+                "checked": "2026-12-20",
+                "available": true
+              }
+            ]
+          },
+          {
+            "id": "makeprem",
+            "brand": "make p:rem",
+            "name": "Safe Me. Relief Moisture Cleansing Milk",
+            "format": "200 ml · version 2025",
+            "photo": "/images/articles/lait-makeprem-safe-me-200ml-yesstyle.jpg",
+            "alt": "Flacon-pompe blanc make p:rem Safe Me. Relief Moisture Cleansing Milk à inscriptions vertes",
+            "volumeMl": 200,
+            "advice": "Pour comparer un lait aux huiles d’olive et de carthame. La carte correspond au flacon de 200 ml, pas à la miniature de 30 ml.",
+            "detail": "Version 2025 sélectionnée chez YesStyle. La liste fournie mentionne des huiles de sauge sclarée et de bergamote ; ce n’est pas une promesse de formule sans parfum.",
+            "offers": [
+              {
+                "merchant": "YesStyle",
+                "alias": "bon-plan-yesstyle-5-laits-demaquillants-coreens-2026-2",
+                "cents": 1983,
+                "reference": 2320,
+                "basis": "Prix barré affiché par YesStyle",
+                "checked": "2026-12-20",
+                "available": true
+              }
+            ]
+          },
+          {
+            "id": "manyo",
+            "brand": "ma:nyo",
+            "name": "Pure Soybean Cleansing Milk",
+            "format": "200 ml · version 2026",
+            "photo": "/images/articles/lait-manyo-soybean-200ml-yesstyle.jpg",
+            "alt": "Flacon-pompe beige ma:nyo Pure Soybean Cleansing Milk",
+            "volumeMl": 200,
+            "advice": "Pour un lait à texture lotion, présenté végane, avec ingrédients dérivés du soja, céramides et panthénol. Version 2026 de 200 ml sélectionnée.",
+            "detail": "Distinct de la Pure Soybean Cleansing Oil et des coffrets avec recharge. Les codes promotionnels sont exclus sur cette fiche ; ne pas déduire une remise supplémentaire.",
+            "offers": [
+              {
+                "merchant": "YesStyle",
+                "alias": "bon-plan-yesstyle-5-laits-demaquillants-coreens-2026-3",
+                "cents": 1369,
+                "reference": 2320,
+                "basis": "Prix barré affiché par YesStyle",
+                "checked": "2026-12-20",
+                "available": true
+              }
+            ]
+          },
+          {
+            "id": "roundlab",
+            "brand": "ROUND LAB",
+            "name": "1025 Dokdo Cleansing Milk",
+            "format": "200 ml · flacon-pompe",
+            "photo": "/images/articles/lait-round-lab-dokdo-200ml-yesstyle.jpg",
+            "alt": "Flacon-pompe blanc ROUND LAB 1025 Dokdo Cleansing Milk avec un dessin bleu au bas du flacon",
+            "volumeMl": 200,
+            "advice": "Pour une application sur visage sec avec une étape d’émulsion à l’eau avant rinçage. Ce lait est distinct du gel moussant Dokdo Cleanser.",
+            "detail": "L’eau de mer est un ingrédient, pas une preuve de meilleure tolérance. La liste comporte des huiles de romarin, bergamote, lavandin et cèdre.",
+            "offers": [
+              {
+                "merchant": "YesStyle",
+                "alias": "bon-plan-yesstyle-5-laits-demaquillants-coreens-2026-4",
+                "cents": 1763,
+                "reference": 2350,
+                "basis": "Prix barré affiché par YesStyle",
+                "checked": "2026-12-20",
+                "available": true
+              }
+            ]
+          },
+          {
+            "id": "dewytree",
+            "brand": "DEWYTREE",
+            "name": "Hi Amino All Cleansing Milk",
+            "format": "200 ml · flacon-pompe",
+            "photo": "/images/articles/lait-dewytree-hi-amino-200ml-yesstyle.jpg",
+            "alt": "Flacon-pompe blanc DEWYTREE Hi Amino All Cleansing Milk sur un fond de texture blanche",
+            "volumeMl": 200,
+            "advice": "Pour comparer un lait à rincer dont la formule publiée contient huile de macadamia, bétaïne et dérivés d’acides aminés.",
+            "detail": "La liste mentionne huile de lavande et extrait de protéines de lait. Ne pas le présenter comme végane ou sans composant parfumant ; vérifier le flacon reçu.",
+            "offers": [
+              {
+                "merchant": "YesStyle",
+                "alias": "bon-plan-yesstyle-5-laits-demaquillants-coreens-2026-5",
+                "cents": 1716,
+                "reference": 1906,
+                "basis": "Prix barré affiché par YesStyle",
+                "checked": "2026-12-20",
+                "available": true
+              }
+            ]
+          }
+        ],
+        "livePriceComparison": true,
+        "label": "Cinq laits démaquillants · un flacon de 200 ml chacun",
+        "tip": "Choisissez un seul lait selon votre démaquillage et les ingrédients que vous tolérez. Commencez par le flacon seul plutôt que par un duo ; un second nettoyant n’est utile que si le premier ne suffit pas à votre usage, sans rechercher une peau qui tiraille.",
+        "note": "Prix YesStyle TVA comprise contrôlés le 20 décembre 2026 pour la livraison en France, un flacon de 200 ml par référence, sans code ni pack duo. Les références barrées sont celles affichées par le marchand, pas des anciens prix de vente établis. Cinq offres signalées en stock au contrôle ; prix et disponibilité à reconfirmer. Livraison standard annoncée offerte dès 45 € d’achat ; sous ce seuil, frais à vérifier au panier. Délai de transport indicatif affiché : 8 à 12 jours ouvrables, distinct du délai de préparation. Aucun cumul de remise ou avantage de bienvenue n’est garanti.",
+        "unit": "Produit",
+        "quantity": 1
+      },
+      "live": {},
+      "html": "<link rel=\"preload\" as=\"image\" href=\"/images/articles/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026.jpg\"/><link rel=\"preload\" as=\"image\" href=\"/images/articles/lait-makeprem-safe-me-200ml-yesstyle.jpg\"/><link rel=\"preload\" as=\"image\" href=\"/images/articles/lait-manyo-soybean-200ml-yesstyle.jpg\"/><link rel=\"preload\" as=\"image\" href=\"/images/articles/lait-round-lab-dokdo-200ml-yesstyle.jpg\"/><link rel=\"preload\" as=\"image\" href=\"/images/articles/lait-dewytree-hi-amino-200ml-yesstyle.jpg\"/><div class=\"guide\"><div class=\"bar\"><span class=\"label\">Cinq laits démaquillants · un flacon de 200 ml chacun</span><small>Prix à l’unité, hors livraison</small></div><div class=\"grid\"><section class=\"card\"><a class=\"photo\" href=\"/go/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026.jpg\" alt=\"Flacon-pompe bleu clair SKIN1004 Hyalu-Cica Gentle Cleansing Milk\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">SKIN1004 <em>200 ml · flacon-pompe</em></span><h2>Madagascar Centella Hyalu-Cica Gentle Cleansing Milk</h2><p>Pour une texture lactée à rincer : la marque met en avant centella, panthénol et céramide NP, notamment pour les peaux sèches ou normales.</p></div><div class=\"buy\"><div aria-live=\"polite\"><b>12,22 €</b> <small>Hors livraison</small><div><small>6,11 € les 100 ml</small></div></div><div aria-label=\"Comparaison des prix\"><small>Prix barré affiché par YesStyle : <del>20,58 €</del></small><br/><small>8,36 € d’économie (−40,6 %)</small></div><a class=\"cta\" href=\"/go/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez YesStyle ↗</a><small>Port à vérifier</small><details><summary>Le détail du budget</summary><p>Un nettoyant, distinct de la Light Cleansing Oil. La mention peau sensible n’est pas une garantie de tolérance. La fiche exclut les codes promotionnels.</p><small>Relevé du 20/12/2026</small></details></div></section><section class=\"card\"><a class=\"photo\" href=\"/go/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026-2\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/lait-makeprem-safe-me-200ml-yesstyle.jpg\" alt=\"Flacon-pompe blanc make p:rem Safe Me. Relief Moisture Cleansing Milk à inscriptions vertes\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">make p:rem <em>200 ml · version 2025</em></span><h2>Safe Me. Relief Moisture Cleansing Milk</h2><p>Pour comparer un lait aux huiles d’olive et de carthame. La carte correspond au flacon de 200 ml, pas à la miniature de 30 ml.</p></div><div class=\"buy\"><div aria-live=\"polite\"><b>19,83 €</b> <small>Hors livraison</small><div><small>9,92 € les 100 ml</small></div></div><div aria-label=\"Comparaison des prix\"><small>Prix barré affiché par YesStyle : <del>23,20 €</del></small><br/><small>3,37 € d’économie (−14,5 %)</small></div><a class=\"cta\" href=\"/go/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026-2\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez YesStyle ↗</a><small>Port à vérifier</small><details><summary>Le détail du budget</summary><p>Version 2025 sélectionnée chez YesStyle. La liste fournie mentionne des huiles de sauge sclarée et de bergamote ; ce n’est pas une promesse de formule sans parfum.</p><small>Relevé du 20/12/2026</small></details></div></section><section class=\"card\"><a class=\"photo\" href=\"/go/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026-3\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/lait-manyo-soybean-200ml-yesstyle.jpg\" alt=\"Flacon-pompe beige ma:nyo Pure Soybean Cleansing Milk\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">ma:nyo <em>200 ml · version 2026</em></span><h2>Pure Soybean Cleansing Milk</h2><p>Pour un lait à texture lotion, présenté végane, avec ingrédients dérivés du soja, céramides et panthénol. Version 2026 de 200 ml sélectionnée.</p></div><div class=\"buy\"><div aria-live=\"polite\"><b>13,69 €</b> <small>Hors livraison</small><div><small>6,85 € les 100 ml</small></div></div><div aria-label=\"Comparaison des prix\"><small>Prix barré affiché par YesStyle : <del>23,20 €</del></small><br/><small>9,51 € d’économie (−41 %)</small></div><a class=\"cta\" href=\"/go/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026-3\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez YesStyle ↗</a><small>Port à vérifier</small><details><summary>Le détail du budget</summary><p>Distinct de la Pure Soybean Cleansing Oil et des coffrets avec recharge. Les codes promotionnels sont exclus sur cette fiche ; ne pas déduire une remise supplémentaire.</p><small>Relevé du 20/12/2026</small></details></div></section><section class=\"card\"><a class=\"photo\" href=\"/go/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026-4\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/lait-round-lab-dokdo-200ml-yesstyle.jpg\" alt=\"Flacon-pompe blanc ROUND LAB 1025 Dokdo Cleansing Milk avec un dessin bleu au bas du flacon\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">ROUND LAB <em>200 ml · flacon-pompe</em></span><h2>1025 Dokdo Cleansing Milk</h2><p>Pour une application sur visage sec avec une étape d’émulsion à l’eau avant rinçage. Ce lait est distinct du gel moussant Dokdo Cleanser.</p></div><div class=\"buy\"><div aria-live=\"polite\"><b>17,63 €</b> <small>Hors livraison</small><div><small>8,82 € les 100 ml</small></div></div><div aria-label=\"Comparaison des prix\"><small>Prix barré affiché par YesStyle : <del>23,50 €</del></small><br/><small>5,87 € d’économie (−25 %)</small></div><a class=\"cta\" href=\"/go/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026-4\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez YesStyle ↗</a><small>Port à vérifier</small><details><summary>Le détail du budget</summary><p>L’eau de mer est un ingrédient, pas une preuve de meilleure tolérance. La liste comporte des huiles de romarin, bergamote, lavandin et cèdre.</p><small>Relevé du 20/12/2026</small></details></div></section><section class=\"card\"><a class=\"photo\" href=\"/go/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026-5\" target=\"_blank\" rel=\"nofollow sponsored noopener\"><img src=\"/images/articles/lait-dewytree-hi-amino-200ml-yesstyle.jpg\" alt=\"Flacon-pompe blanc DEWYTREE Hi Amino All Cleansing Milk sur un fond de texture blanche\" width=\"280\" height=\"174\"/></a><div><span class=\"label\">DEWYTREE <em>200 ml · flacon-pompe</em></span><h2>Hi Amino All Cleansing Milk</h2><p>Pour comparer un lait à rincer dont la formule publiée contient huile de macadamia, bétaïne et dérivés d’acides aminés.</p></div><div class=\"buy\"><div aria-live=\"polite\"><b>17,16 €</b> <small>Hors livraison</small><div><small>8,58 € les 100 ml</small></div></div><div aria-label=\"Comparaison des prix\"><small>Prix barré affiché par YesStyle : <del>19,06 €</del></small><br/><small>1,90 € d’économie (−10 %)</small></div><a class=\"cta\" href=\"/go/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026-5\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Voir chez YesStyle ↗</a><small>Port à vérifier</small><details><summary>Le détail du budget</summary><p>La liste mentionne huile de lavande et extrait de protéines de lait. Ne pas le présenter comme végane ou sans composant parfumant ; vérifier le flacon reçu.</p><small>Relevé du 20/12/2026</small></details></div></section></div><aside><strong>Le conseil de Nathalie</strong><span>Choisissez un seul lait selon votre démaquillage et les ingrédients que vous tolérez. Commencez par le flacon seul plutôt que par un duo ; un second nettoyant n’est utile que si le premier ne suffit pas à votre usage, sans rechercher une peau qui tiraille.</span></aside><small>Prix YesStyle TVA comprise contrôlés le 20 décembre 2026 pour la livraison en France, un flacon de 200 ml par référence, sans code ni pack duo. Les références barrées sont celles affichées par le marchand, pas des anciens prix de vente établis. Cinq offres signalées en stock au contrôle ; prix et disponibilité à reconfirmer. Livraison standard annoncée offerte dès 45 € d’achat ; sous ce seuil, frais à vérifier au panier. Délai de transport indicatif affiché : 8 à 12 jours ouvrables, distinct du délai de préparation. Aucun cumul de remise ou avantage de bienvenue n’est garanti.</small></div>"
+    }
+  ]
+}
