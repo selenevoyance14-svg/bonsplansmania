@@ -23,3 +23,19 @@ for (const content of ["", "Avantage fidélité avec la carte"]) {
 }
 assert.equal(offerLink(product.meta, false, "home_latest").href, "/article/produit-test");
 assert.equal(offerLink({...product.meta, affiliateAlias: undefined}, true, "home_latest").href, "/go/produit-test");
+
+const today = new Date();
+const checked = today.toLocaleDateString("sv-SE", {timeZone:"Europe/Paris"});
+const content = "Prix relevé le " + today.toLocaleDateString("fr-FR", {dateStyle:"long", timeZone:"Europe/Paris"});
+const reviewed = {
+  ...product.meta, price:"10 €", prix_origine:"17,99 €", referenceLabel:"Prix de comparaison",
+  priceReview: {checked, status:"confirmed" as const, note:"Vendu par la boutique."},
+};
+const offer = todayCopy({meta:reviewed, content});
+assert.equal(offer.show, true);
+assert.equal(offer.before, "17,99 €");
+assert.equal(offer.note, "");
+assert.equal(todayCopy({meta:{...reviewed, deliveryPrice:"Port et délai à vérifier", seller:"Vendu lors du contrôle"},content}).note,"");
+assert.equal(todayCopy({meta:{...reviewed, priceReview:{...reviewed.priceReview,note:"Tarif sans abonnement."}},content}).note,"Achat unique");
+assert.equal(todayCopy({meta:{...reviewed, priceReview:{...reviewed.priceReview,status:"pending"}},content}).show,false);
+assert.equal(todayCopy({meta:{...reviewed, priceReview:{...reviewed.priceReview,checked:"2020-01-01"}},content}).show,false);

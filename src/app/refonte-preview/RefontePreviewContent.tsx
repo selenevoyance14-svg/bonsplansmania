@@ -2,10 +2,12 @@ import { isTechArticle } from "@/lib/tech-article";
 import { isModeArticle } from "@/lib/mode-article";
 import { isBebeArticle } from "@/lib/bebe-article";
 import { isJardinArticle } from "@/lib/jardin-article";
+import { homeConditions, todayCopy } from "./todayCopy";
 import LatestOffers from "./LatestOffers";
 import { isBeauteArticle } from "@/lib/beaute-article";
 import { isMaisonArticle } from "@/lib/maison-article";
 import { isJouetsArticle } from "@/lib/jouets-article";
+import {priceState} from "@/lib/price-review";
 import {observed, recentObservation} from "@/lib/offer-observation";
 import {eaconnSellerOffer, purchaseTerms, prescriptionLabChristmas, glowriaRoutines} from "@/lib/article-commerce";
 import {priorityEligible} from "@/lib/deal-archive";
@@ -102,25 +104,34 @@ function selectDiverse<T extends { meta: { slug: string; title: string } }>(
 
 export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
   const currentPage = Math.min(3, Math.max(1, page));
+  const now = new Date();
   const active = getAllArticles().filter(
     (article) => priorityEligible(article.meta) && !isEffectivelyExpired(article.meta)
+      && (!article.meta.priceReview || priceState(article.meta.priceReview, article.meta.merchant || "", now.getTime(), article.meta.endDate).current)
       && article.meta.slug !== "bon-plan-amazon-aestemon-monster-trucks-dinosaures-lot-2-septembre-2026",
   );
   const homepageEligible = active.filter(
     (article) => !HOMEPAGE_EDITORIAL_CATEGORIES.has(article.meta.category),
   );
-  const now = new Date();
   const recent = active.filter(a=>DEAL_CATEGORIES.has(a.meta.category) && recentObservation(a.content,a.meta.merchant || "",now));
   const conversionOffers = recent.filter(article => DEAL_CATEGORIES.has(article.meta.category) && article.meta.affiliateUrl && article.meta.price && !/\.svg(?:\?|$)/i.test(article.meta.image));
-  // Amazon prices can load on the client from the ASIN. Requiring a stored
-  // price here would keep newer Amazon offers out of the merchant selection.
-  const merchantOffers = recent.filter(article => DEAL_CATEGORIES.has(article.meta.category) && article.meta.affiliateUrl && (article.meta.price || article.meta.amazonAsin) && !/\.svg(?:\?|$)/i.test(article.meta.image));
+  // Amazon synchronise ses prix par ASIN, sans relevé manuel dans le texte.
+  const amazonOffer = active.find(article => {
+    const { meta } = article;
+    return meta.merchant?.toLowerCase() === "amazon" && meta.amazonAsin &&
+      meta.deal?.kind === "single" && DEAL_CATEGORIES.has(meta.category) &&
+      meta.image && !/\.svg(?:\?|$)/i.test(meta.image) && hasHomeDestination(article);
+  });
+  const merchantOffers = amazonOffer
+    ? [amazonOffer, ...conversionOffers.filter(a => a.meta.merchant?.toLowerCase() !== "amazon")]
+    : conversionOffers;
   const merchantCounts = new Map<string, number>();
   const visualRank = (a: Article) => Number(!a.meta.image.startsWith("/") && !a.meta.amazonAsin);
   const highlights = [...conversionOffers].sort((a,b)=>visualRank(a)-visualRank(b)).filter(article => {
     // En attente de nouvelles échéances de résiliation confirmées.
     if (article.meta.slug === glowriaRoutines) return false;
     if (/carrefour/i.test(article.meta.merchant || "")) return false;
+    if (!todayCopy(article).show) return false;
     const merchant = article.meta.merchant || getBrandKey(article.meta.title);
     const count = merchantCounts.get(merchant) || 0;
     if (count >= 1) return false;
@@ -129,7 +140,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
   }).slice(0, 6);
   // Les trois pages partagent les mêmes exclusions pour éviter les doublons.
   const highlightedSlugs = new Set(highlights.map(article => article.meta.slug));
-  const picks = homeSelections(active, highlightedSlugs);
+  const picks = homeSelections(active, highlightedSlugs, now);
   const featuredSlugs = new Set([...highlightedSlugs, ...picks.map(a => a.meta.slug)]);
   const prozis = merchantOffers.find(a => /prozis/i.test(a.meta.merchant || "") && !featuredSlugs.has(a.meta.slug))
     ?? active.find(a => a.meta.slug === "bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026" && !featuredSlugs.has(a.meta.slug));
@@ -153,7 +164,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
     const terms = sellerOffer ? "Inter-Stellar · Prix relevé le 14 décembre 2026" : [conditions, dateLabel || (stale && !liveOnly && !datedPrice ? "Prix à confirmer chez le marchand" : "")].filter(Boolean).join(" · ");
     const review = !meta.amazonAsin && meta.productHeading && meta.price ? meta.priceReview : undefined;
     const directMerchantCta = hasHomeDestination(article);
-    const {slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,referenceLabel,expired} = article.meta;
+    const {slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,affiliateAlias,hideReferencePriceInTitle,referenceLabel,expired} = article.meta;
     const filters: string[] = [];
     if (category === "box-beaute") filters.push("Box beauté");
     else if (category === "bon-plan-beaute" || isBeauteArticle(article.meta)) filters.push("Beauté");
@@ -166,9 +177,9 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
     if (/\bprozis\b/i.test(brands)) filters.push("Prozis");
     if (/\bninja\b/i.test(brands)) filters.push("Ninja");
     if (isJardinArticle(article.meta)) filters.push("Jardin & animaux");
-    return { meta:{contest:meta.contest, campaign:meta.campaign,productHeading:meta.productHeading,deal:meta.deal,slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,referenceLabel,expired},
+    return { meta:{contest:meta.contest, campaign:meta.campaign,productHeading:meta.productHeading,deal:meta.deal,slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,affiliateAlias,hideReferencePriceInTitle,referenceLabel,expired},
       review, reviewEnd: review ? meta.endDate : undefined,
-      filters,originalPrice,terms,datedPrice,liveOnly,directMerchantCta };
+      filters,originalPrice,terms: homeConditions(article, terms),datedPrice,liveOnly,directMerchantCta };
   });
 
   const websiteJsonLd = {
@@ -197,7 +208,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
       <Header activePage="/" />
       {currentPage !== 1 && <h1 className={styles.visuallyHidden}>Dernières offres — page {currentPage}</h1>}
       {currentPage === 1 && <>
-        <HomeConversionSections highlights={highlights} picks={picks} offers={merchantOffers} prozis={prozis} />
+        <HomeConversionSections initialTime={now.getTime()} highlights={highlights} picks={picks} offers={merchantOffers} prozis={prozis} />
         <div className={styles.newsletterBand}><EditorialNewsletter /></div>
       </>}
 

@@ -72,9 +72,7 @@ export function purchaseTerms({meta,content}: {meta:{slug:string;title:string;de
   if (meta.deal) return "";
   if (meta.slug === "bon-plan-igraal-top-cashback-samsung-15-smartbox-lidl-mars-2026") return "";
   if (meta.slug === "cdiscount-noel26-leapmove-pat-patrouille") return "Code NOEL26 · 50 % de remise immédiate sur le moins cher des deux jouets éligibles";
-  if (meta.priceReview) return meta.priceReview.status === "pending"
-    ? "Ancien tarif · " + meta.priceReview.note
-    : meta.priceReview.note;
+  if (meta.priceReview) return meta.priceReview.note;
   if (meta.slug === biotyfullChristmas) return "Réservé aux abonnés · Achat à l’unité sans reconduction";
   if (meta.slug === prescriptionLabChristmas) return "Tarif du 13 décembre · Abonnement à 24,90 € par box dès le deuxième mois";
   if (meta.slug === wheyExample) return "Exemple de panier après deux codes";

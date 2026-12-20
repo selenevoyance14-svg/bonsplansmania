@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { homeSelections } from "../src/lib/home-selections";
+import { dailyPicks, homeSelections } from "../src/lib/home-selections";
 import { giftSearchLink, giftShortcut, GIFT_CAPS, GIFT_RECIPIENTS } from "../src/lib/gift-shortcuts";
 import { eligible, emptyProfile, type Gift } from "../src/lib/gift-engine";
 import { searchArticles } from "../src/lib/article-search";
@@ -10,10 +10,10 @@ function guide(slug: string, content = "[Un](/go/a) [Deux](/go/b)") {
   return { meta: { slug, published: true, category: "guide", date: "2026-12-13" }, content };
 }
 
-test("les quatre premiers guides groupés distincts respectent l’ordre éditorial", () => {
+test("les guides groupés distincts respectent l’ordre éditorial", () => {
   const items = [guide("vedette"), guide("solo", "[Un](/go/a) [Encore](/go/a?source=b)"),
     guide("a"), guide("a"), guide("b"), guide("c"), guide("d"), guide("e")];
-  assert.deepEqual(homeSelections(items, new Set(["vedette"]), now).map(a => a.meta.slug), ["a", "b", "c", "d"]);
+  assert.deepEqual(homeSelections(items, new Set(["vedette"]), now).map(a => a.meta.slug), ["a", "b", "c", "d", "e"]);
 });
 
 test("aucune sélection en brouillon, échue, archivée, future ou trop ancienne", () => {
@@ -97,4 +97,17 @@ test("la date éditoriale seule ne confirme pas le prix",()=>{
   assert.equal(recentObservation("Prix relevé le 13 décembre 2026","Amazon",now),true);
   assert.equal(amount("10 € à 30 €"),null);
   assert.equal(amount("19,99 €"),19.99);
+});
+
+test("sélections stables dans la journée, deux nouveautés à minuit à Paris", () => {
+  const pool = Array.from("abcdefgh", slug => guide(slug).meta);
+  const today = dailyPicks(pool, now);
+  assert.deepEqual(dailyPicks(pool, new Date("2026-12-13T22:59Z")), today);
+  const tomorrow = dailyPicks(pool, new Date("2026-12-13T23:00Z"));
+  assert.equal(new Set(today.cards).size, 4);
+  assert.equal(tomorrow.cards.filter(card => !today.cards.includes(card)).length, 2);
+  assert.notEqual(today.intro, tomorrow.intro);
+  assert.deepEqual(dailyPicks(pool.slice(0, 2), now).cards, pool.slice(0, 2));
+  assert.deepEqual(dailyPicks([guide("noel-cadeaux").meta], new Date("2026-12-26")).cards, []);
+  assert.deepEqual(dailyPicks(pool, new Date("2027-01-03")).cards, []);
 });

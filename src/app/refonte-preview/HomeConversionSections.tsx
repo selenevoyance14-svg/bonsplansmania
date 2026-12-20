@@ -1,13 +1,14 @@
+import Image from "next/image";
 import ProzisOffer from '../components/ProzisOffer';
 import Link from "next/link";
-import Image from "next/image";
+import DailySelections from "./DailySelections";
 import FeaturedPartner from "@/app/components/FeaturedPartner";
 import generated from "../../../functions/data/affiliate-mapping.json";
 import manual from "../../../functions/data/manual-affiliate-mapping.json";
 import { coversCampaign, FEATURED_PARTNER } from "@/lib/featured-partner";
 import AmazonProductImage from "@/app/components/AmazonProductImage";
 import TodayRail from "./TodayRail";
-import { todayCopy } from "./todayCopy";
+import { homeConditions, todayCopy } from "./todayCopy";
 import ProductCardTitle from "../components/ProductCardTitle";
 import HomeOfferPrice from "./HomeOfferPrice";
 import { type Article } from "@/lib/articles";
@@ -53,9 +54,9 @@ function CardPrice({article, title = false}:{article:Article; title?:boolean}) {
   const kenwood = meta.slug === "kenwood-chef-xl-kvl4110s-cdiscount-2026";
   const displayPrice = meta.price && (!terms || example || kenwood || meta.slug === prescriptionLabChristmas ||
     (!meta.amazonAsin && recentObservation(article.content, meta.merchant || "")));
-  const details = [meta.slug === eaconnSellerOffer ? "Relevé du 14 décembre" : "", meta.seller,meta.variant,meta.deliveryPrice ? "Livraison "+meta.deliveryPrice : meta.slug==="valise-vertical-studio-silkstrom-24-verte-sport-outlet-2026" ? "Livraison 8 € · offerte dès 100 €" : "",
+  const details = meta.slug === eaconnSellerOffer ? "Relevé du 14 décembre" :
     example ? "Exemple du 13 déc. hors port · FREE puis BONSMANIA" :
-    kenwood ? "Prix payé · remboursement éventuel en plus" : terms].filter(Boolean).join(" · ");
+    kenwood ? "Prix payé · remboursement éventuel en plus" : homeConditions(article, terms);
   if (title && meta.productHeading) {
     if ((meta.slug.includes("prozis") && !recentObservation(article.content, "Prozis")) || (!displayPrice && (terms || !meta.amazonAsin)))
       return <ProductCardTitle heading={meta.productHeading} />;
@@ -68,7 +69,7 @@ function CardPrice({article, title = false}:{article:Article; title?:boolean}) {
   </>;
 }
 
-export default function HomeConversionSections({ highlights, offers, picks, prozis }: { prozis?:Article; highlights: Article[]; offers: Article[]; picks: Article[] }) {
+export default function HomeConversionSections({ highlights, offers, picks, prozis, initialTime }: { initialTime:number; prozis?:Article; highlights: Article[]; offers: Article[]; picks: Article[] }) {
   const alias = FEATURED_PARTNER.primaryCtaHref.slice(4);
   const destination = manual[alias as keyof typeof manual] ?? generated[alias as keyof typeof generated];
   const campaign = coversCampaign(FEATURED_PARTNER,typeof destination === "string" ? {url:destination} : destination) ? FEATURED_PARTNER : {...FEATURED_PARTNER,active:false};
@@ -95,20 +96,8 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
       <FeaturedPartner partner={campaign} initiallyActive={false} />
     </div>
     {highlights.length>=6 && <ProzisOffer place="after" />}
-    {picks.length > 0 && <section className={styles.conversionSection} aria-labelledby="picks-title">
-      <div className={styles.conversionHeading}>
-        <div>
-          <h2 id="picks-title">Les sélections de Nathalie</h2>
-          <p>Mes idées pour trouver le cadeau qui lui fera plaisir.</p>
-        </div>
-      </div>
-      <div className={styles.pickGrid}>
-        {picks.map(({ meta }) => <Link key={meta.slug} href={`/article/${meta.slug}`} data-affiliate-position="home_selection" className={styles.pickCard}>
-          <Image src={meta.image} alt="" width={360} height={260} loading="lazy" />
-          <div><h3>{meta.title}</h3><span>Lire la sélection <span aria-hidden="true">→</span></span></div>
-        </Link>)}
-      </div>
-    </section>}
+    {picks.length > 0 && <DailySelections initialTime={initialTime} pool={picks.map(({meta: {slug, date, endDate, title, image}}) =>
+      ({slug, date, endDate, title, image}))} />}
     <nav className={styles.recipientLinks} aria-label="Idées cadeaux par destinataire">
       <strong>Un cadeau pour qui ?</strong>
       {GIFT_RECIPIENTS.map(recipient => <Link key={recipient} href={`/idees-cadeaux?pour=${encodeURIComponent(recipient)}`} prefetch={false}>{recipient}</Link>)}
