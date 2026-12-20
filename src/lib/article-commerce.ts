@@ -68,11 +68,13 @@ export const wheyExample = "prozis-whey-opportunity-free-bonsmania-decembre-2026
 export function multipleChoices(content: string, supportAliases: readonly string[] = []) {
   return new Set(Array.from(content.matchAll(/(?:\(|href=["'])\/go\/([\w.-]+)/gi), m => m[1]).filter(alias => !supportAliases.includes(alias))).size > 1;
 }
-export function purchaseTerms({meta,content}: {meta:{slug:string;title:string;description:string;price?:string;deal?:unknown},content:string}) {
+export function purchaseTerms({meta,content}: {meta:{slug:string;title:string;description:string;price?:string;deal?:unknown;priceReview?:import("./price-review").PriceReview},content:string}) {
   if (meta.deal) return "";
   if (meta.slug === "bon-plan-igraal-top-cashback-samsung-15-smartbox-lidl-mars-2026") return "";
   if (meta.slug === "cdiscount-noel26-leapmove-pat-patrouille") return "Code NOEL26 · 50 % de remise immédiate sur le moins cher des deux jouets éligibles";
-  if (meta.slug === glowriaRoutines) return "Tarif du 13 décembre · 15,90 € livré le premier mois, puis 24,90 € par box en France";
+  if (meta.priceReview) return meta.priceReview.status === "pending"
+    ? "Ancien tarif · " + meta.priceReview.note
+    : meta.priceReview.note;
   if (meta.slug === biotyfullChristmas) return "Réservé aux abonnés · Achat à l’unité sans reconduction";
   if (meta.slug === prescriptionLabChristmas) return "Tarif du 13 décembre · Abonnement à 24,90 € par box dès le deuxième mois";
   if (meta.slug === wheyExample) return "Exemple de panier après deux codes";

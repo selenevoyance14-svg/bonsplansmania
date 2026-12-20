@@ -3,7 +3,9 @@ import "./latest-campaigns.css";
 import { ContestCard } from "@/app/components/Contests";
 import { TestCard } from "@/app/components/TestCampaign";
 import { offerLink } from "./offerLink";
-import {useState} from "react";
+import {useEffect, useState} from "react";
+import {priceState, type PriceReview} from "@/lib/price-review";
+import ProductCardTitle from "../components/ProductCardTitle";
 import type {Article} from "@/lib/articles";
 import {withoutAmount} from "@/lib/article-commerce";
 import { canUseLiveAmazonTitle } from "@/lib/amazon-title";
@@ -35,12 +37,21 @@ type Item = {
   filters:string[];
   originalPrice?:string;
   terms:string;
+  review?: PriceReview;
+  reviewEnd?: string;
   datedPrice:boolean;
   liveOnly:boolean;
   directMerchantCta:boolean;
 };
 
-export default function LatestOffers({items,currentPage}:{items:Item[];currentPage:number}){
+export default function LatestOffers({items,currentPage,initialTime}:{items:Item[];currentPage:number;initialTime:number}){
+  const [now,setNow]=useState(initialTime);
+  useEffect(()=>{
+    const update=()=>setNow(Date.now());
+    update();
+    const timer=window.setInterval(update,60000);
+    return ()=>window.clearInterval(timer);
+  },[]);
   const [filter,setFilter]=useState("");
   const [limit,setLimit]=useState(40);
   const filtered=!filter?items:items.filter(i=>i.filters.includes(filter));
@@ -67,7 +78,11 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
           {deals.map((article, index) => {
             if(article.meta.contest)return <ContestCard key={article.meta.slug} x={article.meta.contest}/>;
             if(article.meta.campaign)return <TestCard key={article.meta.slug} x={article.meta.campaign}/>;
-            const { originalPrice, terms, datedPrice, liveOnly, directMerchantCta } = article;
+            const { originalPrice, datedPrice, liveOnly, review } = article;
+            const state = review && priceState(review, article.meta.merchant || "", now, article.reviewEnd);
+            const directMerchantCta = article.directMerchantCta && (!state || state.current);
+            const terms = review && state ? (state.current || review.status === "pending"
+              ? review.note : "Tarif relevé le " + state.date + ". Consultez le marchand pour le prix actuel.") : article.terms;
             const showPrice = datedPrice || !terms || (!!article.meta.amazonAsin && !liveOnly && !terms.includes("Prix à confirmer"));
             const link = offerLink(article.meta, directMerchantCta, "home_latest");
             const asin = !datedPrice && !article.meta.expired && canUseLiveAmazonTitle(article.meta.category, `${article.meta.title} ${article.meta.description} ${article.meta.slug}`) ? article.meta.amazonAsin : undefined;
@@ -84,7 +99,7 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
                   objectFit="contain"
                   padding="12px"
                 />
-                <span>{labels[article.meta.category] ?? "Nouveau"}</span>
+                <span>{state && !state.current ? "Relevé passé" : labels[article.meta.category] ?? "Nouveau"}</span>
               </a>
               <div className={styles.cardCopy}>
                 <ArticleDateLabel
@@ -93,21 +108,26 @@ export default function LatestOffers({items,currentPage}:{items:Item[];currentPa
                   updated={article.meta.updated}
                   variant="posted"
                 />
-                <h3><a {...link}>{(BON_PLAN_CATEGORIES.has(article.meta.category) || article.meta.category === "box-beaute")
+                <h3><a {...link}>{state && article.meta.productHeading
+                  ? <ProductCardTitle heading={{...article.meta.productHeading,
+                      title: (state.current ? "" : "Ancien tarif · ") + article.meta.productHeading.title,
+                      detail: state.current ? article.meta.productHeading.detail : "Relevé du " + state.date + " · Offre non confirmée"}}
+                      price={article.meta.price?.match(/^\d+(?:[,.]\d{1,2})?\s*€/u)?.[0]} />
+                  : (BON_PLAN_CATEGORIES.has(article.meta.category) || article.meta.category === "box-beaute")
                   ? <HomeOfferPrice heading={article.meta.productHeading} deal={article.meta.deal} referenceLabel={article.meta.referenceLabel} mode="title"
                         title={liveOnly || !showPrice ? withoutAmount(article.meta.title) : article.meta.title}
                         price={liveOnly || !showPrice ? undefined : article.meta.price}
                         originalPrice={liveOnly || !showPrice ? undefined : originalPrice}
                         hideReferencePriceInTitle={article.meta.hideReferencePriceInTitle} asin={asin} />
                   : formatCardTitle(article.meta.title)}</a></h3>
-                <p>{terms ? <small>{terms}</small> : article.meta.description}</p>
+                <p className={state ? styles.priceReview : undefined}>{terms ? <small>{terms}</small> : article.meta.description}</p>
                 <div className={styles.cardFooter}>
                   <div className={styles.priceGroup}>
-                    {showPrice && (article.meta.price || asin) && (
+                    {!state && showPrice && (article.meta.price || asin) && (
                       <HomeOfferPrice heading={article.meta.productHeading} deal={article.meta.deal} referenceLabel={article.meta.referenceLabel} mode="price" price={liveOnly ? undefined : article.meta.price}
                         originalPrice={liveOnly ? undefined : originalPrice} asin={asin} />
                     )}
-                    {article.meta.deliveryPrice ? (
+                    {!state && article.meta.deliveryPrice ? (
                       <span className={styles.deliveryPrice} aria-label={`Livraison : ${article.meta.deliveryPrice}`} title="Prix de livraison">
                         <Truck size={17} aria-hidden />
                         <span>{article.meta.deliveryPrice}</span>

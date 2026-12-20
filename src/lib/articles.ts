@@ -1,3 +1,4 @@
+import {readPriceReview} from "./price-review";
 import {contestFor,cleanContestTitle} from "./contests";
 import {campaignFor} from "./test-campaign";
 import { merchantHeading } from "./product-heading";
@@ -240,6 +241,7 @@ export interface ArticleMeta {
   imageAlt: string;
   rating?: number;
   price?: string;
+  priceReview?: import("./price-review").PriceReview;
   /** Prix habituel affiché barré à côté du prix promotionnel. */
   prix_origine?: string;
   referenceLabel?: string;
@@ -373,6 +375,7 @@ export function getArticleBySlug(slug: string): Article | null {
       imageAlt: (amazonArticle ? sanitizeAmazonMetadata(data.imageAlt || data.title) : data.imageAlt || data.title) || "",
       rating: amazonArticle ? undefined : data.rating,
       ...(guide ? { guide } : {}),
+      priceReview: !guide && !amazonArticle ? readPriceReview(data.priceReview) : undefined,
       price: guide ? undefined : amazonArticle
         ? configuredPrice && (/^indisponible/i.test(configuredPrice) || data.amazonPriceOverride === true)
           ? configuredPrice

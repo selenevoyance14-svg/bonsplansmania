@@ -151,6 +151,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
       ? "Prix de la fiche du " + new Date(stamp).toLocaleDateString("fr-FR", {timeZone:"Europe/Paris"})
       : "";
     const terms = sellerOffer ? "Inter-Stellar · Prix relevé le 14 décembre 2026" : [conditions, dateLabel || (stale && !liveOnly && !datedPrice ? "Prix à confirmer chez le marchand" : "")].filter(Boolean).join(" · ");
+    const review = !meta.amazonAsin && meta.productHeading && meta.price ? meta.priceReview : undefined;
     const directMerchantCta = hasHomeDestination(article);
     const {slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,referenceLabel,expired} = article.meta;
     const filters: string[] = [];
@@ -166,6 +167,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
     if (/\bninja\b/i.test(brands)) filters.push("Ninja");
     if (isJardinArticle(article.meta)) filters.push("Jardin & animaux");
     return { meta:{contest:meta.contest, campaign:meta.campaign,productHeading:meta.productHeading,deal:meta.deal,slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,deliveryPrice,affiliateAlias,hideReferencePriceInTitle,referenceLabel,expired},
+      review, reviewEnd: review ? meta.endDate : undefined,
       filters,originalPrice,terms,datedPrice,liveOnly,directMerchantCta };
   });
 
@@ -200,7 +202,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
       </>}
 
 
-      <LatestOffers key={currentPage} items={items} currentPage={currentPage} />
+      <LatestOffers initialTime={now.getTime()} key={currentPage} items={items} currentPage={currentPage} />
 
       <section className={styles.manifesto}>
       </section>

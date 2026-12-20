@@ -1,5 +1,6 @@
 "use client";
 
+import {reviewMessage, type PriceReview} from "@/lib/price-review";
 import VisitorSearch from "./VisitorSearch"
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
@@ -16,7 +17,7 @@ import { outsideAmazon } from "@/lib/merchant-check";
 import { readAdminResponse } from "@/lib/read-admin-response";
 
 export type DealStatus = "ok" | "scheduled" | "due" | "unchecked" | "unavailable" | "missing-image" | "missing-price" | "price-check" | "missing-link" | "expiring";
-export type CockpitDeal = OfferEndEvidence & { endVersion?: string; archiveReason?: string; slug: string; title: string; merchant: string; productRecord?: boolean; metadataIssue?: string; publishedAt?: string; activeRecord?: boolean; category: string; price: string; updated: string; image: string; status: DealStatus; onHomepage?: boolean; amazonAsin?: string; affiliateAlias?: string; hasLink?: boolean; canRead?: boolean; destinationId?: string; endDate?: string };
+export type CockpitDeal = OfferEndEvidence & { priceReview?: PriceReview; endVersion?: string; archiveReason?: string; slug: string; title: string; merchant: string; productRecord?: boolean; metadataIssue?: string; publishedAt?: string; activeRecord?: boolean; category: string; price: string; updated: string; image: string; status: DealStatus; onHomepage?: boolean; amazonAsin?: string; affiliateAlias?: string; hasLink?: boolean; canRead?: boolean; destinationId?: string; endDate?: string };
 export type CockpitSummary = { totalActive: number; totalCodes: number; totalArchived: number; displayed: number };
 type AmazonOffer = { title?: string | null; image?: string | null; price?: string | null; oldPrice?: string | null; savingsPercent?: number | null; availability?: string | null; inStock?: boolean; checkedAt?: string; error?: string };
 type LinkMonitor = { slug?: string; ok?: boolean; status?: number; checkedAt?: string | null; error?: string };
@@ -163,6 +164,11 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   const [pendingChanges, setPendingChanges] = useState<PendingChange[]>([]);
   const merchants = useMemo(() => productMerchantOptions(effectiveDeals), [effectiveDeals]);
   const products = useMemo(() => activeProductDeals(effectiveDeals), [effectiveDeals]);
+  const priceAlerts = useMemo(() => effectiveDeals.flatMap(deal => {
+    if (deal.expired || deal.amazonAsin || !deal.priceReview) return [];
+    const reason = reviewMessage(deal.priceReview, deal.merchant, Date.parse(now), deal.endDate);
+    return reason ? [{ slug:deal.slug, title:deal.title, reason }] : [];
+  }), [effectiveDeals,now]);
   const merchantDeals = useMemo(() => products.filter(outsideAmazon), [products]);
   const [monitorError, setMonitorError] = useState(false);
   const metadataIssues = effectiveDeals.filter((deal) => !deal.expired && deal.metadataIssue);
@@ -536,6 +542,12 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
           <RefreshCw size={17}/> {section === "triage" || (!triage && section === "merchant-checks") ? "Fiches produit" : "Vérifier hors Amazon"}
         </button>
       </header>
+      {(authenticated || preview) && priceAlerts.length > 0 && <details>
+        <summary>Prix à recontrôler ({priceAlerts.length})</summary>
+        <ul>{priceAlerts.map(alert=><li key={alert.slug}>
+          <a href={"/article/"+alert.slug}>{alert.title}</a> — {alert.reason}
+        </li>)}</ul>
+      </details>}
       {authenticated&&<VisitorSearch/>}
       <section className={styles.connectionPanel} aria-label="Connexion administrateur et Affilae">
         <p>{authenticated ? "Session administrateur active" : "Contrôle manuel disponible. Connecte-toi pour lire les prix en ligne, tester Affilae ou publier un lot."}</p>

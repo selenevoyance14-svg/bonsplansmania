@@ -718,3 +718,11 @@
   -webkit-line-clamp: unset;
   overflow-wrap: anywhere;
 }
+
+.cardCopy p.priceReview {
+  display:block;
+  overflow:visible;
+  max-height:none;
+  -webkit-line-clamp:unset;
+}
+.cardCopy p.priceReview small {font-size:inherit;line-height:1.4}

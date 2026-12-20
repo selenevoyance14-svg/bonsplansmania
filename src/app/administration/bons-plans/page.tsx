@@ -72,6 +72,7 @@ export default function DealsAdministrationPage() {
       image: meta.image,
       status,
       onHomepage: homepageSlugs.has(meta.slug),
+      priceReview: !meta.amazonAsin && !isEffectivelyExpired(meta) ? meta.priceReview : undefined,
       amazonAsin: meta.amazonAsin,
       affiliateAlias: meta.affiliateAlias,
       hasLink: !missingLink && /^https?:\/\//i.test(meta.affiliateUrl || ""),
