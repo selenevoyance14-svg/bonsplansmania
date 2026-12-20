@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { saving } from "@/lib/deal-model";
 import { useAmazonOffer } from "@/lib/amazon-offer-client";
 import { extractPriceAmount } from "@/lib/price";
 import { delivered, type GuideProduct, type ProductGuide } from "@/lib/product-guide";
@@ -32,6 +33,8 @@ function Product({ item, guide, withPort, expired }: {
     alt={fallback ? item.fallbackAlt || "" : item.alt || item.name} width={280} height={174}
     onError={item.fallbackPhoto && !fallback ? () => setFailedPhoto(item.photo) : undefined} />;
   const reference = !amount && offer?.basis ? offer.reference : undefined;
+  const compareReference = guide.livePriceComparison === true && !offer?.asin;
+  const difference = saving(price, reference);
   return <section className={css.card}>
     {image && (available ? <a className={css.photo} {...link(offer.alias)}>{image}</a> : <div className={css.photo}>{image}</div>)}
     <div>
@@ -50,11 +53,17 @@ function Product({ item, guide, withPort, expired }: {
             {euro(Math.round(visible * 100 / volume))} les 100 ml{localPrice ? " · prix local indicatif" : ""}
           </small></div>}
         </div>
+        {compareReference && price != null && stock === true && <div aria-label="Comparaison des prix">
+          {difference && reference ? <>
+            <small>{offer.basis} : <del>{euro(reference)}</del></small><br />
+            <small>{euro(difference.difference)} d’économie (−{difference.percent} %)</small>
+          </> : <small>Prix de référence non communiqué</small>}
+        </div>}
         <a className={css.cta} {...link(offer.alias)}>{price == null || stock == null ? "Vérifier le prix" : "Voir"} chez {offer.merchant} ↗</a>
         {offer.shipping == null && <small>Port à vérifier</small>}
         <details>
           <summary>{quantity > 1 ? "Pour " + quantity + " cadeaux" : "Le détail du budget"}</summary>
-          {stock === true && reference != null && price != null && reference > price &&
+          {!compareReference && stock === true && reference != null && price != null && reference > price &&
           <small>{offer.basis} {euro(reference)} · économie de {euro(reference-price)} (−{Math.round(100*(reference-price)/reference)} %)</small>}
           {stock === true && total != null && price != null && offer.shipping != null && <p>{quantity} × {euro(price)} + {euro(offer.shipping)} de port = <strong>{euro(total)}</strong>{quantity > 1 && <> soit {euro(Math.round(total/quantity))} par cadeau</>}.</p>}
           {portion && portion.capacity > 0 && price != null && <p>{portion.label} · {euro(Math.round(price * portion.count / portion.capacity))} hors port.</p>}

@@ -69,3 +69,27 @@ test('Prix Amazon indépendants, port inconnu, rupture et contrôle impossible',
   assert(unknown && unknown.includes('Prix à vérifier') && unknown.includes('Vérifier le prix'))
   assert(!/Indisponible au relevé|En stock|<b>[^<]*€/.test(unknown))
 })
+
+
+test('Une sélection marchande affiche les références supérieures et masque les baisses non établies',()=>{
+  const data=matter.read('content/bon-plan-yesstyle-5-laits-demaquillants-coreens-2026.mdx').data
+  const first=html=>html.split('</section>')[0].replace(/\u00a0/g,' ')
+  const html=first(render(data))
+  assert(html.includes('<b>12,22 €</b>'))
+  assert(html.includes('<del>20,58 €</del>'))
+  assert(html.includes('8,36 € d’économie (−40,6 %)'))
+  assert.equal((html.match(/12,22/g)||[]).length,1)
+  for(const reference of [1222,1000,undefined]){
+    const copy=structuredClone(data)
+    copy.products[0].offers[0].reference=reference
+    const result=first(render(copy))
+    assert(!result.includes('<del>'))
+    assert(result.includes('Prix de référence non communiqué'))
+  }
+  const copy=structuredClone(data)
+  copy.products[0].offers[0].available=false
+  const unavailable=first(render(copy))
+  assert(unavailable.includes('Indisponible au relevé'))
+  assert(!unavailable.includes('/go/'+copy.products[0].offers[0].alias))
+  assert(!unavailable.includes('<b>')&&!unavailable.includes('<del>'))
+})
