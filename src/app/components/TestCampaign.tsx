@@ -13,6 +13,7 @@ import {
 import { univ, conditions, type Campaign } from "@/lib/test-campaign";
 import { parisDay, offerHasEnded } from "@/lib/deal-archive";
 import "./tests18.css";
+import metadata from "./testCatalogueMetadata.json";
 
 const platformGuide = "/article/top-sites-tester-produits-gratuits-2026";
 
@@ -107,11 +108,12 @@ const places = (x: Campaign) =>
   x.q
     ? x.q.toLocaleString("fr-FR") + (x.q === 1 ? " place" : " places")
     : "Non communiqué";
-function Card({ x, now, mini }: { x: Campaign; now: Date; mini?: boolean }) {
+function Card({ x, now, mini, catalogue }: { x: Campaign; now: Date; mini?: boolean; catalogue?: boolean }) {
   if (ended(x, now)) return null;
+  const undated = catalogue && !x.end && !isGuide(x);
   const href = "/article/" + x.slug,
     tag = badge(x, now),
-    deadline = isGuide(x) ? "Guide pratique" : x.end ? "Jusqu’au " + fr(x.end) : "Clôture à vérifier";
+    deadline = isGuide(x) ? "Guide pratique" : x.end ? "Jusqu’au " + fr(x.end) : undated ? "Date de clôture non précisée" : "Clôture à vérifier";
   if (mini)
     return (
       <a className="mini" href={href}>
@@ -146,10 +148,10 @@ function Card({ x, now, mini }: { x: Campaign; now: Date; mini?: boolean }) {
           {x.q ? places(x) + " · " : ""}
           {isGuide(x) ? "Guide pratique" : x.r || x.kind}
         </div>
-        <div className="date">
+        <div className={undated ? "date undatedBadge" : "date"}>
           <CalendarDays size={16} /> {deadline}
         </div>
-        <p>{x.t}</p>
+        <p>{undated ? (x.selection ? "Sélection annoncée le " + fr(x.selection) + ". " : "") + "Vérifiez auprès de l’organisateur si vous pouvez encore candidater." : x.t}</p>
         <a className="cta" href={href} aria-label={(isGuide(x) ? "Lire le guide " : "Découvrir le test ") + x.n}>
           {isGuide(x) ? "Lire le guide" : "Découvrir le test"} <ArrowRight size={17} />
         </a>
@@ -165,7 +167,7 @@ export function TestCard({ x }: { x: Campaign }) {
     </div>
   );
 }
-function section(title: string | null, list: Campaign[], now: Date, mini = false) {
+function section(title: string | null, list: Campaign[], now: Date, mini = false, catalogue = false) {
   return list.length ? (
     <section>
       {title && (
@@ -176,7 +178,7 @@ function section(title: string | null, list: Campaign[], now: Date, mini = false
       )}
       <div className={"grid " + (mini ? "small" : "")}>
         {list.map((x) => (
-          <Card key={x.slug} x={x} now={now} mini={mini} />
+          <Card key={x.slug} x={x} now={now} mini={mini} catalogue={catalogue} />
         ))}
       </div>
     </section>
@@ -184,6 +186,7 @@ function section(title: string | null, list: Campaign[], now: Date, mini = false
 }
 export function TestCatalogue({ items }: { items: Campaign[] }) {
   const now = useParisClock();
+  const [tab, selectTab] = useState(0);
   const [filters, set] = useState<Record<string, string>>({}),
     [more, toggle] = useState(false),
     [limit, show] = useState(12);
@@ -192,10 +195,15 @@ export function TestCatalogue({ items }: { items: Campaign[] }) {
     show(12);
   };
   const reset = () => {
+    selectTab(0);
     set({});
     show(12);
   };
-  const all = items.filter((x) => !ended(x, now));
+  // Compléments locaux pour les anciennes fiches sans marque ou univers.
+  const legacy: Record<string, Pick<Partial<Campaign>, "b" | "u" | "kind" | "n">> = metadata;
+  const all = items.filter((x) => !ended(x, now)).map(x =>
+    !x.end && !isGuide(x) && legacy[x.slug] ? { ...x, ...legacy[x.slug] } : x
+  );
   const { u, c, b, p, q, last, s } = filters;
   const matches = all.filter(
     (x) =>
@@ -213,11 +221,22 @@ export function TestCatalogue({ items }: { items: Campaign[] }) {
         ? (b.q || 0) - (a.q || 0)
         : b.date.localeCompare(a.date),
   );
-  const dated = matches.filter((x) => x.end),
-    guides = matches.filter(isGuide),
-    unknown = matches.filter((x) => !x.end && !isGuide(x)),
-    filtered = Object.values(filters).some(Boolean);
-  const tests = dated.filter((x) => x.kind !== "Échantillon");
+  const guides = matches.filter(isGuide);
+  const samples = matches.filter(x => x.kind === "Échantillon");
+  const catalogue = matches.filter(x => !isGuide(x) && x.kind !== "Échantillon");
+  const tests = catalogue.filter(x => x.end);
+  const unknown = catalogue.filter(x => !x.end);
+  const tabs = [
+    { label: "Tous", list: catalogue },
+    { label: "Avec date", list: tests },
+    { label: "Sans date", list: unknown },
+  ];
+  const visible = tabs[tab].list;
+  const filtered = Object.values(filters).some(Boolean);
+  function switchTab(index: number) {
+    selectTab(index);
+    show(12);
+  }
   const top = [...tests]
     .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99))
     .slice(0, 3);
@@ -273,6 +292,7 @@ export function TestCatalogue({ items }: { items: Campaign[] }) {
             />
           </label>
           {pick("u", "Univers", univ)}
+          {pick("b", "Marque", [...new Set(all.map(x => x.b).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr")))}
           {pick("c", "Conditions", conditions)}
           <button
             className="more"
@@ -282,11 +302,6 @@ export function TestCatalogue({ items }: { items: Campaign[] }) {
             <SlidersHorizontal size={16} /> Plus de filtres
           </button>
           <div className="filters2" hidden={!more}>
-            {pick(
-              "b",
-              "Marque",
-              [...new Set(all.map((x) => x.b).filter(Boolean))].sort(),
-            )}
             {pick(
               "p",
               "Plateforme",
@@ -309,7 +324,7 @@ export function TestCatalogue({ items }: { items: Campaign[] }) {
         </div>
         <div className="row">
           <span className="sub" aria-live="polite">
-            {matches.length} résultats · {unknown.length} sans clôture confirmée
+            <a className="jumpTests" href="#tous-les-tests">{visible.length} test{visible.length === 1 ? "" : "s"} · Voir la liste ↓</a>
           </span>
           <button className="back" onClick={reset}>
             <RotateCcw size={14} /> Réinitialiser
@@ -323,41 +338,35 @@ export function TestCatalogue({ items }: { items: Campaign[] }) {
             {section("Les tests sans réseaux sociaux", social, now, true)}
           </>
         )}
-        {section(
-          filtered ? "Résultats" : "Tous les tests produits gratuits",
-          tests.slice(0, limit),
-          now,
-        )}
-        {tests.length > limit && (
-          <button className="back" onClick={() => show(limit + 12)}>
-            Afficher plus de tests ↓
-          </button>
-        )}
-        {section(
-          "Échantillons gratuits",
-          dated.filter((x) => x.kind === "Échantillon"),
-          now,
-          true,
-        )}
+        <section id="tous-les-tests" className="catalogueTests">
+          <h2 className="testSection group" id="titre-tests"><Sparkles size={22} />Tous les tests produits gratuits</h2>
+          <div className="dateTabs" role="tablist" aria-labelledby="titre-tests">
+            {tabs.map(({label, list}, index) => (
+              <button key={label} type="button" role="tab" id={"test-tab-"+index}
+                aria-selected={tab === index} aria-controls="test-results"
+                tabIndex={tab === index ? 0 : -1}
+                onClick={() => switchTab(index)}
+                onKeyDown={event => {
+                  const next = { ArrowRight: (index+1)%3, ArrowLeft: (index+2)%3, Home: 0, End: 2 }[event.key];
+                  if (next === undefined) return;
+                  event.preventDefault();
+                  switchTab(next);
+                  document.getElementById("test-tab-"+next)?.focus();
+                }}>
+                {label}<span>{list.length}</span>
+              </button>
+            ))}
+          </div>
+          <div role="tabpanel" id="test-results" aria-labelledby={"test-tab-"+tab} tabIndex={0}>
+            {section(null, visible.slice(0, limit), now, false, true)}
+            {!visible.length && <p className="empty">Aucun test pour cette sélection. <button className="back" onClick={reset}>Réinitialiser</button></p>}
+            {visible.length > limit && (
+              <button className="back" onClick={() => show(limit + 12)}>Afficher plus de tests ↓</button>
+            )}
+          </div>
+        </section>
+        {section("Échantillons gratuits", samples, now, true, true)}
         {section("Guides pratiques", guides, now, true)}
-        {!!unknown.length && (
-          <details
-            key={JSON.stringify(filters)}
-            open={filtered && !dated.length}
-          >
-            <summary>
-              <span aria-hidden="true">🎁</span> Tests produits sans date de clôture confirmée ({unknown.length})
-            </summary>
-            <p>
-              Certaines campagnes peuvent encore accepter des candidatures.
-              Vérifiez leur disponibilité auprès de la marque.
-            </p>
-            {section(null, unknown, now, true)}
-          </details>
-        )}
-        {!matches.length && (
-          <p className="empty">Aucun résultat pour ces critères.</p>
-        )}
         <p className="notice">
           Une candidature ne garantit pas la réception d’un produit.
         </p>

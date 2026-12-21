@@ -720,3 +720,48 @@
 @media (max-width: 640px) {
   .tests18 .platformInvite a { width: 100%; }
 }
+
+.tests18 .catalogueTests { scroll-margin-top: 138px; }
+.tests18 .jumpTests { color: var(--w); text-decoration: underline; text-underline-offset: 3px; }
+.tests18 .dateTabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 22px;
+}
+.tests18 .dateTabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--w);
+  background: white;
+  border: 1px solid var(--line);
+  padding: 11px 4px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+.tests18 .dateTabs button:hover { border-color: var(--w); }
+.tests18 .dateTabs button[aria-selected="true"] { background: var(--w); color: white; }
+.tests18 .dateTabs span {
+  color: var(--w);
+  background: var(--rose);
+  min-width: 28px;
+  padding: 2px 8px;
+  font-size: 13px;
+  border-radius: 24px;
+}
+.tests18 .undatedBadge {
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 9px;
+  color: #70545b;
+  background: #f9f2ee;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .tests18 .dateTabs { gap: 5px; }
+  .tests18 .dateTabs button { flex-direction: column; font-size: 13px; gap: 4px; padding: 8px 2px; }
+}
