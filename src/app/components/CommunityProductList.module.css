@@ -1,301 +1,395 @@
-.toolbar {
-  position: sticky;
-  top: 8px;
-  z-index: 5;
-  display: grid;
-  grid-template-columns: minmax(220px, 1fr) repeat(2, minmax(170px, 0.35fr));
-  gap: 12px;
-  padding: 14px;
-  margin-bottom: 18px;
-  background: rgb(255 255 255 / 94%);
-  border: 1px solid var(--border, #e5e7eb);
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgb(17 24 39 / 7%);
-  backdrop-filter: blur(12px);
+.wrap {
+  --wine: #842740;
+  color: #39232a;
+  margin: 16px auto 42px;
 }
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.field label {
-  color: #4b5563;
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-}
-
-.input,
-.select {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 13px;
-  color: #1f2937;
-  background: #fff;
-  border: 1.5px solid var(--border, #d1d5db);
-  border-radius: 10px;
+.wrap button {
+  cursor: pointer;
   font: inherit;
 }
-
-.input:focus,
-.select:focus {
-  outline: 3px solid rgb(109 40 217 / 14%);
-  border-color: #7c3aed;
+.wrap h2 {
+  font:
+    700 clamp(1.42rem, 3vw, 1.9rem)/1.14 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  margin: 0 0 16px;
 }
-
-.categorySection {
-  margin-bottom: 24px;
-}
-
-.categoryTitle {
-  font-size: 1.15rem;
-  margin: 0 0 12px;
-}
-
-.categories {
+.shortcuts,
+.grid,
+.deals > div,
+.toolbar {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-
-.categoryButton {
-  min-height: 74px;
-  padding: 12px 10px;
-  text-align: left;
-  background: #fff;
-  border: 1.5px solid var(--border, #e5e7eb);
+.shortcuts {
+  grid-template-columns: repeat(4, 1fr);
+}
+.shortcuts button,
+.chips button,
+.actions button,
+.empty button,
+.more {
+  border: 1px solid #e8cfd0;
+  background: #fff9f4;
   border-radius: 14px;
-  cursor: pointer;
+  color: var(--wine);
+  padding: 11px;
 }
-
-.categoryButton:hover {
-  border-color: #c4b5fd;
-}
-
-.categoryButtonActive {
-  color: #fff;
-  background: linear-gradient(135deg, #6d28d9, #8b5cf6);
-  border-color: #6d28d9;
-}
-
-.categoryButton strong,
-.categoryButton span {
-  display: block;
-}
-
-.categoryButton strong {
-  font-size: 0.9rem;
-  line-height: 1.25;
-}
-
-.categoryButton span {
-  margin-top: 4px;
-  color: #6b7280;
-  font-size: 0.78rem;
-}
-
-.categoryButtonActive span {
-  color: #ede9fe;
-}
-
-.subfilters,
-.resultHeader {
+.shortcuts button {
   display: flex;
   align-items: center;
-  gap: 9px;
-  flex-wrap: wrap;
-}
-
-.subfilters {
-  margin-bottom: 16px;
-}
-
-.pill,
-.reset,
-.loadMore {
-  border-radius: 999px;
-  cursor: pointer;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.94rem;
   font-weight: 700;
+  line-height: 1.28;
+  min-height: 64px;
 }
-
-.pill {
-  padding: 8px 14px;
-  color: #374151;
-  background: #fff;
-  border: 1px solid var(--border, #e5e7eb);
+.shortcuts svg,
+.cta svg {
+  flex-shrink: 0;
 }
-
-.pillActive {
-  color: #fff;
-  background: #6d28d9;
-  border-color: #6d28d9;
+.wrap button[aria-pressed="true"],
+.wrap button:hover,
+.cta,
+.wrap .more {
+  background: var(--wine);
+  color: white;
 }
-
-.reset {
-  padding: 8px 12px;
-  color: #6d28d9;
-  background: transparent;
-  border: 0;
+.results,
+.deals {
+  margin-top: 32px;
+  scroll-margin-top: 100px;
+}
+.deals > div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.card,
+.highlight {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #eddeda;
+  box-shadow: 0 5px 16px #63302109;
+  overflow-wrap: anywhere;
+}
+.highlight {
+  padding: 14px;
+  gap: 10px;
+  background: linear-gradient(115deg, #fff, #fff6ed);
+  border-color: #e6c6b7;
+}
+.photo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  aspect-ratio: 1;
+  mix-blend-mode: multiply;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  align-items: flex-start;
+  gap: 6px;
+}
+.brand {
+  font-size: 0.77rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: var(--wine);
+}
+.card .brand,
+.highlight .brand {
+  padding-right: 34px;
+}
+.name {
+  font:
+    bold 1.32rem/1.14 Georgia,
+    serif;
+  color: #34232b;
+  text-decoration: none;
+}
+.name:hover {
   text-decoration: underline;
 }
-
-.resultHeader {
-  justify-content: space-between;
-  margin: 18px 0 12px;
+.highlight .name {
+  font-size: 1.14rem;
 }
-
-.resultHeader h2 {
-  margin: 0;
-  font-size: 1.35rem;
-}
-
-.resultHeader span {
-  color: #6b7280;
+.info p,
+.size,
+.store,
+.rating,
+.foot,
+.price small {
   font-size: 0.88rem;
+  color: #705b60;
+  line-height: 1.42;
+  margin: 0;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  align-items: center;
+  color: var(--wine);
+  margin: 4px 0;
 }
-
-.card {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 16px;
-  min-width: 0;
-  padding: 16px;
-  color: inherit;
+.price strong {
+  font:
+    bold 1.55rem Georgia,
+    serif;
+}
+.price b {
+  background: #842740;
+  color: white;
+  border-radius: 7px;
+  padding: 4px 6px;
+  font-size: 0.83rem;
+}
+.price del {
+  color: #755d62;
+  font-size: 0.92rem;
+}
+.price small {
+  flex-basis: 100%;
+  font-size: 0.77rem;
+}
+.cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: bold;
+  border-radius: 10px;
   text-decoration: none;
-  background: #fff;
-  border: 1px solid var(--border, #e5e7eb);
-  border-radius: 16px;
-  content-visibility: auto;
-  contain-intrinsic-size: 152px;
-  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  padding: 12px 15px;
 }
-
-.card:hover {
-  transform: translateY(-2px);
-  border-color: #c4b5fd;
-  box-shadow: 0 12px 30px rgb(76 29 149 / 8%);
+.cta:hover,
+.wrap .more:hover {
+  background: #58162a;
 }
-
-.imageWrap {
+.wrap :global(.beauty-card-heart) {
+  position: absolute;
+  top: 8px;
+  right: 9px;
   display: grid;
   place-items: center;
-  width: 112px;
-  height: 112px;
-  background: #fafafa;
-  border-radius: 12px;
-  overflow: hidden;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #eedcdb;
+  color: var(--wine);
+  background: white;
 }
-
-.image {
-  width: 104px;
-  height: 104px;
-  object-fit: contain;
-}
-
-.brand {
-  color: #6d28d9;
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-}
-
-.name {
-  display: block;
-  margin: 4px 0 6px;
-  font-size: 1rem;
-  line-height: 1.35;
-}
-
-.teaser {
-  display: -webkit-box;
-  overflow: hidden;
-  color: #4b5563;
-  font-size: 0.88rem;
-  line-height: 1.48;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.cardFooter {
+.chips,
+.actions,
+.total {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 9px;
-  color: #6d28d9;
-  font-size: 0.82rem;
-  font-weight: 700;
+  gap: 8px;
+  flex-wrap: wrap;
 }
-
-.empty {
-  grid-column: 1 / -1;
-  padding: 42px 20px;
-  color: #4b5563;
-  text-align: center;
-  background: #fafafa;
-  border-radius: 16px;
+.chips button,
+.actions button {
+  padding: 8px 12px;
+  border-radius: 24px;
+  font-size: 0.87rem;
+  background: white;
 }
-
-.loadMoreWrap {
+.chips small {
+  opacity: 0.85;
+}
+.toolbar {
+  margin: 16px 0 10px;
+  padding: 16px;
+  border-radius: 15px;
+  background: #fcf2ec;
+  grid-template-columns: 1.45fr repeat(5, 1fr);
+}
+.toolbar label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: bold;
+  min-width: 0;
+}
+.toolbar span {
   display: flex;
-  justify-content: center;
-  margin-top: 24px;
+  align-items: center;
+  gap: 5px;
 }
-
-.loadMore {
-  padding: 12px 22px;
-  color: #fff;
-  background: #1f1630;
-  border: 0;
+.toolbar select,
+.toolbar input {
+  color: #442f33;
+  font-family: inherit;
+  font-size: 0.92rem;
+  width: 100%;
+  min-width: 0;
+  background: white;
+  border: 1px solid #decac6;
+  border-radius: 9px;
+  padding: 10px 6px;
+  height: 44px;
 }
-
-@media (max-width: 900px) {
-  .categories {
+.actions button:last-child {
+  margin-left: auto;
+  text-decoration: underline;
+  border: none;
+}
+.total {
+  justify-content: space-between;
+  margin: 26px 0 14px;
+  color: var(--wine);
+}
+.total h2 {
+  margin: 0;
+  color: #34232b;
+}
+.wrap .more {
+  display: block;
+  margin: 20px auto;
+}
+.empty,
+.foot {
+  text-align: center;
+  background: #fff8f1;
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 18px;
+}
+@media (max-width: 1050px) {
+  .toolbar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
+  .deals > div {
+    grid-template-columns: 1fr;
+  }
+  .highlight {
+    grid-template-columns: 140px 1fr;
+  }
+}
+@media (max-width: 800px) {
   .grid {
     grid-template-columns: 1fr;
   }
+  .shortcuts,
+  .toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .shortcuts button {
+    flex-direction: column;
+    font-size: 0.85rem;
+    gap: 5px;
+    padding: 9px;
+  }
+  .card,
+  .highlight {
+    grid-template-columns: 30% minmax(0, 1fr);
+    padding: 14px;
+    gap: 10px;
+  }
+  .name {
+    font-size: 1.15rem;
+  }
+  .chips button,
+  .actions button {
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+  .toolbar {
+    padding: 10px;
+  }
+  .toolbar input,
+  .toolbar select {
+    font-size: 16px;
+  }
+  .cta {
+    padding: 11px 9px;
+    font-size: 0.83rem;
+  }
 }
-
-@media (max-width: 640px) {
-  .toolbar,
-  .categories {
-    grid-template-columns: 1fr 1fr;
+.shortcuts {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+.shortcuts button {
+  background: linear-gradient(115deg, #fff9ef, #fae8e4);
+  border: 1px solid #edcec9;
+  min-height: 84px;
+  box-shadow: 0 4px 12px #75283c0a;
+  text-align: left;
+  padding: 13px 15px;
+}
+.shortcuts button:nth-child(2) {
+  background: linear-gradient(115deg, #fff7eb, #ffe9cd);
+}
+.shortcuts button:last-child {
+  background: linear-gradient(115deg, #fff6f5, #f4e3ec);
+}
+.shortcuts button:hover,
+.shortcuts button[aria-pressed="true"] {
+  background: var(--wine);
+}
+.shortcuts button span {
+  flex: 1;
+}
+.shortcuts b {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--wine);
+  font:
+    700 1.15rem Georgia,
+    serif;
+}
+.shortcuts button svg {
+  fill: #fff6;
+}
+.highlight .name {
+  padding-right: 10px;
+}
+@media (max-width: 800px) {
+  .shortcuts {
+    display: flex;
+    flex-wrap: wrap;
   }
-
-  .field:first-child {
-    grid-column: 1 / -1;
+  .shortcuts button {
+    position: relative;
+    flex: 1 0 45%;
+    text-align: center;
+    min-height: 88px;
+    padding: 10px 6px;
   }
-
-  .categoryButton {
-    min-height: 64px;
+  .shortcuts b {
+    position: absolute;
+    right: 7px;
+    top: 6px;
+    min-width: 26px;
+    height: 26px;
+    font-size: 1rem;
   }
-
-  .card {
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 12px;
-    padding: 13px;
+  .shortcuts button span {
+    flex: 0 1 auto;
   }
-
-  .imageWrap {
-    width: 84px;
-    height: 84px;
+  .shortcuts button:last-child:nth-child(odd) {
+    flex-direction: row;
+    min-height: 52px;
+    padding: 10px 36px;
   }
-
-  .image {
-    width: 78px;
-    height: 78px;
+  .shortcuts button:last-child:nth-child(odd) b {
+    top: calc(50% - 13px);
   }
 }

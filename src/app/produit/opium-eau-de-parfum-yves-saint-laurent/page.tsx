@@ -1,3 +1,4 @@
+import { beautyOffers } from "@/lib/community-products";
 import type { Metadata } from "next";
 import CommunityProductPage from "@/app/components/CommunityProductPage";
 
@@ -25,17 +26,7 @@ export default function OpiumProductPage() {
       strengths={["Accord ambré autour de la myrrhe", "Fond chaud de vanille, ambre et patchouli", "Formats 30, 50 et 90 ml selon les marchands"]}
       watchOut={["Ne pas confondre Opium avec Black Opium", "Son caractère intense peut sembler trop opulent si vous préférez les parfums légers", "Les prix et les disponibilités varient fortement selon la contenance", "L’offre Amazon est une eau de toilette 50 ml, différente de l’eau de parfum"]}
       editorialNote="Notre avis : Opium s’adresse surtout aux personnes qui recherchent un parfum ambré très affirmé. La myrrhe et les épices lui donnent davantage de caractère qu’un parfum gourmand classique."
-      offers={[
-        {
-          merchant: "Amazon — Eau de toilette",
-          note: "Opium Eau de Toilette 50 ml : concentration différente de l’Eau de Parfum comparée chez YSL Beauté",
-          offer: "Offre consultée le 23 octobre 2026 : achat ponctuel, vendu par Pluzen et expédié par Amazon. Livraison gratuite sur l’offre consultée. Le vendeur peut évoluer.",
-          amazonAsin: "B073VMFK2L",
-          href: "/go/opium-edt-50ml-amazon",
-        },
-        {"merchant":"YSL Beauté","note":"Eau de parfum vaporisateur 50 ml","checkedAt":"2026-12-08","offer":"À vérifier · Accès à la fiche officielle refusé (HTTP 403) ; tarif exact non confirmé · Contrôle tenté le 8 décembre 2026 ; aucun prix actuel confirmé","href":"/go/opium-edp-50ml-ysl-beaute","verificationStatus":"to-check"},
-        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur 30 ml","offer":"À vérifier · La variante exacte (teinte, format, version ou conditionnement) et son prix n’ont pas pu être confirmés sur cette destination · Contrôle tenté le 8 décembre 2026 ; aucun prix actuel confirmé","href":"/go/opium-edp-beauty-success","verificationStatus":"to-check","checkedAt":"2026-12-08"},
-      ]}
+      offers={beautyOffers("opium-eau-de-parfum-yves-saint-laurent")}
     />
   );
 }

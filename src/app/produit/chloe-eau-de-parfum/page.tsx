@@ -1,3 +1,4 @@
+import { beautyOffers } from "@/lib/community-products";
 import type { Metadata } from "next";
 import CommunityProductPage from "@/app/components/CommunityProductPage";
 
@@ -25,9 +26,7 @@ export default function ChloeProductPage() {
       strengths={["Un floral facile à porter au quotidien", "Une rose équilibrée par le magnolia, l’ambre et le cèdre", "Un flacon de 50 ml pour retrouver la signature Chloé"]}
       watchOut={["Peut sembler trop floral si vous préférez les parfums gourmands", "Ne pas le confondre avec Chloé Eau de Parfum Intense ou Lumineuse", "Comparer les offres pour une même contenance et une même concentration"]}
       editorialNote="Notre avis : Chloé Eau de Parfum convient aux personnes qui recherchent un floral féminin, propre et élégant."
-      offers={[
-        {"merchant":"LookFantastic","note":"Flacon 50 ml","price":"84,53 €","checkedAt":"2026-12-08","offer":"Prix affiché du 50 ml ; indisponible lors du relevé navigateur · Prix de vente barré affiché par le marchand : 112,70 € · économie 28,17 € (25,00 %) · Indisponible lors du relevé","href":"https://www.awin1.com/cread.php?awinmid=7496&awinaffid=990397&ued=https%3A%2F%2Fwww.lookfantastic.fr%2Fp%2Fchloe-eau-de-parfum-for-her-50ml%2F11079307%2F","verificationStatus":"verified","priceKind":"public"},
-      ]}
+      offers={beautyOffers("chloe-eau-de-parfum")}
     />
   );
 }

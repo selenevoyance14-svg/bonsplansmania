@@ -6,9 +6,9 @@ import { Heart } from "lucide-react";
 const STORAGE_KEY = "bpm-product-favorites";
 
 export default function ProductFavoriteButton({
-  productSlug,
+  productSlug, compact,
 }: {
-  productSlug: string;
+  productSlug: string; compact?: boolean;
 }) {
   const [favorite, setFavorite] = useState(false);
 
@@ -28,6 +28,7 @@ export default function ProductFavoriteButton({
         ? stored.filter((slug) => slug !== productSlug)
         : [...stored, productSlug];
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      window.dispatchEvent(new Event("bpm-favorites-change"));
       setFavorite(next.includes(productSlug));
     } catch {
       setFavorite((current) => !current);
@@ -38,16 +39,17 @@ export default function ProductFavoriteButton({
     <>
       <button
         type="button"
-        className={`product-favorite-button${favorite ? " is-favorite" : ""}`}
+        aria-label={favorite ? "Retirer des favoris" : "Ajouter aux favoris"}
+        className={compact ? "beauty-card-heart" : `product-favorite-button${favorite ? " is-favorite" : ""}`}
         aria-pressed={favorite}
         onClick={toggleFavorite}
       >
         <Heart size={18} fill={favorite ? "currentColor" : "none"} />
-        {favorite ? "Dans mes favoris" : "Ajouter aux favoris"}
+        {!compact && (favorite ? "Dans mes favoris" : "Ajouter aux favoris")}
       </button>
       {/* Sans ce lien, on pouvait mettre un produit en favori sans jamais
           pouvoir le retrouver : rien n'indiquait où la liste est consultable. */}
-      {favorite && (
+      {!compact && favorite && (
         <a
           href="/avis-prix-beaute"
           style={{

@@ -36,7 +36,11 @@ export default function MyFavoriteProducts() {
     read();
     // Se met à jour si un favori est modifié depuis un autre onglet.
     window.addEventListener("storage", read);
-    return () => window.removeEventListener("storage", read);
+    window.addEventListener("bpm-favorites-change", read);
+    return () => {
+      window.removeEventListener("storage", read);
+      window.removeEventListener("bpm-favorites-change", read);
+    };
   }, []);
 
   if (slugs === null) return null;

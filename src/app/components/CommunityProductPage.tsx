@@ -11,27 +11,8 @@ import AmazonProductOffer from "@/app/components/AmazonProductOffer";
 import { COMMUNITY_PRODUCTS } from "@/lib/community-products";
 import productAffiliateLinks from "@/lib/product-affiliate-links.json";
 
-/**
- * Un marchand chez qui le produit est disponible.
- *
- * Volontairement SANS prix : les tarifs saisis à la main devenaient faux en
- * quelques jours (31/07/2026 — un flacon affiché 134,99 € n'était même plus
- * vendu). Tant qu'un prix n'est pas tiré d'une API, on n'en affiche aucun et
- * on laisse la lectrice le lire chez le marchand.
- */
-type MerchantOffer = {
-  merchant: string;
-  note?: string;
-  href: string;
-  /** Prix saisi uniquement après contrôle chez un marchand hors Amazon. */
-  price?: string;
-  checkedAt?: string;
-  verificationStatus?: "verified" | "to-check";
-  priceKind?: "public" | "welcome";
-  offer?: string;
-  /** Amazon : le prix vient exclusivement de l'API officielle. */
-  amazonAsin?: string;
-};
+import BeautyPrice from "./BeautyPrice";
+import type { CommunityMerchantOffer as MerchantOffer } from "@/lib/community-products";
 
 export default function CommunityProductPage({
   slug,
@@ -65,7 +46,7 @@ export default function CommunityProductPage({
     if (!href) throw new Error(`Missing product affiliate alias: ${slug} / ${offer.merchant}`);
     return { ...offer, href };
   });
-  const amazon = linkedOffers?.find(offer => offer.amazonAsin);
+  const amazon = linkedOffers?.length === 1 ? linkedOffers.find(offer => offer.amazonAsin) : undefined;
   const currentProduct = COMMUNITY_PRODUCTS.find(product => product.slug === slug);
   const similar = currentProduct ? COMMUNITY_PRODUCTS.filter(product => product.slug !== slug && product.category === currentProduct.category).slice(0, 3) : [];
 
@@ -152,23 +133,18 @@ export default function CommunityProductPage({
               </p>
               <div className="merchant-comparison" role="list">
                 {linkedOffers.map((offer) => (
-                  <article className="merchant-offer" role="listitem" key={offer.merchant}>
+                  <article className="merchant-offer" role="listitem" key={offer.href + offer.note}>
                     <div className="merchant-info">
                       <strong>{offer.merchant}</strong>
                       {offer.note && <span>{offer.note}</span>}
-                      {!offer.amazonAsin && offer.offer && <span>{offer.offer}</span>}
+
                     </div>
                     {offer.amazonAsin ? (
-                      <a className="btn btn-primary btn-sm" href={offer.href} target="_blank" rel="nofollow sponsored noopener">Voir sur Amazon</a>
+                      !amazon ? <AmazonProductOffer asin={offer.amazonAsin} href={offer.href} /> : <a className="btn btn-primary btn-sm" href={offer.href} target="_blank" rel="nofollow sponsored noopener">Voir sur Amazon</a>
                     ) : (
                       <div className="merchant-live-offer">
                         <span className="merchant-live-label">{offer.priceKind === "welcome" ? "Offre de bienvenue" : `Prix chez ${offer.merchant}`}</span>
-                        <strong>{offer.verificationStatus === "to-check" ? "À vérifier" : (offer.price || "Prix actuel à consulter")}</strong>
-                        {offer.checkedAt && (
-                          <small>
-                            {offer.verificationStatus === "to-check" ? "Contrôle tenté le " : "Prix relevé le "}{new Date(`${offer.checkedAt}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" })}
-                          </small>
-                        )}
+                        <BeautyPrice offer={offer} />
                         <a
                           className="btn btn-primary btn-sm"
                           href={offer.href}

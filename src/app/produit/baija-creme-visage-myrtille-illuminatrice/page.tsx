@@ -1,3 +1,4 @@
+import { beautyOffers } from "@/lib/community-products";
 import type { Metadata } from "next";
 import CommunityProductPage from "@/app/components/CommunityProductPage";
 
@@ -34,9 +35,7 @@ export default function Page() {
       ]}
       watchOut={["La formule contient du parfum et plusieurs allergènes parfumants","Ce soin hydratant ne remplace pas une protection solaire"]}
       editorialNote="Notre avis : une crème cohérente pour une peau normale à sèche qui recherche surtout du confort et de la luminosité."
-      offers={[
-        {"merchant":"Baïja","note":"Crème Visage Fouettée à l’extrait de myrtille — boutique officielle, disponible","price":"30,90 €","checkedAt":"2026-12-08","href":"https://irb.baija.com/?P51318757CD2D1D1&redir=https%3A%2F%2Fbaija.com%2Fproducts%2Fcreme-fondante-visage-myrtille-illuminatrice","verificationStatus":"verified","priceKind":"public","offer":"Prix public à l’achat unique, sans abonnement ni code appliqué · Prix de référence non communiqué ou non vérifié"},
-      ]}
+      offers={beautyOffers("baija-creme-visage-myrtille-illuminatrice")}
     />
   );
 }

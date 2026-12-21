@@ -1,3 +1,4 @@
+import { beautyOffers } from "@/lib/community-products";
 import type { Metadata } from "next";
 import CommunityProductPage from "@/app/components/CommunityProductPage";
 
@@ -25,9 +26,7 @@ export default function BornInRomaProductPage() {
       strengths={["Un jasmin lumineux associé au cassis", "Un fond chaleureux de vanille Bourbon et de bois", "Trois contenances disponibles : 30, 50 et 100 ml"]}
       watchOut={["La vanille peut sembler trop présente si vous préférez les parfums très frais", "Ne pas le confondre avec Born in Roma Intense, Coral Fantasy ou Green Stravaganza", "Le prix au millilitre devient plus intéressant sur les grands formats"]}
       editorialNote="Notre avis : Donna Born in Roma convient surtout aux personnes qui recherchent un parfum féminin floral, boisé et vanillé. Le 30 ml est le moins cher à l’achat, tandis que le 100 ml offre actuellement le meilleur prix au millilitre chez Beauty Success."
-      offers={[
-        {"merchant":"Beauty Success","note":"Eau de parfum vaporisateur 30 ml","checkedAt":"2026-12-08","href":"https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fcatalogsearch%2Fresult%2F%3Fq%3DValentino%2BParfum%2BDonna%2BBorn%2Bin%2BRoma%2B-%2BEau%2Bde%2BParfum","verificationStatus":"to-check","offer":"À vérifier · La variante exacte (teinte, format, version ou conditionnement) et son prix n’ont pas pu être confirmés sur cette destination · Contrôle tenté le 8 décembre 2026 ; aucun prix actuel confirmé"},
-      ]}
+      offers={beautyOffers("valentino-born-in-roma-donna-eau-de-parfum")}
     />
   );
 }

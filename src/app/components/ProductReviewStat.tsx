@@ -34,22 +34,7 @@ export default function ProductReviewStat({
 
   const ratings = reviews.map((r) => r.rating).filter((r) => r >= 1 && r <= 5);
 
-  if (!ratings.length) {
-    return (
-      <span
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: "4px",
-          color: "var(--muted-foreground)",
-          fontWeight: 500,
-        }}
-      >
-        <MessageSquare size={13} /> Aucun avis pour le moment
-      </span>
-    );
-  }
-
+  if (!ratings.length) return null;
   const average = ratings.reduce((sum, r) => sum + r, 0) / ratings.length;
   const filled = Math.round(average);
   const formatted = average.toFixed(1).replace(".", ",");

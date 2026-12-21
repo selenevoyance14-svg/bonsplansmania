@@ -1,6 +1,7 @@
 "use client";
 
 import {reviewMessage, type PriceReview} from "@/lib/price-review";
+import dynamic from "next/dynamic";
 import VisitorSearch from "./VisitorSearch"
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
@@ -155,6 +156,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   const [toast, setToast] = useState("");
   const [manualPrices, setManualPrices] = useState<Record<string, string>>({});
   const [priceDrops, setPriceDrops] = useState<Record<string, PriceDrop>>({});
+  const [beautyOpen, setBeautyOpen] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const [password, setPassword] = useState("");
@@ -548,6 +550,10 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
           <a href={"/article/"+alert.slug}>{alert.title}</a> — {alert.reason}
         </li>)}</ul>
       </details>}
+      {authenticated&&<details style={{background:"white",padding:16,borderRadius:14,marginBottom:14}} onToggle={e=>setBeautyOpen(e.currentTarget.open)}>
+        <summary style={{cursor:"pointer",color:"#842740",fontWeight:700}}>★ Beauté · Les coups de cœur de Nathalie</summary>
+        {beautyOpen&&<BeautyPicks/>}
+      </details>}
       {authenticated&&<VisitorSearch/>}
       <section className={styles.connectionPanel} aria-label="Connexion administrateur et Affilae">
         <p>{authenticated ? "Session administrateur active" : "Contrôle manuel disponible. Connecte-toi pour lire les prix en ligne, tester Affilae ou publier un lot."}</p>
@@ -670,3 +676,5 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
     {toast ? <div className={styles.toast} role="status">{toast}</div> : null}
   </main></ActionContext.Provider>;
 }
+
+const BeautyPicks = dynamic(() => import("./BeautyPicks"));

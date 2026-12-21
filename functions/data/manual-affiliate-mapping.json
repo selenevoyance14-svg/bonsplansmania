@@ -408,10 +408,10 @@
     "url": "https://track.effiliation.com/servlet/effi.redir?id_compteur=23247206&url=https%3A%2F%2Fwww.beautysuccess.fr%2Fparfum-lancome-la-vie-est-belle-eau-de-parfum-femme-c002321",
     "label": "Voir La Vie Est Belle chez Beauty Success"
   },
-  "la-vie-est-belle-coffret-30ml-amazon": "https://www.amazon.fr/dp/B0GV19KZ92?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=2528377de98eeb3722898be229c9e5d5&ref_=as_li_ss_tl",
-  "beauty-of-joseon-aqua-fresh-amazon": "https://www.amazon.fr/dp/B0DFMGBZ9Z?linkCode=ll2&tag=lebrunnathali-21&linkId=deac156497b5b93d0e5d0cf016178fbb&gaOptInStatus=true&ref_=as_li_ss_tl",
-  "la-favorite-50ml-amazon": "https://www.amazon.fr/dp/B0HHQG492V?linkCode=ll2&tag=lebrunnathali-21&linkId=668ee96e80610d68bdb01eaa008abfae&ref_=as_li_ss_tl",
-  "la-favorite-100ml-amazon": "https://www.amazon.fr/dp/B0HHQQSNDK?linkCode=ll2&tag=lebrunnathali-21&linkId=ba0b0a393334f084cf97f676bd5e3ae9&ref_=as_li_ss_tl",
+  "la-vie-est-belle-coffret-30ml-amazon": {"url": "https://www.amazon.fr/dp/B0GV19KZ92?th=1&linkCode=ll2&tag=lebrunnathali-21&linkId=2528377de98eeb3722898be229c9e5d5&ref_=as_li_ss_tl"},
+  "beauty-of-joseon-aqua-fresh-amazon": {"url": "https://www.amazon.fr/dp/B0DFMGBZ9Z?linkCode=ll2&tag=lebrunnathali-21&linkId=deac156497b5b93d0e5d0cf016178fbb&gaOptInStatus=true&ref_=as_li_ss_tl"},
+  "la-favorite-50ml-amazon": {"url": "https://www.amazon.fr/dp/B0HHQG492V?linkCode=ll2&tag=lebrunnathali-21&linkId=668ee96e80610d68bdb01eaa008abfae&ref_=as_li_ss_tl"},
+  "la-favorite-100ml-amazon": {"url": "https://www.amazon.fr/dp/B0HHQQSNDK?linkCode=ll2&tag=lebrunnathali-21&linkId=ba0b0a393334f084cf97f676bd5e3ae9&ref_=as_li_ss_tl"},
   "comparatif-brosses-tangle-teezer-lookfantastic": {
     "url": "https://www.awin1.com/cread.php?awinmid=7496&awinaffid=990397&ued=https%3A%2F%2Fwww.lookfantastic.fr%2Fp%2Ftangle-teezer-the-original-hairbrush-pink-fizz%2F10796068%2F",
     "label": "Voir la Tangle Teezer Original sur Lookfantastic"

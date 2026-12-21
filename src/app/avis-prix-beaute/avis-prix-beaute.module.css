@@ -1,103 +1,39 @@
 .hero {
-  padding: 34px 0 18px;
-  background: linear-gradient(135deg, #fff7fb 0%, #f7f3ff 55%, #fff 100%);
-  border-bottom: 1px solid var(--border, #e5e7eb);
+  padding: 10px 0 14px;
+  background: linear-gradient(115deg, #fff9f0, #faece8);
+  border-bottom: 1px solid #efded6;
 }
-
 .heroInner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
-  gap: 32px;
-  align-items: center;
+  text-align: center;
+  margin: 5px auto 0;
+  max-width: 980px;
 }
-
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #6d28d9;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
+  color: #852941;
+  font-weight: 700;
+  font-size: 0.86rem;
 }
-
 .title {
-  max-width: 820px;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  line-height: 1.05;
-  font-weight: 850;
-  letter-spacing: -0.035em;
-  margin: 0 0 14px;
+  font:
+    700 clamp(1.65rem, 3.3vw, 2.6rem)/1.09 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  color: #34232b;
+  margin: 12px auto;
+  max-width: 1040px;
+  text-wrap: balance;
 }
-
+.title em {
+  color: #852941;
+}
 .lead {
-  max-width: 760px;
-  color: #4b5563;
-  font-size: 1.05rem;
-  line-height: 1.7;
   margin: 0;
+  color: #624e54;
+  line-height: 1.55;
 }
-
-.heroStats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.stat {
-  background: rgb(255 255 255 / 84%);
-  border: 1px solid #eadff8;
-  border-radius: 18px;
-  padding: 18px;
-  box-shadow: 0 10px 30px rgb(76 29 149 / 7%);
-}
-
-.stat strong,
-.stat span {
-  display: block;
-}
-
-.stat strong {
-  color: #5b21b6;
-  font-size: 1.5rem;
-  margin-bottom: 3px;
-}
-
-.stat span {
-  color: #4b5563;
-  font-size: 0.84rem;
-  line-height: 1.35;
-}
-
-.method {
-  margin-top: 28px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.methodCard {
-  padding: 20px;
-  border: 1px solid var(--border, #e5e7eb);
-  border-radius: 16px;
-  background: #fff;
-}
-
-.methodCard strong {
-  display: block;
-  margin-bottom: 7px;
-  color: #1f2937;
-}
-
-.methodCard p {
-  margin: 0;
-  color: #4b5563;
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
 .editorialGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -113,12 +49,15 @@
   background: #fff;
   border: 1px solid var(--border, #e5e7eb);
   border-radius: 16px;
-  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .editorialLink:hover {
   transform: translateY(-2px);
-  border-color: #c4b5fd;
+  border-color: #b56879;
   box-shadow: 0 12px 28px rgb(76 29 149 / 8%);
 }
 
@@ -134,8 +73,6 @@
 }
 
 @media (max-width: 800px) {
-  .heroInner,
-  .method,
   .editorialGrid {
     grid-template-columns: 1fr;
   }
