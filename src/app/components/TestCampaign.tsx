@@ -14,6 +14,20 @@ import { univ, conditions, type Campaign } from "@/lib/test-campaign";
 import { parisDay, offerHasEnded } from "@/lib/deal-archive";
 import "./tests18.css";
 
+const platformGuide = "/article/top-sites-tester-produits-gratuits-2026";
+
+function GuideInvitation({ catalogue = false }: { catalogue?: boolean }) {
+  return (
+    <aside className="platformInvite">
+      <div>
+        <strong>{catalogue ? "Où tester des produits gratuitement ?" : "Envie de tester d’autres produits gratuitement ?"}</strong>
+        <p>Comparez 12 plateformes selon vos envies, les frais et les conditions de participation.</p>
+      </div>
+      <a href={platformGuide}>Découvrir les 12 plateformes <ArrowRight size={17} aria-hidden /></a>
+    </aside>
+  );
+}
+
 function useParisClock() {
   const [now, set] = useState(() => new Date());
   useEffect(() => {
@@ -246,6 +260,7 @@ export function TestCatalogue({ items }: { items: Campaign[] }) {
         </div>
       </div>
       <div className="testBody">
+        <GuideInvitation catalogue />
         <div className="filter">
           <label className="search">
             <Search size={18} />
@@ -453,6 +468,7 @@ export function TestDetail({
             }}
           />
         </article>
+        {x.kind === "Test produit" && <GuideInvitation />}
         {section(
           "À découvrir aussi",
           others.filter((t) => t.end && !ended(t, now)).slice(0, 3),

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Tests de produits ouverts</title>
+<style>
+body{margin:0;font:16px/1.4 system-ui}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+a{display:flex;align-items:center;gap:12px;padding:12px;background:#fff8ef;border:1px solid #eedbcc;border-radius:16px;color:#522638;text-decoration:none}
+img{width:32%;height:115px;object-fit:contain;background:white;border-radius:12px}
+b{display:block;color:#852640;font:700 18px/1.18 Georgia;margin-bottom:8px}
+time{font-size:14px}strong{display:block;margin-top:8px;font-size:14px;text-decoration:underline}
+a:hover,a:focus-visible{outline:2px solid #872941;outline-offset:-3px}
+</style></head>
+<body><main><a href="/tests-produits-gratuits-2026" target="_top">Consulter les tests du moment →</a></main>
+<script>
+const grid = document.querySelector('main')
+const fallback = grid.firstElementChild
+const day = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris'})
+const label = new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeZone:'Europe/Paris'})
+let tests = [], previous
+function render(){
+  const today = day.format(new Date())
+  const active = tests.filter(t=>t.date <= today && (t.end.length === 10 ? t.end >= today : Date.parse(t.end) > Date.now()) && (!t.stop || today < t.stop)).slice(0,6)
+  const key = active.map(t=>t.slug).join('/')
+  if(previous === key) return
+  previous = key
+  grid.replaceChildren()
+  if(!active.length) grid.append(fallback)
+  for(const test of active){
+    const link = document.createElement('a')
+    link.href = '/article/'+test.slug
+    link.target = '_top'
+    const image = new Image()
+    image.alt = ''
+    image.src = test.image
+    const copy = document.createElement('span')
+    const name = document.createElement('b')
+    name.textContent = test.title
+    const end = document.createElement('time')
+    end.dateTime = test.end
+    end.textContent = 'Date limite · '+label.format(new Date(test.end.length === 10 ? test.end+'T12:00Z' : test.end))
+    const cta = document.createElement('strong')
+    cta.textContent = 'Voir les conditions →'
+    copy.append(name,end,cta)
+    link.append(image,copy)
+    grid.append(link)
+  }
+}
+// Keep the article markup unchanged while the guide hydrates.
+if (window.frameElement) {
+  const parentDoc = window.frameElement.ownerDocument
+  const sizing = parentDoc.createElement('style')
+  const observer = new ResizeObserver(()=>{
+    const height = Math.ceil(grid.getBoundingClientRect().height)
+    sizing.textContent = 'iframe[src="/tests-du-guide.html"]{height:'+height+'px!important}'
+  })
+  function attach(){
+    parentDoc.head.append(sizing)
+    observer.observe(grid)
+  }
+  attach()
+  window.addEventListener('pagehide',()=>{observer.disconnect(); sizing.remove()})
+  window.addEventListener('pageshow',event=>{if(event.persisted) attach()})
+}
+fetch('/tests-du-guide.json').then(r=>r.json()).then(data=>{tests=data;render()}).catch(()=>grid.replaceChildren(fallback))
+window.addEventListener('pageshow',render)
+document.addEventListener('visibilitychange',render)
+setInterval(render,15000)
+</script></body></html>
