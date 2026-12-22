@@ -209,3 +209,20 @@ test('Le tableau mixte conserve les prix Amazon et les références datées du m
   shop.available=false
   assert(!table().includes('/go/boutique-test') && !table().includes('39,99 €'))
 })
+
+test('Le prix par lame suit le lot disponible dans la carte et le tableau',()=>{
+  const data={...model(0),comparisonModel:'beurer',quantity:1}
+  const item=data.products[0],asin=item.offers[0].asin
+  const view=(amount,stock=true)=>render(data,{[asin]:observed(asin,{priceAmount:amount,price:amount.toFixed(2).replace('.',',')+' €',inStock:stock})}).replace(/\u00a0/g,' ')
+  assert(!view(30.38).includes('par lame'))
+  for(const [count,amount,unit] of [[3,30.38,'10,13'],[4,43.50,'10,88'],[5,51.73,'10,35'],[5,50,'10,00']]){
+    item.unitPrice={count,label:'lame'}
+    const parts=view(amount).split('<table>')
+    assert.equal(parts.length,2)
+    for(const html of parts)assert(html.includes(unit+' € par lame'))
+  }
+  assert(!view(50,false).includes('par lame'))
+  assert(!render(data,{}).includes('par lame'))
+  item.unitPrice.count=0
+  assert(!view(50).includes('par lame'))
+})

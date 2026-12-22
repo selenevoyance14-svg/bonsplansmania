@@ -12,6 +12,12 @@ import css from "./GiftComparison.module.css";
 const euro = (n: number) => (n / 100).toFixed(2).replace(".", ",") + " €";
 const link = (alias: string) => ({ href: "/go/" + alias, target: "_blank", rel: "nofollow sponsored noopener" });
 
+function UnitPrice({ item, cents }: { item: GuideProduct; cents: number }) {
+  const unit = item.unitPrice;
+  if (!unit?.label || !Number.isSafeInteger(unit.count) || unit.count < 2) return null;
+  return <div><small>{euro(Math.round(cents / unit.count))} par {unit.label}</small></div>;
+}
+
 function useObservedOffer(offer: GuideOffer | undefined, expired: boolean) {
   const live = useAmazonOffer(expired ? undefined : offer?.asin);
   const now = useClock();
@@ -61,6 +67,7 @@ function Product({ item, guide, withPort, expired, index, select }: {
       {available ? <>
         <div aria-live="polite">
           {showPrice ? <><b>{euro(visible)}</b> <small>{withPort ? "Port compris" : "Hors livraison"}</small></> : "Prix à vérifier"}
+          {showPrice && quantity === 1 && <UnitPrice item={item} cents={visible} />}
           {showPrice && volume != null && volume > 0 && <div><small>
             {euro(Math.round(visible * 100 / volume))} les 100 ml{localPrice ? " · prix local indicatif" : ""}
           </small></div>}
@@ -129,6 +136,7 @@ function ComparisonRow({ item, offer, expired }: { item: GuideProduct; offer?: G
     <td>{item.format}</td><td>{item.advice}</td>
     <td>{unavailable ? "Indisponible au relevé" : price ? <>
       <b>{euro(price)}</b>
+      <UnitPrice item={item} cents={price} />
       {difference && before ? <><small>{basis} : <del>{euro(before)}</del></small><small>{euro(difference.difference)} d’économie (−{difference.percent} %)</small></> : <small>Prix de référence non communiqué</small>}
     </> : "Prix à vérifier"}</td>
   </tr>;
