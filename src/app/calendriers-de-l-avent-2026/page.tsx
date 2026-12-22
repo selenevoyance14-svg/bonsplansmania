@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { cents, money, saving } from "@/lib/deal-model";
+import { priceState } from "@/lib/price-review";
 import Header from "@/app/components/Header";
 import { getAllArticles, isEffectivelyExpired } from "@/lib/articles";
 import { getAdventCalendarCatalog } from "@/lib/advent-calendar-catalog";
@@ -21,6 +24,8 @@ export const metadata: Metadata = {
 
 export default function AdventCalendarsHub() {
   const articles = new Map(getAllArticles().map(({ meta }) => [meta.slug, meta]));
+  const after = articles.get("calendrier-apres-jozz-time-to-shine-beauty-success-2026");
+  const savings = saving(cents(after?.price), cents(after?.prix_origine));
   const catalog = getAdventCalendarCatalog().flatMap((item): Calendar[] => {
     const slug = item.articleHref.slice("/article/".length);
     const meta = articles.get(slug);
@@ -69,6 +74,24 @@ export default function AdventCalendarsHub() {
             </Link>
           </div>
         </section>
+
+        {after?.priceReview && after.affiliateUrl && !after.archiveOnly && !isEffectivelyExpired(after)
+          && priceState(after.priceReview, after.merchant || "", Date.now()).current && (
+          <section className={`container ${styles.section}`} id="calendrier-apres">
+            <div className={styles.after}>
+              <Image src={after.image} alt={after.imageAlt} width={280} height={280} />
+              <div>
+                <strong>{after.merchant} · {after.title}</strong>
+                <h2>7 surprises beauté pour patienter jusqu’au Nouvel An</h2>
+                <p>Un coffret sans abonnement à ouvrir du 25 au 31 décembre.</p>
+                <p><b>{after.price}</b>{savings && <> · {after.referenceLabel} <del>{after.prix_origine}</del>
+                  <br />Économisez {money(savings.difference)} (−{savings.percent} %)</>}</p>
+                <a href={`/go/${after.affiliateAlias || after.slug}`} target="_blank" rel="nofollow sponsored noopener">Profiter de l’offre</a>
+                <Link href={`/article/${after.slug}`}>Découvrir les 7 surprises</Link>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className={`container ${styles.section}`}>
           <h2>Calendriers beauté · Prix relevés chez les marchands</h2>
