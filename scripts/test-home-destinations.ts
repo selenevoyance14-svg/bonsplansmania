@@ -39,3 +39,28 @@ assert.equal(todayCopy({meta:{...reviewed, deliveryPrice:"Port et délai à vér
 assert.equal(todayCopy({meta:{...reviewed, priceReview:{...reviewed.priceReview,note:"Tarif sans abonnement."}},content}).note,"Achat unique");
 assert.equal(todayCopy({meta:{...reviewed, priceReview:{...reviewed.priceReview,status:"pending"}},content}).show,false);
 assert.equal(todayCopy({meta:{...reviewed, priceReview:{...reviewed.priceReview,checked:"2020-01-01"}},content}).show,false);
+
+import { carrefourDeadline, recentMerchantPrice } from "../src/app/refonte-preview/merchantFreshness";
+
+const carrefour: Article = {
+  ...product,
+  meta: {
+    ...product.meta, merchant: "Carrefour", date: "2026-12-21",
+    priceReview: { checked: "2026-12-20", status: "confirmed", note: "Prix TTC" },
+  },
+};
+const noon = new Date("2026-12-21T12:00:00+01:00");
+const due = Date.parse("2026-12-22T00:00:00+01:00");
+assert.equal(carrefourDeadline(carrefour, noon), due);
+assert.equal(recentMerchantPrice(carrefour, new Date(due - 1)), true);
+assert.equal(recentMerchantPrice(carrefour, new Date(due)), false);
+assert.equal(recentMerchantPrice(carrefour, new Date("2026-12-18")), false);
+for (const override of [{expired:true}, {archiveOnly:true}, {endDate:"2026-12-20"},
+  {priceReview:{...carrefour.meta.priceReview!, status:"pending" as const}}]) {
+  assert.equal(recentMerchantPrice({...carrefour, meta:{...carrefour.meta,...override},
+    content:"Prix relevé le 21 décembre 2026"}, noon), false);
+}
+const legacy = {...carrefour, meta:{...carrefour.meta, priceReview:undefined}};
+assert.equal(recentMerchantPrice(legacy, noon), false);
+assert.equal(recentMerchantPrice({...legacy, content:"Prix relevé le 21 décembre 2026"}, noon), true);
+assert.equal(recentMerchantPrice({...carrefour, meta:{...carrefour.meta, merchant:"Prozis"}}, noon), false);

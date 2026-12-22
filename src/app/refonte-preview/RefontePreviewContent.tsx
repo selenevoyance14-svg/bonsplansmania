@@ -8,6 +8,7 @@ import { isBeauteArticle } from "@/lib/beaute-article";
 import { isMaisonArticle } from "@/lib/maison-article";
 import { isJouetsArticle } from "@/lib/jouets-article";
 import {priceState} from "@/lib/price-review";
+import { recentMerchantPrice } from "./merchantFreshness";
 import {observed, recentObservation} from "@/lib/offer-observation";
 import {eaconnSellerOffer, purchaseTerms, prescriptionLabChristmas, glowriaRoutines} from "@/lib/article-commerce";
 import {priorityEligible} from "@/lib/deal-archive";
@@ -113,7 +114,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
   const homepageEligible = active.filter(
     (article) => !HOMEPAGE_EDITORIAL_CATEGORIES.has(article.meta.category),
   );
-  const recent = active.filter(a=>DEAL_CATEGORIES.has(a.meta.category) && recentObservation(a.content,a.meta.merchant || "",now));
+  const recent = active.filter(a=>DEAL_CATEGORIES.has(a.meta.category) && recentMerchantPrice(a, now));
   const conversionOffers = recent.filter(article => DEAL_CATEGORIES.has(article.meta.category) && article.meta.affiliateUrl && article.meta.price && !/\.svg(?:\?|$)/i.test(article.meta.image));
   // Amazon synchronise ses prix par ASIN, sans relevé manuel dans le texte.
   const amazonOffer = active.find(article => {

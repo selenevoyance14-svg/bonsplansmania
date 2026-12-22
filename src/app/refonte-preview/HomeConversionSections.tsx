@@ -1,3 +1,5 @@
+import CarrefourMerchantOffer from "./CarrefourMerchantOffer";
+import { carrefourDeadline, recentMerchantPrice } from "./merchantFreshness";
 import ProzisMerchantOffer from "./ProzisMerchantOffer";
 import Image from "next/image";
 import ProzisOffer from '../components/ProzisOffer';
@@ -54,7 +56,7 @@ function CardPrice({article, title = false}:{article:Article; title?:boolean}) {
   const example = meta.slug === wheyExample;
   const kenwood = meta.slug === "kenwood-chef-xl-kvl4110s-cdiscount-2026";
   const displayPrice = meta.price && (!terms || example || kenwood || meta.slug === prescriptionLabChristmas ||
-    (!meta.amazonAsin && recentObservation(article.content, meta.merchant || "")));
+    (!meta.amazonAsin && recentMerchantPrice(article)));
   const details = meta.slug === eaconnSellerOffer ? "Relevé du 14 décembre" :
     example ? "Exemple du 13 déc. hors port · FREE puis BONSMANIA" :
     kenwood ? "Prix payé · remboursement éventuel en plus" : homeConditions(article, terms);
@@ -80,7 +82,7 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
     const other = matches.filter(a=>a.meta.price && !highlights.some(h=>h.meta.slug===a.meta.slug));
     const priced = matches.filter(a=>a.meta.price);
     return {merchant, items:(other.length ? other : priced.length ? priced : matches).slice(0,1)};
-  }).filter(group=>group.items.length || group.merchant.match === "prozis");
+  }).filter(group=>group.items.length || group.merchant.match !== "amazon");
   return <>
     <ProzisOffer place="top" />
     <nav className={styles.giftBar} aria-label="Idées cadeaux par budget">
@@ -113,7 +115,7 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
             <Link className={styles.merchantAll} href={merchant.href}>Voir toutes les offres Prozis →</Link>
           </article>;
         }
-        return <article className={styles.merchantBlock} key={merchant.name}><h3>{merchant.name}</h3><ul>{items.map(a => (
+        const list = <ul>{items.map(a => (
           <li key={a.meta.slug}>
             <a className={styles.merchantOfferLink} {...offerLink(a.meta, hasHomeDestination(a), "home_merchant")}>
               <Image src={a.meta.image} alt="" width={64} height={64} loading="lazy" />
@@ -125,7 +127,13 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
               </span>
             </a>
           </li>
-        ))}</ul><Link className={styles.merchantAll} href={merchant.href}>Voir toutes les offres {merchant.name} →</Link></article>;
+        ))}</ul>;
+        return <article className={styles.merchantBlock} key={merchant.name}>
+          <h3>{merchant.name}</h3>
+          {merchant.match === "carrefour"
+            ? <CarrefourMerchantOffer due={items[0] ? carrefourDeadline(items[0], new Date(initialTime)) : 0}>{list}</CarrefourMerchantOffer>
+            : list}
+          <Link className={styles.merchantAll} href={merchant.href}>Voir toutes les offres {merchant.name} →</Link></article>;
       })}</div>
     </section>}
   </>;
