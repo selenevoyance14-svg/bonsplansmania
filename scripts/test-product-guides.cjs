@@ -12,7 +12,7 @@ const ts = require('typescript')
 const test = require('node:test')
 
 const pilots=['noel-thes-noirs-agrumes-kusmi-palais-des-thes','cadeaux-maitresse-atsem-cremes-mains-fin-ecole','noel-adopt-3-parfums-30ml-2026']
-const model=i=>matter.read('content/'+pilots[i]+'.mdx').data
+const model=i=>structuredClone(matter.read('content/'+pilots[i]+'.mdx').data)
 test('Intention du lecteur',()=>{
   assert.equal(suggest('Aide-moi à choisir entre trois aspirateurs'),'comparatif')
   assert.equal(suggest('Trouve six cadeaux à moins de 20 €'),'selection')
@@ -193,4 +193,19 @@ test('Le tableau Beurer et les cartes retirent ensemble toute comparaison non ju
     const html=render(data,all)
     assert(!html.includes('<del>')&&!html.includes('d’économie'))
   }
+})
+
+test('Le tableau mixte conserve les prix Amazon et les références datées du marchand',()=>{
+  const data={...model(0),comparisonModel:'beurer',livePriceComparison:true}
+  const asin=data.products[0].offers[0].asin
+  const shop={merchant:'Boutique',alias:'boutique-test',checked:'2026-12-20',available:true,cents:3999,reference:9900,basis:'Prix barré du marchand'}
+  data.products[1].offers=[shop]
+  const table=(expired=false)=>render(data,{[asin]:observed(asin)},expired).split('<table>').pop().replace(/\u00a0/g,' ')
+  const html=table()
+  assert(html.includes('12,00 €') && html.includes('15,00 €'))
+  assert(html.includes('/go/boutique-test') && html.includes('39,99 €'))
+  assert(html.includes('Prix barré du marchand') && html.includes('99,00 €') && html.includes('59,01 €'))
+  assert(!table(true).includes('39,99 €'))
+  shop.available=false
+  assert(!table().includes('/go/boutique-test') && !table().includes('39,99 €'))
 })

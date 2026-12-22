@@ -20,13 +20,13 @@ function useObservedOffer(offer: GuideOffer | undefined, expired: boolean) {
   return { live, observation };
 }
 
-function Product({ item, guide, withPort, expired }: {
+function Product({ item, guide, withPort, expired, index, select }: {
+  index: number; select: (index: number) => void;
   item: GuideProduct; guide: ProductGuide; withPort: boolean; expired: boolean;
 }) {
   const beurer = guide.comparisonModel === "beurer";
-  const [index, select] = useState(0);
   const offer = item.offers[index];
-  const amazon = !!offer?.asin || /^amazon\b/i.test(offer?.merchant || "");
+  const amazon = isAmazon(offer);
   const { observation } = useObservedOffer(offer, expired);
   const price = amazon ? observation?.price : offer?.cents;
   const { quantity, portion, budget } = guide;
@@ -111,24 +111,33 @@ function UsageRow({ item }: { item: GuideProduct }) {
 }
 
 
-function AmazonComparisonRow({ item, expired }: { item: GuideProduct; expired: boolean }) {
-  const offer = item.offers.find(o => o.asin) || item.offers.find(o => /^amazon\b/i.test(o.merchant));
+const isAmazon = (offer?: GuideOffer) => !!offer?.asin || /^amazon\b/i.test(offer?.merchant || "");
+
+function ComparisonRow({ item, offer, expired }: { item: GuideProduct; offer?: GuideOffer; expired: boolean }) {
   const { observation } = useObservedOffer(offer, expired);
-  const unavailable = expired || observation?.available === false;
-  const difference = saving(observation?.price, observation?.before);
+  const amazon = isAmazon(offer);
+  const stock = amazon ? observation?.available : offer?.available;
+  const unavailable = expired || !offer || stock === false;
+  const price = amazon ? observation?.price : stock && offer?.checked ? offer.cents : undefined;
+  const before = amazon ? observation?.before : offer?.basis ? offer.reference : undefined;
+  const basis = amazon ? "Prix de référence Amazon (nature non précisée)" : offer?.basis;
+  const difference = saving(price, before);
   const photo = item.photo && <Image src={item.photo} alt="" width={64} height={64} />;
   const name = <>{photo}<span>{item.brand} · {item.name}</span></>;
   return <tr data-product-row={item.id}>
     <th scope="row">{offer && !unavailable ? <a {...link(offer.alias)}>{name}</a> : name}</th>
     <td>{item.format}</td><td>{item.advice}</td>
-    <td>{unavailable ? "Indisponible au relevé" : observation?.price ? <>
-      <b>{euro(observation.price)}</b>
-      {difference && observation.before ? <><small>Prix de référence Amazon (nature non précisée) : <del>{euro(observation.before)}</del></small><small>{euro(difference.difference)} d’économie (−{difference.percent} %)</small></> : <small>Prix de référence non communiqué</small>}
+    <td>{unavailable ? "Indisponible au relevé" : price ? <>
+      <b>{euro(price)}</b>
+      {difference && before ? <><small>{basis} : <del>{euro(before)}</del></small><small>{euro(difference.difference)} d’économie (−{difference.percent} %)</small></> : <small>Prix de référence non communiqué</small>}
     </> : "Prix à vérifier"}</td>
   </tr>;
 }
 
 export default function GiftComparison({ guide, expired }: { guide: ProductGuide; expired: boolean }) {
+  const [selected, setSelected] = useState<Record<string, number>>({});
+  const selectedIndex = (item: GuideProduct) => selected[item.id] ?? 0;
+  const amazonOnly = guide.products.every(item => item.offers.every(isAmazon));
   const [withPort, toggle] = useState(false);
   const compare = guide.presentation === "comparatif" && guide.quantity === 1 && !expired &&
     guide.products.every(p => p.offers.length && p.offers.every(o => delivered(o.cents,o.shipping) != null));
@@ -142,7 +151,8 @@ export default function GiftComparison({ guide, expired }: { guide: ProductGuide
       </div> : <small>Prix à l’unité, hors livraison</small>}
     </div>
     <div className={css.grid}>
-      {guide.products.map(item => <Product key={item.id} item={item} guide={guide} withPort={compare && withPort} expired={expired} />)}
+      {guide.products.map(item => <Product key={item.id} item={item} guide={guide}
+        index={selectedIndex(item)} select={index => setSelected(prev => ({ ...prev, [item.id]: index }))} withPort={compare && withPort} expired={expired} />)}
     </div>
     {!expired && guide.products.every(p => p.consumable && p.consumable.pack > 0 && p.consumable.dose > 0) && <>
       <h2>Deux cafés par jour, combien ça coûte ?</h2>
@@ -157,9 +167,9 @@ export default function GiftComparison({ guide, expired }: { guide: ProductGuide
     {guide.note && <small>{guide.note}</small>}
     {beurer && <>
       <h2 className={css.comparisonHeading}>Les modèles en un coup d’œil</h2>
-      <div className={css.comparisonTable} tabIndex={0} role="region" aria-label="Comparaison des offres Amazon hors livraison">
+      <div className={css.comparisonTable} tabIndex={0} role="region" aria-label={amazonOnly ? "Comparaison des offres Amazon hors livraison" : "Comparaison des offres hors livraison"}>
         <table><thead><tr><th scope="col">Modèle</th><th scope="col">Format</th><th scope="col">Repères</th><th scope="col">Prix hors livraison</th></tr></thead>
-          <tbody>{guide.products.map(item => <AmazonComparisonRow key={item.id} item={item} expired={expired} />)}</tbody>
+          <tbody>{guide.products.map(item => <ComparisonRow key={item.id} item={item} offer={item.offers[selectedIndex(item)]} expired={expired} />)}</tbody>
         </table>
       </div>
     </>}
