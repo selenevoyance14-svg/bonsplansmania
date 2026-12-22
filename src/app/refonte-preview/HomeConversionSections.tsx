@@ -1,3 +1,4 @@
+import ProzisMerchantOffer from "./ProzisMerchantOffer";
 import Image from "next/image";
 import ProzisOffer from '../components/ProzisOffer';
 import Link from "next/link";
@@ -79,7 +80,7 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
     const other = matches.filter(a=>a.meta.price && !highlights.some(h=>h.meta.slug===a.meta.slug));
     const priced = matches.filter(a=>a.meta.price);
     return {merchant, items:(other.length ? other : priced.length ? priced : matches).slice(0,1)};
-  }).filter(group=>group.items.length);
+  }).filter(group=>group.items.length || group.merchant.match === "prozis");
   return <>
     <ProzisOffer place="top" />
     <nav className={styles.giftBar} aria-label="Idées cadeaux par budget">
@@ -105,6 +106,13 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
     {groups.length>0 && <section className={styles.conversionSection} aria-labelledby="merchant-title">
       <div className={styles.conversionHeading}><h2 id="merchant-title">Chez nos marchands</h2></div>
       <div className={styles.merchantGrid}>{groups.map(({merchant,items}) => {
+        if (merchant.match === "prozis" && !items.length) {
+          return <article className={styles.merchantBlock} key={merchant.name}>
+            <h3>Prozis</h3>
+            <ProzisMerchantOffer />
+            <Link className={styles.merchantAll} href={merchant.href}>Voir toutes les offres Prozis →</Link>
+          </article>;
+        }
         return <article className={styles.merchantBlock} key={merchant.name}><h3>{merchant.name}</h3><ul>{items.map(a => (
           <li key={a.meta.slug}>
             <a className={styles.merchantOfferLink} {...offerLink(a.meta, hasHomeDestination(a), "home_merchant")}>

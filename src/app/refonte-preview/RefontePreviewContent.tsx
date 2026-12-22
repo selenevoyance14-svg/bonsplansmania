@@ -142,8 +142,10 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
   const highlightedSlugs = new Set(highlights.map(article => article.meta.slug));
   const picks = homeSelections(active, highlightedSlugs, now);
   const featuredSlugs = new Set([...highlightedSlugs, ...picks.map(a => a.meta.slug)]);
-  const prozis = merchantOffers.find(a => /prozis/i.test(a.meta.merchant || "") && !featuredSlugs.has(a.meta.slug))
-    ?? active.find(a => a.meta.slug === "bon-plan-prozis-avoine-instantanee-1kg-3-84-euros-septembre-2026" && !featuredSlugs.has(a.meta.slug));
+  const prozis = merchantOffers
+    .filter(a => /prozis/i.test(a.meta.merchant || "") && !featuredSlugs.has(a.meta.slug) && hasHomeDestination(a))
+    .sort((a, b) => (observed(b.content) || b.meta.updated || b.meta.date)
+      .localeCompare(observed(a.content) || a.meta.updated || a.meta.date))[0];
   if (prozis) featuredSlugs.add(prozis.meta.slug);
   const homepageDeals = selectDiverse(homepageEligible, 120, featuredSlugs);
   const items = homepageDeals.map(article => {
