@@ -1,13 +1,6 @@
 import { homeTestCard } from "./homeTestCard";
-import { isTechArticle } from "@/lib/tech-article";
-import { isModeArticle } from "@/lib/mode-article";
-import { isBebeArticle } from "@/lib/bebe-article";
-import { isJardinArticle } from "@/lib/jardin-article";
 import { homeConditions, todayCopy } from "./todayCopy";
 import LatestOffers from "./LatestOffers";
-import { isBeauteArticle } from "@/lib/beaute-article";
-import { isMaisonArticle } from "@/lib/maison-article";
-import { isJouetsArticle } from "@/lib/jouets-article";
 import {priceState} from "@/lib/price-review";
 import { recentMerchantPrice } from "./merchantFreshness";
 import {observed, recentObservation} from "@/lib/offer-observation";
@@ -53,15 +46,6 @@ function getHomepagePriceDetails(article: Article) {
   return { originalPrice, discountPct };
 }
 
-// Les contenus éditoriaux ont leurs propres rubriques et ne doivent pas
-// prendre la place des nouveaux bons plans dans la sélection de l'accueil.
-const HOMEPAGE_EDITORIAL_CATEGORIES = new Set([
-  "test-avis",
-  "comparatif",
-  "selection",
-]);
-
-
 function getBrandKey(title: string) {
   const cleaned = formatCardTitle(title)
     .toLocaleLowerCase("fr-FR")
@@ -74,34 +58,6 @@ function getBrandKey(title: string) {
     "elizabeth arden", "jean paul gaultier", "yves saint laurent",
   ];
   return compoundBrands.find((brand) => cleaned.startsWith(brand)) ?? cleaned.split(/\s+/)[0] ?? cleaned;
-}
-
-function selectDiverse<T extends { meta: { slug: string; title: string } }>(
-  articles: T[],
-  count: number,
-  excluded = new Set<string>(),
-) {
-  const selected: T[] = [];
-  const brands = new Set<string>();
-
-  for (const article of articles) {
-    if (excluded.has(article.meta.slug)) continue;
-    const brand = getBrandKey(article.meta.title);
-    if (brands.has(brand)) continue;
-    selected.push(article);
-    brands.add(brand);
-    if (selected.length === count) break;
-  }
-
-  if (selected.length < count) {
-    const selectedSlugs = new Set(selected.map((article) => article.meta.slug));
-    for (const article of articles) {
-      if (excluded.has(article.meta.slug) || selectedSlugs.has(article.meta.slug)) continue;
-      selected.push(article);
-      if (selected.length === count) break;
-    }
-  }
-  return selected;
 }
 
 export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
@@ -119,9 +75,6 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
     (article) => priorityEligible(article.meta) && !isEffectivelyExpired(article.meta)
       && (!article.meta.priceReview || priceState(article.meta.priceReview, article.meta.merchant || "", now.getTime(), article.meta.endDate).current)
       && article.meta.slug !== "bon-plan-amazon-aestemon-monster-trucks-dinosaures-lot-2-septembre-2026",
-  );
-  const homepageEligible = active.filter(
-    (article) => !HOMEPAGE_EDITORIAL_CATEGORIES.has(article.meta.category),
   );
   const recent = active.filter(a=>DEAL_CATEGORIES.has(a.meta.category) && recentMerchantPrice(a, now));
   const conversionOffers = recent.filter(article => DEAL_CATEGORIES.has(article.meta.category) && article.meta.affiliateUrl && article.meta.price && !/\.svg(?:\?|$)/i.test(article.meta.image));
@@ -157,7 +110,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
     .sort((a, b) => (observed(b.content) || b.meta.updated || b.meta.date)
       .localeCompare(observed(a.content) || a.meta.updated || a.meta.date))[0];
   if (prozis) featuredSlugs.add(prozis.meta.slug);
-  const homepageDeals = selectDiverse(homepageEligible, 120, featuredSlugs);
+  const homepageDeals = active.filter(({meta}) => !featuredSlugs.has(meta.slug)).slice(0, 120);
   const items = homepageDeals.map(article => {
     const { originalPrice } = getHomepagePriceDetails(article);
     const conditions = purchaseTerms(article);
@@ -177,22 +130,10 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
     const review = !meta.amazonAsin && meta.productHeading && meta.price ? meta.priceReview : undefined;
     const directMerchantCta = hasHomeDestination(article);
     const {slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,affiliateAlias,hideReferencePriceInTitle,referenceLabel,expired} = article.meta;
-    const filters: string[] = [];
-    if (category === "box-beaute") filters.push("Box beauté");
-    else if (category === "bon-plan-beaute" || isBeauteArticle(article.meta)) filters.push("Beauté");
-    if (isJouetsArticle(article.meta)) filters.push("Jouets");
-    if (isMaisonArticle(article.meta)) filters.push("Maison");
-    if (isBebeArticle(article.meta)) filters.push("Bébé");
-    if (isTechArticle(article.meta)) filters.push("Coin Tech");
-    if (isModeArticle(article.meta)) filters.push("Mode");
-    const brands = [merchant, slug, ...(article.meta.tags ?? [])].join(" ");
-    if (/\bprozis\b/i.test(brands)) filters.push("Prozis");
-    if (/\bninja\b/i.test(brands)) filters.push("Ninja");
-    if (isJardinArticle(article.meta)) filters.push("Jardin & animaux");
-    return { homeTest: meta.campaign ? homeTestCard(meta.campaign, title + " " + description, article.content) : undefined,
+    return { presentation: meta.guide?.presentation, end: meta.endDate, homeTest: meta.campaign ? homeTestCard(meta.campaign, title + " " + description, article.content) : undefined,
       meta:{contest:meta.contest, campaign:meta.campaign,productHeading:meta.productHeading,deal:meta.deal,slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,affiliateAlias,hideReferencePriceInTitle,referenceLabel,expired},
       review, reviewEnd: review ? meta.endDate : undefined,
-      filters,originalPrice,terms: homeConditions(article, terms),datedPrice,liveOnly,directMerchantCta };
+      originalPrice,terms: homeConditions(article, terms),datedPrice,liveOnly,directMerchantCta };
   });
 
   const websiteJsonLd = {
