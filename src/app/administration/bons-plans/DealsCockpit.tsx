@@ -193,6 +193,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
       && (merchant === "all" || merchantKey(deal.merchant) === merchant);
   });
   if (section === "products" && sort === "default") filtered.sort((a, b) => (b.publishedAt || b.updated).localeCompare(a.publishedAt || a.updated) || a.slug.localeCompare(b.slug));
+  if (sort === "published-oldest") filtered.sort((a, b) => (a.publishedAt || a.updated).localeCompare(b.publishedAt || b.updated) || a.slug.localeCompare(b.slug));
   if (sort === "oldest") filtered.sort((a, b) => a.updated.localeCompare(b.updated) || a.slug.localeCompare(b.slug));
   if (sort === "recent") filtered.sort((a, b) => b.updated.localeCompare(a.updated) || a.slug.localeCompare(b.slug));
   if (sort === "title") filtered.sort((a, b) => a.title.localeCompare(b.title, "fr"));
@@ -589,11 +590,11 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
       <section className={styles.alertBox}><div><span>CONTRÔLE RÉEL</span><h2>{issueCount ? `${issueCount} fiches demandent ton attention` : "Aucune anomalie dans les fiches affichées"}</h2><p>Le cockpit analyse liens, images, prix renseignés et dates de fin. Amazon est interrogé en direct fiche par fiche.</p></div><button onClick={() => setStatus(issueCount ? "issues" : "all")}>Voir les contrôles <ArrowUp size={16}/></button></section>
       <section className={styles.merchantPanel} aria-label="Offres par marque affiliée">
         <label htmlFor="affiliate-merchant">Marque affiliée</label>
-        <select id="affiliate-merchant" value={merchant} onChange={(event) => { setMerchant(event.target.value); setSection("products"); setCategory("all"); setStatus("all"); setQuery(""); setSort("default"); setSelected(null); }}>
+        <select id="affiliate-merchant" value={merchant} onChange={(event) => { setMerchant(event.target.value); setSection("products"); setCategory("all"); setStatus("all"); setQuery(""); setSelected(null); }}>
           <option value="all">Toutes mes marques affiliées</option>
           {merchants.map((item) => <option key={item.key} value={item.key}>{item.label} ({item.count})</option>)}
         </select>
-        <p>Fiches produit publiées et actives, sur toute la liste. Les plus récemment publiées apparaissent en premier. Les fiches dont la marque affiliée manque ou dont le classement est ambigu sont signalées ci-dessous.</p>
+        <p>Fiches produit publiées et actives, sur toute la liste. Pour contrôler les anciennes fiches en premier, choisis « Publications les plus anciennes » dans « Trier par ». Les fiches dont la marque affiliée manque ou dont le classement est ambigu sont signalées ci-dessous.</p>
       </section>
       {metadataIssues.length > 0 ? <details className={styles.metadataIssues}><summary>{metadataIssues.length} fiches à renseigner ou à vérifier</summary><p>Ces fiches ne sont pas attribuées automatiquement à la vue produit. Vérifiez le type et le marchand enregistrés.</p><ul>{metadataIssues.map((deal) => <li key={deal.slug}><a href={`/article/${deal.slug}`} target="_blank" rel="noopener">{deal.title}</a> — {deal.metadataIssue}</li>)}</ul></details> : null}
       <div className={styles.toolbar}>
@@ -603,7 +604,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
       </div>
       <div className={styles.listTools}>
         <label>Type de contenu <select value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">Tous les types</option>{Object.entries(categoryLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-        <label>Trier par <select value={sort} onChange={(event) => setSort(event.target.value)}><option value="default">{section === "products" ? "Publications les plus récentes" : "Ordre du site"}</option><option value="oldest">Mises à jour les plus anciennes</option><option value="recent">Mises à jour les plus récentes</option><option value="title">Nom du produit</option></select></label>
+        <label>Trier par <select value={sort} onChange={(event) => { setSort(event.target.value); setSelected(null); }}><option value="default">{section === "products" ? "Publications les plus récentes" : "Ordre du site"}</option><option value="published-oldest">Publications les plus anciennes</option><option value="oldest">Mises à jour les plus anciennes</option><option value="recent">Mises à jour les plus récentes</option><option value="title">Nom du produit</option></select></label>
         <button onClick={() => { setQuery(""); setMerchant("all"); setCategory("all"); setStatus("all"); setSort("default"); }}>Réinitialiser les filtres</button>
       </div>
       <nav className={styles.pagination} aria-label="Pages des offres">

@@ -116,6 +116,7 @@ export default function OfferTriage({offers,renderReminder,asOf,offline=false,au
   const [lost,setLost]=useState(false);
   const [clock,now]=useState(asOf);
   const [mode,tab]=useState<Mode>("old");
+  const [oldestFirst,setOldestFirst]=useState(false);
   const [merchant,store]=useState("");
   const [kind,filter]=useState("");
   const [term,search]=useState("");
@@ -217,6 +218,7 @@ export default function OfferTriage({offers,renderReminder,asOf,offline=false,au
   }
   const rank=(r:Row)=>priority(r.group)?0:r.late?1:r.item.endDate?2:r.band==="soon"?3:4;
   const order=(a:Row,b:Row)=>mode==="done"?(b.entry?.time||0)-(a.entry?.time||0):
+    oldestFirst?(a.item.publishedAt||a.item.updated).localeCompare(b.item.publishedAt||b.item.updated)||a.item.slug.localeCompare(b.item.slug):
     rank(a)-rank(b)||(rank(a)===2?a.item.endDate!.localeCompare(b.item.endDate!):0)
     ||(mode==="soon"?1:-1)*a.item.updated.localeCompare(b.item.updated)||a.item.slug.localeCompare(b.item.slug);
   const rows=subset.filter(r=>(!merchant||r.item.merchant===merchant)&&typeMatch(r)
@@ -341,14 +343,16 @@ export default function OfferTriage({offers,renderReminder,asOf,offline=false,au
           </>}
         </select><ChevronDown size={16}/></label>:<button onClick={()=>reset("all")}>Toutes les offres</button>}
       </div>
-      <div className={s.quick}>{["Carrefour","Prozis","Greenweez"].map(m=>stores.has(m)&&<button key={m} aria-pressed={merchant===m} onClick={()=>{store(merchant===m?"":m);go(0)}}>{m} <b>{stores.get(m)}</b></button>)}
+      <div className={s.quick}>
+        {!history&&<button type="button" aria-pressed={oldestFirst} onClick={()=>{setOldestFirst(v=>!v);go(0)}}>Publications les plus anciennes</button>}
+        {["Carrefour","Prozis","Greenweez"].map(m=>stores.has(m)&&<button key={m} aria-pressed={merchant===m} onClick={()=>{store(merchant===m?"":m);go(0)}}>{m} <b>{stores.get(m)}</b></button>)}
         {!history&&!displayed&&(late>0||kind==="late")&&<button aria-pressed={kind==="late"} onClick={()=>{filter(kind==="late"?"":"late");go(0)}}>Date dépassée <b>{late}</b></button>}
         {(term||merchant||(!displayed&&kind))&&<button onClick={()=>displayed?reset("daily",kind):reset()}><X size={15}/>Effacer les filtres</button>}
       </div>
       <div className={s.strip}><strong>{rows.length} fiche{rows.length===1?"":"s"} {history?"dans le bilan":displayed?"dans ce groupe":"à contrôler"}</strong>
         {!offline&&!history&&<button disabled={!loading&&!queue.length} onClick={()=>loading?controller.current?.abort():scanBatch()}><RefreshCw size={17}/>{loading?"Arrêter":queue.length?"Lire "+queue.length+" prix en ligne":"Aucun prix à lire"}</button>}
         {pending.length>0&&<button onClick={onReview}>Mon lot ({pending.length})</button>}
-        <span>{history?"Relevés les plus récents":"Écarts et ruptures en priorité"}</span>
+        <span>{history?"Relevés les plus récents":oldestFirst?"De la plus ancienne à la plus récente":"Écarts et ruptures en priorité"}</span>
       </div>
       {lost&&<p className={s.warning} role="alert">Stockage indisponible. Aucun nouveau relevé ne peut être enregistré.</p>}
       <div role="status">{status&&<p className={s.info}>{status}</p>}</div>
@@ -359,7 +363,7 @@ export default function OfferTriage({offers,renderReminder,asOf,offline=false,au
           <div className={s.meta}><b>{item.merchant}</b><span>{item.multi?"Sélection":TYPES[item.category]}</span>
             {history&&entry?<em>{LABELS[entry.action]} · {stamp(entry.time)}</em>:late?<em>Fin annoncée le {fmt(item.endDate!)}</em>:null}</div>
           <h3><a href={domain+"/article/"+item.slug} target="_blank" rel="noopener noreferrer">{item.title}</a></h3>
-          <div className={s.detail}>Fiche du {fmt(item.updated)}{item.endDate&&!late?" · Fin annoncée le "+fmt(item.endDate):""}
+          <div className={s.detail}>{!history&&oldestFirst&&item.publishedAt?"Publiée le "+fmt(item.publishedAt)+" · ":""}Fiche du {fmt(item.updated)}{item.endDate&&!late?" · Fin annoncée le "+fmt(item.endDate):""}
           {!history&&entry&&" · Dernier relevé le "+stamp(entry.time)}{pending.includes(item.slug)&&" · Déjà dans le lot"}</div>
           {entry?.action!=="archived"&&renderReminder?.(item.slug)}
           {scan&&!scan.deferred&&!history&&<b className={s.reading}>{dailyLabels[group]} · {scan.priceCents?euros(scan.priceCents)+" · ":""}{stamp(Date.parse(scan.checkedAt))}</b>}
