@@ -106,7 +106,15 @@ function selectDiverse<T extends { meta: { slug: string; title: string } }>(
 export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
   const currentPage = Math.min(3, Math.max(1, page));
   const now = new Date();
-  const active = getAllArticles().filter(
+  const articles = getAllArticles();
+  // Une fiche de lecture peut rester utile après l’échéance du relevé de prix.
+  const duvets = articles.filter(({ meta }) =>
+    meta.merchant === "Carrefour" && meta.category === "bon-plan" &&
+    meta.tags?.includes("couette") && meta.image && meta.priceReview?.status === "confirmed" &&
+    priorityEligible(meta, now) && !isEffectivelyExpired(meta)
+  );
+  const carrefourPost = duvets.find(({ meta }) => meta.title.includes("240 × 220")) ?? duvets[0];
+  const active = articles.filter(
     (article) => priorityEligible(article.meta) && !isEffectivelyExpired(article.meta)
       && (!article.meta.priceReview || priceState(article.meta.priceReview, article.meta.merchant || "", now.getTime(), article.meta.endDate).current)
       && article.meta.slug !== "bon-plan-amazon-aestemon-monster-trucks-dinosaures-lot-2-septembre-2026",
@@ -211,7 +219,7 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
       <Header activePage="/" />
       {currentPage !== 1 && <h1 className={styles.visuallyHidden}>Dernières offres — page {currentPage}</h1>}
       {currentPage === 1 && <>
-        <HomeConversionSections initialTime={now.getTime()} highlights={highlights} picks={picks} offers={merchantOffers} prozis={prozis} />
+        <HomeConversionSections carrefourPost={carrefourPost} initialTime={now.getTime()} highlights={highlights} picks={picks} offers={merchantOffers} prozis={prozis} />
         <div className={styles.newsletterBand}><EditorialNewsletter /></div>
       </>}
 

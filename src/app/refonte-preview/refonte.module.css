@@ -726,3 +726,9 @@
   -webkit-line-clamp:unset;
 }
 .cardCopy p.priceReview small {font-size:inherit;line-height:1.4}
+
+.merchantGrid .merchantBlock .carrefourPost img { width: 96px; height: 96px; }
+.carrefourPost .merchantOfferPrice { margin-top: 8px; color: var(--wine); font-weight: 700; }
+@media (min-width: 900px) {
+  .merchantGrid .merchantBlock .carrefourPost img { width: 42%; height: auto; }
+}

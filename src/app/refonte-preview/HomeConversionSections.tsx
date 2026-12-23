@@ -27,7 +27,7 @@ const merchants = [
 
 import { recentObservation } from "@/lib/offer-observation";
 import { offerLink } from "./offerLink";
-import { eaconnSellerOffer, hasDirectMerchantCta, multipleChoices, purchaseTerms, wheyExample, prescriptionLabChristmas } from "@/lib/article-commerce";
+import { eaconnSellerOffer, hasDirectMerchantCta, multipleChoices, purchaseTerms, withoutAmount, wheyExample, prescriptionLabChristmas } from "@/lib/article-commerce";
 export function hasHomeDestination({ meta, content }: Article, primaryOffer?: string) {
   if (meta.guide || !hasDirectMerchantCta(meta)) return false;
   const alias = meta.affiliateAlias || meta.slug;
@@ -72,7 +72,7 @@ function CardPrice({article, title = false}:{article:Article; title?:boolean}) {
   </>;
 }
 
-export default function HomeConversionSections({ highlights, offers, picks, prozis, initialTime }: { initialTime:number; prozis?:Article; highlights: Article[]; offers: Article[]; picks: Article[] }) {
+export default function HomeConversionSections({ highlights, offers, picks, prozis, carrefourPost, initialTime }: { carrefourPost?: Article; initialTime:number; prozis?:Article; highlights: Article[]; offers: Article[]; picks: Article[] }) {
   const alias = FEATURED_PARTNER.primaryCtaHref.slice(4);
   const destination = manual[alias as keyof typeof manual] ?? generated[alias as keyof typeof generated];
   const campaign = coversCampaign(FEATURED_PARTNER,typeof destination === "string" ? {url:destination} : destination) ? FEATURED_PARTNER : {...FEATURED_PARTNER,active:false};
@@ -131,7 +131,18 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
         return <article className={styles.merchantBlock} key={merchant.name}>
           <h3>{merchant.name}</h3>
           {merchant.match === "carrefour"
-            ? <CarrefourMerchantOffer due={items[0] ? carrefourDeadline(items[0], new Date(initialTime)) : 0}>{list}</CarrefourMerchantOffer>
+            ? <CarrefourMerchantOffer
+                due={items[0] ? carrefourDeadline(items[0], new Date(initialTime)) : 0}
+                fallback={carrefourPost && <ul><li>
+                  <Link className={`${styles.merchantOfferLink} ${styles.carrefourPost}`} href={`/article/${carrefourPost.meta.slug}`}>
+                    <Image src={carrefourPost.meta.image} alt="" width={100} height={100} />
+                    <span className={styles.merchantOfferCopy}>
+                      <span className={styles.merchantOfferTitle}>{withoutAmount(carrefourPost.meta.productHeading?.title || carrefourPost.meta.title)}</span>
+                      <span className={styles.merchantOfferPrice}>Voir le bon plan →</span>
+                    </span>
+                  </Link>
+                </li></ul>}
+              >{list}</CarrefourMerchantOffer>
             : list}
           <Link className={styles.merchantAll} href={merchant.href}>Voir toutes les offres {merchant.name} →</Link></article>;
       })}</div>
