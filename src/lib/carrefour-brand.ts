@@ -88,3 +88,8 @@ export function selectRows(
       return (left - right) * (sort === "asc" ? 1 : -1);
     });
 }
+
+export function marketFoieGrasActive(now: number) {
+  const day = parisDay(new Date(now));
+  return day === "2026-12-23" || day === "2026-12-24";
+}

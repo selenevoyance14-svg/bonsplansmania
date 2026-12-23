@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { live, selectRows, type Row } from "../src/lib/carrefour-brand";
+import { live, marketFoieGrasActive, selectRows, type Row } from "../src/lib/carrefour-brand";
 import { campaign, card } from "../src/lib/carrefour-brand-data";
 import type { Article } from "../src/lib/articles";
 
@@ -78,4 +78,13 @@ test("Le prix relevé reste lisible après 48 h sans reconduire une remise activ
   assert.equal(past.recorded, 2999);
   assert.equal(past.before, 4999);
   assert.equal(past.checked, "2026-12-14");
+});
+
+test("Bons foie gras Market uniquement les 23 et 24 décembre à Paris", () => {
+  const start = Date.parse("2026-12-23T00:00:00+01:00");
+  const end = Date.parse("2026-12-25T00:00:00+01:00");
+  assert.equal(marketFoieGrasActive(start - 1), false);
+  assert.equal(marketFoieGrasActive(start), true);
+  assert.equal(marketFoieGrasActive(end - 1), true);
+  assert.equal(marketFoieGrasActive(end), false);
 });

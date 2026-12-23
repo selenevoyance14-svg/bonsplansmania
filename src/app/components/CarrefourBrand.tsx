@@ -9,6 +9,7 @@ import css from "./CarrefourBrand.module.css";
 import {
   live,
   selectRows,
+  marketFoieGrasActive,
   departments,
   benefits,
   type Campaign,
@@ -124,6 +125,33 @@ export default function CarrefourBrand({
           </div>
         </section>
       </div>
+      {ready && marketFoieGrasActive(now) && (
+        <section className="container" aria-labelledby="market-foie-gras">
+          <div className={css.market}>
+            <strong>Carrefour Market · 23 et 24 décembre 2026 · En magasin</strong>
+            <h2 id="market-foie-gras">Foie gras : 10 € en bon d’achat dès 30 €</h2>
+            <p>Présentez votre carte Club ou PASS dans un Market participant. Pour chaque tranche de
+              30 € de foie gras payée après remises en un seul passage en caisse, vous recevez un bon
+              de 10 € pour vos prochaines courses. Offre distincte de la boucherie, hors Drive et Marketplace.</p>
+            <ul>
+              <li><b>30 € payés</b>Un bon de 10 € à utiliser du 26 décembre au 3 janvier.</li>
+              <li><b>60 € payés</b>Un deuxième bon de 10 € à utiliser du 4 au 10 janvier.</li>
+            </ul>
+            <p>Chaque bon se dépense en une fois dans le Market qui l’a émis, dès 10 € d’achats éligibles.
+              Retrouvez-le sur papier en caisse ou dans l’application Carrefour.</p>
+            <details>
+              <summary>Plafond, exclusions et troisième bon</summary>
+              <p>Une participation par personne et par foyer, dans la limite de trois bons.
+                Au-delà de 90 € de foie gras, le troisième bon de 10 € s’utilise du 11 au 17 janvier 2027.
+                Pour 90 € exactement, demandez confirmation en caisse. Les tickets ne s’additionnent pas.</p>
+              <p>Les bons excluent le Drive, le carburant et les services, notamment les cartes cadeaux,
+                la parapharmacie et la bijouterie.</p>
+            </details>
+            <p>Parmi les magasins participants figurent Lens Maës, Lens Zola et Avion.</p>
+            <a href="https://www.carrefour.fr/offres-du-moment/bons-achat/courses-alimentaires">Voir les conditions et les Market participants →</a>
+          </div>
+        </section>
+      )}
       {all.length > 0 && (
         <section className={"container " + s.filters} id="rayons">
           <div className={css.controls}>
