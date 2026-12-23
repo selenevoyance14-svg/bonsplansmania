@@ -5,16 +5,16 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Soldes d’hiver 2027 : dates officielles et vrais bons plans",
-  description: "Soldes d’hiver 2027 du 6 janvier au 2 février : dates par département, calendrier outre-mer, soldes Amazon et conseils pour comparer les prix.",
+  description: "Soldes d’hiver 2027 du 6 janvier au 9 février : dates par département, calendrier outre-mer, soldes Amazon et conseils pour comparer les prix.",
   alternates: { canonical: "https://bonsplansmania.fr/soldes-hiver" },
   openGraph: { title: "Soldes d’hiver 2027 : dates et guide pratique", description: "Le calendrier national, les exceptions et les bons réflexes avant d’acheter.", url: "https://bonsplansmania.fr/soldes-hiver", type: "website", locale: "fr_FR" },
 };
 
 const calendar = [
-  ["Calendrier national, Bas-Rhin, Haut-Rhin et Corse", "6 janvier 2027 à 8 h", "2 février 2027"],
-  ["Meurthe-et-Moselle, Meuse, Moselle et Vosges", "Lundi 4 janvier 2027", "31 janvier 2027"],
+  ["Calendrier national, Bas-Rhin, Haut-Rhin et Corse", "6 janvier 2027 à 8 h", "9 février 2027"],
+  ["Meurthe-et-Moselle, Meuse, Moselle et Vosges", "Samedi 2 janvier 2027", "29 janvier 2027"],
   ["Guadeloupe", "2 janvier 2027", "29 janvier 2027"],
-  ["Martinique, Guyane et Mayotte", "6 janvier 2027", "2 février 2027"],
+  ["Martinique, Guyane et Mayotte", "6 janvier 2027", "9 février 2027"],
   ["Saint-Pierre-et-Miquelon", "20 janvier 2027", "16 février 2027"],
   ["Saint-Barthélemy et Saint-Martin", "1er mai 2027", "28 mai 2027"],
   ["La Réunion : soldes d’hiver austral", "4 septembre 2027", "1er octobre 2027"],
@@ -41,18 +41,18 @@ export default function WinterSalesPage() {
       <header className={styles.hero}>
         <p className={styles.eyebrow}>Le rendez-vous shopping de janvier</p>
         <h1>Soldes d’hiver 2027 : dates officielles et vrais bons plans</h1>
-        <p>Les soldes de janvier 2027 commencent le <strong>mercredi 6 janvier à 8 heures</strong> et se terminent le <strong>mardi 2 février inclus</strong> selon le calendrier national. Voici les dates à retenir et les points à comparer pour acheter utile.</p>
+        <p>Les soldes de janvier 2027 commencent le <strong>mercredi 6 janvier à 8 heures</strong> et Bercy annonce une prolongation jusqu’au <strong>mardi 9 février inclus</strong> selon le calendrier national. Voici les dates à retenir et les points à comparer pour acheter utile.</p>
         <p className={styles.date}>Calendrier vérifié le <time dateTime="2026-12-08">8 décembre 2026</time> · Par <Link href="/qui-suis-je">Nathalie</Link></p>
       </header>
       <aside className={styles.summary} aria-label="Les soldes en bref">
         <strong>En bref</strong>
-        <ul><li>Quatre semaines de soldes, avec des exceptions locales en magasin.</li><li>Sur internet, le calendrier national s’applique quel que soit le siège du marchand.</li><li>Les soldes n’ont pas encore commencé : aucune remise de janvier n’est annoncée ici comme acquise.</li></ul>
+        <ul><li>Cinq semaines au calendrier national, avec des exceptions locales en magasin.</li><li>Sur internet, le calendrier national s’applique quel que soit le siège du marchand.</li><li>Les soldes n’ont pas encore commencé : aucune remise de janvier n’est annoncée ici comme acquise.</li></ul>
       </aside>
       <nav className={styles.toc} aria-label="Sommaire"><a href="#calendrier">Dates par département</a><a href="#amazon">Amazon et enseignes</a><a href="#comparer">Comparer les prix</a><a href="#droits">Retours et garanties</a></nav>
       <section id="calendrier"><h2>Quelle est la date des soldes d’hiver 2027 dans votre département ?</h2>
         <p>Le deuxième mercredi de janvier tombe le 13 en 2027. La règle nationale avance donc l’ouverture au premier mercredi, le 6 janvier. Les exceptions suivantes concernent les magasins des territoires indiqués.</p>
         <div className={styles.tableWrap}><table><caption>Calendrier des soldes d’hiver 2027 — fin de période incluse</caption><thead><tr><th scope="col">Territoire</th><th scope="col">Début</th><th scope="col">Fin</th></tr></thead><tbody>{calendar.map(([area, start, end]) => <tr key={area}><th scope="row">{area}</th><td>{start}</td><td>{end}</td></tr>)}</tbody></table></div>
-        <p><strong>Alsace-Moselle : attention à la distinction.</strong> Le Bas-Rhin et le Haut-Rhin suivent le 6 janvier. En Moselle, les soldes en magasin commencent le lundi 4 janvier 2027, comme en Meurthe-et-Moselle, dans la Meuse et dans les Vosges. À La Réunion, les soldes de janvier en ligne ne doivent pas être confondus avec les soldes d’hiver austral de septembre.</p>
+        <p><strong>Alsace-Moselle : attention à la distinction.</strong> Le Bas-Rhin et le Haut-Rhin suivent le 6 janvier. En Moselle, les soldes en magasin commencent le samedi 2 janvier 2027, comme en Meurthe-et-Moselle, dans la Meuse et dans les Vosges. À La Réunion, les soldes de janvier en ligne ne doivent pas être confondus avec les soldes d’hiver austral de septembre.</p>
       </section>
       <section id="amazon"><h2>Soldes Amazon et grandes enseignes : où chercher les bons plans ?</h2>
         <p>Avant l’ouverture, utilisez ces rubriques pour établir votre liste et noter les prix. Pendant les soldes, contrôlez toujours la variante et le panier final chez le marchand. Nous ne présentons pas une fiche ancienne comme une promotion encore disponible.</p>
@@ -70,10 +70,10 @@ export default function WinterSalesPage() {
       <section><h2>Questions fréquentes sur les soldes de janvier 2027</h2>
         <details><summary>Quand commencent les soldes d’hiver sur internet ?</summary><p>Le mercredi 6 janvier 2027 à 8 heures selon le calendrier national, y compris si le marchand est installé dans un département à calendrier dérogatoire.</p></details>
         <details><summary>Les ventes privées sont-elles des soldes ?</summary><p>Ce sont des opérations distinctes. Une vente privée avant le 6 janvier n’est pas une ouverture anticipée de la période nationale des soldes.</p></details>
-        <details><summary>Quand se terminent les soldes d’hiver 2027 ?</summary><p>Le mardi 2 février inclus selon le calendrier national. Les territoires dérogatoires ont les dates de fin figurant dans le tableau.</p></details>
+        <details><summary>Quand se terminent les soldes d’hiver 2027 ?</summary><p>Bercy annonce le mardi 9 février inclus au niveau national et sur internet. En Meurthe-et-Moselle, dans la Meuse, en Moselle et dans les Vosges, les magasins suivent un calendrier distinct du 2 au 29 janvier inclus.</p></details>
         <details><summary>Faut-il attendre la deuxième démarque ?</summary><p>Il n’y a pas de meilleure date valable pour tous les produits : le prix peut baisser, mais une taille ou un modèle peut aussi disparaître. Comparez au prix relevé avant l’opération.</p></details>
       </section>
-      <section className={styles.sources}><h2>Sources du calendrier et des règles</h2><ul><li><a href="https://www.lyon-metropole.cci.fr/actualite/dates-des-soldes-2027">CCI Lyon Métropole : dates 2027 et commerce en ligne</a></li><li><a href="https://www.france.fr/fr/evenement/soldes-hiver/">France.fr, Agence nationale du tourisme : calendrier des territoires</a></li><li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F24037">Service Public : réglementation, retours et garanties</a></li><li><a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/soldes-droit-des-consommateurs-et-obligations-des-commercants">DGCCRF : droits et obligations pendant les soldes</a></li></ul><p>Cette page conserve son adresse d’une saison à l’autre. Pour l’édition précédente des soldes d’été, consultez <Link href="/article/soldes-ete-2026-dates-astuces-vrais-bons-plans">notre guide des soldes d’été 2026</Link>.</p></section>
+      <section className={styles.sources}><h2>Sources du calendrier et des règles</h2><ul><li><a href="https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/les-dates-des-soldes-dhiver-en-2027">Bercy, calendrier national et exceptions locales pour 2027</a></li><li><a href="https://www.lyon-metropole.cci.fr/actualite/dates-des-soldes-2027">CCI Lyon Métropole : dates 2027 et commerce en ligne</a></li><li><a href="https://www.france.fr/fr/evenement/soldes-hiver/">France.fr, Agence nationale du tourisme : calendrier des territoires</a></li><li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F24037">Service Public : réglementation, retours et garanties</a></li><li><a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/soldes-droit-des-consommateurs-et-obligations-des-commercants">DGCCRF : droits et obligations pendant les soldes</a></li></ul><p>Cette page conserve son adresse d’une saison à l’autre. Pour l’édition précédente des soldes d’été, consultez <Link href="/article/soldes-ete-2026-dates-astuces-vrais-bons-plans">notre guide des soldes d’été 2026</Link>.</p></section>
     </main>
   </>;
 }
