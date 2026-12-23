@@ -176,11 +176,12 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   const metadataIssues = effectiveDeals.filter((deal) => !deal.expired && deal.metadataIssue);
   const statusFor = (deal: CockpitDeal) => currentStatus(deal, amazonState.asin === deal.amazonAsin ? amazonState.offer : undefined, linkResults[deal.slug], reminders[deal.slug]);
   const reviewFor = (deal: CockpitDeal) => reviewDeal(deal, deal.status === "missing-link" ? { ok: false } : linkResults[deal.slug], new Date(now));
-  const archiveCount = effectiveDeals.filter((deal) => reviewFor(deal).group === "archive").length;
-  const reviewCount = effectiveDeals.filter((deal) => reviewFor(deal).group === "review").length;
-  const archivedCount = effectiveDeals.filter((deal) => deal.expired).length;
+  const liveDeals = effectiveDeals.filter((deal) => !deal.expired);
+  const archiveCount = liveDeals.filter((deal) => reviewFor(deal).group === "archive").length;
+  const reviewCount = liveDeals.filter((deal) => reviewFor(deal).group === "review").length;
+  const archivedCount = effectiveDeals.length - liveDeals.length;
   const searchTerms = normalizeSearch(query.trim().replace(/^https?:\/\/[^/]+\/article\//, "")).split(/\s+/).filter(Boolean);
-  const filtered = (section === "products" ? products : effectiveDeals).filter((deal) => {
+  const filtered = (section === "products" ? products : section === "archived" ? effectiveDeals : liveDeals).filter((deal) => {
     const text = normalizeSearch(`${deal.title} ${deal.merchant} ${deal.slug} ${deal.amazonAsin || ""}`);
     return searchTerms.every((term) => text.includes(term))
       && (category === "all" || deal.category === category)
@@ -188,7 +189,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
         : section === "review" ? reviewFor(deal).group === "review"
         : section === "archived" ? Boolean(deal.expired)
         : section === "deals" ? true
-        : !deal.expired && (section === "codes" ? deal.category === "code-promo" : section === "homepage" ? deal.onHomepage : Boolean(priceDrops[deal.slug])))
+        : (section === "codes" ? deal.category === "code-promo" : section === "homepage" ? deal.onHomepage : Boolean(priceDrops[deal.slug])))
       && (status === "all" || (status === "issues" ? !["ok", "scheduled"].includes(statusFor(deal)) : statusFor(deal) === status))
       && (merchant === "all" || merchantKey(deal.merchant) === merchant);
   });
@@ -201,7 +202,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   const currentPage = Math.min(page, totalPages);
   const visibleDeals = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   const active = section === "events" || section === "reports" || section === "merchant-checks" || section === "triage" ? undefined : visibleDeals.find((deal) => deal.slug === selected) || visibleDeals[0];
-  const liveStatuses = effectiveDeals.filter((deal) => !deal.expired).map(statusFor);
+  const liveStatuses = liveDeals.map(statusFor);
   const issueCount = liveStatuses.filter((dealStatus) => !["ok", "scheduled"].includes(dealStatus)).length;
   const amazonOffer = active?.amazonAsin && amazonState.asin === active.amazonAsin ? amazonState.offer || null : null;
   const amazonLoading = Boolean(active?.amazonAsin && amazonState.asin !== active.amazonAsin);
@@ -528,7 +529,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
         <a href="/administration/cadeaux"><ShoppingBag size={18}/> Collections cadeaux</a>
         <a href="/administration/prozis">Pilotage Prozis</a>
         <a href="/administration/codes-promo">Suivi des codes promo</a>
-        <button className={section === "deals" ? styles.navActive : ""} onClick={() => showSection("deals")}><ShoppingBag size={18}/> Toutes les offres <b>{effectiveDeals.length}</b></button>
+        <button className={section === "deals" ? styles.navActive : ""} onClick={() => showSection("deals")}><ShoppingBag size={18}/> Toutes les offres <b>{liveDeals.length}</b></button>
         <button className={section === "codes" ? styles.navActive : ""} onClick={() => showSection("codes")}><Tag size={18}/> Codes promo <b>{summary.totalCodes}</b></button>
         <button className={section === "homepage" ? styles.navActive : ""} onClick={() => showSection("homepage")}><ArrowUp size={18}/> Page d’accueil <b>15</b></button>
         <button className={section === "price-drops" ? styles.navActive : ""} onClick={() => showSection("price-drops")}><ArrowDown size={18}/> Prix en baisse <b>{Object.keys(priceDrops).length}</b></button>
@@ -585,7 +586,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
         <article><span className={styles.statIconGreen}><Check size={20}/></span><div><strong>{liveStatuses.filter((dealStatus) => dealStatus === "ok").length}</strong><small>fiches sans anomalie</small></div></article>
         <article><span className={styles.statIconPink}>€</span><div><strong>{liveStatuses.filter((dealStatus) => dealStatus === "missing-price" || dealStatus === "price-check").length}</strong><small>prix à contrôler</small></div></article>
         <article><span className={styles.statIconOrange}><AlertTriangle size={20}/></span><div><strong>{issueCount}</strong><small>points à vérifier</small></div></article>
-        <article><span className={styles.statIconBlue}><ShoppingBag size={20}/></span><div><strong>{effectiveDeals.filter((deal) => !deal.expired).length}</strong><small>offres actives au total</small></div></article>
+        <article><span className={styles.statIconBlue}><ShoppingBag size={20}/></span><div><strong>{liveDeals.length}</strong><small>offres actives au total</small></div></article>
       </section>
       <section className={styles.alertBox}><div><span>CONTRÔLE RÉEL</span><h2>{issueCount ? `${issueCount} fiches demandent ton attention` : "Aucune anomalie dans les fiches affichées"}</h2><p>Le cockpit analyse liens, images, prix renseignés et dates de fin. Amazon est interrogé en direct fiche par fiche.</p></div><button onClick={() => setStatus(issueCount ? "issues" : "all")}>Voir les contrôles <ArrowUp size={16}/></button></section>
       <section className={styles.merchantPanel} aria-label="Offres par marque affiliée">
@@ -618,7 +619,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
         <p>{section === "products" ? "Cette vue exclut les brouillons, archives, guides, sélections, tests, concours et codes promo. " : ""}Seules les fins d’offre documentées et dépassées, heure de Paris, sont proposées à l’archivage. Aucun archivage automatique. Les dates non confirmées et les liens inaccessibles restent à vérifier.</p>
         {section === "archive" ? <div className={styles.batchTools}><label><input type="checkbox" aria-label="Cocher les offres de cette page" checked={visibleDeals.length > 0 && visibleDeals.every((deal) => checked.includes(deal.slug))} onChange={(event) => setChecked((current) => event.target.checked ? [...new Set([...current, ...visibleDeals.map((deal) => deal.slug)])] : current.filter((slug) => !visibleDeals.some((deal) => deal.slug === slug)))}/> Cocher cette page</label><button disabled={!checked.length || Boolean(actionPending)} onClick={queueChecked}>Examiner l’archivage de {checked.length} offre(s)</button></div> : null}
       </section>
-      <p className={styles.scopeNote}>{filtered.length} offre{filtered.length > 1 ? "s" : ""} affichée{filtered.length > 1 ? "s" : ""} sur {effectiveDeals.length} fiches, dont {effectiveDeals.filter((deal) => !deal.expired).length} actives.</p>
+      <p className={styles.scopeNote}>{filtered.length} offre{filtered.length > 1 ? "s" : ""} affichée{filtered.length > 1 ? "s" : ""} sur {section === "archived" ? `${archivedCount} fiches archivées` : `${liveDeals.length} fiches actives`}.</p>
       <div className={styles.contentGrid}>
         <section className={styles.dealList}><div className={styles.listHead}><span>OFFRE</span><span>PRIX</span><span>ÉTAT</span></div>
           {visibleDeals.map((deal) => <div key={deal.slug} className={`${styles.dealRow} ${active?.slug === deal.slug ? styles.selected : ""}`}>
