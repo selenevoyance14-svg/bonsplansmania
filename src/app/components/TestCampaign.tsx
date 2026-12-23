@@ -108,7 +108,8 @@ const places = (x: Campaign) =>
   x.q
     ? x.q.toLocaleString("fr-FR") + (x.q === 1 ? " place" : " places")
     : "Non communiqué";
-function Card({ x, now, mini, catalogue }: { x: Campaign; now: Date; mini?: boolean; catalogue?: boolean }) {
+type HomeDisplay = import("../refonte-preview/homeTestCard").HomeTestCard;
+function Card({ x, now, mini, catalogue, home }: { home?: HomeDisplay; x: Campaign; now: Date; mini?: boolean; catalogue?: boolean }) {
   if (ended(x, now)) return null;
   const undated = catalogue && !x.end && !isGuide(x);
   const href = "/article/" + x.slug,
@@ -131,6 +132,7 @@ function Card({ x, now, mini, catalogue }: { x: Campaign; now: Date; mini?: bool
     <article className="testCard">
       <a tabIndex={-1} className={"pic p" + x.rank} href={href}>
         <img loading="lazy" src={x.image} alt={x.alt} />
+        {home && <span className="homeTestBadge">{home.badge}</span>}
         {tag && (
           <span className={"chip " + (tag === "Nouveau" ? "green" : "")}>
             <Sparkles size={15} />
@@ -141,7 +143,7 @@ function Card({ x, now, mini, catalogue }: { x: Campaign; now: Date; mini?: bool
       <div className="info">
         <Meta x={x} />
         <h3>
-          <a href={href}>{x.n}</a>
+          <a href={href}>{home?.title ?? x.n}</a>
         </h3>
         <div className="tag">
           <UsersRound size={16} />
@@ -152,18 +154,18 @@ function Card({ x, now, mini, catalogue }: { x: Campaign; now: Date; mini?: bool
           <CalendarDays size={16} /> {deadline}
         </div>
         <p>{undated ? (x.selection ? "Sélection annoncée le " + fr(x.selection) + ". " : "") + "Vérifiez auprès de l’organisateur si vous pouvez encore candidater." : x.t}</p>
-        <a className="cta" href={href} aria-label={(isGuide(x) ? "Lire le guide " : "Découvrir le test ") + x.n}>
-          {isGuide(x) ? "Lire le guide" : "Découvrir le test"} <ArrowRight size={17} />
+        <a className="cta" href={href} aria-label={home ? (home.sample ? "Voir l’échantillon" : "Découvrir le test") + " · " + home.title : (isGuide(x) ? "Lire le guide " : "Découvrir le test ") + x.n}>
+          {home?.sample ? "Voir l’échantillon" : isGuide(x) ? "Lire le guide" : "Découvrir le test"} <ArrowRight size={17} />
         </a>
       </div>
     </article>
   );
 }
-export function TestCard({ x }: { x: Campaign }) {
+export function TestCard({ x, home }: { x: Campaign; home?: HomeDisplay }) {
   const now = useParisClock();
   return ended(x, now) ? null : (
     <div className="tests18">
-      <Card x={x} now={now} />
+      <Card x={x} now={now} home={home} />
     </div>
   );
 }

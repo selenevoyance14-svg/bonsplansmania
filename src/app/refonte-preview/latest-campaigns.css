@@ -28,3 +28,18 @@
   [data-latest-offers] > .tests18 .info .cta { width: 100%; padding: 8px; font-size: 14px; gap: 4px; }
   [data-latest-offers] > .tests18 .info p { display: none; }
 }
+[data-latest-offers] > .tests18 .testCard .pic:has(.homeTestBadge) img { padding-bottom: 48px; }
+[data-latest-offers] > .tests18 .homeTestBadge {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 8px);
+  padding: 6px 7px;
+  background: #792043;
+  color: white;
+  border-radius: 10px;
+  font: 700 11px/1.2 system-ui, sans-serif;
+  text-align: center;
+}

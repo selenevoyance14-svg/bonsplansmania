@@ -33,6 +33,7 @@ const BON_PLAN_CATEGORIES = new Set(["bon-plan", "bon-plan-beaute", "calendrier-
 
 const filters = ["Beauté", "Jouets", "Box beauté", "Maison", "Bébé", "Coin Tech", "Mode", "Prozis", "Ninja", "Jardin & animaux"];
 type Item = {
+  homeTest?: import("./homeTestCard").HomeTestCard;
   meta: Pick<Article["meta"], "contest"|"campaign"|"productHeading"|"deal"|"slug"|"category"|"title"|"description"|"image"|"imageAlt"|"date"|"updated"|"amazonAsin"|"merchant"|"price"|"affiliateAlias"|"hideReferencePriceInTitle"|"referenceLabel"|"expired">;
   filters:string[];
   originalPrice?:string;
@@ -79,7 +80,7 @@ export default function LatestOffers({items,currentPage,initialTime}:{items:Item
         <div className={styles.editorialGrid} data-latest-offers>
           {deals.map((article, index) => {
             if(article.meta.contest)return <ContestCard key={article.meta.slug} x={article.meta.contest}/>;
-            if(article.meta.campaign)return <TestCard key={article.meta.slug} x={article.meta.campaign}/>;
+            if(article.meta.campaign)return <TestCard key={article.meta.slug} x={article.meta.campaign} home={article.homeTest}/>;
             const { originalPrice, datedPrice, liveOnly, review } = article;
             const directMerchantCta = article.directMerchantCta;
             const terms = article.terms;

@@ -1,3 +1,4 @@
+import { homeTestCard } from "./homeTestCard";
 import { isTechArticle } from "@/lib/tech-article";
 import { isModeArticle } from "@/lib/mode-article";
 import { isBebeArticle } from "@/lib/bebe-article";
@@ -188,7 +189,8 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
     if (/\bprozis\b/i.test(brands)) filters.push("Prozis");
     if (/\bninja\b/i.test(brands)) filters.push("Ninja");
     if (isJardinArticle(article.meta)) filters.push("Jardin & animaux");
-    return { meta:{contest:meta.contest, campaign:meta.campaign,productHeading:meta.productHeading,deal:meta.deal,slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,affiliateAlias,hideReferencePriceInTitle,referenceLabel,expired},
+    return { homeTest: meta.campaign ? homeTestCard(meta.campaign, title + " " + description, article.content) : undefined,
+      meta:{contest:meta.contest, campaign:meta.campaign,productHeading:meta.productHeading,deal:meta.deal,slug,category,title,description,image,imageAlt,date,updated,amazonAsin,merchant,price,affiliateAlias,hideReferencePriceInTitle,referenceLabel,expired},
       review, reviewEnd: review ? meta.endDate : undefined,
       filters,originalPrice,terms: homeConditions(article, terms),datedPrice,liveOnly,directMerchantCta };
   });
