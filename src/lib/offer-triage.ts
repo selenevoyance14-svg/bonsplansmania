@@ -7,7 +7,7 @@ export const TYPES: Record<string,string> = {
   "calendrier-avent": "Calendrier", "bon-plan-beaute": "Beauté",
 };
 export type TriageOffer = {
-  slug:string; title:string; merchant:string; category:string; price:string; updated:string;
+  slug:string; title:string; merchant:string; category:string; price:string; updated:string; publishedAt?:string;
   endDate?:string; link?:string; image?:string; multi:boolean; canScan:boolean; version:string;
   threshold?:number;
 };

@@ -176,11 +176,12 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   const metadataIssues = effectiveDeals.filter((deal) => !deal.expired && deal.metadataIssue);
   const statusFor = (deal: CockpitDeal) => currentStatus(deal, amazonState.asin === deal.amazonAsin ? amazonState.offer : undefined, linkResults[deal.slug], reminders[deal.slug]);
   const reviewFor = (deal: CockpitDeal) => reviewDeal(deal, deal.status === "missing-link" ? { ok: false } : linkResults[deal.slug], new Date(now));
-  const archiveCount = effectiveDeals.filter((deal) => reviewFor(deal).group === "archive").length;
-  const reviewCount = effectiveDeals.filter((deal) => reviewFor(deal).group === "review").length;
-  const archivedCount = effectiveDeals.filter((deal) => deal.expired).length;
+  const liveDeals = effectiveDeals.filter((deal) => !deal.expired);
+  const archiveCount = liveDeals.filter((deal) => reviewFor(deal).group === "archive").length;
+  const reviewCount = liveDeals.filter((deal) => reviewFor(deal).group === "review").length;
+  const archivedCount = effectiveDeals.length - liveDeals.length;
   const searchTerms = normalizeSearch(query.trim().replace(/^https?:\/\/[^/]+\/article\//, "")).split(/\s+/).filter(Boolean);
-  const filtered = (section === "products" ? products : effectiveDeals).filter((deal) => {
+  const filtered = (section === "products" ? products : section === "archived" ? effectiveDeals : liveDeals).filter((deal) => {
     const text = normalizeSearch(`${deal.title} ${deal.merchant} ${deal.slug} ${deal.amazonAsin || ""}`);
     return searchTerms.every((term) => text.includes(term))
       && (category === "all" || deal.category === category)
@@ -188,11 +189,12 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
         : section === "review" ? reviewFor(deal).group === "review"
         : section === "archived" ? Boolean(deal.expired)
         : section === "deals" ? true
-        : !deal.expired && (section === "codes" ? deal.category === "code-promo" : section === "homepage" ? deal.onHomepage : Boolean(priceDrops[deal.slug])))
+        : (section === "codes" ? deal.category === "code-promo" : section === "homepage" ? deal.onHomepage : Boolean(priceDrops[deal.slug])))
       && (status === "all" || (status === "issues" ? !["ok", "scheduled"].includes(statusFor(deal)) : statusFor(deal) === status))
       && (merchant === "all" || merchantKey(deal.merchant) === merchant);
   });
   if (section === "products" && sort === "default") filtered.sort((a, b) => (b.publishedAt || b.updated).localeCompare(a.publishedAt || a.updated) || a.slug.localeCompare(b.slug));
+  if (sort === "published-oldest") filtered.sort((a, b) => (a.publishedAt || a.updated).localeCompare(b.publishedAt || b.updated) || a.slug.localeCompare(b.slug));
   if (sort === "oldest") filtered.sort((a, b) => a.updated.localeCompare(b.updated) || a.slug.localeCompare(b.slug));
   if (sort === "recent") filtered.sort((a, b) => b.updated.localeCompare(a.updated) || a.slug.localeCompare(b.slug));
   if (sort === "title") filtered.sort((a, b) => a.title.localeCompare(b.title, "fr"));
@@ -200,7 +202,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
   const currentPage = Math.min(page, totalPages);
   const visibleDeals = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   const active = section === "events" || section === "reports" || section === "merchant-checks" || section === "triage" ? undefined : visibleDeals.find((deal) => deal.slug === selected) || visibleDeals[0];
-  const liveStatuses = effectiveDeals.filter((deal) => !deal.expired).map(statusFor);
+  const liveStatuses = liveDeals.map(statusFor);
   const issueCount = liveStatuses.filter((dealStatus) => !["ok", "scheduled"].includes(dealStatus)).length;
   const amazonOffer = active?.amazonAsin && amazonState.asin === active.amazonAsin ? amazonState.offer || null : null;
   const amazonLoading = Boolean(active?.amazonAsin && amazonState.asin !== active.amazonAsin);
@@ -527,7 +529,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
         <a href="/administration/cadeaux"><ShoppingBag size={18}/> Collections cadeaux</a>
         <a href="/administration/prozis">Pilotage Prozis</a>
         <a href="/administration/codes-promo">Suivi des codes promo</a>
-        <button className={section === "deals" ? styles.navActive : ""} onClick={() => showSection("deals")}><ShoppingBag size={18}/> Toutes les offres <b>{effectiveDeals.length}</b></button>
+        <button className={section === "deals" ? styles.navActive : ""} onClick={() => showSection("deals")}><ShoppingBag size={18}/> Toutes les offres <b>{liveDeals.length}</b></button>
         <button className={section === "codes" ? styles.navActive : ""} onClick={() => showSection("codes")}><Tag size={18}/> Codes promo <b>{summary.totalCodes}</b></button>
         <button className={section === "homepage" ? styles.navActive : ""} onClick={() => showSection("homepage")}><ArrowUp size={18}/> Page d’accueil <b>15</b></button>
         <button className={section === "price-drops" ? styles.navActive : ""} onClick={() => showSection("price-drops")}><ArrowDown size={18}/> Prix en baisse <b>{Object.keys(priceDrops).length}</b></button>
@@ -584,16 +586,16 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
         <article><span className={styles.statIconGreen}><Check size={20}/></span><div><strong>{liveStatuses.filter((dealStatus) => dealStatus === "ok").length}</strong><small>fiches sans anomalie</small></div></article>
         <article><span className={styles.statIconPink}>€</span><div><strong>{liveStatuses.filter((dealStatus) => dealStatus === "missing-price" || dealStatus === "price-check").length}</strong><small>prix à contrôler</small></div></article>
         <article><span className={styles.statIconOrange}><AlertTriangle size={20}/></span><div><strong>{issueCount}</strong><small>points à vérifier</small></div></article>
-        <article><span className={styles.statIconBlue}><ShoppingBag size={20}/></span><div><strong>{effectiveDeals.filter((deal) => !deal.expired).length}</strong><small>offres actives au total</small></div></article>
+        <article><span className={styles.statIconBlue}><ShoppingBag size={20}/></span><div><strong>{liveDeals.length}</strong><small>offres actives au total</small></div></article>
       </section>
       <section className={styles.alertBox}><div><span>CONTRÔLE RÉEL</span><h2>{issueCount ? `${issueCount} fiches demandent ton attention` : "Aucune anomalie dans les fiches affichées"}</h2><p>Le cockpit analyse liens, images, prix renseignés et dates de fin. Amazon est interrogé en direct fiche par fiche.</p></div><button onClick={() => setStatus(issueCount ? "issues" : "all")}>Voir les contrôles <ArrowUp size={16}/></button></section>
       <section className={styles.merchantPanel} aria-label="Offres par marque affiliée">
         <label htmlFor="affiliate-merchant">Marque affiliée</label>
-        <select id="affiliate-merchant" value={merchant} onChange={(event) => { setMerchant(event.target.value); setSection("products"); setCategory("all"); setStatus("all"); setQuery(""); setSort("default"); setSelected(null); }}>
+        <select id="affiliate-merchant" value={merchant} onChange={(event) => { setMerchant(event.target.value); setSection("products"); setCategory("all"); setStatus("all"); setQuery(""); setSelected(null); }}>
           <option value="all">Toutes mes marques affiliées</option>
           {merchants.map((item) => <option key={item.key} value={item.key}>{item.label} ({item.count})</option>)}
         </select>
-        <p>Fiches produit publiées et actives, sur toute la liste. Les plus récemment publiées apparaissent en premier. Les fiches dont la marque affiliée manque ou dont le classement est ambigu sont signalées ci-dessous.</p>
+        <p>Fiches produit publiées et actives, sur toute la liste. Pour contrôler les anciennes fiches en premier, choisis « Publications les plus anciennes » dans « Trier par ». Les fiches dont la marque affiliée manque ou dont le classement est ambigu sont signalées ci-dessous.</p>
       </section>
       {metadataIssues.length > 0 ? <details className={styles.metadataIssues}><summary>{metadataIssues.length} fiches à renseigner ou à vérifier</summary><p>Ces fiches ne sont pas attribuées automatiquement à la vue produit. Vérifiez le type et le marchand enregistrés.</p><ul>{metadataIssues.map((deal) => <li key={deal.slug}><a href={`/article/${deal.slug}`} target="_blank" rel="noopener">{deal.title}</a> — {deal.metadataIssue}</li>)}</ul></details> : null}
       <div className={styles.toolbar}>
@@ -603,7 +605,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
       </div>
       <div className={styles.listTools}>
         <label>Type de contenu <select value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">Tous les types</option>{Object.entries(categoryLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-        <label>Trier par <select value={sort} onChange={(event) => setSort(event.target.value)}><option value="default">{section === "products" ? "Publications les plus récentes" : "Ordre du site"}</option><option value="oldest">Mises à jour les plus anciennes</option><option value="recent">Mises à jour les plus récentes</option><option value="title">Nom du produit</option></select></label>
+        <label>Trier par <select value={sort} onChange={(event) => { setSort(event.target.value); setSelected(null); }}><option value="default">{section === "products" ? "Publications les plus récentes" : "Ordre du site"}</option><option value="published-oldest">Publications les plus anciennes</option><option value="oldest">Mises à jour les plus anciennes</option><option value="recent">Mises à jour les plus récentes</option><option value="title">Nom du produit</option></select></label>
         <button onClick={() => { setQuery(""); setMerchant("all"); setCategory("all"); setStatus("all"); setSort("default"); }}>Réinitialiser les filtres</button>
       </div>
       <nav className={styles.pagination} aria-label="Pages des offres">
@@ -617,7 +619,7 @@ export default function DealsCockpit({ initialDeals, summary, initialNow, previe
         <p>{section === "products" ? "Cette vue exclut les brouillons, archives, guides, sélections, tests, concours et codes promo. " : ""}Seules les fins d’offre documentées et dépassées, heure de Paris, sont proposées à l’archivage. Aucun archivage automatique. Les dates non confirmées et les liens inaccessibles restent à vérifier.</p>
         {section === "archive" ? <div className={styles.batchTools}><label><input type="checkbox" aria-label="Cocher les offres de cette page" checked={visibleDeals.length > 0 && visibleDeals.every((deal) => checked.includes(deal.slug))} onChange={(event) => setChecked((current) => event.target.checked ? [...new Set([...current, ...visibleDeals.map((deal) => deal.slug)])] : current.filter((slug) => !visibleDeals.some((deal) => deal.slug === slug)))}/> Cocher cette page</label><button disabled={!checked.length || Boolean(actionPending)} onClick={queueChecked}>Examiner l’archivage de {checked.length} offre(s)</button></div> : null}
       </section>
-      <p className={styles.scopeNote}>{filtered.length} offre{filtered.length > 1 ? "s" : ""} affichée{filtered.length > 1 ? "s" : ""} sur {effectiveDeals.length} fiches, dont {effectiveDeals.filter((deal) => !deal.expired).length} actives.</p>
+      <p className={styles.scopeNote}>{filtered.length} offre{filtered.length > 1 ? "s" : ""} affichée{filtered.length > 1 ? "s" : ""} sur {section === "archived" ? `${archivedCount} fiches archivées` : `${liveDeals.length} fiches actives`}.</p>
       <div className={styles.contentGrid}>
         <section className={styles.dealList}><div className={styles.listHead}><span>OFFRE</span><span>PRIX</span><span>ÉTAT</span></div>
           {visibleDeals.map((deal) => <div key={deal.slug} className={`${styles.dealRow} ${active?.slug === deal.slug ? styles.selected : ""}`}>
