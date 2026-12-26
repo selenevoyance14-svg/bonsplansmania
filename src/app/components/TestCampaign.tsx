@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import {
   Gift,
   ArrowRight,
@@ -67,7 +67,7 @@ function badge(x: Campaign, now: Date) {
   const d = days(x.end, now);
   if (!x.end) return "";
   return d === 0
-    ? "Dernier jour"
+    ? "Clôture aujourd’hui"
     : d === 1
       ? "Clôture demain"
       : d === 2
@@ -109,11 +109,17 @@ const places = (x: Campaign) =>
     ? x.q.toLocaleString("fr-FR") + (x.q === 1 ? " place" : " places")
     : "Non communiqué";
 type HomeDisplay = import("../refonte-preview/homeTestCard").HomeTestCard;
+// Le HTML statique peut être servi plusieurs jours après sa génération.
+const subscribeHydration = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+
 function Card({ x, now, mini, catalogue, home }: { home?: HomeDisplay; x: Campaign; now: Date; mini?: boolean; catalogue?: boolean }) {
+  const hydrated = useSyncExternalStore(subscribeHydration, clientReady, serverReady);
   if (ended(x, now)) return null;
   const undated = catalogue && !x.end && !isGuide(x);
   const href = "/article/" + x.slug,
-    tag = badge(x, now),
+    tag = hydrated ? badge(x, now) : x.end ? "Clôture le " + fr(x.end) : "",
     deadline = isGuide(x) ? "Guide pratique" : x.end ? "Jusqu’au " + fr(x.end) : undated ? "Date de clôture non précisée" : "Clôture à vérifier";
   if (mini)
     return (
