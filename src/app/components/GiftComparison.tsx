@@ -72,14 +72,14 @@ function Product({ item, guide, withPort, expired, index, select }: {
             {euro(Math.round(visible * 100 / volume))} les 100 ml{localPrice ? " · prix local indicatif" : ""}
           </small></div>}
         </div>
-        {compareReference && showPrice && stock === true && <div className={beurer ? css.referenceComparison : undefined} aria-label="Comparaison des prix">
+        {compareReference && showPrice && (stock === true || (localPrice && difference)) && <div className={beurer ? css.referenceComparison : undefined} aria-label="Comparaison des prix">
           {difference && reference ? <>
             <small>{basis} : <del>{euro(reference)}</del></small><br />
             <small>{euro(difference.difference)} d’économie (−{difference.percent} %)</small>
           </> : <small>Prix de référence non communiqué</small>}
         </div>}
-        <a className={css.cta} {...link(offer.alias)}>{price == null || stock == null ? "Vérifier le prix" : "Voir"} chez {offer.merchant} ↗</a>
-        {offer.shipping == null && <small>Port à vérifier</small>}
+        <a className={css.cta} {...link(offer.alias)}>{offer.ctaLabel || ((price == null || stock == null ? "Vérifier le prix" : "Voir") + " chez " + offer.merchant)} ↗</a>
+        {!localPrice && offer.shipping == null && <small>Port à vérifier</small>}
         <details>
           <summary>{beurer ? "Détails du modèle" : quantity > 1 ? "Pour " + quantity + " cadeaux" : "Le détail du budget"}</summary>
           {!compareReference && stock === true && reference != null && price != null && reference > price &&
