@@ -1,0 +1,23 @@
+.panel{color:#172f33;background:white;border:1px solid #e1e6e8;border-radius:20px;padding:clamp(14px,3vw,30px);font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.panel h2,.panel h3{margin:0;font-weight:750;line-height:1.3}
+.panel h2{font-size:1.4rem}
+.panel h3{font-size:1.05rem}
+.panel p{margin:6px 0 12px;color:#465860}
+.panel p[role=alert]{color:#a12044}
+.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.line>*{min-width:0;max-width:100%}
+.line>div:first-child,.line input{flex:1 1 220px}
+.panel button,.panel input,.panel select{background:white;border:1px solid #cad7d8;border-radius:10px;font:inherit;min-height:44px;padding:9px 13px;box-sizing:border-box}
+.panel button,.panel summary{cursor:pointer;font-weight:650;color:#15484b}
+.panel button[aria-pressed=true],.panel form button{background:#123d40;color:white}
+.panel button:disabled{opacity:.55}
+.panel button:hover:not(:disabled){border-color:#174548}
+.add{background:#f1f7f6;border-radius:12px;padding:14px;margin:18px 0}
+.card{border-top:1px solid #dee6e6;padding:10px 0 16px}
+.card strong{color:#882844;font-size:1.16rem}
+.card small{color:#586c71;font-weight:700}
+.card a{color:inherit;text-decoration:none}
+.card a:hover{text-decoration:underline}
+.card b{color:#08634b;background:#e4f7ed;border-radius:8px;display:inline-block;padding:3px 8px;margin:4px}
+.card button{margin-top:8px}
+@media(max-width:600px){.line>div,.line input,.line select{width:100%}.panel button{font-size:15px}.line{gap:7px}}

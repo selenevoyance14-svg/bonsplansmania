@@ -1,3 +1,4 @@
+import {customOffer,watchLimit,type CustomWatch} from "../src/lib/price-watch";
 import {identityStatus} from "../functions/lib/daily-identity";
 import fs from "node:fs";
 import path from "node:path";
@@ -33,13 +34,13 @@ async function transmit(report?:DailyReport){
       const {value}=await auth.json() as {value:string};
       const headers=new Headers({"Content-Type":"application/json",Authorization:"Bearer "+value});
       if(!report)headers.set("X-BPM-Probe","ready");
-      const response=await fetch(endpoint,{method:"POST",redirect:"error",signal:AbortSignal.timeout(15000),
+      const response=await fetch(report?endpoint:endpoint+"?watch=1",{method:"POST",redirect:"error",signal:AbortSignal.timeout(15000),
         headers,body:JSON.stringify(report??{})});
       if(response.ok&&response.headers.get("content-type")?.includes("application/json")){
-        const data=await response.json() as {saved?:boolean;ready?:boolean;coveredToday?:boolean};
+        const data=await response.json() as {saved?:boolean;ready?:boolean;coveredToday?:boolean;watches?:CustomWatch[]};
         // On deployment the previous API still answers "ready" until Pages switches versions.
         if(report ? data.saved===true : data.ready===true && typeof data.coveredToday==="boolean")
-          return data.coveredToday===true;
+          return data;
       }
       const code=response.headers.get("X-BPM-Job");
       const info=code&&/^[a-z-]{1,20}$/.test(code)?code:"";
@@ -60,9 +61,13 @@ async function main(){
   const targets=inventory();
   if(process.argv.includes("--inventory")){console.log("%d fiches compatibles",targets.length);return}
   if(!process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN||!process.env.ACTIONS_ID_TOKEN_REQUEST_URL)throw new Error("Exécution planifiée requise");
-  if(await transmit() && process.env.GITHUB_EVENT_NAME!=="workflow_dispatch"){
+  const probe=await transmit();
+  if(probe.coveredToday && process.env.GITHUB_EVENT_NAME!=="workflow_dispatch"){
     console.log("Bilan du jour déjà disponible dans le cockpit.");
     return;
+  }
+  for(const watch of (probe.watches??[]).slice(0,watchLimit)){
+    targets.push({item:customOffer(watch),url:watch.url});
   }
   const report=await collectDaily(targets);
   if(!validReport(report,Date.now())||!Object.keys(report.scans).length)throw new Error("Bilan incomplet.");

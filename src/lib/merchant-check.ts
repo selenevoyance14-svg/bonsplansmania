@@ -8,6 +8,7 @@ export type MerchantReading = {
   message: string;
   product?: string;
   host?: string;
+  identity?: string;
   inaccessible?: boolean;
   deferred?: boolean;
 };

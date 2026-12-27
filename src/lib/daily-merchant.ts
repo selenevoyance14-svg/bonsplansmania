@@ -65,6 +65,7 @@ export function validReport(data:unknown,now:number):data is DailyReport{
        !/^[a-f0-9]{20}$/.test(s.version)||!["in","out","unknown"].includes(s.stock))return false;
     const time=Date.parse(s.checkedAt);
     return time>=start&&time<=end&&typeof s.message==="string"&&s.message.length<600
+      &&(s.identity===undefined||typeof s.identity==="string"&&s.identity.length<=500)
       &&(s.product===undefined||typeof s.product==="string"&&s.product.length<=180)
       &&(s.deferred===undefined||typeof s.deferred==="boolean")
       &&(s.inaccessible===undefined||typeof s.inaccessible==="boolean")

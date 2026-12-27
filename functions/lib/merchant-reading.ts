@@ -74,7 +74,10 @@ export function parseProduct(html: string, now: Date): Result {
   const cents = offer.priceCurrency === "EUR" ? priceCents(offer.price) : undefined;
   const stock = availability(offer.availability);
   const name = typeof product.name === "string" ? product.name.replace(/\s+/g, " ").trim().slice(0, 180) : undefined;
-  return { product: name, priceCents: cents, stock, message: !cents ? "Prix en euros absent ou ambigu."
+  const seller = row(offer.seller) ? [offer.seller.name,offer.seller["@id"]] : offer.seller;
+  const identity = JSON.stringify([product.sku,product.gtin,product.gtin13,product.mpn,offer.sku,seller,offer.itemCondition]);
+  if (identity.length > 500) return manual("Identité du vendeur ou du produit à vérifier.");
+  return { identity, product: name, priceCents: cents, stock, message: !cents ? "Prix en euros absent ou ambigu."
     : stock === "unknown" ? "Prix lu. Disponibilité à vérifier." : "Informations du marchand à confirmer." };
 }
 
