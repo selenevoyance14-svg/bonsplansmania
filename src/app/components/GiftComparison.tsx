@@ -19,10 +19,12 @@ function UnitPrice({ item, cents }: { item: GuideProduct; cents: number }) {
 }
 
 function useObservedOffer(offer: GuideOffer | undefined, expired: boolean) {
-  const live = useAmazonOffer(expired ? undefined : offer?.asin);
+  const newOnly = offer?.showNewPriceWithDelay === true;
+  const live = useAmazonOffer(expired ? undefined : offer?.asin, newOnly);
+  const allowDelay = newOnly && live?.condition === "New" && live.availabilityType === "AVAILABLE_DATE";
   const now = useClock();
   const observation = offer?.asin
-    ? snapshot(offer.asin, live, Math.max(now, live?.receivedAt ?? 0)) : undefined;
+    ? snapshot(offer.asin, live, Math.max(now, live?.receivedAt ?? 0), allowDelay) : undefined;
   return { live, observation };
 }
 
@@ -32,6 +34,7 @@ function Product({ item, guide, withPort, expired, index, select }: {
 }) {
   const beurer = guide.comparisonModel === "beurer";
   const offer = item.offers[index];
+  const liveDetails = beurer || offer?.showNewPriceWithDelay === true;
   const amazon = isAmazon(offer);
   const { observation } = useObservedOffer(offer, expired);
   const price = amazon ? observation?.price : offer?.cents;
@@ -41,17 +44,18 @@ function Product({ item, guide, withPort, expired, index, select }: {
   const stock = amazon ? observation?.available : offer?.available;
   const available = !expired && offer && stock !== false;
   const localPrice = offer?.localPrice === true && !amazon && stock == null;
-  const showPrice = visible != null && (stock === true || localPrice);
+  const delayed = amazon && offer?.showNewPriceWithDelay && stock == null && price != null;
+  const showPrice = visible != null && (stock === true || localPrice || delayed);
   const volume = item.volumeMl;
   const [failedPhoto, setFailedPhoto] = useState("");
   const fallback = item.fallbackPhoto && failedPhoto === item.photo;
   const image = item.photo && <Image src={fallback ? item.fallbackPhoto! : item.photo}
     alt={fallback ? item.fallbackAlt || "" : item.alt || item.name} width={280} height={174}
     onError={item.fallbackPhoto && !fallback ? () => setFailedPhoto(item.photo) : undefined} />;
-  const reference = amazon ? (beurer ? observation?.before : undefined) : offer?.basis ? offer.reference : undefined;
-  const compareReference = (beurer && amazon) || (!amazon && guide.livePriceComparison === true);
+  const reference = amazon ? (liveDetails ? observation?.before : undefined) : offer?.basis ? offer.reference : undefined;
+  const compareReference = (liveDetails && amazon) || (!amazon && guide.livePriceComparison === true);
   const basis = amazon ? "Prix de référence Amazon (nature non précisée)" : offer?.basis;
-  const checked = amazon ? (beurer ? observation?.checked : observation ? offer?.checked : undefined) : offer?.checked;
+  const checked = amazon ? (liveDetails ? observation?.checked : observation ? offer?.checked : undefined) : offer?.checked;
   const difference = saving(price, reference);
   return <section className={css.card} data-product-card={beurer ? item.id : undefined}>
     {image && (available ? <a className={css.photo} {...link(offer.alias)}>{image}</a> : <div className={css.photo}>{image}</div>)}
@@ -72,14 +76,14 @@ function Product({ item, guide, withPort, expired, index, select }: {
             {euro(Math.round(visible * 100 / volume))} les 100 ml{localPrice ? " · prix local indicatif" : ""}
           </small></div>}
         </div>
-        {compareReference && showPrice && (stock === true || (localPrice && difference)) && <div className={beurer ? css.referenceComparison : undefined} aria-label="Comparaison des prix">
+        {compareReference && showPrice && (stock === true || delayed || (localPrice && difference)) && <div className={beurer ? css.referenceComparison : undefined} aria-label="Comparaison des prix">
           {difference && reference ? <>
             <small>{basis} : <del>{euro(reference)}</del></small><br />
             <small>{euro(difference.difference)} d’économie (−{difference.percent} %)</small>
           </> : <small>Prix de référence non communiqué</small>}
         </div>}
-        <a className={css.cta} {...link(offer.alias)}>{offer.ctaLabel || ((price == null || stock == null ? "Vérifier le prix" : "Voir") + " chez " + offer.merchant)} ↗</a>
-        {!localPrice && offer.shipping == null && <small>Port à vérifier</small>}
+        <a className={css.cta} {...link(offer.alias)}>{offer.ctaLabel || ((price == null || (stock == null && !delayed) ? "Vérifier le prix" : "Voir") + " chez " + offer.merchant)} ↗</a>
+        {delayed ? <small>Délai à vérifier</small> : !localPrice && offer.shipping == null && <small>Port à vérifier</small>}
         <details>
           <summary>{beurer ? "Détails du modèle" : quantity > 1 ? "Pour " + quantity + " cadeaux" : "Le détail du budget"}</summary>
           {!compareReference && stock === true && reference != null && price != null && reference > price &&
@@ -87,8 +91,8 @@ function Product({ item, guide, withPort, expired, index, select }: {
           {stock === true && total != null && price != null && offer.shipping != null && <p>{quantity} × {euro(price)} + {euro(offer.shipping)} de port = <strong>{euro(total)}</strong>{quantity > 1 && <> soit {euro(Math.round(total/quantity))} par cadeau</>}.</p>}
           {portion && portion.capacity > 0 && price != null && <p>{portion.label} · {euro(Math.round(price * portion.count / portion.capacity))} hors port.</p>}
           {stock === true && budget != null && total != null && <p>Budget de {euro(budget)} · {total > budget ? "dépassement de " : "reste "}{euro(Math.abs(budget-total))}.</p>}
-          {stock === true && item.detail && <p>{item.detail}</p>}
-          {checked && <small>Relevé du {beurer && amazon
+          {(stock === true || delayed) && item.detail && <p>{item.detail}</p>}
+          {checked && <small>Relevé du {liveDetails && amazon
             ? new Date(checked).toLocaleString("fr-FR", {day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}) + " (Paris)"
             : checked.split("-").reverse().join("/")}</small>}
         </details>

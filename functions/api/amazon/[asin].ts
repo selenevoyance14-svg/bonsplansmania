@@ -9,6 +9,7 @@ type Env = {
 
 type Money = { amount?: number; currency?: string; displayAmount?: string };
 type Listing = {
+  condition?: { value?: string };
   isBuyBoxWinner?: boolean;
   availability?: { message?: string; type?: string };
   price?: {
@@ -68,6 +69,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request })
     return json({ error: "Service temporairement indisponible" }, 503);
   }
 
+  const newOnly = new URL(request.url).searchParams.get("condition") === "New";
   const cacheKey = new Request(new URL(request.url).toString(), { method: "GET" });
   const cached = await caches.default.match(cacheKey);
   if (cached) return cached;
@@ -86,7 +88,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request })
         itemIdType: "ASIN",
         marketplace: "www.amazon.fr",
         partnerTag: env.AMAZON_PARTNER_TAG || "lebrunnathali-21",
+        ...(newOnly && { condition: "New" }),
         resources: [
+          ...(newOnly ? ["offersV2.listings.condition"] : []),
           "images.primary.large",
           "itemInfo.title",
           "offersV2.listings.price",
@@ -110,7 +114,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request })
     const item = payload.itemsResult?.items?.[0];
     if (!item) return json({ error: "Produit indisponible" }, 404);
 
-    const listings = item.offersV2?.listings || [];
+    const listings = (item.offersV2?.listings || []).filter(entry => !newOnly || entry.condition?.value === "New");
+    if (newOnly && !listings.length) return json({ error: "Offre neuve absente" }, 404);
     const listing = listings.find((entry) => entry.isBuyBoxWinner) || listings[0];
     const money = listing?.price?.money;
     const publicResponse = json(
@@ -127,6 +132,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request })
         savingsPercent: listing?.price?.savings?.percentage ?? null,
         availability: listing?.availability?.message || null,
         inStock: isListingInStock(listing),
+        ...(newOnly && { condition: listing?.condition?.value, availabilityType: listing?.availability?.type }),
         checkedAt: new Date().toISOString(),
       },
       200,

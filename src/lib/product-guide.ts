@@ -1,4 +1,5 @@
 export type GuideOffer = {
+  showNewPriceWithDelay?: boolean;
   merchant: string; alias: string; checked: string; available?: boolean; localPrice?: boolean; ctaLabel?: string;
   cents?: number; shipping?: number; asin?: string; reference?: number; basis?: string;
 };
