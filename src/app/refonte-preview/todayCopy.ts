@@ -22,7 +22,7 @@ export function todayCopy(article:Article){
   const terms=purchaseTerms(article);
   const merchant=m.merchant?.replace(/^fr\.loccitane\.com$/i,"L’Occitane") || (m.amazonAsin?"Amazon":"Bon plan");
   const price=cents(m.price), ref=cents(m.prix_origine);
-  const fresh=recentObservation(content,m.merchant||"");
+
   let title=withoutAmount(m.title).replace(/\s+chez [^,]+$/i,"");
   if(title.toLowerCase().startsWith(merchant.toLowerCase())){
     title=title.slice(merchant.length).replace(/^\s*[–:—-]\s*/,"")||merchant;
@@ -38,6 +38,7 @@ export function todayCopy(article:Article){
   const reviewed = !m.amazonAsin && m.priceReview
     ? priceState(m.priceReview, merchant, Date.now(), m.endDate).current
     : undefined;
+  const fresh = reviewed ?? recentObservation(content,m.merchant||"");
   let show=!!m.amazonAsin || (!!(price || cents(startingPrice)) && fresh && (reviewed ?? !terms));
   let primaryOffer: string | undefined;
   // La présence du prix ne détermine pas la destination d’un produit.

@@ -1,3 +1,5 @@
+import { observed as observedDate } from "@/lib/offer-observation";
+import { reviewDue } from "@/lib/gift-freshness";
 import CarrefourMerchantOffer from "./CarrefourMerchantOffer";
 import { carrefourDeadline, recentMerchantPrice } from "./merchantFreshness";
 import ProzisMerchantOffer from "./ProzisMerchantOffer";
@@ -79,7 +81,8 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
   const groups = merchants.map(merchant => {
     if (merchant.match==="prozis") return {merchant, items:prozis?[prozis]:[]};
     const matches = offers.filter(a => a.meta.merchant?.toLowerCase().includes(merchant.match));
-    const other = matches.filter(a=>a.meta.price && !highlights.some(h=>h.meta.slug===a.meta.slug));
+    if (merchant.match === "carrefour") return {merchant, items: matches.filter(a => !a.meta.guide && hasHomeDestination(a)).slice(0, 1)};
+    const other = matches.filter(a=>a.meta.price && !highlights.slice(0,6).some(h=>h.meta.slug===a.meta.slug));
     const priced = matches.filter(a=>a.meta.price);
     return {merchant, items:(other.length ? other : priced.length ? priced : matches).slice(0,1)};
   }).filter(group=>group.items.length || group.merchant.match !== "amazon");
@@ -152,7 +155,11 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
 
 function OfferCards({ articles, emptyMessage }: { articles: Article[]; emptyMessage?: string }) {
   if (!articles.length) return <p className={styles.emptyOfferPanel}>{emptyMessage} <Link href="/bons-plans-en-cours">Voir les bons plans en cours →</Link></p>;
-  return <TodayRail count={articles.length}>{articles.map((article,index)=>{
+  return <TodayRail candidates={articles.map(({meta,content}) => ({
+    asin: meta.amazonAsin,
+    due: meta.amazonAsin ? (meta.endDate ? Date.parse(meta.endDate + "T23:59:59+01:00") : undefined)
+      : reviewDue(meta.priceReview?.checked ?? observedDate(content.replace(/\| (?:Offre|Panier Prozis) du /gi,"| Relevé du ")), meta.merchant || "", meta.endDate),
+  }))}>{articles.map((article,index)=>{
     const {meta}=article;
     const copy=todayCopy(article);
     const heading = meta.productHeading ?? (copy.show && !copy.title.includes("€")

@@ -1,11 +1,46 @@
 "use client";
-import {useRef,useState, type ReactNode} from "react";
+import {loadAmazonOffer} from "@/lib/amazon-offer-client";
+import {snapshot} from "@/lib/deal-model";
+import {useEffect,useRef,useState, type ReactNode} from "react";
 import s from "./refonte.module.css";
 
-export default function TodayRail({children,count}:{children:ReactNode;count:number}) {
+type Candidate = { asin?: string; due?: number };
+
+export default function TodayRail({children,candidates}:{children:ReactNode[];candidates:Candidate[]}) {
+  const [valid,setValid] = useState<Set<string>>(new Set());
+  const [now,setNow] = useState(0);
+  useEffect(() => {
+    let active = true;
+    const refresh = () => {
+      setNow(Date.now());
+      for (const {asin} of candidates) {
+        if (!asin) continue;
+        loadAmazonOffer(asin).then(live => {
+          if (!active) return;
+          const available = snapshot(asin,live)?.available === true;
+          setValid(previous => {
+            if (previous.has(asin) === available) return previous;
+            const next = new Set(previous);
+            if (available) next.add(asin);
+            else next.delete(asin);
+            return next;
+          });
+        });
+      }
+    };
+    refresh();
+    const timer = setInterval(refresh,300000);
+    return () => {active = false; clearInterval(timer);};
+  },[candidates]);
+  const cards = children.filter((_,i) => {
+    const {asin,due} = candidates[i];
+    return (due === undefined || due > now) && (!asin || valid.has(asin));
+  }).slice(0,6);
+  const count = cards.length;
   const rail=useRef<HTMLDivElement>(null);
   const [index,setIndex]=useState(0);
   const [list,setList]=useState(false);
+  useEffect(() => { if (index >= count) setIndex(Math.max(0,count-1)); },[index,count]);
   function go(i:number) {
     const row=rail.current;
     if(!row || i<0 || i>=count)return;
@@ -41,7 +76,7 @@ export default function TodayRail({children,count}:{children:ReactNode;count:num
           go(next);
           row.children[next]?.querySelector<HTMLAnchorElement>("h2 a")?.focus({preventScroll:true});
         }
-      }}>{children}</div>
+      }}>{cards}</div>
     {!list && count>1 && <div className={s.todayDots}>{Array.from({length:count},(_,i)=>
       <button key={i} aria-current={index===i} aria-label={`Afficher l’offre ${i+1} sur ${count}`} onClick={()=>go(i)}/>)}</div>}
   </div>

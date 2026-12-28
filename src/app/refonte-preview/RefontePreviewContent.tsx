@@ -13,7 +13,9 @@ import Header from "@/app/components/Header";
 import HomeConversionSections, { hasHomeDestination } from "./HomeConversionSections";
 import EditorialNewsletter from "./EditorialNewsletter";
 
-import { formatCardTitle } from "@/lib/display-title";
+import { execFileSync } from "node:child_process";
+import { getEffectiveSortDate } from "@/lib/articles";
+import { shouldHideAmazonPrice } from "@/lib/article-commerce";
 import { extractPriceAmount, parsePrice } from "@/lib/price";
 import styles from "./refonte.module.css";
 
@@ -46,18 +48,19 @@ function getHomepagePriceDetails(article: Article) {
   return { originalPrice, discountPct };
 }
 
-function getBrandKey(title: string) {
-  const cleaned = formatCardTitle(title)
-    .toLocaleLowerCase("fr-FR")
-    .replace(/[’']/g, " ")
-    .replace(/[^a-z0-9à-ÿ\s-]/g, " ")
-    .trim();
-
-  const compoundBrands = [
-    "la roche-posay", "l oréal", "the ordinary", "beauty of joseon",
-    "elizabeth arden", "jean paul gaultier", "yves saint laurent",
-  ];
-  return compoundBrands.find((brand) => cleaned.startsWith(brand)) ?? cleaned.split(/\s+/)[0] ?? cleaned;
+// Les dates éditoriales sont au jour près. Départager les publications du
+// même jour par leur arrivée dans Git, sans modifier l’ordre du fil général.
+function recentOrder() {
+  const ranks = new Map<string, number>();
+  try {
+    const paths = execFileSync("git", ["log", "-100", "--format=", "--name-only", "--", "content"], { encoding: "utf8", stdio: ["ignore","pipe","ignore"] });
+    for (const path of paths.split("\n")) {
+      const slug = path.match(/^content\/(.+)\.mdx$/)?.[1];
+      if (slug && !ranks.has(slug)) ranks.set(slug, ranks.size);
+    }
+  } catch { /* Export sans historique Git : conserver le tri éditorial. */ }
+  return (a: Article, b: Article) => getEffectiveSortDate(b.meta) - getEffectiveSortDate(a.meta)
+    || (ranks.get(a.meta.slug) ?? ranks.size) - (ranks.get(b.meta.slug) ?? ranks.size);
 }
 
 export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
@@ -65,44 +68,45 @@ export default function RefontePreviewContent({ page = 1 }: { page?: number }) {
   const now = new Date();
   const articles = getAllArticles();
   // Une fiche de lecture peut rester utile après l’échéance du relevé de prix.
-  const duvets = articles.filter(({ meta }) =>
-    meta.merchant === "Carrefour" && meta.category === "bon-plan" &&
-    meta.tags?.includes("couette") && meta.image && meta.priceReview?.status === "confirmed" &&
+  const order = recentOrder();
+  const carrefourPost = articles.filter(({ meta }) =>
+    meta.merchant === "Carrefour" && meta.category === "bon-plan" && !meta.guide &&
+    meta.image && meta.priceReview?.status === "confirmed" &&
     priorityEligible(meta, now) && !isEffectivelyExpired(meta)
-  );
-  const carrefourPost = duvets.find(({ meta }) => meta.title.includes("240 × 220")) ?? duvets[0];
+  ).sort(order)[0];
   const active = articles.filter(
     (article) => priorityEligible(article.meta) && !isEffectivelyExpired(article.meta)
       && (!article.meta.priceReview || priceState(article.meta.priceReview, article.meta.merchant || "", now.getTime(), article.meta.endDate).current)
       && article.meta.slug !== "bon-plan-amazon-aestemon-monster-trucks-dinosaures-lot-2-septembre-2026",
   );
-  const recent = active.filter(a=>DEAL_CATEGORIES.has(a.meta.category) && recentMerchantPrice(a, now));
-  const conversionOffers = recent.filter(article => DEAL_CATEGORIES.has(article.meta.category) && article.meta.affiliateUrl && article.meta.price && !/\.svg(?:\?|$)/i.test(article.meta.image));
+  const ordered = active.filter(a => DEAL_CATEGORIES.has(a.meta.category)).sort(order);
+  const recent = ordered.filter(a => recentMerchantPrice(a, now));
+  const conversionOffers = recent.filter(article => article.meta.affiliateUrl && article.meta.price && !/\.svg(?:\?|$)/i.test(article.meta.image));
   // Amazon synchronise ses prix par ASIN, sans relevé manuel dans le texte.
-  const amazonOffer = active.find(article => {
+  const amazonOffers = ordered.filter(article => {
     const { meta } = article;
     return meta.merchant?.toLowerCase() === "amazon" && meta.amazonAsin &&
-      meta.deal?.kind === "single" && DEAL_CATEGORIES.has(meta.category) &&
+      meta.deal?.kind === "single" && !shouldHideAmazonPrice(meta.slug) &&
       meta.image && !/\.svg(?:\?|$)/i.test(meta.image) && hasHomeDestination(article);
   });
+  const amazonOffer = amazonOffers[0];
   const merchantOffers = amazonOffer
     ? [amazonOffer, ...conversionOffers.filter(a => a.meta.merchant?.toLowerCase() !== "amazon")]
     : conversionOffers;
-  const merchantCounts = new Map<string, number>();
-  const visualRank = (a: Article) => Number(!a.meta.image.startsWith("/") && !a.meta.amazonAsin);
-  const highlights = [...conversionOffers].sort((a,b)=>visualRank(a)-visualRank(b)).filter(article => {
-    // En attente de nouvelles échéances de résiliation confirmées.
-    if (article.meta.slug === glowriaRoutines) return false;
-    if (/carrefour/i.test(article.meta.merchant || "")) return false;
-    if (!todayCopy(article).show) return false;
-    const merchant = article.meta.merchant || getBrandKey(article.meta.title);
-    const count = merchantCounts.get(merchant) || 0;
-    if (count >= 1) return false;
-    merchantCounts.set(merchant, count + 1);
+  // Réserves si Amazon ne confirme pas le stock ou si un relevé expire.
+  const seen = new Set<string>();
+  const highlights = [...amazonOffers.slice(0, 10), ...ordered.filter(({meta}) =>
+    meta.affiliateUrl && meta.price && !/\.svg(?:\?|$)/i.test(meta.image) &&
+    !meta.amazonAsin && meta.merchant?.toLowerCase() !== "amazon" && meta.image &&
+    !meta.guide && meta.slug !== glowriaRoutines
+  ).filter(a => todayCopy(a).show).slice(0, 10)].sort(order).filter(({meta}) => {
+    const key = meta.amazonAsin || meta.affiliateUrl || meta.slug;
+    if (seen.has(key)) return false;
+    seen.add(key);
     return true;
-  }).slice(0, 6);
+  });
   // Les trois pages partagent les mêmes exclusions pour éviter les doublons.
-  const highlightedSlugs = new Set(highlights.map(article => article.meta.slug));
+  const highlightedSlugs = new Set(highlights.slice(0, 6).map(article => article.meta.slug));
   const picks = homeSelections(active, highlightedSlugs, now);
   const featuredSlugs = new Set([...highlightedSlugs, ...picks.map(a => a.meta.slug)]);
   const prozis = merchantOffers

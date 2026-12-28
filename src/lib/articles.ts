@@ -524,7 +524,7 @@ export function expiresSoon(meta: Pick<ArticleMeta, "expired" | "endDate">, days
  * Cela permet de corriger une fiche et d'afficher sa date de vérification sans
  * la faire revenir en tête des listes.
  */
-function getEffectiveSortDate(meta: Pick<ArticleMeta, "date" | "updated" | "remount">): number {
+export function getEffectiveSortDate(meta: Pick<ArticleMeta, "date" | "updated" | "remount">): number {
   const dateTime = new Date(meta.date).getTime();
   if (meta.updated && meta.remount !== false) {
     const updatedTime = new Date(meta.updated).getTime();
