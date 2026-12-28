@@ -1,12 +1,17 @@
 name: Relevé quotidien hors Amazon
 on:
   schedule:
-    # Préparation avant 8 h 30. Les passages de secours sautent la collecte si le bilan est déjà arrivé.
-    - cron: '43 7 * * *'
+    # Marge pour les retards du planificateur. Le script vérifie le jour de Paris
+    # avant chaque collecte et ignore les secours si le bilan est déjà enregistré.
+    - cron: '11 0 * * *'
       timezone: Europe/Paris
-    - cron: '3 8 * * *'
+    - cron: '23 3 * * *'
       timezone: Europe/Paris
-    - cron: '30 8 * * *'
+    - cron: '37 6 * * *'
+      timezone: Europe/Paris
+    - cron: '47 7 * * *'
+      timezone: Europe/Paris
+    - cron: '9 8 * * *'
       timezone: Europe/Paris
   workflow_dispatch:
   push:
