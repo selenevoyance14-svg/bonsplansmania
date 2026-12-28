@@ -27,4 +27,6 @@ Lire seulement les sections qui concernent la demande. Pour les anciens et les n
 
 Vérifier sur téléphone et ordinateur le rendu réel de chaque surface concernée, les liens, les prix et les différences avec la base. Signaler les données manquantes et tests bloqués. Si le modèle empêche le résultat demandé, expliquer la limite avant d’élargir le travail.
 
+**Avant chaque push, annoncer à Nathalie ce qui part et ce qui reste en attente**, même si le bilan est « aucun brouillon en attente pour ce lot ». Suivre le contrôle de publication ci-dessous, y compris pour un envoi technique, sans déclencher de travail éditorial.
+
 **Aucun push sans demande explicite de Nathalie pour le périmètre concerné.** Un aperçu approuvé ne vaut pas accord de publication. Pour publier, suivre les [contrôles d’envoi](docs/consignes-techniques.md#publication).

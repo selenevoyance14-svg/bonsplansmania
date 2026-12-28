@@ -2,6 +2,10 @@
 
 Respecter le format demandé. Appliquer la section utile et les [prix avant/après](../AGENTS.md#prix-avant-et-après). Pour plusieurs produits, suivre les [modèles groupés](modeles-guides.md). Pour une box, un calendrier, un test, un concours ou un code, suivre [la rubrique](consignes-rubriques.md).
 
+## Aucun brouillon laissé sans réponse
+
+Traiter chaque lien reçu. Dès qu’une offre bloque, prévenir Nathalie dans la conversation avec le produit, le marchand, la raison précise et les solutions vérifiées. Ne pas attendre le push. Résoudre ce qui peut l’être dans le périmètre autorisé. Si une décision reste nécessaire, la demander et garder le point visible dans les bilans suivants jusqu’à résolution. Ne jamais publier une offre douteuse, supprimer un brouillon ou archiver une fiche pour solder le lot sans autorisation.
+
 ## Un produit, même vendu par plusieurs marchands
 
 - **Fiche.** Suivre [Stamp](../content/amazon-stamp-trottinette-spider-man-sm250042-2026.mdx). Garder la photo, la typographie allégée, le conseil et le bouton bordeaux. Utiliser `contentType: product`, `DealPilot` et `Price` selon le modèle. Aucun traitement propre à une URL.
