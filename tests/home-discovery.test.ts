@@ -111,3 +111,21 @@ test("sélections stables dans la journée, deux nouveautés à minuit à Paris"
   assert.deepEqual(dailyPicks([guide("noel-cadeaux").meta], new Date("2026-12-26")).cards, []);
   assert.deepEqual(dailyPicks(pool, new Date("2027-01-03")).cards, []);
 });
+
+test("quatre sélections avec une seule nouveauté, puis après son expiration", () => {
+  const grouped = (slug: string, category = "comparatif") => ({
+    content: "", meta: { ...guide(slug).meta, category, date: "2026-10-01",
+      guide: { products: ["a","b"].map(id => ({ id, offers: [{alias: id}] })) } }
+  });
+  const fresh = grouped("nouveau", "selection");
+  const pool = homeSelections([
+    {...fresh, meta: {...fresh.meta, date:"2026-12-13", endDate:"2026-12-13"}},
+    ...["a","a","b","c","d","e","f","noel-cadeau","vedette"].map(s => grouped(s))
+  ], new Set(["vedette"]), now).map(({meta, reserve}) => ({...meta, reserve}));
+  const first = dailyPicks(pool, now).cards;
+  assert.equal(first[0].slug, "nouveau");
+  assert.equal(new Set(first.map(c => c.slug)).size, 4);
+  const later = dailyPicks(pool, new Date("2027-01-15")).cards;
+  assert.equal(new Set(later.map(c => c.slug)).size, 4);
+  assert.ok(later.every(c => /^[a-f]$/.test(c.slug)));
+});

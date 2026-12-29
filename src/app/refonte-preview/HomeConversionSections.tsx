@@ -74,7 +74,7 @@ function CardPrice({article, title = false}:{article:Article; title?:boolean}) {
   </>;
 }
 
-export default function HomeConversionSections({ highlights, offers, picks, prozis, carrefourPost, initialTime }: { carrefourPost?: Article; initialTime:number; prozis?:Article; highlights: Article[]; offers: Article[]; picks: Article[] }) {
+export default function HomeConversionSections({ highlights, offers, picks, prozis, carrefourPost, initialTime }: { carrefourPost?: Article; initialTime:number; prozis?:Article; highlights: Article[]; offers: Article[]; picks: (Article & {reserve?: boolean})[] }) {
   const alias = FEATURED_PARTNER.primaryCtaHref.slice(4);
   const destination = manual[alias as keyof typeof manual] ?? generated[alias as keyof typeof generated];
   const campaign = coversCampaign(FEATURED_PARTNER,typeof destination === "string" ? {url:destination} : destination) ? FEATURED_PARTNER : {...FEATURED_PARTNER,active:false};
@@ -102,8 +102,8 @@ export default function HomeConversionSections({ highlights, offers, picks, proz
       <FeaturedPartner partner={campaign} initiallyActive={false} />
     </div>
     {highlights.length>=6 && <ProzisOffer place="after" />}
-    {picks.length > 0 && <DailySelections initialTime={initialTime} pool={picks.map(({meta: {slug, date, endDate, title, image}}) =>
-      ({slug, date, endDate, title, image}))} />}
+    {picks.length > 0 && <DailySelections initialTime={initialTime} pool={picks.map(({reserve, meta: {slug, date, endDate, title, image}}) =>
+      ({reserve, slug, date, endDate, title, image}))} />}
     <nav className={styles.recipientLinks} aria-label="Idées cadeaux par destinataire">
       <strong>Un cadeau pour qui ?</strong>
       {GIFT_RECIPIENTS.map(recipient => <Link key={recipient} href={`/idees-cadeaux?pour=${encodeURIComponent(recipient)}`} prefetch={false}>{recipient}</Link>)}
