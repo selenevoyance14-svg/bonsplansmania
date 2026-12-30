@@ -69,7 +69,7 @@ export default function WinterSalesPage() {
       </section>
       <section><h2>Questions fréquentes sur les soldes de janvier 2027</h2>
         <details><summary>Quand commencent les soldes d’hiver sur internet ?</summary><p>Le mercredi 6 janvier 2027 à 8 heures selon le calendrier national, y compris si le marchand est installé dans un département à calendrier dérogatoire.</p></details>
-        <details><summary>Les ventes privées sont-elles des soldes ?</summary><p>Ce sont des opérations distinctes. Une vente privée avant le 6 janvier n’est pas une ouverture anticipée de la période nationale des soldes.</p></details>
+        <details><summary>Les ventes privées sont-elles des soldes ?</summary><p>Ce sont des opérations distinctes. Consultez notre <Link href="/article/hub-meilleures-ventes-privees-beaute-mode-juin-2026">sélection de ventes privées et promotions</Link>. Une vente privée avant le 6 janvier n’est pas une ouverture anticipée de la période nationale des soldes.</p></details>
         <details><summary>Quand se terminent les soldes d’hiver 2027 ?</summary><p>Le calendrier national, qui vaut aussi pour les achats en ligne, se termine le mardi 9 février inclus. En magasin, les soldes se terminent le 5 février en Lorraine et en Guadeloupe, le 23 février à Saint-Pierre-et-Miquelon et le 4 juin à Saint-Barthélemy et à Saint-Martin.</p></details>
         <details><summary>Faut-il attendre la deuxième démarque ?</summary><p>Il n’y a pas de meilleure date valable pour tous les produits : le prix peut baisser, mais une taille ou un modèle peut aussi disparaître. Comparez au prix relevé avant l’opération.</p></details>
       </section>

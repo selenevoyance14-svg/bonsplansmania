@@ -1,3 +1,4 @@
+import CarrefourLabel from "./CarrefourLabel";
 import CarrefourPoissons from "./CarrefourPoissons";
 import DartyWeekend from "./DartyWeekend";
 import { notFound } from "next/navigation";
@@ -152,7 +153,7 @@ export default async function CodePromoBrandPage({ params }: PageProps) {
                 boxShadow: "0 8px 18px -6px rgba(0,0,0,0.2)",
               }}
             >
-              {brand.slug === "amazon" ? "Consulter la sélection Amazon" : brand.affiliateLabel} <ExternalLink size={15} />
+              {brand.slug === "amazon" ? "Consulter la sélection Amazon" : brand.slug === "carrefour" ? <CarrefourLabel fallback={brand.affiliateLabel} /> : brand.affiliateLabel} <ExternalLink size={15} />
             </a>
           </div>
         </section>
@@ -281,7 +282,7 @@ export default async function CodePromoBrandPage({ params }: PageProps) {
         <section className="section-sm" style={{ background: "linear-gradient(135deg, #ECFEFF 0%, #F0FDFA 100%)", padding: "32px 0", marginTop: "32px" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <a href={brand.affiliateUrl} target="_blank" rel="nofollow sponsored noopener" className="btn btn-primary" style={{ padding: "14px 30px", fontSize: "1rem" }}>
-              {brand.affiliateLabel} <ExternalLink size={15} />
+              {brand.slug === "carrefour" ? <CarrefourLabel fallback={brand.affiliateLabel} /> : brand.affiliateLabel} <ExternalLink size={15} />
             </a>
           </div>
         </section>

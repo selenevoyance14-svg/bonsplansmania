@@ -12,13 +12,13 @@ const rules: Record<string, Rule> = {
     priority: 1,
     shortTitle: "Vos courses Carrefour avec Jow",
     verification: "merchant",
-    checked: "2026-12-18",
+    checked: "2026-12-30",
     category: "Courses",
     first: true,
     minimum: 6000,
     euros: 1000,
     summary:
-      "Sur chacune des trois premières commandes via Jow, hors remises immédiates.",
+      "Sur chacune des trois premières commandes payées via Jow, hors remises immédiates.",
   },
   "prozis-bonsmania-10": {
     priority: 2,

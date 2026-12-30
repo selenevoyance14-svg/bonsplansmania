@@ -230,7 +230,7 @@ export const CODE_PROMO_BRANDS: CodePromoBrand[] = [
     slug: "carrefour",
     name: "Carrefour",
     affiliateUrl: "https://action.metaffiliation.com/trk.php?mclic=P51378757CD2D2131&redir=https%3A%2F%2Fwww.carrefour.fr%2Fcourses",
-    affiliateLabel: "Utiliser le code MAGIE20 chez Carrefour",
+    affiliateLabel: "Voir les courses chez Carrefour",
     matchTags: ["carrefour", "carrefour drive"],
     color: "#0050AA",
     currentOffer: {
