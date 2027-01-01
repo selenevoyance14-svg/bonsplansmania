@@ -1,4 +1,4 @@
-import { getAllArticles } from "@/lib/articles";
+import { getAllArticles, getArticleBySlug } from "@/lib/articles";
 import { AIR_FRYER_GUIDE_2026, type AirFryerGuideProduct } from "@/lib/air-fryer-guide-2026";
 
 const BRANDS: Array<[string, string[]]> = [
@@ -71,6 +71,7 @@ export function getAirFryerCatalog(): AirFryerGuideProduct[] {
   const curated = new Map(AIR_FRYER_GUIDE_2026.map((item) => [item.articleHref, item]));
   const discovered = getAllArticles().flatMap((article): AirFryerGuideProduct[] => {
     const { meta } = article;
+    if (meta.archiveOnly) return [];
     if (meta.category !== "bon-plan" || !meta.affiliateUrl) return [];
     const identity = `${meta.slug} ${meta.title}`.toLowerCase();
     const searchable = `${identity} ${meta.description} ${meta.tags.join(" ")}`.toLowerCase();
@@ -100,6 +101,9 @@ export function getAirFryerCatalog(): AirFryerGuideProduct[] {
   });
 
   const byHref = new Map<string, AirFryerGuideProduct>();
-  for (const item of [...AIR_FRYER_GUIDE_2026, ...discovered]) byHref.set(item.articleHref, item);
+  for (const item of [...AIR_FRYER_GUIDE_2026, ...discovered]) {
+    if (curated.has(item.articleHref) && getArticleBySlug(item.articleHref.slice("/article/".length))?.meta.archiveOnly) continue;
+    byHref.set(item.articleHref, item);
+  }
   return [...byHref.values()].sort((a, b) => a.brand.localeCompare(b.brand, "fr", { sensitivity: "base" }) || a.name.localeCompare(b.name, "fr", { sensitivity: "base" }));
 }
