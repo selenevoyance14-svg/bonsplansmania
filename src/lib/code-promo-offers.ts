@@ -66,6 +66,30 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
     conditions: "Jusqu’au 20 décembre 2026 à 23 h 59 (heure de Paris) sur les articles Anker éligibles. Le lien ouvre une recherche Amazon pour les écouteurs Soundcore Liberty 5 Pro. Saisissez ANKER10 lors du paiement et vérifiez que les 10 % sont déduits avant de valider la commande.",
   },
   {
+    id: "karite-bienvenue-2027", brandSlug: "loccitane", type: "code", code: "KARITE27",
+    value: "2 soins", valueLabel: "DÈS 40 €", featured: true,
+    title: "Première commande dès 40 € chez L’Occitane, deux mini-soins offerts",
+    starts: "2027-01-01", expires: "2027-03-02",
+    affiliateUrl: "https://fr.loccitane.com/offres?eaf-publisher=affilae&eaf-name=affilae-fil_rouge&eaf-creative=all&eaf-creativetype=all&utm_source=affilae&utm_medium=roiAffiliate&utm_campaign=affilae-fil_rouge&utm_term=bonsplansmania&eseg-name=bonsplansmania&eseg-item=474&ae=474",
+    conditions: "Crème mains Karité 10 ml et huile de douche Amande 35 ml pour les nouveaux clients. Du 1er janvier au 2 mars 2027 inclus, en ligne et en boutique participante. Une fois par personne, selon les stocks. Vérifiez le cadeau avant paiement. Cumul non garanti.",
+  },
+  {
+    id: "karite-trousse-2027", brandSlug: "loccitane", type: "code", code: "TROUSSE27",
+    value: "Trousse", valueLabel: "DÈS 90 €", featured: true,
+    title: "Une trousse de quatre soins Karité offerte dès 90 €",
+    starts: "2027-01-01", expires: "2027-03-02",
+    affiliateUrl: "https://fr.loccitane.com/offres?eaf-publisher=affilae&eaf-name=affilae-fil_rouge&eaf-creative=all&eaf-creativetype=all&utm_source=affilae&utm_medium=roiAffiliate&utm_campaign=affilae-fil_rouge&utm_term=bonsplansmania&eseg-name=bonsplansmania&eseg-item=474&ae=474",
+    conditions: "Crème corps 20 ml, beurre 10 ml, crème mains 10 ml et savon 100 g. Du 1er janvier au 2 mars 2027 inclus, en ligne et en boutique participante. Une fois par personne, selon les stocks. Vérifiez le cadeau avant paiement. Cumul non garanti.",
+  },
+  {
+    id: "karite-cle-2027", brandSlug: "loccitane", type: "cadeau",
+    value: "Clé", valueLabel: "DUOS MAINS", featured: true,
+    title: "Une clé pour vider les tubes offerte avec l’un des deux duos Karité",
+    starts: "2027-01-01", expires: "2027-03-02",
+    affiliateUrl: "https://fr.loccitane.com/offres?eaf-publisher=affilae&eaf-name=affilae-fil_rouge&eaf-creative=all&eaf-creativetype=all&utm_source=affilae&utm_medium=roiAffiliate&utm_campaign=affilae-fil_rouge&utm_term=bonsplansmania&eseg-name=bonsplansmania&eseg-item=474&ae=474",
+    conditions: "Sans code, pour l’achat d’un seul des deux duos Karité éligibles, crème mains et cuticules ou baume intense et cuticules. Du 1er janvier au 2 mars 2027 inclus, en ligne et en boutique participante. Une fois par personne, selon les stocks. Vérifiez le cadeau avant paiement. Cumul non garanti.",
+  },
+  {
     id: "festive-trousse-2026", brandSlug: "loccitane", type: "code", code: "FESTIVE",
     value: "Trousse", valueLabel: "OFFERTE", featured: false,
     title: "L’Occitane – Quatre soins et un foulard en trousse dès 90 €",
@@ -2519,16 +2543,16 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   // BLANCHEPORTE — offre principale vérifiée le 17 décembre 2026
   // ============================================================
   {
-    id: "blancheporte-296002-decembre-2026",
+    id: "blancheporte-299012-decembre-2026",
     brandSlug: "blanche-porte",
     type: "code",
     value: "-50 %",
-    valueLabel: "DÈS LE 2e ARTICLE",
-    title: "Un article acheté, le reste de la commande éligible à -50 %",
-    code: "296002",
-    starts: "2026-12-16",
-    expires: "2026-12-22",
-    conditions: "Un article acheté, puis −50 % sur les autres articles éligibles. Hors articles marqués d’un astérisque. Non cumulable. Livraison standard offerte dès 59 € en métropole. Conditions vérifiées le 17 décembre 2026, sans essai au panier.",
+    valueLabel: "DÈS 2 ARTICLES",
+    title: "−50 % sur chaque article éligible dès deux articles achetés",
+    code: "299012",
+    starts: "2026-12-30",
+    expires: "2027-01-05",
+    conditions: "Du 30 décembre au 5 janvier inclus, la remise s’applique aussi au premier article éligible. Site et catalogue Automne-Hiver 2026, hors articles avec astérisque et frais d’envoi. Non cumulable.",
     featured: true,
   },
   {
@@ -3200,25 +3224,14 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   // L'OCCITANE — avantages permanents vérifiés
   // ============================================================
   {
-    id: "loccitane-livraison-bienvenue",
+    id: "loccitane-livraison-30",
     brandSlug: "loccitane",
     type: "livraison",
     value: "OFFERTE",
-    valueLabel: "1ʳᵉ COMMANDE",
-    title: "Livraison offerte pour la première commande",
+    valueLabel: "DÈS 30 €",
+    title: "Livraison standard offerte dès 30 € d’achat",
     permanent: true,
-    conditions: "Avantage de bienvenue annoncé par L'Occitane pour la première commande, selon les modalités affichées sur le site.",
-    featured: true,
-  },
-  {
-    id: "loccitane-livraison-65",
-    brandSlug: "loccitane",
-    type: "livraison",
-    value: "OFFERTE",
-    valueLabel: "DÈS 65 €",
-    title: "Livraison offerte dès 65 € d'achat",
-    permanent: true,
-    conditions: "Livraison standard offerte dès 65 € d'achat en France métropolitaine, selon les conditions de la marque.",
+    conditions: "Seuil annoncé par la boutique pour la livraison standard. Vérifiez le mode de livraison et votre adresse avant de payer.",
   },
 
   // ============================================================

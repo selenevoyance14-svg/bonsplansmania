@@ -68,7 +68,7 @@ export const wheyExample = "prozis-whey-opportunity-free-bonsmania-decembre-2026
 export function multipleChoices(content: string, supportAliases: readonly string[] = []) {
   return new Set(Array.from(content.matchAll(/(?:\(|href=["'])\/go\/([\w.-]+)/gi), m => m[1]).filter(alias => !supportAliases.includes(alias))).size > 1;
 }
-export function purchaseTerms({meta,content}: {meta:{slug:string;title:string;description:string;price?:string;deal?:unknown;priceReview?:import("./price-review").PriceReview},content:string}) {
+export function purchaseTerms({meta,content}: {meta:{slug:string;title:string;description:string;price?:string;schemaProduct?:boolean;category?:string;deal?:unknown;priceReview?:import("./price-review").PriceReview},content:string}) {
   if (meta.deal) return "";
   if (meta.slug === "bon-plan-igraal-top-cashback-samsung-15-smartbox-lidl-mars-2026") return "";
   if (meta.slug === "cdiscount-noel26-leapmove-pat-patrouille") return "Code NOEL26 · 50 % de remise immédiate sur le moins cher des deux jouets éligibles";
@@ -80,14 +80,19 @@ export function purchaseTerms({meta,content}: {meta:{slug:string;title:string;de
     .replace(/https?:\/\/[^\s)]+/gi, " ")
     // Neutraliser la négation localement pour conserver un éventuel autre code.
     .replace(/\b(?:sans|aucun)\s+(?:code(?:\s+promo(?:tionnel)?)?|coupon)\b(?:\s+ni\s+(?:coupon|code(?:\s+promo)?))?/gi, " ");
+  // Une offre secondaire ne définit pas les conditions de toute la sélection.
+  const selection = meta.schemaProduct === false && !meta.price &&
+    meta.category !== "box-beaute" && multipleChoices(content);
+  const subscriptionText = (selection ? [meta.title, meta.description].join(" ") : text)
+    .replace(/(?:sans|aucun|ni|pas d[’'])\s*abonnements?\b|\babonnement (?:facultatif|optionnel)|abonnez-vous à (?:notre|la) newsletter/gi, " ");
   const conditions = [
     [/cagnotte|sur (?:la |votre )?carte|fidélité|avantage carte/i,"Avantage carte à vérifier"],
     [/rembours(?:és?|ement)|\bodr\b/i,"Remboursement à confirmer"],
-    [/abonnement|abonnez-vous/i,"Conditions d’abonnement"],
+    [/\babonnements?\b|abonnez-vous/i,"Conditions d’abonnement",subscriptionText],
     [/coupon|\bcode (?:promo|[A-Z0-9]*[0-9][A-Z0-9]*)\b/i,"Code ou coupon à vérifier"],
     [/remise immédiate/i,"Remise immédiate"],
   ] as const;
-  return conditions.filter(([pattern]) => pattern.test(text)).map(([,label]) => label).join(" · ");
+  return conditions.filter(([pattern,,source]) => pattern.test(source ?? text)).map(([,label]) => label).join(" · ");
 }
 export function withoutAmount(title:string) {
   return title.replace(/\s+(?:(?:à partir de|dès|à|pour|de|au lieu de|passe à)\s+)?(?:environ\s+)?\d[\d .,  ]*[€%].*$/i,"").trim() || "Détails de l’offre";
