@@ -722,6 +722,19 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   // PROZIS — code partenaire Bons Plans Mania
   // ============================================================
   {
+    id: "prozis-newyou-janvier-2027",
+    brandSlug: "prozis",
+    type: "code",
+    value: "-10 %",
+    valueLabel: "SUR SÉLECTION",
+    title: "10 % de réduction sur une sélection Prozis avec NEWYOU",
+    code: "NEWYOU",
+    affiliateUrl: "https://prozis.com/1YlNV",
+    expires: "2027-01-11",
+    conditions: "Valable jusqu’au 11 janvier 2027 inclus sur les produits éligibles, dans la limite de trois utilisations par client. Vérifiez la remise au panier. Le cumul avec BONSMANIA n’est pas confirmé.",
+    featured: true,
+  },
+  {
     id: "prozis-imback-jusqua-40-septembre-2026",
     brandSlug: "prozis",
     type: "code",
