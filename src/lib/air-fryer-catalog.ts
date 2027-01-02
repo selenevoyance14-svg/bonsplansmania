@@ -57,7 +57,7 @@ function formatDate(value: string): string {
     month: "long",
     year: "numeric",
     timeZone: "Europe/Paris",
-  }).format(new Date(`${value}T12:00:00`));
+  }).format(new Date(value.includes("T") ? value : `${value}T12:00:00`));
 }
 
 function getCapacity(searchable: string): string {
