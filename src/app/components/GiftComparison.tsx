@@ -22,9 +22,10 @@ function useObservedOffer(offer: GuideOffer | undefined, expired: boolean) {
   const newOnly = offer?.showNewPriceWithDelay === true;
   const live = useAmazonOffer(expired ? undefined : offer?.asin, newOnly);
   const allowDelay = newOnly && live?.condition === "New" && live.availabilityType === "AVAILABLE_DATE";
+  const dispatch = newOnly && offer?.showDispatchEstimate === true && live?.condition === "New" && live.availabilityType === "LEADTIME";
   const now = useClock();
   const observation = offer?.asin
-    ? snapshot(offer.asin, live, Math.max(now, live?.receivedAt ?? 0), allowDelay) : undefined;
+    ? snapshot(offer.asin, live, Math.max(now, live?.receivedAt ?? 0), dispatch ? "dispatch" : allowDelay) : undefined;
   return { live, observation };
 }
 
@@ -46,7 +47,7 @@ function Product({ item, guide, withPort, expired, index, select }: {
   const localPrice = offer?.localPrice === true && !amazon && stock == null;
   const delayed = amazon && offer?.showNewPriceWithDelay && stock == null && price != null;
   const showPrice = visible != null && (stock === true || localPrice || delayed);
-  const volume = item.volumeMl;
+  const volume = item.volumeMl ?? item.weightGrams;
   const [failedPhoto, setFailedPhoto] = useState("");
   const fallback = item.fallbackPhoto && failedPhoto === item.photo;
   const image = item.photo && <Image src={fallback ? item.fallbackPhoto! : item.photo}
@@ -73,7 +74,7 @@ function Product({ item, guide, withPort, expired, index, select }: {
           {showPrice ? <><b>{euro(visible)}</b> <small>{withPort ? "Port compris" : "Hors livraison"}</small></> : "Prix à vérifier"}
           {showPrice && quantity === 1 && <UnitPrice item={item} cents={visible} />}
           {showPrice && volume != null && volume > 0 && <div><small>
-            {euro(Math.round(visible * 100 / volume))} les 100 ml{localPrice ? " · prix local indicatif" : ""}
+            {euro(Math.round(visible * 100 / volume))} les 100 {item.volumeMl != null ? "ml" : "g"}{localPrice ? " · prix local indicatif" : ""}
           </small></div>}
         </div>
         {compareReference && showPrice && (stock === true || delayed || (localPrice && difference)) && <div className={beurer ? css.referenceComparison : undefined} aria-label="Comparaison des prix">
@@ -83,7 +84,7 @@ function Product({ item, guide, withPort, expired, index, select }: {
           </> : <small>Prix de référence non communiqué</small>}
         </div>}
         <a className={css.cta} {...link(offer.alias)}>{offer.ctaLabel || ((price == null || (stock == null && !delayed) ? "Vérifier le prix" : "Voir") + " chez " + offer.merchant)} ↗</a>
-        {delayed ? <small>Délai à vérifier</small> : !localPrice && offer.shipping == null && <small>Port à vérifier</small>}
+        {delayed ? <small>{observation?.dispatch || "Délai à vérifier"}</small> : !localPrice && offer.shipping == null && <small>Port à vérifier</small>}
         <details>
           <summary>{beurer ? "Détails du modèle" : quantity > 1 ? "Pour " + quantity + " cadeaux" : "Le détail du budget"}</summary>
           {!compareReference && stock === true && reference != null && price != null && reference > price &&
@@ -140,6 +141,7 @@ function ComparisonRow({ item, offer, expired }: { item: GuideProduct; offer?: G
     <td>{item.format}</td><td>{item.advice}</td>
     <td>{unavailable ? "Indisponible au relevé" : price ? <>
       <b>{euro(price)}</b>
+      {observation?.dispatch && <small>{observation.dispatch}</small>}
       <UnitPrice item={item} cents={price} />
       {difference && before ? <><small>{basis} : <del>{euro(before)}</del></small><small>{euro(difference.difference)} d’économie (−{difference.percent} %)</small></> : <small>Prix de référence non communiqué</small>}
     </> : "Prix à vérifier"}</td>
