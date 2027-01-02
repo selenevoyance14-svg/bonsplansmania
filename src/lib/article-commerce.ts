@@ -74,6 +74,7 @@ export function purchaseTerms({meta,content}: {meta:{slug:string;title:string;de
   if (meta.slug === "cdiscount-noel26-leapmove-pat-patrouille") return "Code NOEL26 · 50 % de remise immédiate sur le moins cher des deux jouets éligibles";
   if (meta.priceReview) return meta.priceReview.note;
   if (meta.slug === biotyfullChristmas) return "Réservé aux abonnés · Achat à l’unité sans reconduction";
+  if (meta.slug === "prescription-lab-nouvel-an-3-box-janvier-2027") return "9,90 € le 1er mois, engagement 12 mois, total minimum 283,80 €";
   if (meta.slug === prescriptionLabChristmas) return "Tarif du 13 décembre · Abonnement à 24,90 € par box dès le deuxième mois";
   if (meta.slug === wheyExample) return "Exemple de panier après deux codes";
   const text = [meta.title,meta.description,meta.price,content].join(" ")

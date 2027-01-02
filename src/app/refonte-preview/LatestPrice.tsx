@@ -38,6 +38,8 @@ export default function LatestPrice({
       />
     );
   }
+  // Le tarif du premier mois figure déjà avec le coût complet de l’engagement.
+  if (m.price && terms.startsWith(m.price + " le 1er mois,")) return null;
   if (liveOnly || (!review && !datedPrice && terms) || !m.price) return null;
   const offer = cardOffer({
     ...m,

@@ -7,6 +7,9 @@ import {cents,money} from "@/lib/deal-model";
 
 // Les notes de contrôle et les modalités de livraison restent sur la fiche.
 export function homeConditions(article: Article, terms = purchaseTerms(article)) {
+  if (article.meta.slug === "ninja-precisionpro-2-1l-carrefour-janvier-2027") {
+    return terms.replace("Remise immédiate", "40 € de remise immédiate sans carte");
+  }
   if (!article.meta.priceReview) return terms;
   if (/avantage club/i.test(terms)) return "Avantage Club sur un prochain achat";
   if (/retrait selon magasin/i.test(terms)) return "Retrait en magasin uniquement";

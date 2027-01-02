@@ -41,12 +41,12 @@ export default function WinterSalesPage() {
       <header className={styles.hero}>
         <p className={styles.eyebrow}>Le rendez-vous shopping de janvier</p>
         <h1>Soldes d’hiver 2027 : dates officielles et vrais bons plans</h1>
-        <p>Les soldes de janvier 2027 commencent le <strong>mercredi 6 janvier à 8 heures</strong> et se terminent le <strong>mardi 9 février inclus</strong> selon le calendrier national. Voici les dates à retenir et les points à comparer pour acheter utile.</p>
-        <p className={styles.date}>Calendrier vérifié le <time dateTime="2026-12-08">8 décembre 2026</time> · Par <Link href="/qui-suis-je">Nathalie</Link></p>
+        <p>En ligne et dans la majorité des magasins, les soldes d’hiver 2027 commencent le <strong>mercredi 6 janvier à 8 heures</strong> et se terminent le <strong>mardi 9 février inclus</strong> selon le calendrier national. Voici les dates à retenir et les points à comparer pour acheter utile.</p>
+        <p className={styles.date}>Calendrier vérifié le <time dateTime="2027-01-02">2 janvier 2027</time> · Par <Link href="/qui-suis-je">Nathalie</Link></p>
       </header>
       <aside className={styles.summary} aria-label="Les soldes en bref">
         <strong>En bref</strong>
-        <ul><li>Cinq semaines au calendrier national, avec des exceptions locales en magasin.</li><li>Sur internet, le calendrier national s’applique quel que soit le siège du marchand.</li><li>Les soldes n’ont pas encore commencé : aucune remise de janvier n’est annoncée ici comme acquise.</li></ul>
+        <ul><li>Cinq semaines au calendrier national, avec des exceptions locales en magasin.</li><li>Sur internet, le calendrier national s’applique quel que soit le siège du marchand.</li><li>En magasin, les soldes ont lieu du <strong>2 janvier au 5 février inclus</strong> en Guadeloupe, en Meurthe-et-Moselle, dans la Meuse, en Moselle et dans les Vosges.</li></ul>
       </aside>
       <nav className={styles.toc} aria-label="Sommaire"><a href="#calendrier">Dates par département</a><a href="#amazon">Amazon et enseignes</a><a href="#comparer">Comparer les prix</a><a href="#droits">Retours et garanties</a></nav>
       <section id="calendrier"><h2>Quelle est la date des soldes d’hiver 2027 dans votre département ?</h2>
