@@ -2872,11 +2872,13 @@ export const CODE_PROMO_OFFERS: CodePromoOffer[] = [
   {
     id: "greenweez-bienvenue-2026",
     brandSlug: "greenweez",
-    type: "newsletter",
+    type: "code",
+    code: "BIENVENUE10",
     value: "-10 %",
     valueLabel: "NOUVEAU CLIENT",
-    title: "-10 % et livraison offerte dès 39 €",
-    conditions: "Offre affichée pour une première commande dès 39 € d'achat après une première inscription à la newsletter et la création d'un compte. Code personnel envoyé par e-mail.",
+    title: "-10 % et livraison Mondial Relay offerte dès 49 €",
+    conditions: "Première commande en France métropolitaine dès 49 € d’achats éligibles. Les 8 € supplémentaires sont crédités sur la cagnotte pour un prochain achat. Hors rayon frais, cartes cadeaux, lait infantile 1er âge, livres et Marketplace. Date de fin non précisée.",
+    ...{ details: { category: "Bienvenue", verification: "merchant" as const, checked: "2027-01-02", minimum: 4900, percent: 10, first: true, immediate: true, summary: "Les 10 % s’appliquent au panier. Les 8 € de cagnotte ne réduisent pas le montant à payer aujourd’hui." } },
     featured: true,
   },
   {

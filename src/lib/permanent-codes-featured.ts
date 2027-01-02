@@ -30,7 +30,7 @@ export const FEATURED_PERMANENT_CODES: FeaturedPermanentCode[] = [
   {
     brand: "Greenweez",
     category: "Bienvenue",
-    offer: "-15 € dès 79 € via newsletter (bio, cosmétiques naturels, épicerie).",
+    offer: "BIENVENUE10 dès 49 € sur la première commande, avec 10 % de remise, Mondial Relay offert et 8 € en cagnotte.",
     slug: "greenweez",
     color: "#0F766E",
   },
